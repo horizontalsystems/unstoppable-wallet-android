@@ -480,7 +480,6 @@
     <string name="Send_EnterAmount">Enter Amount</string>
     <string name="Send_EnterField">Enter %s</string>
     <string name="Send_ToAddress">To Address</string>
-    <string name="Send_Available">Available: %s</string>
     <string name="Send_Tab_Standard">Standard</string>
     <string name="Send_Tab_Private">Private</string>
     <string name="Send_Tab_CrossPay" translatable="false">CrossPay</string>
@@ -2283,9 +2282,9 @@
     <string name="SwapConfirm_CommitFailed">The swap could not be started. A new quote has been loaded.</string>
     <string name="Zcash_Confirming">Confirming</string>
     <string name="Swap_Tab_Standard">Standard</string>
-    <string name="Swap_Tab_Private">Private</string>
-    <string name="SplitSwap_Caution_Title">Private Swap</string>
-    <string name="SplitSwap_Caution_Text">Private Swap splits the received amount across multiple addresses, making the transaction flow harder to trace.</string>
+    <string name="Swap_Tab_Split">Split</string>
+    <string name="SplitSwap_Caution_Title">Split Swap</string>
+    <string name="SplitSwap_Caution_Text">Split Swap splits the received amount across multiple addresses, making the transaction flow harder to trace and improving privacy.</string>
     <string name="SplitSwap_Recipients_Title">Recipients</string>
     <string name="SplitSwap_Recipients_Description">Add recipient addresses and choose how the received amount is split between them.</string>
     <string name="SplitSwap_Address">Address %d</string>
@@ -2343,4 +2342,5 @@
     <string name="Balance_NoWallets">No wallets. Add one below.</string>
     <string name="WalletName_Default">Wallet %d</string>
     <string name="WalletName_WatchDefault">Watch Wallet %d</string>
+    <string name="Send_Max">MAX</string>
 </resources>

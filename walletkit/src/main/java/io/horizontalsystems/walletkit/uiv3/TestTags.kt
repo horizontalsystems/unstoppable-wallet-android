@@ -113,6 +113,9 @@ object TestTags {
     fun manageCoin(coinCode: String, blockchainUid: String) = "manage_coin_${coinCode}_$blockchainUid"
 
     const val SEND_AMOUNT_INPUT = "send_amount_input"
+    // percent: 25, 50, 75 or 100 (the MAX button)
+    fun sendPercent(percent: Int) = "send_percent_$percent"
+    const val SEND_CLEAR = "send_clear"
     const val SEND_SETTINGS_UTXOS = "send_settings_utxos"
     const val SEND_SETTINGS_INPUTS_OUTPUTS = "send_settings_inputs_outputs"
     const val SEND_SETTINGS_TIME_LOCK = "send_settings_time_lock"
@@ -158,7 +161,17 @@ object TestTags {
     const val SWAP_NEXT = "swap_next"
     // Replaces swap_next while the swap cannot go on: no quote, insufficient balance, sync
     const val SWAP_ERROR = "swap_error"
+    // The route's score on the Swap screen; opens the list of routes
     const val SWAP_PROVIDER = "swap_provider"
+    // The rate beside it; a tap turns it around
+    const val SWAP_PRICE = "swap_price"
+    const val SWAP_TAB_STANDARD = "swap_tab_standard"
+    const val SWAP_TAB_SPLIT = "swap_tab_split"
+    const val SWAP_FIAT_AMOUNT_IN = "swap_fiat_amount_in"
+    // percent: 25, 50, 75 or 100 (the MAX button)
+    fun swapPercent(percent: Int) = "swap_percent_$percent"
+    const val SWAP_CLEAR = "swap_clear"
+    const val SWAP_SUGGESTED_PATH = "swap_suggested_path"
     const val SWAP_INFO_MORE = "swap_info_more"
     const val SWAP_INFO_COPY_RAW_DATA = "swap_info_copy_raw_data"
     fun swapCoin(coinCode: String, blockchainUid: String) = "swap_coin_${coinCode}_$blockchainUid"

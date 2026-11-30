@@ -261,15 +261,8 @@ private fun ColumnScope.SendFormTab(
             AvailableBalanceRow(
                 balanceToken = wallet.token,
                 availableBalance = uiState.availableBalance,
-                // The line doubles as the 100% shortcut whenever that percent is offered.
-                onAvailableBalanceClick = if (100 in uiState.disabledPercents) {
-                    null
-                } else {
-                    {
-                        focusManager.clearFocus()
-                        viewModel.onEnterAmountPercentage(100)
-                    }
-                },
+                disabledPercents = uiState.disabledPercents,
+                percentTestTag = TestTags::sendPercent,
                 onPercentClick = {
                     focusManager.clearFocus()
                     viewModel.onEnterAmountPercentage(it)
@@ -277,7 +270,8 @@ private fun ColumnScope.SendFormTab(
                 onClearClick = {
                     viewModel.onEnterAmount(null)
                 },
-                showClear = uiState.amount != null
+                showClear = uiState.amount != null,
+                clearTestTag = TestTags.SEND_CLEAR,
             )
             Box {
                 Column {

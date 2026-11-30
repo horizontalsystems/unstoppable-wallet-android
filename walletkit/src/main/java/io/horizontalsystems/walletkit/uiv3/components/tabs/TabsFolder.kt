@@ -158,7 +158,7 @@ private fun Preview_TabsFolder() {
             TabsFolder(
                 tabs = listOf(
                     TabFolderItem("Standard"),
-                    TabFolderItem("Private", icon = R.drawable.fraud_24),
+                    TabFolderItem("Split", icon = R.drawable.doublesend_24),
                     TabFolderItem("CrossPay"),
                 ),
                 selectedIndex = selected,

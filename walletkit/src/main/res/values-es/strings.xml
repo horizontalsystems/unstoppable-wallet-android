@@ -1847,7 +1847,6 @@
     <string name="Send_EnterAmount">Ingrese el monto</string>
     <string name="Send_EnterField">Ingrese %s</string>
     <string name="Send_ToAddress">Dirección de destino</string>
-    <string name="Send_Available">Disponible: %s</string>
     <string name="Send_Tab_Standard">Estándar</string>
     <string name="Send_Tab_Private">Privado</string>
     <string name="CrossPay_YouWillPay">Pagarás</string>
@@ -1929,9 +1928,9 @@
     <string name="SwapConfirm_CommitFailed">No se pudo iniciar el swap. Se ha cargado una nueva cotización.</string>
     <string name="Zcash_Confirming">Confirmando</string>
     <string name="Swap_Tab_Standard">Estándar</string>
-    <string name="Swap_Tab_Private">Privado</string>
-    <string name="SplitSwap_Caution_Title">Swap privado</string>
-    <string name="SplitSwap_Caution_Text">El swap privado divide el importe recibido entre varias direcciones, lo que dificulta rastrear el flujo de la transacción.</string>
+    <string name="Swap_Tab_Split">Dividido</string>
+    <string name="SplitSwap_Caution_Title">Swap dividido</string>
+    <string name="SplitSwap_Caution_Text">El swap dividido reparte el importe recibido entre varias direcciones, lo que dificulta rastrear el flujo de la transacción y mejora la privacidad.</string>
     <string name="SplitSwap_Recipients_Title">Destinatarios</string>
     <string name="SplitSwap_Recipients_Description">Añade las direcciones de los destinatarios y elige cómo se reparte el importe recibido entre ellas.</string>
     <string name="SplitSwap_Address">Dirección %d</string>
@@ -1988,4 +1987,5 @@
     <string name="NetworkSettings_NotSynced">No sincronizado</string>
     <string name="WalletName_Default">Cartera %d</string>
     <string name="WalletName_WatchDefault">Cartera de observación %d</string>
+    <string name="Send_Max">MÁX</string>
 </resources>

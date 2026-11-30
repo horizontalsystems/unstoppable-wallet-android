@@ -9,7 +9,7 @@ private const val SWAP_TIME_THRESHOLD_SECONDS = 30 * 60L // 30 minutes
 private const val SWAP_TIME_RATIO = 2.0
 
 /**
- * Swap time is highlighted (yellow) on the Swap screen only when it is critical for the user.
+ * Swap time is highlighted (yellow) in the list of routes only when it is critical for the user.
  *
  * - Multiple providers: attention when time >= 2x the fastest provider AND time > 30 min.
  * - Single provider: attention when time > 30 min (no relative comparison possible).

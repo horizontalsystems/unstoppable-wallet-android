@@ -1854,7 +1854,6 @@
     <string name="Send_EnterAmount">Введите сумму</string>
     <string name="Send_EnterField">Введите %s</string>
     <string name="Send_ToAddress">На адрес</string>
-    <string name="Send_Available">Доступно: %s</string>
     <string name="Send_Tab_Standard">Стандарт</string>
     <string name="Send_Tab_Private">Приватный</string>
     <string name="CrossPay_YouWillPay">Вы заплатите</string>
@@ -1938,9 +1937,9 @@
     <string name="SwapConfirm_CommitFailed">Не удалось начать обмен. Загружена новая котировка.</string>
     <string name="Zcash_Confirming">Подтверждение</string>
     <string name="Swap_Tab_Standard">Стандартный</string>
-    <string name="Swap_Tab_Private">Приватный</string>
-    <string name="SplitSwap_Caution_Title">Приватный обмен</string>
-    <string name="SplitSwap_Caution_Text">Приватный обмен распределяет полученную сумму между несколькими адресами, что затрудняет отслеживание транзакции.</string>
+    <string name="Swap_Tab_Split">Раздельный</string>
+    <string name="SplitSwap_Caution_Title">Раздельный обмен</string>
+    <string name="SplitSwap_Caution_Text">Раздельный обмен распределяет полученную сумму между несколькими адресами, что затрудняет отслеживание транзакции и повышает приватность.</string>
     <string name="SplitSwap_Recipients_Title">Получатели</string>
     <string name="SplitSwap_Recipients_Description">Добавьте адреса получателей и выберите, как разделить между ними полученную сумму.</string>
     <string name="SplitSwap_Address">Адрес %d</string>
@@ -1997,4 +1996,5 @@
     <string name="NetworkSettings_NotSynced">Не синхронизирован</string>
     <string name="WalletName_Default">Кошелёк %d</string>
     <string name="WalletName_WatchDefault">Кошелёк наблюдения %d</string>
+    <string name="Send_Max">МАКС</string>
 </resources>

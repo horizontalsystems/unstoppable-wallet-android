@@ -386,7 +386,7 @@ private fun SwapConfirmInternal(
                     val timeText = "~${formatDuration(estimatedTime)}"
                     QuoteInfoRow(
                         title = stringResource(id = R.string.Swap_SwapTime),
-                        value = timeText.hs(if (uiState.splitOutputs != null) ComposeAppTheme.colors.jacob else ComposeAppTheme.colors.leah),
+                        value = timeText.hs(ComposeAppTheme.colors.jacob),
                         onInfoClick = {
                             navigation.slideFromBottom(
                                 SwapInfoSheet(SwapInfoSheet.Input(infoTitle, infoText, R.drawable.clock_24))

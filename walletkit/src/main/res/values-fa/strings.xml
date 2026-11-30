@@ -829,7 +829,6 @@
     <string name="Send_EnterAmount">وارد کردن مبلغ</string>
     <string name="Send_EnterField">وارد کردن %s</string>
     <string name="Send_ToAddress">به آدرس</string>
-    <string name="Send_Available">موجود: %s</string>
     <string name="Send_Tab_Standard">استاندارد</string>
     <string name="Send_Tab_Private">خصوصی</string>
     <string name="CrossPay_YouWillPay">شما پرداخت خواهید کرد</string>
@@ -1917,9 +1916,9 @@
     <string name="SwapConfirm_CommitFailed">سواپ شروع نشد. پیش‌فاکتور جدید بارگذاری شد.</string>
     <string name="Zcash_Confirming">در حال تأیید</string>
     <string name="Swap_Tab_Standard">استاندارد</string>
-    <string name="Swap_Tab_Private">خصوصی</string>
-    <string name="SplitSwap_Caution_Title">سواپ خصوصی</string>
-    <string name="SplitSwap_Caution_Text">سواپ خصوصی مبلغ دریافتی را بین چند آدرس تقسیم می‌کند و ردیابی جریان تراکنش را دشوارتر می‌سازد.</string>
+    <string name="Swap_Tab_Split">تقسیمی</string>
+    <string name="SplitSwap_Caution_Title">سواپ تقسیمی</string>
+    <string name="SplitSwap_Caution_Text">سواپ تقسیمی مبلغ دریافتی را بین چند آدرس تقسیم می‌کند، ردیابی جریان تراکنش را دشوارتر می‌سازد و حریم خصوصی را بهبود می‌دهد.</string>
     <string name="SplitSwap_Recipients_Title">گیرندگان</string>
     <string name="SplitSwap_Recipients_Description">آدرس‌های گیرندگان را اضافه کنید و مشخص کنید مبلغ دریافتی چگونه بین آن‌ها تقسیم شود.</string>
     <string name="SplitSwap_Address">آدرس %d</string>
@@ -1976,4 +1975,5 @@
     <string name="NetworkSettings_NotSynced">همگام‌سازی نشده</string>
     <string name="WalletName_Default">کیف پول %d</string>
     <string name="WalletName_WatchDefault">کیف پول نظارتی %d</string>
+    <string name="Send_Max">حداکثر</string>
 </resources>

@@ -1852,7 +1852,6 @@
     <string name="Send_EnterAmount">Betrag eingeben</string>
     <string name="Send_EnterField">%s eingeben</string>
     <string name="Send_ToAddress">An Adresse</string>
-    <string name="Send_Available">Verfügbar: %s</string>
     <string name="Send_Tab_Standard">Standard</string>
     <string name="Send_Tab_Private">Privat</string>
     <string name="CrossPay_YouWillPay">Sie zahlen</string>
@@ -1934,9 +1933,9 @@
     <string name="SwapConfirm_CommitFailed">Der Swap konnte nicht gestartet werden. Ein neues Angebot wurde geladen.</string>
     <string name="Zcash_Confirming">Bestätigung</string>
     <string name="Swap_Tab_Standard">Standard</string>
-    <string name="Swap_Tab_Private">Privat</string>
-    <string name="SplitSwap_Caution_Title">Privater Swap</string>
-    <string name="SplitSwap_Caution_Text">Ein privater Swap verteilt den erhaltenen Betrag auf mehrere Adressen, wodurch der Transaktionsfluss schwerer nachzuverfolgen ist.</string>
+    <string name="Swap_Tab_Split">Split</string>
+    <string name="SplitSwap_Caution_Title">Split-Swap</string>
+    <string name="SplitSwap_Caution_Text">Ein Split-Swap verteilt den erhaltenen Betrag auf mehrere Adressen, wodurch der Transaktionsfluss schwerer nachzuverfolgen ist und die Privatsphäre verbessert wird.</string>
     <string name="SplitSwap_Recipients_Title">Empfänger</string>
     <string name="SplitSwap_Recipients_Description">Fügen Sie Empfängeradressen hinzu und legen Sie fest, wie der erhaltene Betrag zwischen ihnen aufgeteilt wird.</string>
     <string name="SplitSwap_Address">Adresse %d</string>
@@ -1993,4 +1992,5 @@
     <string name="NetworkSettings_NotSynced">Nicht synchronisiert</string>
     <string name="WalletName_Default">Wallet %d</string>
     <string name="WalletName_WatchDefault">Watch-Wallet %d</string>
+    <string name="Send_Max">MAX</string>
 </resources>

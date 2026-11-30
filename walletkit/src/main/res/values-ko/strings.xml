@@ -1843,7 +1843,6 @@
     <string name="Send_EnterAmount">금액 입력</string>
     <string name="Send_EnterField">%s 입력</string>
     <string name="Send_ToAddress">주소로</string>
-    <string name="Send_Available">사용 가능: %s</string>
     <string name="Send_Tab_Standard">표준</string>
     <string name="Send_Tab_Private">비공개</string>
     <string name="CrossPay_YouWillPay">지불할 금액</string>
@@ -1924,9 +1923,9 @@
     <string name="SwapConfirm_CommitFailed">스왑을 시작할 수 없습니다. 새 견적을 불러왔습니다.</string>
     <string name="Zcash_Confirming">확인 중</string>
     <string name="Swap_Tab_Standard">표준</string>
-    <string name="Swap_Tab_Private">프라이빗</string>
-    <string name="SplitSwap_Caution_Title">프라이빗 스왑</string>
-    <string name="SplitSwap_Caution_Text">프라이빗 스왑은 받은 금액을 여러 주소로 분할하여 거래 흐름을 추적하기 어렵게 만듭니다.</string>
+    <string name="Swap_Tab_Split">분할</string>
+    <string name="SplitSwap_Caution_Title">분할 스왑</string>
+    <string name="SplitSwap_Caution_Text">분할 스왑은 받은 금액을 여러 주소로 나누어 거래 흐름을 추적하기 어렵게 하고 프라이버시를 높입니다.</string>
     <string name="SplitSwap_Recipients_Title">수신자</string>
     <string name="SplitSwap_Recipients_Description">수신자 주소를 추가하고 받은 금액을 어떻게 나눌지 선택하세요.</string>
     <string name="SplitSwap_Address">주소 %d</string>
@@ -1983,4 +1982,5 @@
     <string name="NetworkSettings_NotSynced">동기화되지 않음</string>
     <string name="WalletName_Default">지갑 %d</string>
     <string name="WalletName_WatchDefault">조회 전용 지갑 %d</string>
+    <string name="Send_Max">최대</string>
 </resources>
