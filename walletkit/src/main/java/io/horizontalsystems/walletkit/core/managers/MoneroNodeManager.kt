@@ -106,7 +106,7 @@ class MoneroNodeManager(
         isEnabled = { autoSelectEnabled && nodePinger != null },
         current = { currentNode },
         probe = ::probeNodes,
-        switchTo = ::save,
+        switchTo = ::saveIfListed,
         startupChoice = { current, probes -> SourceRepick.choose(current, probes, LAG_THRESHOLD) },
         lagThreshold = LAG_THRESHOLD,
     )
@@ -170,6 +170,12 @@ class MoneroNodeManager(
             return
         }
         allNodes.firstOrNull { it.serialized == serialized }?.let(::save)
+    }
+
+    // A node Auto-Select picked from a probe. A custom node the user deleted while the probe
+    // ran is not brought back by saving it
+    private fun saveIfListed(node: MoneroNode) {
+        if (allNodes.any { it.host == node.host }) save(node)
     }
 
     private fun persist(node: MoneroNode) {
