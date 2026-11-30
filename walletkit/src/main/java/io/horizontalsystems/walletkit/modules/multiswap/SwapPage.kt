@@ -99,7 +99,6 @@ import io.horizontalsystems.walletkit.modules.restoreconfig.BirthdayHeightConfig
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.TestTags
-import io.horizontalsystems.walletkit.uiv3.components.controls.FiatLinePlaceholder
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenSelector
 import io.horizontalsystems.walletkit.modules.send.v2.InfoCard
@@ -117,6 +116,7 @@ import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
+import io.horizontalsystems.walletkit.uiv3.components.controls.FiatUnavailable
 import kotlinx.coroutines.flow.first
 import io.horizontalsystems.walletkit.helpers.HudHelper
 import kotlinx.coroutines.CancellationException
@@ -1020,6 +1020,7 @@ private fun SwapInput(
                     onTokenClick = onClickCoinFrom,
                     amountInputModifier = Modifier.testTag(TestTags.SWAP_AMOUNT_IN),
                     fiatAmountInputModifier = Modifier.testTag(TestTags.SWAP_FIAT_AMOUNT_IN),
+                    showFiatUnavailable = true,
                     tokenSelectorModifier = Modifier.testTag(TestTags.SWAP_TOKEN_IN),
                 )
                 SwapCoinInputTo(
@@ -1085,6 +1086,7 @@ private fun SwapCoinInputTo(
                 if (hasRate) {
                     Row {
                         Text(
+                            modifier = Modifier.testTag(TestTags.SWAP_FIAT_AMOUNT_OUT),
                             text = "${currency.symbol}${(fiatAmount ?: BigDecimal.ZERO).toPlainString()}",
                             style = ComposeAppTheme.typography.body,
                             color = if (fiatAmount == null) ComposeAppTheme.colors.andy else ComposeAppTheme.colors.grey,
@@ -1104,7 +1106,7 @@ private fun SwapCoinInputTo(
                         }
                     }
                 } else {
-                    FiatLinePlaceholder(currency)
+                    FiatUnavailable(currency, Modifier.testTag(TestTags.SWAP_FIAT_AMOUNT_OUT))
                 }
             }
         }

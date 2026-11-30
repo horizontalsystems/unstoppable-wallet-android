@@ -12,11 +12,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -58,7 +63,21 @@ fun TokenAmountInput(
     amountInputModifier: Modifier = Modifier,
     fiatAmountInputModifier: Modifier = Modifier,
     tokenSelectorModifier: Modifier = Modifier,
+    // While the fiat amount cannot be entered, says so in its place instead of showing the
+    // last known amount
+    showFiatUnavailable: Boolean = false,
 ) {
+    // The fiat field leaves the block when its rate is lost. If the user was typing in it,
+    // typing goes on in the token amount, which keeps the last calculated value.
+    val fiatInputEnabled by rememberUpdatedState(fiatAmountInputEnabled)
+    val fiatFocused = remember { mutableStateOf(false) }
+    LaunchedEffect(fiatAmountInputEnabled) {
+        if (!fiatAmountInputEnabled && fiatFocused.value) {
+            fiatFocused.value = false
+            focusRequester.requestFocus()
+        }
+    }
+
     BoxBordered(bottom = true) {
         Row(
             modifier = Modifier.padding(start = 16.dp),
@@ -82,13 +101,23 @@ fun TokenAmountInput(
                     contentPadding = PaddingValues(top = AmountTopPadding, end = AmountEndPadding),
                 )
                 val fiatPadding = PaddingValues(end = AmountEndPadding, bottom = AmountBottomPadding)
-                if (fiatAmountInputEnabled || fiatAmount != null) {
+                if (!fiatAmountInputEnabled && showFiatUnavailable) {
+                    FiatUnavailable(currency, fiatAmountInputModifier.padding(fiatPadding))
+                } else if (fiatAmountInputEnabled || fiatAmount != null) {
                     FiatAmountInput(
                         value = fiatAmount,
                         currency = currency,
                         onValueChange = onFiatValueChange,
                         enabled = fiatAmountInputEnabled,
-                        modifier = fiatAmountInputModifier,
+                        // Losing focus because the field is being removed is not recorded:
+                        // the effect above needs to know the field had it.
+                        modifier = fiatAmountInputModifier.onFocusChanged {
+                            if (it.isFocused) {
+                                fiatFocused.value = true
+                            } else if (fiatInputEnabled) {
+                                fiatFocused.value = false
+                            }
+                        },
                         contentPadding = fiatPadding,
                     )
                 } else {
@@ -237,6 +266,18 @@ fun TokenSelector(
             )
         }
     }
+}
+
+/** Stands in the fiat amount's place while the token has no fiat rate. */
+@Composable
+fun FiatUnavailable(currency: Currency, modifier: Modifier = Modifier) {
+    Text(
+        modifier = modifier,
+        text = "${currency.symbol} ${stringResource(R.string.NotAvailable)}",
+        style = ComposeAppTheme.typography.body,
+        color = ComposeAppTheme.colors.andy,
+        maxLines = 1,
+    )
 }
 
 /** Invisible fiat line reserving the space the fiat text or input takes once a rate is known. */

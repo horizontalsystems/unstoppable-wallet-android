@@ -167,7 +167,9 @@ object TestTags {
     const val SWAP_PRICE = "swap_price"
     const val SWAP_TAB_STANDARD = "swap_tab_standard"
     const val SWAP_TAB_SPLIT = "swap_tab_split"
+    // The fiat lines; each reads "$ n/a" while its token has no fiat rate
     const val SWAP_FIAT_AMOUNT_IN = "swap_fiat_amount_in"
+    const val SWAP_FIAT_AMOUNT_OUT = "swap_fiat_amount_out"
     // percent: 25, 50, 75 or 100 (the MAX button)
     fun swapPercent(percent: Int) = "swap_percent_$percent"
     const val SWAP_CLEAR = "swap_clear"
