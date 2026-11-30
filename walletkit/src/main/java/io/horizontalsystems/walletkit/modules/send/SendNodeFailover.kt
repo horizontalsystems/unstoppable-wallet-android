@@ -215,6 +215,8 @@ class SendNodeFailover(
             App.walletManager.activeWallets.firstOrNull { it.token == token }
                 ?.let { App.transactionAdapterManager.getAdapter(it.transactionSource) }
                 ?.getTransactions(null, token, SENT_LIST_SIZE, FilterTransactionType.Outgoing, null)
+                // a transfer the wallet lists as failed was not delivered
+                ?.filterNot { it.failed }
                 ?.mapNotNull { record ->
                     record.mainValue?.decimalValue?.abs()?.let { amount ->
                         SentTransfer(record.transactionHash, amount, record.timestamp, record.isToSelf())
