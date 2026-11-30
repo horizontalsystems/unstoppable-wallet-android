@@ -139,4 +139,16 @@ class ZcashSendFlowTest {
         assertEquals(listOf("tx1" to "a", "tx1" to "b", "tx2" to "b", "tx2" to "c"), submitted)
         assertEquals(1, asksForOthers)
     }
+
+    // The first transaction is out: "not sent" would have the caller pay it again
+    @Test
+    fun aRefusalAfterAnEarlierTransactionWasTakenLeavesItUnknown() {
+        val result = run(
+            flow(transactions = listOf("tx1", "tx2")) { transaction, _ ->
+                if (transaction == "tx1") Submission.Taken else Submission.Refused("bad transaction")
+            }
+        )
+
+        assertEquals(ZcashSendResult.Unknown("hash-tx1", "bad transaction"), result)
+    }
 }

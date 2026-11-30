@@ -70,7 +70,10 @@ internal class ZcashSendFlow<T, E>(
         for (transaction in create()) {
             val failure = when (val outcome = submitThroughServers(transaction)) {
                 is Submission.Taken -> null
-                is Submission.Refused -> ZcashSendResult.NotSent(outcome.message)
+                // An earlier transaction of the transfer is with a server: "not sent" would
+                // promise that sending again cannot pay twice
+                is Submission.Refused ->
+                    if (sent.isEmpty()) ZcashSendResult.NotSent(outcome.message) else ZcashSendResult.Unknown(sent.first(), outcome.message)
                 is Submission.Unanswered -> ZcashSendResult.Unknown(hashOf(transaction), outcome.message)
             }
             if (failure != null) return failure
