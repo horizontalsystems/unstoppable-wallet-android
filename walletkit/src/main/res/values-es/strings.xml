@@ -1702,7 +1702,7 @@
     <string name="PasskeyTerms_Responsibility_Description">Eres responsable del acceso a tu dispositivo. Unstoppable no puede recuperar esta wallet si se pierde el acceso.</string>
     <string name="CoinPage_Buy">Comprar</string>
     <string name="CoinPage_Sell">Vender</string>
-    <string name="MoneroNodeSettings_AutoSelectDescription">Utilizar automáticamente el nodo más rápido</string>
+    <string name="MoneroNodeSettings_AutoSelectDescription">Cambiar a otro nodo cuando el seleccionado falle o sea mucho más lento</string>
     <string name="Send_Memo_PublicWarning">Este memo será público en la blockchain.</string>
     <string name="Send_Memo_EncryptedInfo">Este memo está cifrado y solo es visible para usted y el destinatario.</string>
     <string name="Send_Memo_OffchainInfo">Almacenado solo en este dispositivo — no en la cadena de bloques.</string>

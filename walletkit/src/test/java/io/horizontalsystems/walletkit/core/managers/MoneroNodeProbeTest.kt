@@ -7,7 +7,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-// Auto-Select picks the fastest Monero node among those that are not behind the others
+// Auto-Select keeps a Monero node that works, and leaves one that failed, is behind or is clearly slower
 class MoneroNodeProbeTest {
 
     private val a = node("a")
@@ -37,30 +37,61 @@ class MoneroNodeProbeTest {
     }
 
     @Test
-    fun theFastestNodeIsPicked() {
-        val results = listOf(ping(a, 300.0, top), ping(b, 90.0, top), ping(c, 150.0, top - 1))
+    fun aNodeThatWorksIsKeptThoughAnotherIsFaster() {
+        // Twice as slow, and by less than a user would notice
+        val results = listOf(ping(a, 250.0, top), ping(b, 90.0, top), ping(c, 150.0, top - 1))
 
-        assertEquals(b, MoneroNodeManager.fastestNode(listOf(a, b, c), results))
+        assertNull(MoneroNodeManager.nodeToMoveTo(a, listOf(a, b, c), results))
     }
 
     @Test
-    fun aFasterNodeThatIsBehindIsLeftOut() {
+    fun aNodeThatIsSlowerByLessThanHalfIsKept() {
+        val results = listOf(ping(a, 900.0, top), ping(b, 500.0, top))
+
+        assertNull(MoneroNodeManager.nodeToMoveTo(a, listOf(a, b), results))
+    }
+
+    @Test
+    fun aNodeThatIsClearlySlowerIsLeftForTheFastest() {
+        val results = listOf(ping(a, 700.0, top), ping(b, 90.0, top), ping(c, 150.0, top))
+
+        assertEquals(b, MoneroNodeManager.nodeToMoveTo(a, listOf(a, b, c), results))
+    }
+
+    @Test
+    fun aNodeThatDidNotAnswerIsLeftForTheFastest() {
+        val results = listOf(ping(b, 300.0, top), ping(c, 150.0, top))
+
+        assertEquals(c, MoneroNodeManager.nodeToMoveTo(a, listOf(a, b, c), results))
+    }
+
+    @Test
+    fun aNodeThatIsBehindIsLeft() {
         val behind = top - MoneroNodeManager.LAG_THRESHOLD - 1
-        val results = listOf(ping(a, 300.0, top), ping(b, 90.0, behind))
+        val results = listOf(ping(a, 90.0, behind), ping(b, 300.0, top))
 
-        assertEquals(a, MoneroNodeManager.fastestNode(listOf(a, b), results))
+        assertEquals(b, MoneroNodeManager.nodeToMoveTo(a, listOf(a, b), results))
     }
 
     @Test
-    fun aNodeAFewBlocksBackStillCounts() {
-        val results = listOf(ping(a, 300.0, top), ping(b, 90.0, top - MoneroNodeManager.LAG_THRESHOLD))
+    fun aNodeAFewBlocksBackIsKept() {
+        val results = listOf(ping(a, 90.0, top - MoneroNodeManager.LAG_THRESHOLD), ping(b, 300.0, top))
 
-        assertEquals(b, MoneroNodeManager.fastestNode(listOf(a, b), results))
+        assertNull(MoneroNodeManager.nodeToMoveTo(a, listOf(a, b), results))
     }
 
     @Test
-    fun nothingIsPickedWhenNoNodeAnswered() {
-        assertNull(MoneroNodeManager.fastestNode(listOf(a, b), emptyList()))
+    fun aFasterNodeThatIsBehindIsNotMovedTo() {
+        val behind = top - MoneroNodeManager.LAG_THRESHOLD - 1
+        val results = listOf(ping(a, 700.0, top), ping(b, 90.0, behind))
+
+        assertNull(MoneroNodeManager.nodeToMoveTo(a, listOf(a, b), results))
+    }
+
+    // No node answering means the device has no network, not that the node is bad
+    @Test
+    fun nothingMovesWhenNoNodeAnswered() {
+        assertNull(MoneroNodeManager.nodeToMoveTo(a, listOf(a, b), emptyList()))
     }
 
     private fun node(name: String) = MoneroNode("$name.example:18089", name, "$name.example:18089/mainnet/$name")

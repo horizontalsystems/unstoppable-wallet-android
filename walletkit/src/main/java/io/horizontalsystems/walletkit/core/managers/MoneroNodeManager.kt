@@ -98,22 +98,28 @@ class MoneroNodeManager(
 
     // The probe is capped because the kit's internal per-node timeout is thread-interrupt
     // based, which OkHttp calls do not reliably honor.
+    //
+    // At startup the node is kept unless it is clearly worse (see SourceRepick.choose). A ping
+    // does not tell how fast a node serves blocks, and always moving to the fastest ping took
+    // the wallet off a node that worked, to another operator, at every start.
     private val autoSelector = NodeAutoSelector(
         isEnabled = { autoSelectEnabled && nodePinger != null },
         current = { currentNode },
         probe = ::probeNodes,
         switchTo = ::save,
-        startupChoice = { _, probes -> SourceRepick.fastest(probes, LAG_THRESHOLD) },
+        startupChoice = { current, probes -> SourceRepick.choose(current, probes, LAG_THRESHOLD) },
         lagThreshold = LAG_THRESHOLD,
     )
 
     /**
+     * Startup probe: moves off a node that is down, behind or clearly slower than the fastest.
+     *
      * The adapter starts on the stored node right away: deferring its creation until the probe
      * finished left wallet rows interactive with no adapter behind them, which crashed the send
      * screen. save() emits, so a change moves the open wallet onto the winner; when the stored
-     * node is still the fastest nothing is emitted and nothing reconnects.
+     * node is kept nothing is emitted and nothing reconnects.
      */
-    suspend fun autoSelectFastestNodeOnStartup() = autoSelector.pickOnStartup()
+    suspend fun repickNodeOnStartup() = autoSelector.pickOnStartup()
 
     /**
      * Re-runs the ping and switches to the fastest reachable node, for when the current one has
@@ -272,8 +278,12 @@ class MoneroNodeManager(
             }
         }
 
-        /** The fastest node that answered and is not behind the others, or null when none answered. */
-        fun fastestNode(nodes: List<MoneroNode>, results: List<NodePingResult>): MoneroNode? =
-            SourceRepick.fastest(probes(nodes, results), LAG_THRESHOLD)
+        /**
+         * The node Auto-Select moves to from [current], or null to stay on it. [current] is left
+         * only when it did not answer, is behind the others, or is clearly slower than the
+         * fastest node that is not behind.
+         */
+        fun nodeToMoveTo(current: MoneroNode, nodes: List<MoneroNode>, results: List<NodePingResult>): MoneroNode? =
+            SourceRepick.choose(current, probes(nodes, results), LAG_THRESHOLD)
     }
 }

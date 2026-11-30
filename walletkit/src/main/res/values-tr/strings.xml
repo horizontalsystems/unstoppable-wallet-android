@@ -1703,7 +1703,7 @@
     <string name="Watch_Monero_Warning">Monero izleme cüzdanı yalnızca gelen işlemleri gösterir. Görüntülenen bakiye yanlış olabilir.</string>
     <string name="CoinPage_Buy">Satın Al</string>
     <string name="CoinPage_Sell">Sat</string>
-    <string name="MoneroNodeSettings_AutoSelectDescription">En hızlı düğümü otomatik olarak kullan</string>
+    <string name="MoneroNodeSettings_AutoSelectDescription">Seçilen düğüm çalışmadığında veya çok daha yavaş olduğunda başka bir düğüme geç</string>
     <string name="Send_Memo_PublicWarning">Bu not blockchain üzerinde herkese açık olacaktır.</string>
     <string name="Send_Memo_EncryptedInfo">Bu not şifrelenir ve yalnızca sizin ve alıcının tarafından görülür.</string>
     <string name="Send_Memo_OffchainInfo">Yalnızca bu cihazda depolanır — zincir üzerinde değildir.</string>

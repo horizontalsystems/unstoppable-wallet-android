@@ -681,7 +681,7 @@
     <string name="PasskeyTerms_Responsibility_Description">مسئولیت دسترسی به دستگاهتان بر عهده شماست. در صورت از دست رفتن دسترسی، Unstoppable نمی‌تواند این کیف‌پول را بازیابی کند.</string>
     <string name="CoinPage_Buy">خریدن</string>
     <string name="CoinPage_Sell">فروختن</string>
-    <string name="MoneroNodeSettings_AutoSelectDescription">استفاده خودکار از سریع‌ترین گره</string>
+    <string name="MoneroNodeSettings_AutoSelectDescription">هنگام از کار افتادن یا کندی زیاد گره انتخاب‌شده، به گره دیگری جابه‌جا شود</string>
     <string name="Send_Memo_PublicWarning">این یادداشت در بلاک چین عمومی خواهد بود.</string>
     <string name="Send_Memo_EncryptedInfo">این یادداشت رمزگذاری شده است و تنها برای شما و گیرنده قابل مشاهده است.</string>
     <string name="Send_Memo_OffchainInfo">فقط در این دستگاه ذخیره شده است — در بلاک‌چین نیست.</string>

@@ -324,7 +324,7 @@ class NodeAutoSelectorTest {
         assertEquals(0, probeCount)
     }
 
-    // The startup rule Monero and Zcash use: always the fastest node that answered
+    // The startup rule Zcash uses: always the fastest node that answered
     @Test
     fun fastestStartupRuleMovesToAFasterNode() = runBlocking {
         val fastest = NodeAutoSelector(

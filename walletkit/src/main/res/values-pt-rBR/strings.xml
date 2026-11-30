@@ -1707,7 +1707,7 @@
     <string name="PasskeyTerms_Responsibility_Description">Você é responsável pelo acesso ao seu dispositivo. A Unstoppable não pode recuperar esta carteira se o acesso for perdido.</string>
     <string name="CoinPage_Buy">Comprar</string>
     <string name="CoinPage_Sell">Vender</string>
-    <string name="MoneroNodeSettings_AutoSelectDescription">Usar automaticamente o nó mais rápido</string>
+    <string name="MoneroNodeSettings_AutoSelectDescription">Mudar para outro nó quando o selecionado falhar ou estiver muito mais lento</string>
     <string name="Send_Memo_PublicWarning">Este memorando será público na blockchain.</string>
     <string name="Send_Memo_EncryptedInfo">Este memorando está criptografado e é visível apenas para você e o destinatário.</string>
     <string name="Send_Memo_OffchainInfo">Armazenado apenas neste dispositivo — não na blockchain.</string>

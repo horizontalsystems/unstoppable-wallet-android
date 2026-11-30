@@ -117,7 +117,7 @@ class MoneroChainPlugin(
                 MoneroNodeManager.NodePingResult(it.serialized, it.isValid, it.responseTime, it.height)
             }
         }
-        nodeManager.autoSelectFastestNodeOnStartup()
+        nodeManager.repickNodeOnStartup()
     }
 
     override suspend fun onEnterForeground() = reselectFastestIfUnsynced(retryIfNoSwitch = false)

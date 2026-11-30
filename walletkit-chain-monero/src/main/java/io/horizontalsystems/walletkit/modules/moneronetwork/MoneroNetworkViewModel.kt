@@ -62,7 +62,7 @@ class MoneroNetworkViewModel(
 
     fun onToggleAutoSelect(enabled: Boolean) {
         moneroNodeManager.autoSelectEnabled = enabled
-        // re-ping; when enabled the fastest reachable node is selected once results arrive
+        // re-ping; when enabled the node is left once results arrive if it turns out to be bad
         pingNodes()
     }
 
@@ -94,19 +94,18 @@ class MoneroNetworkViewModel(
                 node.serialized to (bySerialized[node.serialized]?.let(::pingState) ?: PingState.Unreachable)
             }
             if (moneroNodeManager.autoSelectEnabled) {
-                selectFastestNode(nodes, results)
+                leaveABadNode(nodes, results)
             }
             emitState()
         }
     }
 
-    // The same pick Auto-Select makes at startup: a node that is behind the others is left out
-    private fun selectFastestNode(nodes: List<MoneroNode>, results: List<NodePingResult>) {
-        val fastest = MoneroNodeManager.fastestNode(nodes, results) ?: return
+    // The same rule Auto-Select applies at startup: the node is kept unless it did not answer,
+    // is behind the others or is clearly slower than the fastest one
+    private fun leaveABadNode(nodes: List<MoneroNode>, results: List<NodePingResult>) {
+        val better = MoneroNodeManager.nodeToMoveTo(moneroNodeManager.currentNode, nodes, results) ?: return
 
-        if (fastest.host != moneroNodeManager.currentNode.host) {
-            moneroNodeManager.save(fastest)
-        }
+        moneroNodeManager.save(better)
     }
 
     private fun pingState(result: NodePingResult): PingState {
