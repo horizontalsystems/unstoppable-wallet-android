@@ -164,7 +164,15 @@ class ZanoNodeManager(
      * settings show where the wallet is; Auto-Select stays as it was.
      */
     fun adoptNode(host: String) {
-        if (host == currentNode.host) return
+        val current = currentNode
+        if (host == current.host) return
+        if (!autoSelectEnabled) {
+            // The kit only moves by itself with Auto-Select on. A move it began then and
+            // reports after the user picked a node is not followed: the kit is sent back to
+            // the node that was picked
+            _nodeChangedFlow.tryEmit(current.host)
+            return
+        }
         allNodes.firstOrNull { it.host == host }?.let(::select)
     }
 

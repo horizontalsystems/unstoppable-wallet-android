@@ -160,7 +160,15 @@ class MoneroNodeManager(
      * @param serialized the node in the form the kit is given it.
      */
     fun adoptNode(serialized: String) {
-        if (serialized == currentNode.serialized) return
+        val current = currentNode
+        if (serialized == current.serialized) return
+        if (!autoSelectEnabled) {
+            // The kit only moves by itself with Auto-Select on. A move it began then and
+            // reports after the user picked a node is not followed: the kit is sent back to
+            // the node that was picked
+            _nodeChangedFlow.tryEmit(current.host)
+            return
+        }
         allNodes.firstOrNull { it.serialized == serialized }?.let(::save)
     }
 
