@@ -35,6 +35,12 @@ class EvmSyncSourceManager(
     val syncSourcesUpdatedFlow = _syncSourcesUpdatedFlow.asSharedFlow()
 
     /** Auto-Select between the built-in sources of a chain. */
+    // Held for every write of a chain's selected source or Auto-Select setting, and for a
+    // check that is followed by such a write: a pick by the user and a write made in the
+    // background (the default derived on first use, the startup probe's winner) must not
+    // come between each other's steps
+    internal val selectionLock = Any()
+
     val autoSelect = EvmSyncSourceAutoSelect(this, blockchainSettingsStorage, evmSyncSourceStorage)
 
     fun defaultSyncSources(blockchainType: BlockchainType): List<EvmSyncSource> {
@@ -325,13 +331,13 @@ class EvmSyncSourceManager(
     }
 
     /** A source the user picked: they chose where to sync from, so Auto-Select stops for this chain. */
-    fun save(syncSource: EvmSyncSource, blockchainType: BlockchainType) {
+    fun save(syncSource: EvmSyncSource, blockchainType: BlockchainType) = synchronized(selectionLock) {
         blockchainSettingsStorage.saveEvmAutoSelect(false, blockchainType)
         saveAutoSelected(syncSource, blockchainType)
     }
 
     /** A source Auto-Select picked (startup probe); Auto-Select stays on. */
-    fun saveAutoSelected(syncSource: EvmSyncSource, blockchainType: BlockchainType) {
+    fun saveAutoSelected(syncSource: EvmSyncSource, blockchainType: BlockchainType) = synchronized(selectionLock) {
         blockchainSettingsStorage.save(syncSource.uri.toString(), blockchainType)
         selectionChanged(blockchainType)
     }

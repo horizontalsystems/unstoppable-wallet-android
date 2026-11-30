@@ -27,7 +27,10 @@ class EvmSyncSourceAutoSelect(
     fun isEnabled(blockchainType: BlockchainType): Boolean = when {
         // Not stored for an unsupported chain: the default must be derived once it is supported.
         !isSupported(blockchainType) -> false
-        else -> blockchainSettingsStorage.evmAutoSelect(blockchainType) ?: storeDefault(blockchainType)
+        else -> blockchainSettingsStorage.evmAutoSelect(blockchainType) ?: synchronized(sources.selectionLock) {
+            // read again: the user may have stored a choice while this waited for the lock
+            blockchainSettingsStorage.evmAutoSelect(blockchainType) ?: storeDefault(blockchainType)
+        }
     }
 
     /** A chain needs at least two built-in sources for its kit to fall over between. */
@@ -44,7 +47,7 @@ class EvmSyncSourceAutoSelect(
         return enabled
     }
 
-    fun setEnabled(enabled: Boolean, blockchainType: BlockchainType) {
+    fun setEnabled(enabled: Boolean, blockchainType: BlockchainType): Unit = synchronized(sources.selectionLock) {
         if (!isSupported(blockchainType)) return
         blockchainSettingsStorage.saveEvmAutoSelect(enabled, blockchainType)
 
