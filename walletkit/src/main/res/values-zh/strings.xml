@@ -1987,4 +1987,5 @@
     <string name="WalletName_Default">钱包 %d</string>
     <string name="WalletName_WatchDefault">观察钱包 %d</string>
     <string name="Send_Max">最大</string>
+    <string name="Swap_RateUnavailable">汇率不可用</string>
 </resources>

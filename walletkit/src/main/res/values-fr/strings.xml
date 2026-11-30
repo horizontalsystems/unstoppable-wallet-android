@@ -1990,4 +1990,5 @@
     <string name="WalletName_Default">Portefeuille %d</string>
     <string name="WalletName_WatchDefault">Portefeuille d\'observation %d</string>
     <string name="Send_Max">MAX</string>
+    <string name="Swap_RateUnavailable">taux indisponible</string>
 </resources>

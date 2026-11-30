@@ -1983,4 +1983,5 @@
     <string name="WalletName_Default">지갑 %d</string>
     <string name="WalletName_WatchDefault">조회 전용 지갑 %d</string>
     <string name="Send_Max">최대</string>
+    <string name="Swap_RateUnavailable">환율 정보 없음</string>
 </resources>

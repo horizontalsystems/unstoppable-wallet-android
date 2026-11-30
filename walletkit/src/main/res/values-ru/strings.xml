@@ -1997,4 +1997,5 @@
     <string name="WalletName_Default">Кошелёк %d</string>
     <string name="WalletName_WatchDefault">Кошелёк наблюдения %d</string>
     <string name="Send_Max">МАКС</string>
+    <string name="Swap_RateUnavailable">курс недоступен</string>
 </resources>

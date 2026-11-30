@@ -1993,4 +1993,5 @@
     <string name="WalletName_Default">Carteira %d</string>
     <string name="WalletName_WatchDefault">Carteira de observação %d</string>
     <string name="Send_Max">MÁX</string>
+    <string name="Swap_RateUnavailable">cotação indisponível</string>
 </resources>

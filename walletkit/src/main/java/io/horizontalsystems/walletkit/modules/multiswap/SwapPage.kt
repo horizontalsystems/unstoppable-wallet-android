@@ -574,7 +574,10 @@ private fun SwapScreenInner(
                         onEnterAmount(null)
                     }
                 )
-                Column(
+                // The action button lies over the end of the scrolled content and its container
+                // has no background, so the content shows through around the button.
+                var actionButtonHeight by remember { mutableIntStateOf(0) }
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
@@ -582,8 +585,7 @@ private fun SwapScreenInner(
                 ) {
                     Column(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
+                            .fillMaxSize()
                             .verticalScroll(rememberScrollState())
                     ) {
                         var showRegularPrice by remember(uiState.initialShowRegularPrice, uiState.tokenIn, uiState.tokenOut) {
@@ -636,21 +638,29 @@ private fun SwapScreenInner(
                         }
 
                         VSpacer(height = 32.dp)
+                        // Lets the last of the content scroll clear of the button
+                        VSpacer(height = with(density) { actionButtonHeight.toDp() })
                     }
 
-                    SwapActionButton(
-                        currentStep = uiState.currentStep,
-                        navigation = navigation,
-                        onActionCompleted = onActionCompleted,
-                        onActionStarted = onActionStarted,
-                        onEnableTokenIn = {
-                            focusManager.clearFocus()
-                            onEnableTokenIn()
-                        },
-                        proceedEnabled = proceedEnabled,
-                        onClickNext = onClickNext
-                    )
-                    VSpacer(height = bottomPadding)
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .onSizeChanged { actionButtonHeight = it.height }
+                    ) {
+                        SwapActionButton(
+                            currentStep = uiState.currentStep,
+                            navigation = navigation,
+                            onActionCompleted = onActionCompleted,
+                            onActionStarted = onActionStarted,
+                            onEnableTokenIn = {
+                                focusManager.clearFocus()
+                                onEnableTokenIn()
+                            },
+                            proceedEnabled = proceedEnabled,
+                            onClickNext = onClickNext
+                        )
+                        VSpacer(height = bottomPadding)
+                    }
                 }
             }
         }

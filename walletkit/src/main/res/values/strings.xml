@@ -2343,4 +2343,5 @@
     <string name="WalletName_Default">Wallet %d</string>
     <string name="WalletName_WatchDefault">Watch Wallet %d</string>
     <string name="Send_Max">MAX</string>
+    <string name="Swap_RateUnavailable">rate unavailable</string>
 </resources>

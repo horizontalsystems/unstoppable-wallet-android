@@ -1,8 +1,10 @@
 package io.horizontalsystems.walletkit.uiv3.components.controls
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -16,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +44,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.headline1_leah
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
+import kotlinx.coroutines.delay
 import java.math.BigDecimal
 
 /** Space above the token amount and under the fiat amount; taps on it reach the field beside it. */
@@ -102,7 +106,7 @@ fun TokenAmountInput(
                 )
                 val fiatPadding = PaddingValues(end = AmountEndPadding, bottom = AmountBottomPadding)
                 if (!fiatAmountInputEnabled && showFiatUnavailable) {
-                    FiatUnavailable(currency, fiatAmountInputModifier.padding(fiatPadding))
+                    FiatUnavailable(currency, fiatAmountInputModifier, fiatPadding)
                 } else if (fiatAmountInputEnabled || fiatAmount != null) {
                     FiatAmountInput(
                         value = fiatAmount,
@@ -268,16 +272,54 @@ fun TokenSelector(
     }
 }
 
-/** Stands in the fiat amount's place while the token has no fiat rate. */
+private const val RATE_UNAVAILABLE_HINT_MILLIS = 2_000L
+
+/**
+ * Stands in the fiat amount's place while the token has no fiat rate. A tap spells the reason
+ * out in the same place for a moment. Both texts are laid out all the time, so nothing moves
+ * when one gives way to the other.
+ */
 @Composable
-fun FiatUnavailable(currency: Currency, modifier: Modifier = Modifier) {
-    Text(
-        modifier = modifier,
-        text = "${currency.symbol} ${stringResource(R.string.NotAvailable)}",
-        style = ComposeAppTheme.typography.body,
-        color = ComposeAppTheme.colors.andy,
-        maxLines = 1,
-    )
+fun FiatUnavailable(
+    currency: Currency,
+    modifier: Modifier = Modifier,
+    // Inside the tap area
+    contentPadding: PaddingValues = PaddingValues(),
+) {
+    var hintShown by remember { mutableStateOf(false) }
+    LaunchedEffect(hintShown) {
+        if (hintShown) {
+            delay(RATE_UNAVAILABLE_HINT_MILLIS)
+            hintShown = false
+        }
+    }
+    val hintAlpha by animateFloatAsState(if (hintShown) 1f else 0f, label = "rateUnavailableHint")
+
+    Box(
+        modifier = modifier
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = { hintShown = true },
+            )
+            .padding(contentPadding),
+        contentAlignment = Alignment.CenterEnd,
+    ) {
+        Text(
+            modifier = Modifier.alpha(1f - hintAlpha),
+            text = "${currency.symbol} ${stringResource(R.string.NotAvailable)}",
+            style = ComposeAppTheme.typography.body,
+            color = ComposeAppTheme.colors.andy,
+            maxLines = 1,
+        )
+        Text(
+            modifier = Modifier.alpha(hintAlpha),
+            text = stringResource(R.string.Swap_RateUnavailable),
+            style = ComposeAppTheme.typography.body,
+            color = ComposeAppTheme.colors.jacob,
+            maxLines = 1,
+        )
+    }
 }
 
 /** Invisible fiat line reserving the space the fiat text or input takes once a rate is known. */

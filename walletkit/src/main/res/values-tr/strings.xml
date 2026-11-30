@@ -1989,4 +1989,5 @@
     <string name="WalletName_Default">Cüzdan %d</string>
     <string name="WalletName_WatchDefault">İzleme Cüzdanı %d</string>
     <string name="Send_Max">MAKS</string>
+    <string name="Swap_RateUnavailable">kur mevcut değil</string>
 </resources>
