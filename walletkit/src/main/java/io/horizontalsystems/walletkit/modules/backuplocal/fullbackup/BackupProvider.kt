@@ -306,6 +306,9 @@ class BackupProvider(
                 } else {
                     blockchainSettingsStorage.deleteEvmAutoSelect(blockchainType)
                 }
+                // A kit that is running was built with the source and the fallback list from
+                // before the restore: it is rebuilt with the restored ones
+                evmSyncSourceManager.selectionChanged(blockchainType)
             }
 
             settings.moneroNodes?.custom?.forEach { node ->
