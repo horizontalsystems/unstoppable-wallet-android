@@ -69,20 +69,21 @@ class ZanoNodeManager(
      * the default one and no custom node added). Anyone who picked another node made a choice
      * that must not be overridden silently.
      */
-    val autoSelectEnabled: Boolean
-        get() {
-            blockchainSettingsStorage.zanoAutoSelect()?.let { return it }
+    // Held for every write of the Auto-Select setting and of a node the user picked, so the
+    // default derived on first use cannot be written over a choice made meanwhile
+    private val selectionLock = Any()
 
-            val enabled = autoSelectDefault(
+    val autoSelectEnabled: Boolean
+        get() = blockchainSettingsStorage.zanoAutoSelect() ?: synchronized(selectionLock) {
+            // read again: the user may have stored a choice while this waited for the lock
+            blockchainSettingsStorage.zanoAutoSelect() ?: autoSelectDefault(
                 storedHost = blockchainSettingsStorage.zanoNodeHost(),
                 defaultHost = defaultNodes.first().host,
                 hasCustomNodes = customNodes.isNotEmpty(),
-            )
-            blockchainSettingsStorage.saveZanoAutoSelect(enabled)
-            return enabled
+            ).also { blockchainSettingsStorage.saveZanoAutoSelect(it) }
         }
 
-    fun setAutoSelect(enabled: Boolean) {
+    fun setAutoSelect(enabled: Boolean): Unit = synchronized(selectionLock) {
         blockchainSettingsStorage.saveZanoAutoSelect(enabled)
 
         // A node that cannot be probed cannot take part: it gives way to the default one.
@@ -145,7 +146,7 @@ class ZanoNodeManager(
     }
 
     /** A node the user picked: they chose where to sync from, so Auto-Select stops. */
-    fun save(node: ZanoNode) {
+    fun save(node: ZanoNode) = synchronized(selectionLock) {
         blockchainSettingsStorage.saveZanoAutoSelect(false)
         select(node)
     }
