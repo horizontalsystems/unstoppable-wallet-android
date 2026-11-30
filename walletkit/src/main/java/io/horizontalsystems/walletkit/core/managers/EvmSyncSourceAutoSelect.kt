@@ -79,9 +79,12 @@ class EvmSyncSourceAutoSelect(
             ?.let { candidates -> withTimeoutOrNull(STARTUP_PROBE_TIMEOUT) { probe(candidates) } }
             ?.let { probes -> SourceRepick.choose(current, probes, lagThreshold) }
 
-        // The user may have changed the source or the setting while the probe ran.
-        if (winner != null && isEnabled(blockchainType) && sources.getSyncSource(blockchainType) == current) {
-            sources.saveAutoSelected(winner, blockchainType)
+        // The user may have changed the source or the setting while the probe ran. Checked and
+        // written under the lock a pick by the user takes, so neither comes between the two.
+        synchronized(sources.selectionLock) {
+            if (winner != null && isEnabled(blockchainType) && sources.getSyncSource(blockchainType) == current) {
+                sources.saveAutoSelected(winner, blockchainType)
+            }
         }
     }
 
