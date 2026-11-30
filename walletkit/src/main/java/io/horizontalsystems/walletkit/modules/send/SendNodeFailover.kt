@@ -19,6 +19,7 @@ import kotlinx.coroutines.delay
 import timber.log.Timber
 import java.math.BigDecimal
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * What a confirmation screen does when the chain's node fails a fee estimate or a send, on a
@@ -88,8 +89,7 @@ class SendNodeFailover(
     // adapter that was in use, which the screen's send service still holds
     private class UnfinishedSwitch(val nodeName: String, val staleAdapter: Any?)
 
-    @Volatile
-    private var unfinishedSwitch: UnfinishedSwitch? = null
+    private val unfinishedSwitch = AtomicReference<UnfinishedSwitch?>(null)
 
     suspend fun handle(error: Throwable): Outcome {
         val nodeError = classify(error)
@@ -107,15 +107,14 @@ class SendNodeFailover(
      * its send service holds the adapter that was stopped. Given once.
      */
     fun lateSwitch(): Outcome.Switched? =
-        unfinishedSwitch
+        unfinishedSwitch.get()
             ?.takeIf { unfinished ->
                 val adapter = currentAdapter()
                 adapter != null && adapter !== unfinished.staleAdapter
             }
-            ?.let { unfinished ->
-                unfinishedSwitch = null
-                Outcome.Switched(unfinished.nodeName)
-            }
+            // claimed by one caller only: two that ask at once must not both replace the service
+            ?.takeIf { unfinished -> unfinishedSwitch.compareAndSet(unfinished, null) }
+            ?.let { unfinished -> Outcome.Switched(unfinished.nodeName) }
 
     /**
      * After [Outcome.MaybeSent]: moves the chain to another node, where the wallet syncs and
@@ -174,7 +173,7 @@ class SendNodeFailover(
         try {
             switchNode(token)
         } catch (e: NodeSwitchUnfinishedException) {
-            unfinishedSwitch = UnfinishedSwitch(e.nodeName, adapterBefore)
+            unfinishedSwitch.set(UnfinishedSwitch(e.nodeName, adapterBefore))
             null
         }
     } catch (e: CancellationException) {
