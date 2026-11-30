@@ -48,6 +48,8 @@ import androidx.compose.material.Text
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -1141,26 +1143,17 @@ fun FiatAmountInput(
     // Inside the field, so a tap on it focuses the field
     contentPadding: PaddingValues = PaddingValues(),
 ) {
-    var text by remember(value) {
-        mutableStateOf(value?.toPlainString() ?: "")
-    }
+    val state = remember { AmountFieldState(value) }
+    LaunchedEffect(value) { state.sync(value) }
+    val text = state.textFieldValue.text
+
     val displayTransformation = remember(currency.symbol) { currencySymbolPrefix(currency.symbol) }
     BasicTextField(
-        modifier = modifier.fillMaxWidth(),
-        value = text,
-        onValueChange = {
-            try {
-                val amount = if (it.isBlank()) {
-                    null
-                } else {
-                    it.toBigDecimal()
-                }
-                text = it
-                onValueChange.invoke(amount)
-            } catch (e: Exception) {
-
-            }
-        },
+        modifier = modifier
+            .fillMaxWidth()
+            .onFocusChanged { state.onFocusChanged(it.isFocused) },
+        value = state.textFieldValue,
+        onValueChange = { state.onValueChange(it, onValueChange) },
         enabled = enabled,
         textStyle = ColoredTextStyle(
             color = ComposeAppTheme.colors.grey,
@@ -1206,25 +1199,9 @@ fun AmountInput(
     contentPadding: PaddingValues = PaddingValues(),
 ) {
     val textColor = if (error) ComposeAppTheme.colors.lucian else ComposeAppTheme.colors.leah
-    var amount by rememberSaveable {
-        mutableStateOf(value)
-    }
-
-    var textFieldValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(TextFieldValue(text = amount?.toPlainString() ?: ""))
-    }
-
-    LaunchedEffect(value) {
-        if (value?.stripTrailingZeros() != amount?.stripTrailingZeros()) {
-            amount = value
-
-            textFieldValue = TextFieldValue(text = amount?.toPlainString() ?: "")
-        }
-    }
-
-    var setCursorToEndOnFocused by remember {
-        mutableStateOf(false)
-    }
+    val state = rememberSaveable(saver = AmountFieldState.Saver) { AmountFieldState(value) }
+    LaunchedEffect(value) { state.sync(value) }
+    val textFieldValue = state.textFieldValue
 
     var fieldWidth by remember { mutableIntStateOf(0) }
     val largestStyle = ComposeAppTheme.typography.headline1
@@ -1246,35 +1223,9 @@ fun AmountInput(
             .fillMaxWidth()
             .onSizeChanged { fieldWidth = it.width }
             .focusRequester(focusRequester)
-            .onFocusChanged {
-                setCursorToEndOnFocused = it.isFocused
-
-                if (!it.isFocused) {
-                    textFieldValue = textFieldValue.copy(selection = TextRange.Zero)
-                }
-            },
+            .onFocusChanged { state.onFocusChanged(it.isFocused) },
         value = textFieldValue,
-        onValueChange = { newValue ->
-            try {
-                val text = newValue.text
-                amount = if (text.isBlank()) {
-                    null
-                } else {
-                    text.toBigDecimal()
-                }
-
-                if (!setCursorToEndOnFocused) {
-                    textFieldValue = newValue
-                } else {
-                    textFieldValue = newValue.copy(selection = TextRange(text.length))
-                    setCursorToEndOnFocused = false
-                }
-
-                onValueChange.invoke(amount)
-            } catch (e: Exception) {
-
-            }
-        },
+        onValueChange = { state.onValueChange(it, onValueChange) },
         textStyle = ColoredTextStyle(
             color = textColor,
             textStyle = textStyle,
@@ -1306,6 +1257,62 @@ fun AmountInput(
             }
         },
     )
+}
+
+/**
+ * What an amount field shows and where its cursor is. Typing goes on at the end of the amount
+ * wherever the tap that focused the field landed.
+ */
+@Stable
+internal class AmountFieldState(initial: BigDecimal?) {
+    private var amount = initial
+    var textFieldValue by mutableStateOf(TextFieldValue(initial?.toPlainString() ?: ""))
+        private set
+
+    // Covers the cursor move that the focusing tap makes after the field has gained focus
+    private var cursorToEndPending = false
+
+    /** Takes an amount set from outside; one that equals what is typed leaves the text as it is. */
+    fun sync(value: BigDecimal?) {
+        if (value?.stripTrailingZeros() != amount?.stripTrailingZeros()) {
+            amount = value
+            textFieldValue = TextFieldValue(value?.toPlainString() ?: "")
+        }
+    }
+
+    fun onFocusChanged(focused: Boolean) {
+        cursorToEndPending = focused
+        // A tap that moves no cursor, such as one left of the text, leaves this in place
+        textFieldValue = textFieldValue.copy(
+            selection = if (focused) TextRange(textFieldValue.text.length) else TextRange.Zero
+        )
+    }
+
+    /** Text that is not a number is refused, so the field keeps what it had. */
+    fun onValueChange(newValue: TextFieldValue, onAmountChange: (BigDecimal?) -> Unit) {
+        val newAmount = if (newValue.text.isBlank()) {
+            null
+        } else {
+            newValue.text.toBigDecimalOrNull() ?: return
+        }
+        amount = newAmount
+        textFieldValue = if (cursorToEndPending) {
+            newValue.copy(selection = TextRange(newValue.text.length))
+        } else {
+            newValue
+        }
+        cursorToEndPending = false
+        onAmountChange(newAmount)
+    }
+
+    companion object {
+        val Saver = Saver<AmountFieldState, String>(
+            save = { it.textFieldValue.text },
+            restore = { text ->
+                AmountFieldState(text.toBigDecimalOrNull()).apply { textFieldValue = TextFieldValue(text) }
+            },
+        )
+    }
 }
 
 /** The sizes an amount steps down through while it does not fit on one line. */
