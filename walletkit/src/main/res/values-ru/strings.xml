@@ -1789,7 +1789,7 @@
     <string name="NetworkSettings_AutoSelect">Автоматический выбор</string>
     <string name="NetworkSettings_Unreachable">Недоступно</string>
     <string name="NetworkSettings_Latency">%d ms</string>
-    <string name="ZcashEndpointSettings_AutoSelectDescription">Автоматически использовать самый быстрый сервер</string>
+    <string name="ZcashEndpointSettings_AutoSelectDescription">Переключаться на другой сервер, если выбранный не работает или намного медленнее</string>
     <string name="Send_Hodler_PrivateSendUnavailable">Недоступно, когда включена функция Private Send.</string>
     <string name="Appearance_ChartButton">Кнопка Графика</string>
     <string name="Appearance_ChartButton_Tip">Показать кнопку графика на странице баланса токена.</string>

@@ -762,7 +762,7 @@
     <string name="NetworkSettings_AutoSelect">انتخاب خودکار</string>
     <string name="NetworkSettings_Unreachable">غیرقابل دسترس</string>
     <string name="NetworkSettings_Latency">%d ms</string>
-    <string name="ZcashEndpointSettings_AutoSelectDescription">استفاده خودکار از سریع‌ترین سرور</string>
+    <string name="ZcashEndpointSettings_AutoSelectDescription">هنگام از کار افتادن یا کندی زیاد سرور انتخاب‌شده، به سرور دیگری جابه‌جا شود</string>
     <string name="Send_Hodler_Description">TimeLock فقط برای ارسال به آدرس‌های BIP44 (شروع‌شده با 1) کار می‌کند.</string>
     <string name="Send_Hodler_PrivateSendUnavailable">در دسترس نیست هنگامی که Private Send فعال است.</string>
     <string name="Appearance_ChartButton">دکمه نمودار</string>

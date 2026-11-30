@@ -1787,7 +1787,7 @@
     <string name="NetworkSettings_AutoSelect">Automatische Auswahl</string>
     <string name="NetworkSettings_Unreachable">Nicht erreichbar</string>
     <string name="NetworkSettings_Latency">%d ms</string>
-    <string name="ZcashEndpointSettings_AutoSelectDescription">Verwenden Sie automatisch den schnellsten Server</string>
+    <string name="ZcashEndpointSettings_AutoSelectDescription">Zu einem anderen Server wechseln, wenn der ausgewählte ausfällt oder deutlich langsamer ist</string>
     <string name="Send_Hodler_PrivateSendUnavailable">Nicht verfügbar, wenn Private Send aktiviert ist.</string>
     <string name="Appearance_ChartButton">Diagramm-Schaltfläche</string>
     <string name="Appearance_ChartButton_Tip">Zeige die Diagramm-Schaltfläche auf der Token-Bilanzseite an.</string>

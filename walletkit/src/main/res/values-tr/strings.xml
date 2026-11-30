@@ -1783,7 +1783,7 @@
     <string name="NetworkSettings_AutoSelect">Otomatik Seç</string>
     <string name="NetworkSettings_Unreachable">Erişilemiyor</string>
     <string name="NetworkSettings_Latency">%d ms</string>
-    <string name="ZcashEndpointSettings_AutoSelectDescription">En hızlı sunucuyu otomatik olarak kullan</string>
+    <string name="ZcashEndpointSettings_AutoSelectDescription">Seçilen sunucu çalışmadığında veya çok daha yavaş olduğunda başka bir sunucuya geç</string>
     <string name="Send_Hodler_PrivateSendUnavailable">Private Send açık olduğunda kullanılamaz.</string>
     <string name="Appearance_ChartButton">Grafik Düğmesi</string>
     <string name="Appearance_ChartButton_Tip">Token bakiyesi sayfasında Grafik düğmesini gösterin.</string>

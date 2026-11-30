@@ -1420,7 +1420,7 @@
     <string name="ZanoNodeSettings_AutoSelectDescription">Switch to another node when the selected one fails</string>
     <!--Zcash Endpoint Settings-->
     <string name="ZcashEndpointSettings_Description">Choose the lightwallet server Unstoppable app should use for synchronizing Zcash wallet(s).</string>
-    <string name="ZcashEndpointSettings_AutoSelectDescription">Automatically use the fastest server</string>
+    <string name="ZcashEndpointSettings_AutoSelectDescription">Switch to another server when the selected one fails or is much slower</string>
     <string name="AddZcashEndpoint_AddEndpoint">Add Endpoint</string>
     <string name="AddZcashEndpoint_EndpointUrl">Endpoint URL</string>
     <string name="AddZcashEndpoint_Warning_UrlExists">Endpoint with this URL already exists</string>

@@ -1778,7 +1778,7 @@
     <string name="NetworkSettings_AutoSelect">자동 선택</string>
     <string name="NetworkSettings_Unreachable">연결 불가</string>
     <string name="NetworkSettings_Latency">%d ms</string>
-    <string name="ZcashEndpointSettings_AutoSelectDescription">가장 빠른 서버를 자동으로 사용</string>
+    <string name="ZcashEndpointSettings_AutoSelectDescription">선택한 서버에 문제가 생기거나 훨씬 느리면 다른 서버로 전환</string>
     <string name="Send_Hodler_PrivateSendUnavailable">Private Send가 켜져 있을 때는 사용할 수 없습니다.</string>
     <string name="Appearance_ChartButton">차트 버튼</string>
     <string name="Appearance_ChartButton_Tip">토큰 잔액 페이지에 차트 버튼을 표시합니다.</string>

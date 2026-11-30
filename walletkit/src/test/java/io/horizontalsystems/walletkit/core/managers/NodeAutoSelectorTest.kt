@@ -323,21 +323,4 @@ class NodeAutoSelectorTest {
         assertEquals(null, selector.switchAway())
         assertEquals(0, probeCount)
     }
-
-    // The startup rule Zcash uses: always the fastest node that answered
-    @Test
-    fun fastestStartupRuleMovesToAFasterNode() = runBlocking {
-        val fastest = NodeAutoSelector(
-            isEnabled = { true },
-            current = { current },
-            probe = { listOf(up("a", 500.0, height = 0), up("b", 100.0, height = 0), down("c")) },
-            switchTo = { switches.add(it); current = it },
-            startupChoice = { _, probes -> NodeAutoSelector.fastest(probes) },
-        )
-
-        fastest.pickOnStartup()
-        fastest.pickOnStartup()
-
-        assertEquals(listOf("b"), switches)
-    }
 }

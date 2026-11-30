@@ -134,8 +134,5 @@ class NodeAutoSelector<T>(
 
     companion object {
         val PROBE_TIMEOUT = 8.seconds
-
-        /** The startup rule of a chain that always moves to the fastest node. */
-        fun <T> fastest(probes: List<SourceProbe<T>>): T? = SourceRepick.fastest(probes, Long.MAX_VALUE)
     }
 }

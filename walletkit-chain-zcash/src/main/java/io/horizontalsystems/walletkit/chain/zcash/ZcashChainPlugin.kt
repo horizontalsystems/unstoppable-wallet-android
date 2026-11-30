@@ -139,7 +139,7 @@ class ZcashChainPlugin(
                 ZcashLightWalletEndpointManager.ZcashEndpoint(url, url).toLightWalletEndpoint()
             }
         }
-        manager.autoSelectFastestEndpointOnStartup()
+        manager.repickEndpointOnStartup()
     }
 
     override fun classifyNodeError(error: Throwable): NodeError? = zcashNodeError(error)

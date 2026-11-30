@@ -107,7 +107,7 @@ class ZcashNetworkViewModel(
 
     fun onToggleAutoSelect(enabled: Boolean) {
         endpointManager.autoSelectEnabled = enabled
-        // re-ping; when enabled the fastest reachable endpoint is selected once results arrive
+        // re-ping; when enabled the endpoint is left once results arrive if it turns out to be bad
         pingEndpoints()
     }
 
@@ -130,37 +130,32 @@ class ZcashNetworkViewModel(
 
         pingJob?.cancel()
         pingJob = viewModelScope.launch {
-            pingStates = try {
-                val results = endpointManager.pingEndpoints(endpoints.map { it.url })
-                    .associateBy { it.url }
-                endpoints.associate { endpoint ->
-                    endpoint.url to (results[endpoint.url]?.let(::pingState) ?: PingState.Unreachable)
-                }
+            val results = try {
+                endpointManager.pingEndpoints(endpoints.map { it.url })
             } catch (e: CancellationException) {
                 // A newer ping has replaced this one and owns the states now.
                 throw e
-            } catch (e: Exception) {
-                endpoints.associate { it.url to PingState.Unreachable }
+            } catch (_: Exception) {
+                emptyList()
+            }
+            val byUrl = results.associateBy { it.url }
+            pingStates = endpoints.associate { endpoint ->
+                endpoint.url to (byUrl[endpoint.url]?.let(::pingState) ?: PingState.Unreachable)
             }
             if (endpointManager.autoSelectEnabled) {
-                selectFastestEndpoint(endpoints)
+                leaveABadEndpoint(endpoints, results)
             }
             emitState()
         }
     }
 
-    private fun selectFastestEndpoint(endpoints: List<ZcashEndpoint>) {
-        val fastest = endpoints
-            .mapNotNull { endpoint ->
-                (pingStates[endpoint.url] as? PingState.Reachable)?.let { endpoint to it.responseTimeMs }
-            }
-            .minByOrNull { it.second }
-            ?.first
+    // The same rule Auto-Select applies at startup: the endpoint is kept unless it did not
+    // answer, is behind or is clearly slower than the fastest one
+    private fun leaveABadEndpoint(endpoints: List<ZcashEndpoint>, results: List<EndpointPingResult>) {
+        val better = ZcashLightWalletEndpointManager.endpointToMoveTo(endpointManager.currentEndpoint, endpoints, results)
             ?: return
 
-        if (fastest.url != endpointManager.currentEndpoint.url) {
-            endpointManager.save(fastest)
-        }
+        endpointManager.save(better)
     }
 
     private fun pingState(result: EndpointPingResult): PingState {
