@@ -1269,6 +1269,8 @@ internal class AmountFieldState(initial: BigDecimal?) {
     var textFieldValue by mutableStateOf(TextFieldValue(initial?.toPlainString() ?: ""))
         private set
 
+    private var focused = false
+
     // Covers the cursor move that the focusing tap makes after the field has gained focus
     private var cursorToEndPending = false
 
@@ -1276,11 +1278,14 @@ internal class AmountFieldState(initial: BigDecimal?) {
     fun sync(value: BigDecimal?) {
         if (value?.stripTrailingZeros() != amount?.stripTrailingZeros()) {
             amount = value
-            textFieldValue = TextFieldValue(value?.toPlainString() ?: "")
+            val text = value?.toPlainString() ?: ""
+            // Typing goes on after an amount that changed under the cursor
+            textFieldValue = TextFieldValue(text, if (focused) TextRange(text.length) else TextRange.Zero)
         }
     }
 
     fun onFocusChanged(focused: Boolean) {
+        this.focused = focused
         cursorToEndPending = focused
         // A tap that moves no cursor, such as one left of the text, leaves this in place
         textFieldValue = textFieldValue.copy(

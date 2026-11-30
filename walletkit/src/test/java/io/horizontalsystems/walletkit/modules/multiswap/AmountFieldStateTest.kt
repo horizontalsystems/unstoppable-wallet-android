@@ -102,4 +102,14 @@ class AmountFieldStateTest {
         state.sync(null)
         assertEquals("", state.textFieldValue.text)
     }
+
+    @Test
+    fun sync_whileFocused_putsCursorAtEnd() {
+        val state = AmountFieldState(BigDecimal("14.31"))
+        state.onFocusChanged(true)
+
+        state.sync(BigDecimal("22.24"))
+
+        assertEquals(TextRange(5), state.textFieldValue.selection)
+    }
 }
