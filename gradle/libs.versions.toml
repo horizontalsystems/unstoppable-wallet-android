@@ -69,8 +69,8 @@ web3j = "4.9.8"
 unstoppableDomains = "v7.1.0"
 
 # Wallet Kits
-moneroKit = "2df98b3"
-zanoKit = "fdfb1c4"
+moneroKit = "4f4d8b9"
+zanoKit = "e382c2f"
 stellarKit = "4ecccc5"
 xrpKit = "291142a"
 nearKit = "856d2e3"
