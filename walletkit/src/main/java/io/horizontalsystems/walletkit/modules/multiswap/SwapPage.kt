@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ime
@@ -582,6 +583,10 @@ private fun SwapScreenInner(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
+                        // The space kept for the bottom bar counts as covered keyboard height,
+                        // so the two are not added up while the keyboard is open.
+                        .padding(bottom = bottomPadding)
+                        .consumeWindowInsets(PaddingValues(bottom = bottomPadding))
                         .imePadding()
                 ) {
                     Column(
@@ -642,7 +647,6 @@ private fun SwapScreenInner(
                             proceedEnabled = proceedEnabled,
                             onClickNext = onClickNext
                         )
-                        VSpacer(height = bottomPadding)
                     }
                 }
             }
