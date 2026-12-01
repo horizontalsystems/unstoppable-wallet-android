@@ -140,15 +140,29 @@ class ZcashSendFlowTest {
         assertEquals(1, asksForOthers)
     }
 
-    // The first transaction is out: "not sent" would have the caller pay it again
+    // The first transaction is out: "not sent" would have the caller pay it again. It is not
+    // named either: found in the wallet's list, it would pass for the whole transfer
     @Test
-    fun aRefusalAfterAnEarlierTransactionWasTakenLeavesItUnknown() {
+    fun aRefusalAfterAnEarlierTransactionWasTakenIsPartlySent() {
         val result = run(
             flow(transactions = listOf("tx1", "tx2")) { transaction, _ ->
                 if (transaction == "tx1") Submission.Taken else Submission.Refused("bad transaction")
             }
         )
 
-        assertEquals(ZcashSendResult.Unknown("hash-tx1", "bad transaction"), result)
+        assertEquals(ZcashSendResult.PartlySent("bad transaction"), result)
+    }
+
+    // No server answered for the second transaction: the wallet keeps it and submits it again,
+    // so that one is what there is to look for
+    @Test
+    fun anUnansweredLaterTransactionIsUnknownAndNamed() {
+        val result = run(
+            flow(transactions = listOf("tx1", "tx2")) { transaction, _ ->
+                if (transaction == "tx1") Submission.Taken else Submission.Unanswered("timeout")
+            }
+        )
+
+        assertEquals(ZcashSendResult.Unknown("hash-tx2", "timeout"), result)
     }
 }

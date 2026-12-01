@@ -15,6 +15,14 @@ internal sealed class ZcashSendResult {
      * again by itself until it expires, so sending again can pay twice.
      */
     data class Unknown(val transactionHash: String, val message: String) : ZcashSendResult()
+
+    /**
+     * An earlier transaction of the transfer is with a server and a later one was refused. The
+     * transfer is not complete, and sending it again would pay the part that is out a second
+     * time. Nothing the wallet lists can show the whole transfer as sent: the transaction
+     * that is out is only a part of it.
+     */
+    data class PartlySent(val message: String) : ZcashSendResult()
 }
 
 /** What handing one built transaction to one server came to. */
@@ -71,9 +79,10 @@ internal class ZcashSendFlow<T, E>(
             val failure = when (val outcome = submitThroughServers(transaction)) {
                 is Submission.Taken -> null
                 // An earlier transaction of the transfer is with a server: "not sent" would
-                // promise that sending again cannot pay twice
+                // promise that sending again cannot pay twice, and naming that transaction
+                // would let it be taken for the whole transfer
                 is Submission.Refused ->
-                    if (sent.isEmpty()) ZcashSendResult.NotSent(outcome.message) else ZcashSendResult.Unknown(sent.first(), outcome.message)
+                    if (sent.isEmpty()) ZcashSendResult.NotSent(outcome.message) else ZcashSendResult.PartlySent(outcome.message)
                 is Submission.Unanswered -> ZcashSendResult.Unknown(hashOf(transaction), outcome.message)
             }
             if (failure != null) return failure

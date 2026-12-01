@@ -530,6 +530,8 @@ class ZcashAdapter(
                 is ZcashSendResult.NotSent -> throw ZcashSubmitException(result.message, grpcError = false)
                 is ZcashSendResult.Unknown ->
                     throw ZcashSubmitException(result.message, grpcError = true, transactionHash = result.transactionHash)
+                is ZcashSendResult.PartlySent ->
+                    throw ZcashSubmitException(result.message, grpcError = false, partlySent = true)
             }
         } catch (e: IllegalArgumentException) {
             throw IllegalArgumentException("Invalid proposal: ${e.message}", e)
@@ -872,6 +874,8 @@ class ZcashAdapter(
         val grpcError: Boolean,
         // the id of the transaction that was not taken, when the send names one
         val transactionHash: String? = null,
+        // an earlier transaction of the transfer was taken before this one was refused
+        val partlySent: Boolean = false,
     ) : IllegalStateException(message)
 
     sealed class ZcashError : Exception() {

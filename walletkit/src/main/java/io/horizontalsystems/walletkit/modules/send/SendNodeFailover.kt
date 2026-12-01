@@ -80,8 +80,9 @@ class SendNodeFailover(
          * [confirmDelivery] finds out what can be found out.
          *
          * @param transactionHash the transaction's id, when the chain named it.
+         * @param partlySent a part of the transfer is out and the rest was refused.
          */
-        data class MaybeSent(val transactionHash: String? = null) : Outcome()
+        data class MaybeSent(val transactionHash: String? = null, val partlySent: Boolean = false) : Outcome()
     }
 
     /** Enough of a transfer the wallet lists as sent to recognise the one a failed send left. */
@@ -115,7 +116,7 @@ class SendNodeFailover(
         val nodeError = classify(error)
         return when {
             nodeError == null -> Outcome.Unhandled
-            !nodeError.preBroadcast -> Outcome.MaybeSent(nodeError.transactionHash)
+            !nodeError.preBroadcast -> Outcome.MaybeSent(nodeError.transactionHash, nodeError.partlySent)
             !switched.compareAndSet(false, true) -> Outcome.Unhandled
             else -> switchQuietly()?.let { Outcome.Switched(it) } ?: Outcome.Unhandled
         }
@@ -205,6 +206,10 @@ class SendNodeFailover(
      * A named transfer is also asked of the chain's nodes, where the chain can do that: the
      * wallet's list may lag behind, or not move at all while its node does not answer.
      *
+     * [partlySent] is a transfer of several transactions of which a later one was refused
+     * after an earlier one was taken. Nothing is looked for then, and the transfer is never
+     * reported as found.
+     *
      * The node is changed even if the caller stops waiting, as when the screen is closed.
      */
     suspend fun confirmDelivery(
@@ -212,7 +217,13 @@ class SendNodeFailover(
         sendStartedAt: Long,
         toSelf: Boolean = false,
         transactionHash: String? = null,
+        partlySent: Boolean = false,
     ): Delivery {
+        // A transaction of the transfer that is out is only a part of it: finding one would
+        // not show that the transfer was sent. Its node took what it was given, so the chain
+        // stays where it is.
+        if (partlySent) return Delivery.NotFound(null)
+
         // Without the list from before, an older transfer cannot be told from this one
         val knownBefore = sentTransfersOrNull()?.map { it.hash }?.toSet()
 

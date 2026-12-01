@@ -631,7 +631,7 @@ class SwapConfirmViewModel(
                     is SendNodeFailover.Outcome.MaybeSent -> {
                         showChecking()
                         val delivery = nodeFailover.confirmDelivery(
-                            amountIn, startedAt, transactionHash = outcome.transactionHash
+                            amountIn, startedAt, transactionHash = outcome.transactionHash, partlySent = outcome.partlySent
                         )
                         when (delivery) {
                             is SendNodeFailover.Delivery.Found -> {

@@ -45,8 +45,14 @@ import kotlin.reflect.KClass
  * nothing was sent and trying again on another node is safe. False when the transaction may
  * have reached the network: sending again could pay twice.
  * @param transactionHash the id of the transaction that may be out, when the chain names it.
+ * @param partlySent a part of the transfer is out and the rest was refused. No transaction the
+ * wallet lists stands for the whole transfer, so none is looked for.
  */
-data class NodeError(val preBroadcast: Boolean, val transactionHash: String? = null)
+data class NodeError(
+    val preBroadcast: Boolean,
+    val transactionHash: String? = null,
+    val partlySent: Boolean = false,
+)
 
 /**
  * For [ChainPlugin.failoverForSend]: runs [switchNode] and waits until [token] has a new

@@ -434,7 +434,7 @@ class SendV2ConfirmViewModel(
                 is SendNodeFailover.Outcome.MaybeSent -> {
                     showChecking()
                     val delivery = nodeFailover.confirmDelivery(
-                        submittedAmount ?: amount, startedAt, toSelf, outcome.transactionHash
+                        submittedAmount ?: amount, startedAt, toSelf, outcome.transactionHash, outcome.partlySent
                     )
                     when (delivery) {
                         is SendNodeFailover.Delivery.Found -> {

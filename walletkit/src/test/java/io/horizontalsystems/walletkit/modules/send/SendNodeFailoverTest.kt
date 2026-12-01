@@ -29,6 +29,7 @@ class SendNodeFailoverTest {
     private class BeforeBroadcast : Exception("node is unreachable")
     private class MaybeBroadcast : Exception("no answer to the broadcast")
     private class MaybeBroadcastOf(val hash: String) : Exception("no answer to the broadcast of $hash")
+    private class PartlyBroadcast : Exception("the second transaction was refused")
 
     private var otherNode: String? = "node-b"
     private var switches = 0
@@ -58,6 +59,7 @@ class SendNodeFailoverTest {
                 is BeforeBroadcast -> NodeError(preBroadcast = true)
                 is MaybeBroadcast -> NodeError(preBroadcast = false)
                 is MaybeBroadcastOf -> NodeError(preBroadcast = false, transactionHash = it.hash)
+                is PartlyBroadcast -> NodeError(preBroadcast = false, partlySent = true)
                 else -> null
             }
         },
@@ -296,6 +298,24 @@ class SendNodeFailoverTest {
         nodesHaveIt = { true }
 
         assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
+        assertEquals(emptyList<String>(), askedOfTheNodes)
+    }
+
+    // A transfer of several transactions, the first taken and a later one refused. The first
+    // is in the wallet's list, as a new transfer of the right amount, and is still not the
+    // transfer: it must never be reported as sent
+    @Test
+    fun partlySentTransferIsNeverFound() = runBlocking {
+        sentAfter = listOf(theSend, earlier)
+        sentBefore = listOf(earlier)
+
+        val outcome = failover.handle(PartlyBroadcast()) as Outcome.MaybeSent
+        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, partlySent = outcome.partlySent)
+
+        assertEquals(Outcome.MaybeSent(transactionHash = null, partlySent = true), outcome)
+        assertEquals(Delivery.NotFound(null), delivery)
+        // its node took what it was given: the chain is not moved, and no node is asked
+        assertEquals(0, switches)
         assertEquals(emptyList<String>(), askedOfTheNodes)
     }
 
