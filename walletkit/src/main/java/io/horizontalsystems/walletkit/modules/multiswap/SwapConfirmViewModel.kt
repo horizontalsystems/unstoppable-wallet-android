@@ -287,23 +287,43 @@ class SwapConfirmViewModel(
     }
 
     /**
-     * Takes up a node change that finished after the screen stopped waiting for it. Until
-     * then the send service holds the adapter that was stopped. Returns what to tell the
-     * user, or null when there was no such change.
+     * Takes up a node change the send service has not followed yet: one that finished after
+     * the screen stopped waiting for it, or one after which the service could not be replaced.
+     * Until then the send service holds the adapter that was stopped, so nothing is committed
+     * through it: the swap is quoted again on the new node, or fails with what kept the
+     * service from being replaced. Returns normally when there was no such change.
      */
-    private fun adoptLateNodeSwitch(): String? {
-        val outcome = nodeFailover.lateSwitch() ?: return null
-        return serviceOnNewNode(outcome)
+    private fun followPendingNodeSwitch() {
+        when (val adoption = nodeFailover.adoptPendingSwitch(::replaceSendTransactionService)) {
+            SendNodeFailover.Adoption.None -> Unit
+            is SendNodeFailover.Adoption.Adopted -> {
+                requote()
+                val nodeSwitched = Translator.getString(R.string.Send_NodeSwitched_Description, adoption.nodeName)
+                throw SwapCommitFailedException(SwapCommitFailure.Failed, DepositNotSendableException(nodeSwitched))
+            }
+            is SendNodeFailover.Adoption.Failed ->
+                throw SwapCommitFailedException(SwapCommitFailure.Failed, adoption.error)
+        }
     }
 
-    private fun serviceOnNewNode(outcome: SendNodeFailover.Outcome.Switched): String? {
-        return try {
-            replaceSendTransactionService()
-            Translator.getString(R.string.Send_NodeSwitched_Description, outcome.nodeName)
-        } catch (e: Throwable) {
-            Timber.e(e, "No send service for %s on the node moved to", tokenIn.blockchainType.uid)
-            null
+    // For a quote: whether the send service was replaced after a node change it had not
+    // followed. Throws what kept it from being replaced, so that nothing is estimated through
+    // a service that holds a stopped adapter.
+    private fun pendingNodeSwitchAdopted(): Boolean =
+        when (val adoption = nodeFailover.adoptPendingSwitch(::replaceSendTransactionService)) {
+            SendNodeFailover.Adoption.None -> false
+            is SendNodeFailover.Adoption.Adopted -> true
+            is SendNodeFailover.Adoption.Failed -> throw adoption.error
         }
+
+    // If there is no send service to be had on the new node, the change is kept and taken up
+    // again before the next quote or commit.
+    private fun serviceOnNewNode(outcome: SendNodeFailover.Outcome.Switched): String? {
+        val failure = nodeFailover.adopt(outcome, ::replaceSendTransactionService)
+        if (failure != null) {
+            Timber.e(failure, "No send service for %s on the node moved to", tokenIn.blockchainType.uid)
+        }
+        return if (failure == null) Translator.getString(R.string.Send_NodeSwitched_Description, outcome.nodeName) else null
     }
 
     private fun handleUpdatedPriceImpactState(priceImpactState: PriceImpactService.State) {
@@ -406,7 +426,7 @@ class SwapConfirmViewModel(
                 error = null
 
                 // The new send service asks for a fresh quote as soon as it is collected
-                if (adoptLateNodeSwitch() != null) return@launch
+                if (pendingNodeSwitchAdopted()) return@launch
 
                 if (App.accountManager.activeAccount?.isWatchAccount != false) {
                     throw WatchAccountException()
@@ -546,10 +566,7 @@ class SwapConfirmViewModel(
 
             // Before an order exists: the quote was estimated through a send service that
             // holds a stopped adapter, so the swap is quoted again on the new node.
-            adoptLateNodeSwitch()?.let { nodeSwitched ->
-                requote()
-                throw SwapCommitFailedException(SwapCommitFailure.Failed, DepositNotSendableException(nodeSwitched))
-            }
+            followPendingNodeSwitch()
 
             // The only step with side effects. On failure the quote is spent either way, so a
             // fresh preview replaces it; the reason is surfaced by the caller.

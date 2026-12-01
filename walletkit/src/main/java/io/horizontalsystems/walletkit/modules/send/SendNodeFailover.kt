@@ -118,6 +118,51 @@ class SendNodeFailover(
             ?.takeIf { unfinished -> unfinishedSwitch.compareAndSet(unfinished, null) }
             ?.let { unfinished -> Outcome.Switched(unfinished.nodeName) }
 
+    /** What became of a node change the screen had not followed: see [adoptPendingSwitch]. */
+    sealed class Adoption {
+        /** There was none. */
+        object None : Adoption()
+
+        /** The send service was replaced; the chain runs on [nodeName]. */
+        data class Adopted(val nodeName: String) : Adoption()
+
+        /**
+         * The send service could not be replaced and still holds the adapter that was stopped:
+         * nothing may be estimated or sent through it. The change is kept for the next call.
+         */
+        data class Failed(val error: Throwable) : Adoption()
+    }
+
+    // A node change the screen's send service has not followed: replacing the service failed
+    private val unadopted = AtomicReference<Outcome.Switched?>(null)
+
+    /**
+     * Has the screen follow [switched]: [replaceService] puts a send service on the chain's
+     * new adapter in place of the one that holds the stopped adapter. If that fails, the
+     * change is kept and [adoptPendingSwitch] tries again. Returns what it failed with, or
+     * null when the service was replaced.
+     */
+    fun adopt(switched: Outcome.Switched, replaceService: () -> Unit): Throwable? = try {
+        replaceService()
+        null
+    } catch (e: CancellationException) {
+        throw e
+    } catch (expected: Throwable) {
+        unadopted.set(switched)
+        expected
+    }
+
+    /**
+     * Has the screen follow a node change it has not followed yet: one whose send service
+     * could not be replaced, or one that finished after the screen stopped waiting
+     * ([lateSwitch]). To be called before anything is estimated or sent; on
+     * [Adoption.Failed] the caller must do neither.
+     */
+    fun adoptPendingSwitch(replaceService: () -> Unit): Adoption {
+        val switched = unadopted.getAndSet(null) ?: lateSwitch() ?: return Adoption.None
+        return adopt(switched, replaceService)?.let { Adoption.Failed(it) } ?: Adoption.Adopted(switched.nodeName)
+    }
+
     /**
      * After [Outcome.MaybeSent]: moves the chain to another node, where the wallet syncs and
      * shows what happened, and looks there for a transfer of [amount] that the wallet did not

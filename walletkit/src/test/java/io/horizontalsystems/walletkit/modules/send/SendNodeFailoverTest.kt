@@ -7,6 +7,7 @@ import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.core.chain.NodeError
 import io.horizontalsystems.walletkit.core.chain.NodeSwitchUnfinishedException
+import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Adoption
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Delivery
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Outcome
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.SentTransfer
@@ -124,6 +125,78 @@ class SendNodeFailoverTest {
 
         adapter = "an adapter rebuilt for another reason"
         assertEquals(null, failover.lateSwitch())
+    }
+
+    // The send service holds the adapter that was stopped until it is replaced. A node change
+    // whose replacement failed is kept, so that the screen never goes on with the old service
+
+    @Test
+    fun nothingToFollowWithoutANodeChange() {
+        var replaced = 0
+
+        assertEquals(Adoption.None, failover.adoptPendingSwitch { replaced++ })
+        assertEquals(0, replaced)
+    }
+
+    @Test
+    fun serviceThatCouldNotBeReplacedIsReplacedOnTheNextTry() = runBlocking {
+        onSwitch = { adapter = "adapter on node-b" }
+        val switched = failover.handle(BeforeBroadcast()) as Outcome.Switched
+        val noAdapterYet = IllegalStateException("no adapter for the token")
+
+        assertEquals(noAdapterYet, failover.adopt(switched) { throw noAdapterYet })
+
+        assertEquals(Adoption.Adopted("node-b"), failover.adoptPendingSwitch { })
+        // followed once
+        assertEquals(Adoption.None, failover.adoptPendingSwitch { })
+    }
+
+    @Test
+    fun serviceThatStillCannotBeReplacedIsNeverPassedOver() = runBlocking {
+        onSwitch = { adapter = "adapter on node-b" }
+        val switched = failover.handle(BeforeBroadcast()) as Outcome.Switched
+        val noAdapterYet = IllegalStateException("no adapter for the token")
+        failover.adopt(switched) { throw noAdapterYet }
+
+        // A send attempt while there is still no adapter: told so again, as often as it is tried
+        assertEquals(Adoption.Failed(noAdapterYet), failover.adoptPendingSwitch { throw noAdapterYet })
+        assertEquals(Adoption.Failed(noAdapterYet), failover.adoptPendingSwitch { throw noAdapterYet })
+
+        assertEquals(Adoption.Adopted("node-b"), failover.adoptPendingSwitch { })
+    }
+
+    @Test
+    fun replacedServiceLeavesNothingToFollow() = runBlocking {
+        onSwitch = { adapter = "adapter on node-b" }
+        val switched = failover.handle(BeforeBroadcast()) as Outcome.Switched
+
+        assertEquals(null, failover.adopt(switched) { })
+        assertEquals(Adoption.None, failover.adoptPendingSwitch { })
+    }
+
+    // The hand-over of a late switch is given once. A replacement that fails must not use it up
+    @Test
+    fun lateSwitchWhoseServiceCannotBeReplacedIsKept() = runBlocking {
+        onSwitch = { throw NodeSwitchUnfinishedException("node-b") }
+        failover.handle(BeforeBroadcast())
+        adapter = "adapter on node-b"
+        val failure = IllegalStateException("the factory failed")
+
+        assertEquals(Adoption.Failed(failure), failover.adoptPendingSwitch { throw failure })
+
+        assertEquals(Adoption.Adopted("node-b"), failover.adoptPendingSwitch { })
+        assertEquals(Adoption.None, failover.adoptPendingSwitch { })
+    }
+
+    @Test
+    fun lateSwitchIsNotFollowedBeforeItsAdapterIsThere() = runBlocking {
+        onSwitch = { throw NodeSwitchUnfinishedException("node-b") }
+        failover.handle(BeforeBroadcast())
+        adapter = null
+        var replaced = 0
+
+        assertEquals(Adoption.None, failover.adoptPendingSwitch { replaced++ })
+        assertEquals(0, replaced)
     }
 
     // A second node failing too is the user's to see, not a reason to keep hopping

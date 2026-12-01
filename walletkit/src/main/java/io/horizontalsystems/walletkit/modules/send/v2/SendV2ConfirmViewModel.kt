@@ -193,8 +193,8 @@ class SendV2ConfirmViewModel(
                 error = null
                 emitState()
             }
-            adoptLateNodeSwitch()
-            var failure = estimate(value)
+            // Nothing is estimated through a service that holds a stopped adapter
+            var failure = (pendingNodeSwitch() as? SendNodeFailover.Adoption.Failed)?.error ?: estimate(value)
             if (failure != null && switchNodeAfter(failure) is SendNodeFailover.Outcome.Switched) {
                 // The node failed the estimate, so nothing was sent: estimate on the new one.
                 failure = estimate(value)
@@ -237,30 +237,43 @@ class SendV2ConfirmViewModel(
     }
 
     /**
-     * Takes up a node change that finished after the screen stopped waiting for it. Until
-     * then the send service holds the adapter that was stopped, and nothing can be estimated
+     * Takes up a node change the send service has not followed yet: one that finished after
+     * the screen stopped waiting for it, or one after which the service could not be replaced.
+     * Until then the service holds the adapter that was stopped, and nothing can be estimated
      * or sent through it.
      */
-    private fun adoptLateNodeSwitch(): Boolean {
-        val outcome = nodeFailover.lateSwitch() ?: return false
-        return serviceOnNewNode(outcome)
+    private fun pendingNodeSwitch(): SendNodeFailover.Adoption =
+        nodeFailover.adoptPendingSwitch(::replaceSendTransactionService).also {
+            if (it is SendNodeFailover.Adoption.Adopted) showNodeSwitched(it.nodeName)
+        }
+
+    // What a send ends with when the send service had a node change to follow: a look at the
+    // transfer on the new node, or the failure to get a service there. Null when there was none.
+    private suspend fun afterPendingNodeSwitch(): SendResult.Failed? = when (val adoption = pendingNodeSwitch()) {
+        SendNodeFailover.Adoption.None -> null
+        is SendNodeFailover.Adoption.Adopted -> reviewOnNewNode()
+        is SendNodeFailover.Adoption.Failed -> SendResult.Failed(createCaution(adoption.error), expected = false)
     }
 
     // The chain's adapter was rebuilt on another node: a new send service takes the place of
-    // the one that holds the old adapter, and the screen says so.
+    // the one that holds the old adapter, and the screen says so. If there is none to be had,
+    // the change is kept and taken up again before the next estimate or send.
     private fun serviceOnNewNode(outcome: SendNodeFailover.Outcome.Switched): Boolean {
-        try {
-            replaceSendTransactionService()
-        } catch (e: Throwable) {
-            Log.w("SendV2ConfirmViewModel", "send service not replaced after a node switch", e)
-            return false
+        val failure = nodeFailover.adopt(outcome, ::replaceSendTransactionService)
+        if (failure == null) {
+            showNodeSwitched(outcome.nodeName)
+        } else {
+            Log.w("SendV2ConfirmViewModel", "send service not replaced after a node switch", failure)
         }
+        return failure == null
+    }
+
+    private fun showNodeSwitched(nodeName: String) {
         nodeSwitchedCaution = CautionViewItem(
             title = Translator.getString(R.string.Send_NodeSwitched_Title),
-            text = Translator.getString(R.string.Send_NodeSwitched_Description, outcome.nodeName),
+            text = Translator.getString(R.string.Send_NodeSwitched_Description, nodeName),
             type = CautionViewItem.Type.Warning,
         )
-        return true
     }
 
     // Nothing was sent. The transfer is estimated on the new node, and the user sends again
@@ -389,9 +402,10 @@ class SendV2ConfirmViewModel(
 
     private suspend fun broadcast() {
         sendResult = SendResult.Sending
-        // The service has changed under a transfer the user reviewed on the old one
-        if (adoptLateNodeSwitch()) {
-            sendResult = reviewOnNewNode()
+        // The service has changed under a transfer the user reviewed on the old one, or could
+        // not be changed and holds a stopped adapter: nothing is sent through either
+        afterPendingNodeSwitch()?.let {
+            sendResult = it
             return
         }
         val startedAt = System.currentTimeMillis()
