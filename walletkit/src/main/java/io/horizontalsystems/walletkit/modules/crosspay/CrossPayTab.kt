@@ -35,7 +35,6 @@ import io.horizontalsystems.walletkit.modules.send.v2.InfoCard
 import io.horizontalsystems.walletkit.modules.send.v2.SectionArrow
 import io.horizontalsystems.walletkit.modules.send.v2.SendAddressPage
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_grey
 import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
@@ -217,7 +216,6 @@ fun CrossPayTabBody(
                 }
             }
         }
-        VSpacer(16.dp)
     }
 }
 
