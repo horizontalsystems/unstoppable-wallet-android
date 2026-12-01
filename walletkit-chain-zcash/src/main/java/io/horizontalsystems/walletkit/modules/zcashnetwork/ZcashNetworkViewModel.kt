@@ -6,6 +6,7 @@ import io.horizontalsystems.walletkit.core.managers.ZcashLightWalletEndpointMana
 import io.horizontalsystems.walletkit.core.managers.ZcashLightWalletEndpointManager.EndpointPingResult
 import io.horizontalsystems.walletkit.core.managers.ZcashLightWalletEndpointManager.ZcashEndpoint
 import io.horizontalsystems.walletkit.uiv3.components.PingState
+import io.horizontalsystems.walletkit.uiv3.components.PingStates
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -136,13 +137,11 @@ class ZcashNetworkViewModel(
                 // A newer ping has replaced this one and owns the states now.
                 throw e
             } catch (_: Exception) {
-                emptyList()
+                // The ping itself failed: that says nothing about any server
+                null
             }
-            val byUrl = results.associateBy { it.url }
-            pingStates = endpoints.associate { endpoint ->
-                endpoint.url to (byUrl[endpoint.url]?.let(::pingState) ?: PingState.Unreachable)
-            }
-            if (endpointManager.autoSelectEnabled) {
+            pingStates = PingStates.of(endpoints.map { it.url }, results?.associate { it.url to pingState(it) })
+            if (results != null && endpointManager.autoSelectEnabled) {
                 leaveABadEndpoint(endpoints, results)
             }
             emitState()

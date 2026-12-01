@@ -6,6 +6,7 @@ import io.horizontalsystems.walletkit.core.managers.MoneroNodeManager
 import io.horizontalsystems.walletkit.core.managers.MoneroNodeManager.MoneroNode
 import io.horizontalsystems.walletkit.core.managers.MoneroNodeManager.NodePingResult
 import io.horizontalsystems.walletkit.uiv3.components.PingState
+import io.horizontalsystems.walletkit.uiv3.components.PingStates
 import io.horizontalsystems.monerokit.NodePingResult as KitNodePingResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -87,13 +88,11 @@ class MoneroNetworkViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                emptyList()
+                // The ping itself failed: that says nothing about any node
+                null
             }
-            val bySerialized = results.associateBy { it.serialized }
-            pingStates = nodes.associate { node ->
-                node.serialized to (bySerialized[node.serialized]?.let(::pingState) ?: PingState.Unreachable)
-            }
-            if (moneroNodeManager.autoSelectEnabled) {
+            pingStates = PingStates.of(nodes.map { it.serialized }, results?.associate { it.serialized to pingState(it) })
+            if (results != null && moneroNodeManager.autoSelectEnabled) {
                 leaveABadNode(nodes, results)
             }
             emitState()

@@ -23,6 +23,9 @@ sealed interface PingState {
     object Loading : PingState
     object Unreachable : PingState
 
+    /** The ping could not be made, so nothing is known about the node. Not the node's failure. */
+    object NotChecked : PingState
+
     /** The node answers but has not caught up with the chain. */
     object NotSynced : PingState
     data class Reachable(val responseTimeMs: Int, val level: Level) : PingState
@@ -45,6 +48,10 @@ fun PingBadge(ping: PingState) {
             caption_lucian(text = stringResource(R.string.NetworkSettings_Unreachable))
         }
 
+        PingState.NotChecked -> {
+            caption_grey(text = "—")
+        }
+
         PingState.NotSynced -> {
             caption_jacob(text = stringResource(R.string.NetworkSettings_NotSynced))
         }
@@ -58,4 +65,16 @@ fun PingBadge(ping: PingState) {
             }
         }
     }
+}
+
+object PingStates {
+    /**
+     * The state of every node after a ping. [results] is null when the ping itself could not
+     * be made: then nothing is known about any node, and none is shown as unreachable. A node
+     * the ping gave no result for did not answer it.
+     */
+    fun of(nodes: List<String>, results: Map<String, PingState>?): Map<String, PingState> =
+        nodes.associateWith { node ->
+            if (results == null) PingState.NotChecked else results[node] ?: PingState.Unreachable
+        }
 }
