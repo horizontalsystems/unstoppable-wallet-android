@@ -131,7 +131,7 @@ class HistoryUpdateTest {
 
     // A reload or another filter loads the history from its first page again. If that page
     // holds only hidden suspicious transfers, the next one has to be asked for as it was the
-    // first time: the services forget what was known when the history starts over
+    // first time
     @Test
     fun `a first page of hidden suspicious transfers asks for the next page after a restart`() {
         val firstPage = listOf(record("dust-2", 3, spam = true), record("dust-1", 2, spam = true))
@@ -139,14 +139,33 @@ class HistoryUpdateTest {
         val shown = first(firstPage).next(firstPage + received)
         assertEquals(listOf("received"), shown.uids())
 
-        // The history starts over. With what was known kept, nothing would be new
-        val stuck = shown.next(firstPage)
-        assertFalse(stuck.loadNext)
-        assertEquals(listOf<String>(), stuck.uids())
+        val restarted = shown.next(firstPage)
 
-        // With it forgotten, the first page asks for the next one
-        val restarted = historyUpdate(shown.items, setOf(), firstPage, true, ::item)
         assertTrue(restarted.loadNext)
+        assertEquals(listOf<String>(), restarted.uids())
+    }
+
+    // An update of the old history can still arrive after the restart, before the new first
+    // page, and bring back everything that was known. The first page is told from it by
+    // being shorter, whatever order the two come in
+    @Test
+    fun `a late update of the old history does not keep the restarted one from loading on`() {
+        val firstPage = listOf(record("dust-2", 3, spam = true), record("dust-1", 2, spam = true))
+        val received = record("received", 1)
+        val oldHistory = firstPage + received
+
+        // the services forget what was known, then the old history comes once more
+        val lateUpdate = historyUpdate(listOf(), setOf(), oldHistory, true, ::item)
+        val restarted = lateUpdate.next(firstPage)
+
+        assertTrue(restarted.loadNext)
+    }
+
+    @Test
+    fun `an update of the same length is not a restart`() {
+        val firstPage = listOf(record("dust-2", 3, spam = true), record("dust-1", 2, spam = true))
+
+        assertFalse(first(firstPage).next(firstPage).loadNext)
     }
 
     @Test

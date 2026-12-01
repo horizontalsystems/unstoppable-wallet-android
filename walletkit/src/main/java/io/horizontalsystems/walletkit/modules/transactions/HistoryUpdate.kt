@@ -20,7 +20,11 @@ internal class HistoryUpdate(
 
 /**
  * @param shownItems the rows of the list now
- * @param knownUids the records of the update before, [HistoryUpdate.recordUids]
+ * @param knownUids the records of the update before, [HistoryUpdate.recordUids]. An update
+ * with fewer records than that is a history that started over from its first page, after a
+ * reload or another filter: nothing is known in it. This is read from the update itself and
+ * not left to whoever restarts the history, because an update of the old history can still
+ * arrive after the restart and before the new first page.
  * @param records the history as loaded so far
  * @param hideSpam whether suspicious transfers are left out
  * @param newItem makes the row of a record that has none yet
@@ -34,11 +38,12 @@ internal fun historyUpdate(
 ): HistoryUpdate {
     val items = mutableListOf<TransactionItem>()
     val newRecords = mutableListOf<TransactionRecord>()
+    val known = if (records.size < knownUids.size) emptySet() else knownUids
 
     records.forEach { record ->
         // Not by having a row: a hidden suspicious transfer never gets one, and would count as
         // new in every update
-        if (record.uid !in knownUids) {
+        if (record.uid !in known) {
             newRecords.add(record)
         }
 
