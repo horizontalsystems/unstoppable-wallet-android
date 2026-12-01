@@ -206,7 +206,6 @@
     <ID>ComposableParamOrder:SendInputCell.kt:@Composable fun SendInputCell</ID>
     <ID>ComposableParamOrder:SharedTransactionViews.kt:@Composable fun AddressCell</ID>
     <ID>ComposableParamOrder:SwapPage.kt:@Composable fun AmountInput</ID>
-    <ID>ComposableParamOrder:SwapPage.kt:@Composable private fun SwapScreenInner</ID>
     <ID>ComposableParamOrder:TextImportant.kt:@Composable fun TextAttention</ID>
     <ID>ComposableParamOrder:TextImportant.kt:@Composable fun TextImportant</ID>
     <ID>ComposableParamOrder:TextImportant.kt:@Composable fun TextImportantError</ID>
@@ -287,7 +286,6 @@
     <ID>CyclomaticComplexMethod:PrivateSendManager.kt:PrivateSendManager$suspend fun preview: PrivateSendPreview</ID>
     <ID>CyclomaticComplexMethod:ReceiveTokenSelectViewModel.kt:ReceiveTokenSelectViewModel$suspend fun getCoinForReceiveType: CoinForReceiveType?</ID>
     <ID>CyclomaticComplexMethod:RestoreBlockchains.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ManageWalletsScreen</ID>
-    <ID>CyclomaticComplexMethod:RestoreLocalPage.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun BackupFileItems</ID>
     <ID>CyclomaticComplexMethod:RestorePhraseScreen.kt:@Composable fun RestorePhrase</ID>
     <ID>CyclomaticComplexMethod:SectorsSelectorPage.kt:@Composable fun SectorsSelectorScreen</ID>
     <ID>CyclomaticComplexMethod:SendBtcSettingsPage.kt:SendBtcSettingsPage$@Composable override fun GetContent</ID>
@@ -458,7 +456,6 @@
     <ID>LongMethod:BottomSearchBar.kt:@Composable fun FloatingSearchBar</ID>
     <ID>LongMethod:BottomSheetHeaderV3.kt:@Composable fun BottomSheetHeaderV3</ID>
     <ID>LongMethod:BottomSheetSelectorMultiple.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun BottomSheetSelectorMultiple</ID>
-    <ID>LongMethod:BtcBlockchainSettingsPage.kt:@Composable private fun BtcBlockchainSettingsScreen</ID>
     <ID>LongMethod:CellMiddleInfo.kt:@Composable fun CellMiddleInfo</ID>
     <ID>LongMethod:CellRightControlsButtonText.kt:@Composable fun CellRightControlsButtonText</ID>
     <ID>LongMethod:CellRightInfo.kt:@Composable fun CellRightInfo</ID>
@@ -466,7 +463,6 @@
     <ID>LongMethod:Chart.kt:@Composable fun HsChartLineHeader</ID>
     <ID>LongMethod:Chart.kt:@Composable fun PriceVolChart</ID>
     <ID>LongMethod:ChartHelper.kt:ChartHelper$fun setTarget</ID>
-    <ID>LongMethod:ChooseContactPage.kt:@Composable fun ChooseContactScreen</ID>
     <ID>LongMethod:CoinAnalyticsScreen.kt:@Composable private fun AnalyticsBlock</ID>
     <ID>LongMethod:CoinAnalyticsViewModel.kt:CoinAnalyticsViewModel$private fun getViewItems: List&lt;BlockViewItem&gt;</ID>
     <ID>LongMethod:CoinListComponents.kt:@Composable fun CoinList</ID>
@@ -666,7 +662,6 @@
     <ID>LongMethod:WheelPicker.kt:@Composable fun WheelDatePicker</ID>
     <ID>LongMethod:WheelPicker.kt:@Composable fun WheelPicker</ID>
     <ID>LongMethod:WhyDonatePage.kt:@Composable fun WhyDonateView</ID>
-    <ID>LongMethod:ZanoNetworkPage.kt:@Composable private fun ZanoNetworkScreen</ID>
     <ID>LongMethod:ZcashAdapter.kt:ZcashAdapter$private fun getTransactionRecord: TransactionRecord</ID>
     <ID>LongMethod:ZcashAddressTypeSelectPage.kt:@Composable fun ZcashAddressTypeSelectScreen</ID>
     <ID>LongMethod:ZcashMigrationScreen.kt:@Composable fun ZcashMigrationScreen</ID>
@@ -738,7 +733,6 @@
     <ID>ModifierMissing:BalanceForAccount.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun BalanceForAccount</ID>
     <ID>ModifierMissing:BalanceItems.kt:@Composable fun BalanceItems</ID>
     <ID>ModifierMissing:BalanceItems.kt:@Composable fun TotalBalanceRow</ID>
-    <ID>ModifierMissing:BalanceNoAccount.kt:@Composable fun BalanceNoAccount</ID>
     <ID>ModifierMissing:BlockchainSelectorScreen.kt:@Composable fun BlockchainSelectorScreen</ID>
     <ID>ModifierMissing:BlockchainSettingsPage.kt:@Composable fun BlockchainSettingsBlock</ID>
     <ID>ModifierMissing:BottomSheet.kt:@Composable fun BottomSheetBody</ID>
@@ -782,7 +776,6 @@
     <ID>ModifierMissing:CellUniversal.kt:@Composable fun CellUniversalFixedHeight</ID>
     <ID>ModifierMissing:Chart.kt:@Composable fun HsChartLineHeader</ID>
     <ID>ModifierMissing:Chart.kt:@Composable fun PriceVolChart</ID>
-    <ID>ModifierMissing:ChooseContactPage.kt:@Composable fun ChooseContactScreen</ID>
     <ID>ModifierMissing:CoinAuditsPage.kt:@Composable fun CoinAudit</ID>
     <ID>ModifierMissing:CoinAuditsPage.kt:@Composable fun CoinAuditHeader</ID>
     <ID>ModifierMissing:CoinInvestmentsPage.kt:@Composable fun CoinInvestmentFund</ID>
@@ -2075,7 +2068,6 @@
     <ID>ViewModelInjection:BalanceForAccount.kt:val viewModel = viewModel&lt;BalanceViewModel&gt;(factory = BalanceModule.Factory())</ID>
     <ID>ViewModelInjection:BalanceItems.kt:val rateAppViewModel = viewModel&lt;RateAppViewModel&gt;(factory = RateAppModule.Factory())</ID>
     <ID>ViewModelInjection:BalanceScreen.kt:val viewModel = viewModel&lt;BalanceAccountsViewModel&gt;(factory = BalanceModule.AccountsFactory())</ID>
-    <ID>ViewModelInjection:ChooseContactPage.kt:val viewModel = viewModel&lt;ChooseContactViewModel&gt;(factory = ChooseContactViewModel.Factory(blockchainType))</ID>
     <ID>ViewModelInjection:CoinAnalyticsScreen.kt:val viewModel = viewModel&lt;CoinAnalyticsViewModel&gt;(factory = CoinAnalyticsModule.Factory(fullCoin))</ID>
     <ID>ViewModelInjection:CoinMarketsScreen.kt:val viewModel = viewModel&lt;CoinMarketsViewModel&gt;(factory = CoinMarketsModule.Factory(fullCoin))</ID>
     <ID>ViewModelInjection:CoinOverviewScreen.kt:val chartViewModel = viewModel&lt;ChartViewModel&gt;(factory = vmFactory)</ID>
