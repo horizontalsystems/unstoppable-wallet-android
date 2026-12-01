@@ -58,6 +58,16 @@ class PageLoadsTest {
         assertEquals(2, loads.end(loaded = 2))
     }
 
+    // Before the first page is in, an update asks for the pages that are in: none. It is a
+    // request all the same, and the first page is loaded again after it
+    @Test
+    fun updateDuringTheFirstLoadIsNotDropped() {
+        loads.begin(1)
+
+        assertFalse(loads.begin(0))
+        assertEquals(1, loads.end(loaded = 1))
+    }
+
     @Test
     fun severalRequestsComeToTheFurthestPage() {
         loads.begin(2)

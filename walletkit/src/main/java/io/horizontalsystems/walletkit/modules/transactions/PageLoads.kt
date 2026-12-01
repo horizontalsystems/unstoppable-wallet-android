@@ -48,6 +48,7 @@ internal class PageLoads {
     }
 
     private companion object {
-        const val NONE = 0
+        // Not a page: before the first page is in, an update asks for page 0
+        const val NONE = -1
     }
 }
