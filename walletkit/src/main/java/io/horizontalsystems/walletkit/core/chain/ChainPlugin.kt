@@ -15,6 +15,7 @@ import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.core.IBalanceAdapter
 import androidx.compose.runtime.Composable
 import io.horizontalsystems.walletkit.entities.Address
@@ -294,6 +295,14 @@ interface ChainPlugin {
      * chain that has no such lookup.
      */
     suspend fun isTransactionSent(transactionHash: String): Boolean = false
+
+    /**
+     * Whether a transfer the wallet lists as sent shows that it reached the network. True of a
+     * wallet that lists what its node told it. A wallet that lists a transaction it has built
+     * and stored before any node took it must tell the two apart here: such a record would
+     * otherwise pass for a delivered send.
+     */
+    fun listedTransferIsOut(record: TransactionRecord): Boolean = true
 
     /**
      * Whether this chain's sync looks stalled right now. Asked by StalledSyncWatcher on every

@@ -5,9 +5,11 @@ import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.IAdapter
+import io.horizontalsystems.walletkit.core.chain.ChainPlugin
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.chain.NodeError
 import io.horizontalsystems.walletkit.core.chain.NodeSwitchUnfinishedException
+import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -320,7 +322,7 @@ class SendNodeFailover(
                 classify = { error -> plugin?.classifyNodeError(error) },
                 switchNode = { plugin?.failoverForSend(it) },
                 backgroundScope = backgroundScope,
-                sentTransferIds = { sentTransferIds(token) },
+                sentTransferIds = { sentTransferIds(token, plugin) },
                 currentAdapter = { App.adapterManager.getAdapterForToken<IAdapter>(token) },
                 switchesNode = plugin?.switchesNodeForSend ?: false,
                 sentOnChain = { hash -> plugin?.isTransactionSent(hash) ?: false },
@@ -328,13 +330,22 @@ class SendNodeFailover(
         }
 
         // Read anew on every call: the chain's adapter is rebuilt when its node changes
-        private suspend fun sentTransferIds(token: Token): List<String> =
+        private suspend fun sentTransferIds(token: Token, plugin: ChainPlugin?): List<String> =
             App.walletManager.activeWallets.firstOrNull { it.token == token }
                 ?.let { App.transactionAdapterManager.getAdapter(it.transactionSource) }
                 ?.getTransactions(null, token, SENT_LIST_SIZE, FilterTransactionType.Outgoing, null)
-                // a transfer the wallet lists as failed was not delivered
-                ?.filterNot { it.failed }
-                ?.map { it.transactionHash }
+                ?.let { records -> idsOfTransfersThatAreOut(records) { plugin?.listedTransferIsOut(it) ?: true } }
                 ?: emptyList()
+
+        /**
+         * The ids of the listed transfers that show a send as delivered. One the wallet lists
+         * as failed was not delivered, and one [isOut] turns down is only the wallet's own
+         * copy of a transaction that no node is known to have taken.
+         */
+        internal fun idsOfTransfersThatAreOut(
+            records: List<TransactionRecord>,
+            isOut: (TransactionRecord) -> Boolean,
+        ): List<String> =
+            records.filter { !it.failed && isOut(it) }.map { it.transactionHash }
     }
 }

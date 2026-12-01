@@ -17,6 +17,7 @@ import io.horizontalsystems.walletkit.core.managers.ZcashBirthdayProvider
 import io.horizontalsystems.walletkit.core.managers.ZcashLightWalletEndpointManager
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.entities.Account
+import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.ChainKeyRow
@@ -142,6 +143,10 @@ class ZcashChainPlugin(
     }
 
     override fun classifyNodeError(error: Throwable): NodeError? = zcashNodeError(error)
+
+    // The wallet builds and stores a transaction before it submits it, and lists it from then
+    // on, whether or not a server took it. Only a block shows that it went out
+    override fun listedTransferIsOut(record: TransactionRecord): Boolean = record.blockHeight != null
 
     override val switchesNodeForSend: Boolean = true
 

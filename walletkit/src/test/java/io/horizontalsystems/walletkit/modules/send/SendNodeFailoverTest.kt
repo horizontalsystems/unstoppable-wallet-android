@@ -8,9 +8,12 @@ import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.NodeError
 import io.horizontalsystems.walletkit.core.chain.NodeSwitchUnfinishedException
+import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Adoption
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Delivery
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Outcome
+import io.horizontalsystems.walletkit.testutil.FakeTransactionRecord
+import io.horizontalsystems.walletkit.testutil.fakeTransactionSource
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -401,6 +404,25 @@ class SendNodeFailoverTest {
 
         assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery("the-send"))
         assertEquals(1, switches)
+    }
+
+    // What counts as a listed transfer that is out. A wallet such as Zcash's lists a
+    // transaction from the moment it has built and stored it, before any server took it:
+    // that record must not pass for a delivered send
+    @Test
+    fun onlyTransfersThatAreOutAreLookedThrough() {
+        val mined = FakeTransactionRecord("mined", 3, blockHeight = 90)
+        val storedOnly = FakeTransactionRecord("stored-only", 2, blockHeight = null)
+        val failed = object : TransactionRecord(
+            uid = "failed", transactionHash = "failed", transactionIndex = 0, blockHeight = 91,
+            confirmationsThreshold = 1, timestamp = 1, failed = true, source = fakeTransactionSource,
+        ) {}
+        val records = listOf(mined, storedOnly, failed)
+
+        // a wallet that lists what its node told it: everything but the failed one
+        assertEquals(listOf("mined", "stored-only"), SendNodeFailover.idsOfTransfersThatAreOut(records) { true })
+        // a wallet that lists its own copies too: only what a block holds
+        assertEquals(listOf("mined"), SendNodeFailover.idsOfTransfersThatAreOut(records) { it.blockHeight != null })
     }
 
     // The chain did not name the transaction. Amount and time would be all there is to go by,
