@@ -125,7 +125,8 @@ class MoneroNodeManager(
      * Re-runs the ping and switches to the fastest reachable node, for when the current one has
      * died while the app was running.
      */
-    suspend fun reselectFastestNode(): NodeAutoSelector.Reselection = autoSelector.reselect()
+    suspend fun reselectFastestNode(restart: () -> Unit = {}): NodeAutoSelector.Reselection =
+        autoSelector.reselect(restart)
 
     /**
      * Leaves the current node for the fastest other one that answers, for a node that failed

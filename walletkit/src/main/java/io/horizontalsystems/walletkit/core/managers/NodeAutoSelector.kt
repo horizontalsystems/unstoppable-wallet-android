@@ -74,28 +74,39 @@ class NodeAutoSelector<T>(
     /**
      * Moves to the fastest node that answers, for when the current one has died while the app
      * was running.
+     *
+     * @param restart starts the chain again on its node. Run when that is the recovery that is
+     * left ([Reselection.leavesARestart]), and before another reselection can begin: a probe
+     * started in between could move the chain while it is being restarted.
      */
-    suspend fun reselect(): Reselection = when {
-        !isEnabled() -> Reselection.Off
-        // Not while another probe is in flight
-        !reselectMutex.tryLock() -> Reselection.Skipped
-        else -> try {
-            val before = current()
-            // Capped like the startup probe: one that never returned would hold the mutex
-            // forever and block every later recovery. Every node failing means the device has
-            // no usable network, not that the current node is bad, so nothing is switched.
-            val fastest = withTimeoutOrNull(timeout) { SourceRepick.fastest(probe(), lagThreshold) }
-            when {
-                // The user may have picked a node or turned Auto-Select off while the probe ran
-                !isEnabled() || current() != before -> Reselection.Skipped
-                fastest == null || fastest == before -> Reselection.Stayed
-                else -> {
-                    switchTo(fastest)
-                    Reselection.Switched
-                }
-            }
+    suspend fun reselect(restart: () -> Unit = {}): Reselection {
+        // Not while another probe is in flight, whatever the setting says now: if Auto-Select
+        // was turned off under that probe, the chain is still that probe's until it ends
+        if (!reselectMutex.tryLock()) return Reselection.Skipped
+
+        return try {
+            val reselection = if (isEnabled()) moveToFastest() else Reselection.Off
+            if (reselection.leavesARestart) restart()
+            reselection
         } finally {
             reselectMutex.unlock()
+        }
+    }
+
+    private suspend fun moveToFastest(): Reselection {
+        val before = current()
+        // Capped like the startup probe: one that never returned would hold the mutex forever
+        // and block every later recovery. Every node failing means the device has no usable
+        // network, not that the current node is bad, so nothing is switched.
+        val fastest = withTimeoutOrNull(timeout) { SourceRepick.fastest(probe(), lagThreshold) }
+        return when {
+            // The user may have picked a node or turned Auto-Select off while the probe ran
+            !isEnabled() || current() != before -> Reselection.Skipped
+            fastest == null || fastest == before -> Reselection.Stayed
+            else -> {
+                switchTo(fastest)
+                Reselection.Switched
+            }
         }
     }
 

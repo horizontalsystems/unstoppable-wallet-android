@@ -170,13 +170,13 @@ class ZanoChainPlugin(
                 // The watcher has just asked; foreground and refresh have to ask themselves.
                 if (!knownStalled && !isSyncStalled()) return@launch
 
-                val reselection = nodeManager.reselectNode()
-                // Restarting helps a kit that gave up connecting, not one whose node is down.
-                // Also with Auto-Select off, where the node stays the one the user picked. Not
-                // after a reselection that was skipped: another one is at work, or the user
-                // has just taken over, and a restart would cut across that.
-                if (reselection.leavesARestart && retryIfNoSwitch && hasUnsyncedWallet()) {
-                    nodeManager.retryCurrentNode()
+                // The restart runs when no node was moved to: it helps a kit that gave up
+                // connecting, not one whose node is down. Also with Auto-Select off, where the
+                // node stays the one the user picked. Not after a reselection that was
+                // skipped: another one is at work, or the user has just taken over, and a
+                // restart would cut across that. It runs before another reselection can begin.
+                nodeManager.reselectNode {
+                    if (retryIfNoSwitch && hasUnsyncedWallet()) nodeManager.retryCurrentNode()
                 }
             } catch (e: CancellationException) {
                 throw e

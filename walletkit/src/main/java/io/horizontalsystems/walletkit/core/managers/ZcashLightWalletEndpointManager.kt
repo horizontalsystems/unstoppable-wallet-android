@@ -146,7 +146,8 @@ class ZcashLightWalletEndpointManager(
      * has died while the app was running. Unlike the startup path this emits, so the adapter is
      * rebuilt on the new endpoint.
      */
-    suspend fun reselectFastestEndpoint(): NodeAutoSelector.Reselection = autoSelector.reselect()
+    suspend fun reselectFastestEndpoint(restart: () -> Unit = {}): NodeAutoSelector.Reselection =
+        autoSelector.reselect(restart)
 
     /**
      * Leaves the current endpoint for the fastest other one that answers, for an endpoint

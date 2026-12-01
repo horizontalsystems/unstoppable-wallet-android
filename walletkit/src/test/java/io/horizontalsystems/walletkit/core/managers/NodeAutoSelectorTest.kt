@@ -227,6 +227,84 @@ class NodeAutoSelectorTest {
         assertEquals(listOf("b"), switches)
     }
 
+    // The restart that is left when no node was moved to
+
+    @Test
+    fun restartRunsWhenTheNodeStayed() = runBlocking {
+        probes = { listOf(up("a", 50.0), up("b", 100.0)) }
+        var restarts = 0
+
+        assertEquals(Reselection.Stayed, selector.reselect { restarts++ })
+        assertEquals(1, restarts)
+    }
+
+    @Test
+    fun restartRunsWhenAutoSelectIsOff() = runBlocking {
+        enabled = false
+        var restarts = 0
+
+        assertEquals(Reselection.Off, selector.reselect { restarts++ })
+        assertEquals(1, restarts)
+        assertEquals(0, probeCount)
+    }
+
+    @Test
+    fun noRestartAfterAMoveToAnotherNode() = runBlocking {
+        probes = { listOf(down("a"), up("b", 100.0)) }
+        var restarts = 0
+
+        assertEquals(Reselection.Switched, selector.reselect { restarts++ })
+        assertEquals(0, restarts)
+    }
+
+    // A reselection that begins while the chain is being restarted could move it under the
+    // restart, so none can begin until the restart has run
+    @Test
+    fun noReselectionCanBeginWhileTheRestartRuns() = runBlocking {
+        probes = { listOf(up("a", 50.0)) }
+        var duringRestart: Reselection? = null
+
+        selector.reselect { duringRestart = runBlocking { selector.reselect() } }
+
+        assertEquals(Reselection.Skipped, duringRestart)
+        assertEquals(1, probeCount)
+    }
+
+    // Auto-Select is turned off under a probe that is still running. The chain is that
+    // probe's until it ends, so a second recovery does not restart it meanwhile
+    @Test
+    fun recoveryWithAutoSelectTurnedOffWaitsForARunningProbe() = runBlocking {
+        val started = CompletableDeferred<Unit>()
+        val release = CompletableDeferred<Unit>()
+        probes = {
+            started.complete(Unit)
+            release.await()
+            listOf(down("a"), up("b", 100.0))
+        }
+        val slow = NodeAutoSelector(
+            isEnabled = { enabled },
+            current = { current },
+            probe = { probes() },
+            switchTo = { switches.add(it); current = it },
+            startupChoice = { _, _ -> null },
+        )
+        var restarts = 0
+
+        val first = async { slow.reselect { restarts++ } }
+        started.await()
+        enabled = false
+
+        assertEquals(Reselection.Skipped, slow.reselect { restarts++ })
+        release.complete(Unit)
+        assertEquals(Reselection.Skipped, first.await())
+        assertEquals(0, restarts)
+        assertTrue(switches.isEmpty())
+
+        // The probe has ended: the next recovery restarts the chain on the user's node
+        assertEquals(Reselection.Off, slow.reselect { restarts++ })
+        assertEquals(1, restarts)
+    }
+
     // The caller restarts the kit after a reselection that stayed; not after one where the
     // user changed the node meanwhile
     @Test

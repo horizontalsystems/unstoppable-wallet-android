@@ -146,13 +146,13 @@ class MoneroChainPlugin(
         // overlapping calls collapse.
         reselectScope.launch {
             try {
-                val reselection = moneroNodeManager().reselectFastestNode()
-                // Also with Auto-Select off: a sync that stopped for good only comes back with
-                // a fresh start, and the node stays the one the user picked. Not after a
-                // reselection that was skipped: another one is at work, or the user has just
-                // taken over, and a restart would cut across that.
-                if (reselection.leavesARestart && retryIfNoSwitch && hasUnsyncedWallet()) {
-                    moneroNodeManager().retryCurrentNode()
+                // The restart runs when no node was moved to. Also with Auto-Select off: a
+                // sync that stopped for good only comes back with a fresh start, and the node
+                // stays the one the user picked. Not after a reselection that was skipped:
+                // another one is at work, or the user has just taken over, and a restart would
+                // cut across that. It runs before another reselection can begin.
+                moneroNodeManager().reselectFastestNode {
+                    if (retryIfNoSwitch && hasUnsyncedWallet()) moneroNodeManager().retryCurrentNode()
                 }
             } catch (e: CancellationException) {
                 throw e

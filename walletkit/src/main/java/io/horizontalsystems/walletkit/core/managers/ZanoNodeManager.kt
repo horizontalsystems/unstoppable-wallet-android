@@ -120,7 +120,8 @@ class ZanoNodeManager(
      * For a node that died while the app was running: moves to the fastest node that
      * answers.
      */
-    suspend fun reselectNode(): NodeAutoSelector.Reselection = autoSelector.reselect()
+    suspend fun reselectNode(restart: () -> Unit = {}): NodeAutoSelector.Reselection =
+        autoSelector.reselect(restart)
 
     /**
      * Leaves the current node for the fastest other one that answers, for a node that failed
