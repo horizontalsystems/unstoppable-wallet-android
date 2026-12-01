@@ -33,6 +33,7 @@ class TransactionsService(
     val syncingFlow get() = transactionSyncStateRepository.syncingFlow
 
     private val transactionItems = CopyOnWriteArrayList<TransactionItem>()
+    private var knownRecordUids = setOf<String>()
 
     private val coroutineScope = CoroutineScope(Dispatchers.IO)
 
@@ -148,35 +149,20 @@ class TransactionsService(
 
     @Synchronized
     private fun handleUpdatedRecords(transactionRecords: List<TransactionRecord>) {
-        val tmpList = mutableListOf<TransactionItem>()
+        val update = historyUpdate(transactionItems, knownRecordUids, transactionRecords, spamManager.hideSuspiciousTx) { record ->
+            val lastBlockInfo = transactionSyncStateRepository.getLastBlockInfo(record.source)
+            val currencyValue = getCurrencyValue(record)
 
-        val newRecords = mutableListOf<TransactionRecord>()
-        transactionRecords.forEach { record ->
-            var transactionItem = transactionItems.find { it.record == record }
-            if (transactionItem == null) {
-                newRecords.add(record)
-            }
-
-            if (record.spam && spamManager.hideSuspiciousTx) return@forEach
-
-            transactionItem = if (transactionItem == null) {
-                val lastBlockInfo = transactionSyncStateRepository.getLastBlockInfo(record.source)
-                val currencyValue = getCurrencyValue(record)
-
-                TransactionItem(record, currencyValue, lastBlockInfo)
-            } else {
-                transactionItem.copy(record = record)
-            }
-
-            tmpList.add(transactionItem)
+            TransactionItem(record, currencyValue, lastBlockInfo)
         }
+        knownRecordUids = update.recordUids
 
-        if (newRecords.isNotEmpty() && newRecords.all { it.spam }) {
+        if (update.loadNext) {
             loadNext()
         }
 
         transactionItems.clear()
-        transactionItems.addAll(tmpList)
+        transactionItems.addAll(update.items)
         emitItems()
     }
 

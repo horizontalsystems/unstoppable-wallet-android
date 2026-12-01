@@ -16,6 +16,7 @@ import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSyncStateRepository
 import io.horizontalsystems.walletkit.modules.transactions.TransactionWallet
 import io.horizontalsystems.walletkit.modules.transactions.TransactionsRateRepository
+import io.horizontalsystems.walletkit.modules.transactions.historyUpdate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -37,6 +38,7 @@ class TokenTransactionsService(
     private val transactionAdapterManager: TransactionAdapterManager,
 ) : Clearable {
     private val transactionItems = CopyOnWriteArrayList<TransactionItem>()
+    private var knownRecordUids = setOf<String>()
     private val coroutineScope = CoroutineScope(Dispatchers.IO)
 
     private val _itemsFlow = MutableSharedFlow<List<TransactionItem>>(replay = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
@@ -162,34 +164,21 @@ class TokenTransactionsService(
 
     @Synchronized
     private fun handleUpdatedRecords(transactionRecords: List<TransactionRecord>) {
-        val tmpList = mutableListOf<TransactionItem>()
+        val update = historyUpdate(transactionItems, knownRecordUids, transactionRecords, spamManager.hideSuspiciousTx) { record ->
+            val lastBlockInfo = transactionSyncStateRepository.getLastBlockInfo(record.source)
+            val currencyValue = getCurrencyValue(record)
 
-        val newRecords = mutableListOf<TransactionRecord>()
-        transactionRecords.forEach { record ->
-            var transactionItem = transactionItems.find { it.record == record }
-            if (transactionItem == null) {
-                newRecords.add(record)
-            }
+            TransactionItem(record, currencyValue, lastBlockInfo)
+        }
+        knownRecordUids = update.recordUids
 
-            if (record.spam && spamManager.hideSuspiciousTx) return@forEach
-
-            transactionItem = if (transactionItem == null) {
-                val lastBlockInfo = transactionSyncStateRepository.getLastBlockInfo(record.source)
-                val currencyValue = getCurrencyValue(record)
-
-                TransactionItem(record, currencyValue, lastBlockInfo)
-            } else {
-                transactionItem.copy(record = record)
-            }
-
-            tmpList.add(transactionItem)
+        if (update.loadNext) {
+            loadNext()
         }
 
-        if (newRecords.isNotEmpty() && newRecords.all { it.spam }) {
-            loadNext()
-        } else {
+        if (!update.nothingToShowYet) {
             transactionItems.clear()
-            transactionItems.addAll(tmpList)
+            transactionItems.addAll(update.items)
             _itemsFlow.tryEmit(transactionItems)
         }
     }
