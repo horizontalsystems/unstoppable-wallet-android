@@ -3,7 +3,6 @@ package io.horizontalsystems.walletkit.chain.zcash
 import android.content.Context
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.chain.SendChainSettings
-import io.horizontalsystems.walletkit.core.managers.NodeAutoSelector
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
 import io.horizontalsystems.walletkit.core.adapters.zcash.ISendZcashAdapter
 import io.horizontalsystems.walletkit.core.IAdapter
@@ -174,9 +173,11 @@ class ZcashChainPlugin(
         reselectScope.launch {
             try {
                 val reselection = endpointManager().reselectFastestEndpoint()
-                // Not after a reselection that was skipped: another one is at work, or the
-                // user has taken over, and a restart would cut across that.
-                if (reselection == NodeAutoSelector.Reselection.Stayed && retryIfNoSwitch && hasUnsyncedWallet()) {
+                // Also with Auto-Select off: a sync that stopped for good only comes back with
+                // a fresh start, and the node stays the one the user picked. Not after a
+                // reselection that was skipped: another one is at work, or the user has just
+                // taken over, and a restart would cut across that.
+                if (reselection.leavesARestart && retryIfNoSwitch && hasUnsyncedWallet()) {
                     endpointManager().retryCurrentEndpoint()
                 }
             } catch (e: CancellationException) {
