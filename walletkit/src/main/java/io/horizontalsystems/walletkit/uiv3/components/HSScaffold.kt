@@ -21,12 +21,13 @@ fun HSScaffold(
     menuItems: List<IMenuItem> = listOf(),
     onBack: (() -> Unit)? = null,
     backIcon: Int? = null,
+    leadingIcon: (@Composable () -> Unit)? = null,
     bottomBar: @Composable () -> Unit = {},
     content: @Composable BoxScope.() -> Unit
 ) {
     Scaffold(
         topBar = {
-            HSTopAppBar(title, menuItems, onBack, backIcon)
+            HSTopAppBar(title, menuItems, onBack, backIcon, leadingIcon)
         },
         bottomBar = bottomBar,
         backgroundColor = ComposeAppTheme.colors.tyler,

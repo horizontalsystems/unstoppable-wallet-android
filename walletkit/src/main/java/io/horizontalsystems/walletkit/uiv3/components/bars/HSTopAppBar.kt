@@ -49,7 +49,9 @@ fun HSTopAppBar(
     title: String,
     menuItems: List<IMenuItem>,
     onBack: (() -> Unit)?,
-    backIcon: Int?
+    backIcon: Int?,
+    // Shown where the back button goes when there is none; not clickable.
+    leadingIcon: (@Composable () -> Unit)? = null,
 ) {
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(
@@ -85,6 +87,15 @@ fun HSTopAppBar(
                         contentDescription = stringResource(Button_Back),
                         tint = ComposeAppTheme.colors.grey
                     )
+                }
+            } else if (leadingIcon != null) {
+                Box(
+                    modifier = Modifier
+                        .padding(start = 4.dp)
+                        .size(40.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    leadingIcon()
                 }
             }
         },

@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.evmnetwork
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -18,7 +17,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.Icon
-import androidx.compose.material.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,16 +27,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil.compose.rememberAsyncImagePainter
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.imageUrl
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.core.stats.stat
@@ -52,19 +47,21 @@ import io.horizontalsystems.walletkit.modules.walletconnect.list.ui.getShape
 import io.horizontalsystems.walletkit.modules.walletconnect.list.ui.showDivider
 import io.horizontalsystems.walletkit.uiv3.components.ConcealOnScroll
 import io.horizontalsystems.walletkit.uiv3.components.HSSwipeToReveal
-import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.walletkit.ui.compose.components.AppBar
 import io.horizontalsystems.walletkit.ui.compose.components.CellUniversalLawrenceSection
 import io.horizontalsystems.walletkit.ui.compose.components.HeaderText
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.HsIconButton
-import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.RowUniversal
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
 import io.horizontalsystems.walletkit.ui.compose.components.headline2_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
+import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.marketkit.models.Blockchain
+import io.horizontalsystems.walletkit.ui.compose.TranslatableString
+import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
+import io.horizontalsystems.walletkit.uiv3.components.bars.TopBarBlockchainIcon
+import io.horizontalsystems.walletkit.core.imageUrl
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -108,102 +105,84 @@ private fun EvmNetworkScreen(
     ConcealOnScroll(listState) { revealedCardId = null }
     val view = LocalView.current
 
-    Surface(color = ComposeAppTheme.colors.tyler) {
-        Column {
-            AppBar(
-                title = viewModel.title,
-                navigationIcon = {
-                    Image(
-                        painter = rememberAsyncImagePainter(
-                            model = viewModel.blockchain.type.imageUrl,
-                            error = painterResource(R.drawable.ic_platform_placeholder_32)
-                        ),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .padding(start = 14.dp)
-                            .size(24.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                    )
-                },
-                menuItems = listOf(
-                    MenuItem(
-                        title = TranslatableString.ResString(R.string.Button_Close),
-                        icon = R.drawable.close_24,
-                        onClick = {
-                            onBackPress.invoke()
-                        }
-                    )
-                )
+    HSScaffold(
+        title = viewModel.title,
+        leadingIcon = { TopBarBlockchainIcon(blockchain.type.imageUrl) },
+        menuItems = listOf(
+            MenuItem(
+                title = TranslatableString.ResString(R.string.Button_Close),
+                icon = R.drawable.close_24,
+                onClick = onBackPress
             )
+        ),
+    ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth(),
+            state = listState,
+        ) {
 
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth(),
-                state = listState,
-            ) {
+            item {
+                VSpacer(12.dp)
+                subhead2_grey(
+                    modifier = Modifier.padding(horizontal = 32.dp),
+                    text = stringResource(R.string.BtcBlockchainSettings_RestoreSourceSettingsDescription)
+                )
+                VSpacer(32.dp)
+            }
 
-                item {
-                    VSpacer(12.dp)
-                    subhead2_grey(
-                        modifier = Modifier.padding(horizontal = 32.dp),
-                        text = stringResource(R.string.BtcBlockchainSettings_RestoreSourceSettingsDescription)
+            item {
+                CellUniversalLawrenceSection(viewModel.viewState.defaultItems) { item ->
+                    BlockchainSettingCell(item.name, item.url, item.selected, null) {
+                        viewModel.onSelectSyncSource(item.syncSource)
+
+                        stat(
+                            page = StatPage.BlockchainSettingsEvm,
+                            event = StatEvent.SwitchEvmSource(blockchain.uid, item.name)
+                        )
+                    }
+                }
+            }
+
+            if (viewModel.viewState.customItems.isNotEmpty()) {
+                CustomRpcListSection(
+                    viewModel.viewState.customItems,
+                    revealedCardId,
+                    onClick = { syncSource ->
+                        viewModel.onSelectSyncSource(syncSource)
+
+                        stat(
+                            page = StatPage.BlockchainSettingsEvm,
+                            event = StatEvent.SwitchEvmSource(blockchain.uid, "custom")
+                        )
+                    },
+                    onReveal = { id ->
+                        if (revealedCardId != id) {
+                            revealedCardId = id
+                        }
+                    },
+                    onConceal = {
+                        revealedCardId = null
+                    }
+                ) {
+                    viewModel.onRemoveCustomRpc(it)
+                    HudHelper.showErrorMessage(view, R.string.Hud_Removed)
+
+                    stat(
+                        page = StatPage.BlockchainSettingsEvm,
+                        event = StatEvent.DeleteCustomEvmSource(blockchain.uid)
                     )
-                    VSpacer(32.dp)
                 }
+            }
 
-                item {
-                    CellUniversalLawrenceSection(viewModel.viewState.defaultItems) { item ->
-                        BlockchainSettingCell(item.name, item.url, item.selected, null) {
-                            viewModel.onSelectSyncSource(item.syncSource)
+            item {
+                Spacer(Modifier.height(32.dp))
+                AddButton {
+                    navigation.add(AddRpcPage(blockchain))
 
-                            stat(
-                                page = StatPage.BlockchainSettingsEvm,
-                                event = StatEvent.SwitchEvmSource(blockchain.uid, item.name)
-                            )
-                        }
-                    }
-                }
-
-                if (viewModel.viewState.customItems.isNotEmpty()) {
-                    CustomRpcListSection(
-                        viewModel.viewState.customItems,
-                        revealedCardId,
-                        onClick = { syncSource ->
-                            viewModel.onSelectSyncSource(syncSource)
-
-                            stat(
-                                page = StatPage.BlockchainSettingsEvm,
-                                event = StatEvent.SwitchEvmSource(blockchain.uid, "custom")
-                            )
-                        },
-                        onReveal = { id ->
-                            if (revealedCardId != id) {
-                                revealedCardId = id
-                            }
-                        },
-                        onConceal = {
-                            revealedCardId = null
-                        }
-                    ) {
-                        viewModel.onRemoveCustomRpc(it)
-                        HudHelper.showErrorMessage(view, R.string.Hud_Removed)
-
-                        stat(
-                            page = StatPage.BlockchainSettingsEvm,
-                            event = StatEvent.DeleteCustomEvmSource(blockchain.uid)
-                        )
-                    }
-                }
-
-                item {
-                    Spacer(Modifier.height(32.dp))
-                    AddButton {
-                        navigation.add(AddRpcPage(blockchain))
-
-                        stat(
-                            page = StatPage.BlockchainSettingsEvm,
-                            event = StatEvent.OpenBlockchainSettingsEvmAdd(blockchain.uid)
-                        )
-                    }
+                    stat(
+                        page = StatPage.BlockchainSettingsEvm,
+                        event = StatEvent.OpenBlockchainSettingsEvmAdd(blockchain.uid)
+                    )
                 }
             }
         }
