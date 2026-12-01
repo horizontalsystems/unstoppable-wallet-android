@@ -131,16 +131,18 @@ class ZcashNetworkViewModel(
 
         pingJob?.cancel()
         pingJob = viewModelScope.launch {
+            var failure: Exception? = null
             val results = try {
                 endpointManager.pingEndpoints(endpoints.map { it.url })
             } catch (e: CancellationException) {
                 // A newer ping has replaced this one and owns the states now.
                 throw e
-            } catch (_: Exception) {
+            } catch (e: Exception) {
                 // The ping itself failed: that says nothing about any server
+                failure = e
                 null
             }
-            pingStates = PingStates.of(endpoints.map { it.url }, results?.associate { it.url to pingState(it) })
+            pingStates = PingStates.of(endpoints.map { it.url }, results?.associate { it.url to pingState(it) }, failure)
             if (results != null && endpointManager.autoSelectEnabled) {
                 leaveABadEndpoint(endpoints, results)
             }

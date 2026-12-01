@@ -2,6 +2,7 @@ package io.horizontalsystems.walletkit.uiv3.components
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.io.IOException
 
 class PingStatesTest {
 
@@ -14,13 +15,23 @@ class PingStatesTest {
         assertEquals(mapOf("a" to fast, "b" to PingState.Unreachable), states)
     }
 
-    // The ping itself failed, as on a request or a parse error. That says nothing about the
-    // nodes, so none of them is shown as unreachable
-    @Test
-    fun pingThatCouldNotBeMadeLeavesEveryNodeNotChecked() {
-        val states = PingStates.of(listOf("a", "b"), null)
+    // The ping itself failed. That says nothing about the nodes, so none of them is shown as
+    // unreachable. A request that failed and an answer that could not be read are told apart
 
-        assertEquals(mapOf("a" to PingState.NotChecked, "b" to PingState.NotChecked), states)
+    @Test
+    fun pingWhoseRequestFailedLeavesEveryNodeNotCheckedForTheNetwork() {
+        val states = PingStates.of(listOf("a", "b"), null, IOException("no route to host"))
+
+        val notChecked = PingState.NotChecked(PingState.Cause.Network)
+        assertEquals(mapOf("a" to notChecked, "b" to notChecked), states)
+    }
+
+    @Test
+    fun pingWhoseAnswerCouldNotBeReadLeavesEveryNodeNotCheckedForTheAnswer() {
+        val states = PingStates.of(listOf("a", "b"), null, IllegalStateException("Expected BEGIN_OBJECT"))
+
+        val notChecked = PingState.NotChecked(PingState.Cause.InvalidResponse)
+        assertEquals(mapOf("a" to notChecked, "b" to notChecked), states)
     }
 
     // The ping was made and no node answered it

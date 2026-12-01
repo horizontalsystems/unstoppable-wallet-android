@@ -83,15 +83,19 @@ class MoneroNetworkViewModel(
 
         pingJob?.cancel()
         pingJob = viewModelScope.launch {
+            var failure: Exception? = null
             val results = try {
                 moneroNodeManager.pingNodes(nodes.map { it.serialized })
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 // The ping itself failed: that says nothing about any node
+                failure = e
                 null
             }
-            pingStates = PingStates.of(nodes.map { it.serialized }, results?.associate { it.serialized to pingState(it) })
+            pingStates = PingStates.of(
+                nodes.map { it.serialized }, results?.associate { it.serialized to pingState(it) }, failure
+            )
             if (results != null && moneroNodeManager.autoSelectEnabled) {
                 leaveABadNode(nodes, results)
             }
