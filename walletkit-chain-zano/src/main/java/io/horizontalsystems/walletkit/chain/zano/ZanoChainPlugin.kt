@@ -5,7 +5,6 @@ import io.horizontalsystems.walletkit.core.adapters.ZanoAdapter
 import io.horizontalsystems.walletkit.core.chain.ChainPlugin
 import io.horizontalsystems.walletkit.core.adapters.ZanoSendUnknownException
 import io.horizontalsystems.walletkit.core.chain.NodeError
-import io.horizontalsystems.walletkit.core.managers.NodeAutoSelector
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.managers.ZanoKitManager
@@ -168,16 +167,15 @@ class ZanoChainPlugin(
         reselectScope.launch {
             try {
                 val nodeManager = zanoNodeManager()
-                // With the switch off the node is the user's choice and is left alone.
-                if (!nodeManager.autoSelectEnabled) return@launch
                 // The watcher has just asked; foreground and refresh have to ask themselves.
                 if (!knownStalled && !isSyncStalled()) return@launch
 
                 val reselection = nodeManager.reselectNode()
                 // Restarting helps a kit that gave up connecting, not one whose node is down.
-                // Not after a reselection that was skipped: another one is at work, or the
-                // user has taken over, and a restart would cut across that.
-                if (reselection == NodeAutoSelector.Reselection.Stayed && retryIfNoSwitch && hasUnsyncedWallet()) {
+                // Also with Auto-Select off, where the node stays the one the user picked. Not
+                // after a reselection that was skipped: another one is at work, or the user
+                // has just taken over, and a restart would cut across that.
+                if (reselection.leavesARestart && retryIfNoSwitch && hasUnsyncedWallet()) {
                     nodeManager.retryCurrentNode()
                 }
             } catch (e: CancellationException) {
