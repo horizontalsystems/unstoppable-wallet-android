@@ -55,6 +55,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.ScreenMessageWithAct
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.headline2_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
@@ -145,7 +146,8 @@ fun ContactsScreen(
                     MenuItem(
                         title = TranslatableString.ResString(R.string.Contacts_NewContact),
                         icon = R.drawable.user_add_24,
-                        onClick = onNavigateToCreateContact
+                        onClick = onNavigateToCreateContact,
+                        testTag = TestTags.CONTACTS_ADD
                     )
                 )
             }
