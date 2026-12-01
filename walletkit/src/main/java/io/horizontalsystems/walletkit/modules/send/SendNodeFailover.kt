@@ -157,10 +157,18 @@ class SendNodeFailover(
      * could not be replaced, or one that finished after the screen stopped waiting
      * ([lateSwitch]). To be called before anything is estimated or sent; on
      * [Adoption.Failed] the caller must do neither.
+     *
+     * A node change whose adapter is not there yet is a failure too: there is nothing to put a
+     * new send service on, and the one in use holds the adapter that was stopped.
      */
     fun adoptPendingSwitch(replaceService: () -> Unit): Adoption {
-        val switched = unadopted.getAndSet(null) ?: lateSwitch() ?: return Adoption.None
-        return adopt(switched, replaceService)?.let { Adoption.Failed(it) } ?: Adoption.Adopted(switched.nodeName)
+        val switched = unadopted.getAndSet(null) ?: lateSwitch()
+        return when {
+            switched == null -> unfinishedSwitch.get()
+                ?.let { Adoption.Failed(NodeSwitchUnfinishedException(it.nodeName)) }
+                ?: Adoption.None
+            else -> adopt(switched, replaceService)?.let { Adoption.Failed(it) } ?: Adoption.Adopted(switched.nodeName)
+        }
     }
 
     /**

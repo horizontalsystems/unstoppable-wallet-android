@@ -188,15 +188,25 @@ class SendNodeFailoverTest {
         assertEquals(Adoption.None, failover.adoptPendingSwitch { })
     }
 
+    // The node was changed and the adapter on the new one has not come yet. The send service
+    // holds the adapter that was stopped, so an estimate or a send is refused until it has
     @Test
-    fun lateSwitchIsNotFollowedBeforeItsAdapterIsThere() = runBlocking {
+    fun nothingGoesThroughTheOldServiceWhileTheNewAdapterIsNotThere() = runBlocking {
         onSwitch = { throw NodeSwitchUnfinishedException("node-b") }
         failover.handle(BeforeBroadcast())
-        adapter = null
         var replaced = 0
 
-        assertEquals(Adoption.None, failover.adoptPendingSwitch { replaced++ })
+        // the old adapter is still the one in place, then it is stopped and gone
+        listOf<Any?>("adapter on node-a", null).forEach {
+            adapter = it
+            val refused = failover.adoptPendingSwitch { replaced++ } as Adoption.Failed
+            assertEquals("node-b", (refused.error as NodeSwitchUnfinishedException).nodeName)
+        }
         assertEquals(0, replaced)
+
+        adapter = "adapter on node-b"
+        assertEquals(Adoption.Adopted("node-b"), failover.adoptPendingSwitch { replaced++ })
+        assertEquals(1, replaced)
     }
 
     // A second node failing too is the user's to see, not a reason to keep hopping
