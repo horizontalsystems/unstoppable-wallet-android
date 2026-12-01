@@ -20,6 +20,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.fail
 import org.junit.Test
 import java.io.IOException
+import java.util.Collections
+import java.util.concurrent.CountDownLatch
+import kotlin.concurrent.thread
 import java.math.BigDecimal
 
 class SendNodeFailoverTest {
@@ -183,6 +186,44 @@ class SendNodeFailoverTest {
 
         assertEquals(null, failover.adopt(switched) { })
         assertEquals(Adoption.None, failover.adoptPendingSwitch { })
+    }
+
+    // A quote and a swap commit can overlap. The second must not be told that there is
+    // nothing to follow while the first is still replacing the service
+    @Test
+    fun secondCallerWaitsUntilTheServiceIsReplaced() {
+        onSwitch = { adapter = "adapter on node-b" }
+        val switched = runBlocking { failover.handle(BeforeBroadcast()) } as Outcome.Switched
+        failover.adopt(switched) { throw IllegalStateException("no adapter for the token") }
+
+        val replacing = CountDownLatch(1)
+        val letItFinish = CountDownLatch(1)
+        val events = Collections.synchronizedList(mutableListOf<Any>())
+
+        val first = thread {
+            events.add(
+                failover.adoptPendingSwitch {
+                    replacing.countDown()
+                    letItFinish.await()
+                    events.add("service replaced")
+                }
+            )
+        }
+        replacing.await()
+        val second = thread {
+            events.add(failover.adoptPendingSwitch { events.add("replaced twice") })
+        }
+
+        // the second caller is held back while the first replaces the service
+        second.join(300)
+        assertEquals(emptyList<Any>(), events.toList())
+
+        letItFinish.countDown()
+        first.join()
+        second.join()
+
+        assertEquals("service replaced", events.first())
+        assertEquals(setOf(Adoption.Adopted("node-b"), Adoption.None), events.drop(1).toSet())
     }
 
     // The hand-over of a late switch is given once. A replacement that fails must not use it up

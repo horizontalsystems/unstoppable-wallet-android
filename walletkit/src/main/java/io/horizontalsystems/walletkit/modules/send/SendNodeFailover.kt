@@ -155,20 +155,27 @@ class SendNodeFailover(
     // A node change the screen's send service has not followed: replacing the service failed
     private val unadopted = AtomicReference<Outcome.Switched?>(null)
 
+    // One replacement at a time. A second caller, such as a swap commit that overlaps a quote,
+    // waits until the first has put the new service in place: told that there is nothing to
+    // follow while the service was still being replaced, it would go on with the old one
+    private val adoption = Any()
+
     /**
      * Has the screen follow [switched]: [replaceService] puts a send service on the chain's
      * new adapter in place of the one that holds the stopped adapter. If that fails, the
      * change is kept and [adoptPendingSwitch] tries again. Returns what it failed with, or
      * null when the service was replaced.
      */
-    fun adopt(switched: Outcome.Switched, replaceService: () -> Unit): Throwable? = try {
-        replaceService()
-        null
-    } catch (e: CancellationException) {
-        throw e
-    } catch (expected: Throwable) {
-        unadopted.set(switched)
-        expected
+    fun adopt(switched: Outcome.Switched, replaceService: () -> Unit): Throwable? = synchronized(adoption) {
+        try {
+            replaceService()
+            null
+        } catch (e: CancellationException) {
+            throw e
+        } catch (expected: Throwable) {
+            unadopted.set(switched)
+            expected
+        }
     }
 
     /**
@@ -180,9 +187,9 @@ class SendNodeFailover(
      * A node change whose adapter is not there yet is a failure too: there is nothing to put a
      * new send service on, and the one in use holds the adapter that was stopped.
      */
-    fun adoptPendingSwitch(replaceService: () -> Unit): Adoption {
+    fun adoptPendingSwitch(replaceService: () -> Unit): Adoption = synchronized(adoption) {
         val switched = unadopted.getAndSet(null) ?: lateSwitch()
-        return when {
+        when {
             switched == null -> unfinishedSwitch.get()
                 ?.let { Adoption.Failed(NodeSwitchUnfinishedException(it.nodeName)) }
                 ?: Adoption.None
