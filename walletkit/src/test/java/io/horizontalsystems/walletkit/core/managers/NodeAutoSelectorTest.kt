@@ -139,8 +139,18 @@ class NodeAutoSelectorTest {
         enabled = false
         probes = { listOf(down("a"), up("b", 100.0)) }
 
-        assertEquals(Reselection.Skipped, selector.reselect())
+        assertEquals(Reselection.Off, selector.reselect())
         assertEquals(0, probeCount)
+    }
+
+    // A sync that stalled for good is started again on its node when nothing moved it and
+    // nothing else is at work: also on a node the user picked, with Auto-Select off
+    @Test
+    fun aRestartIsLeftWhenTheNodeStayedOrAutoSelectIsOff() {
+        assertEquals(true, Reselection.Stayed.leavesARestart)
+        assertEquals(true, Reselection.Off.leavesARestart)
+        assertEquals(false, Reselection.Switched.leavesARestart)
+        assertEquals(false, Reselection.Skipped.leavesARestart)
     }
 
     @Test

@@ -56,21 +56,30 @@ class NodeAutoSelector<T>(
         Stayed,
 
         /**
-         * Nothing was decided here: Auto-Select is off, another probe is running, or the node
-         * was changed while this one ran. Recovery belongs to whoever did that.
+         * Nothing was decided here: another probe is running, or the node or the setting was
+         * changed while this one ran. Recovery belongs to whoever did that.
          */
         Skipped,
+
+        /** Auto-Select is off: no node was looked at, and the node stays the user's choice. */
+        Off;
+
+        /**
+         * Whether starting the chain again on its node is the recovery that is left: nothing
+         * moved it, and nothing else is at work on it.
+         */
+        val leavesARestart: Boolean get() = this == Stayed || this == Off
     }
 
     /**
      * Moves to the fastest node that answers, for when the current one has died while the app
      * was running.
      */
-    suspend fun reselect(): Reselection {
+    suspend fun reselect(): Reselection = when {
+        !isEnabled() -> Reselection.Off
         // Not while another probe is in flight
-        if (!isEnabled() || !reselectMutex.tryLock()) return Reselection.Skipped
-
-        return try {
+        !reselectMutex.tryLock() -> Reselection.Skipped
+        else -> try {
             val before = current()
             // Capped like the startup probe: one that never returned would hold the mutex
             // forever and block every later recovery. Every node failing means the device has
