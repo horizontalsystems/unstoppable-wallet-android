@@ -344,6 +344,9 @@ class BackupProvider(
                 } else {
                     blockchainSettingsStorage.deleteZanoAutoSelect()
                 }
+                // A kit that is running syncs from the node of before the restore: it is
+                // started again on the restored one
+                zanoNodeManager.retryCurrentNode()
             }
 
             settings.zcashEndpoints?.custom?.forEach { endpoint ->
