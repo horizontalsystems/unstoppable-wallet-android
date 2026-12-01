@@ -7,7 +7,8 @@ import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRec
  *
  * @param items the rows of the list from now on
  * @param recordUids the records of this update, for the next one to tell which are new
- * @param loadNext whether to ask for the next page: the update brought only suspicious transfers
+ * @param loadNext whether to ask for the next page: the update brought only suspicious
+ * transfers, or every transfer loaded so far is hidden
  * @param nothingToShowYet whether the list is empty and waits for that next page. Shown empty,
  * it would say that there are no transactions.
  */
@@ -55,13 +56,18 @@ internal fun historyUpdate(
     }
 
     val onlySpamIsNew = newRecords.isNotEmpty() && newRecords.all { it.spam }
+    // Nothing to show, and transfers that are hidden: there may be rows further on, and a
+    // list without rows cannot be scrolled to ask for them. This does not go by what was
+    // known, so it holds for a history that started over in whatever order its updates come.
+    val allIsHidden = items.isEmpty() && records.isNotEmpty()
+    val loadNext = onlySpamIsNew || allIsHidden
 
     return HistoryUpdate(
         items = items,
         recordUids = records.mapTo(HashSet()) { it.uid },
-        loadNext = onlySpamIsNew,
+        loadNext = loadNext,
         // An update that adds no row may still change one, such as a send that got confirmed,
         // so only a list that was empty and stays empty waits
-        nothingToShowYet = onlySpamIsNew && items.isEmpty() && shownItems.isEmpty(),
+        nothingToShowYet = loadNext && items.isEmpty() && shownItems.isEmpty(),
     )
 }

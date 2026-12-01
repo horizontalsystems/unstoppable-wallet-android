@@ -161,11 +161,24 @@ class HistoryUpdateTest {
         assertTrue(restarted.loadNext)
     }
 
+    // The old history's last update and the new first page can hold the very same hidden
+    // transfers, so nothing is new and nothing is shorter. The list is empty and hides
+    // transfers, and that alone asks for the next page
     @Test
-    fun `an update of the same length is not a restart`() {
+    fun `a first page of known hidden transfers still asks for the next page`() {
         val firstPage = listOf(record("dust-2", 3, spam = true), record("dust-1", 2, spam = true))
 
-        assertFalse(first(firstPage).next(firstPage).loadNext)
+        val again = first(firstPage).next(firstPage)
+
+        assertTrue(again.loadNext)
+        assertTrue(again.nothingToShowYet)
+    }
+
+    @Test
+    fun `an update of the same length with rows to show is not a restart`() {
+        val page = listOf(record("received", 3), record("dust", 2, spam = true))
+
+        assertFalse(first(page).next(page).loadNext)
     }
 
     @Test
