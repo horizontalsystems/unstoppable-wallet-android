@@ -602,7 +602,6 @@ class SwapConfirmViewModel(
             // the next press, through a notice.
             val recordId = saveSwapRecord(commitment, recipient)
 
-            val startedAt = System.currentTimeMillis()
             // Set when the send failed but the wallet lists the deposit afterwards
             var deliveredHash: String? = null
             val result = try {
@@ -630,9 +629,7 @@ class SwapConfirmViewModel(
                     // Nothing is sent again from here either way.
                     is SendNodeFailover.Outcome.MaybeSent -> {
                         showChecking()
-                        val delivery = nodeFailover.confirmDelivery(
-                            amountIn, startedAt, transactionHash = outcome.transactionHash, partlySent = outcome.partlySent
-                        )
+                        val delivery = nodeFailover.confirmDelivery(outcome.transactionHash, outcome.partlySent)
                         when (delivery) {
                             is SendNodeFailover.Delivery.Found -> {
                                 maybeSentCaution = null

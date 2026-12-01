@@ -11,7 +11,6 @@ import io.horizontalsystems.walletkit.core.chain.NodeSwitchUnfinishedException
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Adoption
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Delivery
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Outcome
-import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.SentTransfer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,7 +22,6 @@ import java.io.IOException
 import java.util.Collections
 import java.util.concurrent.CountDownLatch
 import kotlin.concurrent.thread
-import java.math.BigDecimal
 
 class SendNodeFailoverTest {
 
@@ -38,13 +36,11 @@ class SendNodeFailoverTest {
     private var switches = 0
     private var onSwitch: () -> Unit = {}
 
-    // What the wallet lists as sent: one list before the node is changed, one after
-    private val sendStartedAt = 1_000_000_000L
-    private val earlier = SentTransfer("earlier", BigDecimal("2"), sendStartedAt / 1000 - 3_600)
-    private val theSend = SentTransfer("the-send", BigDecimal("1.5"), sendStartedAt / 1000 + 5)
-    private var sentBefore: List<SentTransfer> = listOf(earlier)
-    private var sentAfter: List<SentTransfer> = listOf(earlier)
+    // The ids of the transfers the wallet lists as sent: before the node is changed, and after
+    private var sentBefore: List<String> = listOf("earlier")
+    private var sentAfter: List<String> = listOf("earlier")
     private var listFails = false
+    private val sendStartedAt = 1_000_000_000L
     private var time = sendStartedAt
 
     // The adapter the chain runs on; a node change replaces it
@@ -72,7 +68,7 @@ class SendNodeFailoverTest {
             otherNode
         },
         backgroundScope = CoroutineScope(Dispatchers.Unconfined),
-        sentTransfers = {
+        sentTransferIds = {
             if (listFails) throw IOException("wallet is busy")
             if (switches == 0) sentBefore else sentAfter
         },
@@ -286,21 +282,18 @@ class SendNodeFailoverTest {
     // The chain named the transaction: only that one is the send, whatever else is new
 
     @Test
-    fun namedTransferIsFoundByItsIdWhateverAmountTheWalletLists() = runBlocking {
-        sentAfter = listOf(theSend, earlier)
+    fun namedTransferIsFoundByItsId() = runBlocking {
+        sentAfter = listOf("the-send", "earlier")
 
-        val delivery = failover.confirmDelivery(BigDecimal("9"), sendStartedAt, transactionHash = "THE-SEND")
-
-        assertEquals(Delivery.Found("the-send"), delivery)
+        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery("THE-SEND"))
+        assertEquals(1, switches)
     }
 
     @Test
-    fun anotherNewTransferOfTheSameAmountIsNotTakenForTheNamedOne() = runBlocking {
-        sentAfter = listOf(SentTransfer("another-payment", BigDecimal("1.5"), sendStartedAt / 1000 + 5), earlier)
+    fun anotherNewTransferIsNotTakenForTheNamedOne() = runBlocking {
+        sentAfter = listOf("another-payment", "earlier")
 
-        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, transactionHash = "the-send")
-
-        assertEquals(Delivery.NotFound("node-b"), delivery)
+        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery("the-send"))
     }
 
     // The wallet's list does not move while its node does not answer; another node has it
@@ -308,9 +301,7 @@ class SendNodeFailoverTest {
     fun namedTransferANodeHasIsFoundAlthoughTheWalletDoesNotListIt() = runBlocking {
         nodesHaveIt = { true }
 
-        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, transactionHash = "the-send")
-
-        assertEquals(Delivery.Found("the-send"), delivery)
+        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery("the-send"))
     }
 
     // The block comes a few seconds after the broadcast, so the nodes are asked again
@@ -318,9 +309,7 @@ class SendNodeFailoverTest {
     fun namedTransferIsFoundOnceANodeHasIt() = runBlocking {
         nodesHaveIt = { time >= sendStartedAt + 2_000 }
 
-        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, transactionHash = "the-send")
-
-        assertEquals(Delivery.Found("the-send"), delivery)
+        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery("the-send"))
         assertEquals(listOf("the-send", "the-send", "the-send"), askedOfTheNodes)
     }
 
@@ -328,30 +317,79 @@ class SendNodeFailoverTest {
     fun namedTransferNoNodeCanBeAskedAboutIsNotFound() = runBlocking {
         nodesHaveIt = { throw IOException("no network") }
 
-        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, transactionHash = "the-send")
-
-        assertEquals(Delivery.NotFound("node-b"), delivery)
+        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery("the-send"))
     }
 
-    // Without an id there is nothing to ask a node for
+    // The list from before the node change is not needed to tell a named transfer apart
     @Test
-    fun transferTheChainDidNotNameIsNotAskedOfTheNodes() = runBlocking {
+    fun namedTransferIsFoundAlthoughItWasListedBeforeTheNodeChange() = runBlocking {
+        sentBefore = listOf("the-send", "earlier")
+        sentAfter = listOf("the-send", "earlier")
+
+        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery("the-send"))
+    }
+
+    @Test
+    fun namedTransferThatAppearsWhileLookingIsFound() = runBlocking {
+        var reads = 0
+        val failover = SendNodeFailover(
+            token = monero,
+            classify = { null },
+            switchNode = { "node-b" },
+            backgroundScope = CoroutineScope(Dispatchers.Unconfined),
+            sentTransferIds = { if (reads++ < 2) listOf("earlier") else listOf("the-send", "earlier") },
+            lookupTimeMs = 3_000,
+            lookupIntervalMs = 1_000,
+            now = { time },
+            wait = { time += it },
+        )
+
+        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery("the-send"))
+    }
+
+    @Test
+    fun namedTransferThatIsNotListedIsNotFoundAndNamesTheNewNode() = runBlocking {
+        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery("the-send"))
+        assertEquals(1, switches)
+    }
+
+    @Test
+    fun namedTransferIsNotFoundWhileTheListCannotBeRead() = runBlocking {
+        listFails = true
+
+        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery("the-send"))
+        assertEquals(1, switches)
+    }
+
+    // The chain did not name the transaction. Amount and time would be all there is to go by,
+    // and another payment of the same amount, made elsewhere a moment before, would pass for
+    // the send. So nothing the wallet lists is taken for it
+
+    @Test
+    fun transferTheChainDidNotNameIsNeverTakenForOneTheWalletLists() = runBlocking {
+        sentAfter = listOf("a-new-transfer", "earlier")
         nodesHaveIt = { true }
 
-        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
+        assertEquals(Delivery.NotFound(null), failover.confirmDelivery())
         assertEquals(emptyList<String>(), askedOfTheNodes)
     }
 
+    // The node that left the send open is still left, so the wallet syncs and shows what
+    // happened; the screen does not say that the transfer was not found there
+    @Test
+    fun chainIsStillMovedForATransferTheChainDidNotName() = runBlocking {
+        assertEquals(Delivery.NotFound(null), failover.confirmDelivery())
+        assertEquals(1, switches)
+    }
+
     // A transfer of several transactions, the first taken and a later one refused. The first
-    // is in the wallet's list, as a new transfer of the right amount, and is still not the
-    // transfer: it must never be reported as sent
+    // is in the wallet's list and is still not the transfer: it must never be reported as sent
     @Test
     fun partlySentTransferIsNeverFound() = runBlocking {
-        sentAfter = listOf(theSend, earlier)
-        sentBefore = listOf(earlier)
+        sentAfter = listOf("the-send", "earlier")
 
         val outcome = failover.handle(PartlyBroadcast()) as Outcome.MaybeSent
-        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, partlySent = outcome.partlySent)
+        val delivery = failover.confirmDelivery(outcome.transactionHash, outcome.partlySent)
 
         assertEquals(Outcome.MaybeSent(transactionHash = null, partlySent = true), outcome)
         assertEquals(Delivery.NotFound(null), delivery)
@@ -360,130 +398,19 @@ class SendNodeFailoverTest {
         assertEquals(emptyList<String>(), askedOfTheNodes)
     }
 
-    // The id is enough: the list from before the node change is not needed to tell it apart
-    @Test
-    fun namedTransferIsFoundAlthoughItWasListedBeforeTheNodeChange() = runBlocking {
-        sentBefore = listOf(theSend, earlier)
-        sentAfter = listOf(theSend, earlier)
-
-        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, transactionHash = "the-send")
-
-        assertEquals(Delivery.Found("the-send"), delivery)
-    }
-
-    @Test
-    fun transferListedOnTheNewNodeIsFound() = runBlocking {
-        sentAfter = listOf(theSend, earlier)
-
-        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery(BigDecimal("1.50"), sendStartedAt))
-        assertEquals(1, switches)
-    }
-
-    @Test
-    fun transferThatAppearsWhileLookingIsFound() = runBlocking {
-        var reads = 0
-        val failover = SendNodeFailover(
-            token = monero,
-            classify = { null },
-            switchNode = { "node-b" },
-            backgroundScope = CoroutineScope(Dispatchers.Unconfined),
-            sentTransfers = { if (reads++ < 3) listOf(earlier) else listOf(theSend, earlier) },
-            lookupTimeMs = 3_000,
-            lookupIntervalMs = 1_000,
-            now = { time },
-            wait = { time += it },
-        )
-
-        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
-    }
-
-    @Test
-    fun transferThatIsNotListedIsNotFoundAndNamesTheNewNode() = runBlocking {
-        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
-        assertEquals(1, switches)
-    }
-
-    @Test
-    fun transferListedBeforeTheNodeChangeIsNotTakenForTheSend() = runBlocking {
-        sentBefore = listOf(theSend, earlier)
-        sentAfter = listOf(theSend, earlier)
-
-        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
-    }
-
-    @Test
-    fun transferOfAnotherAmountIsNotTakenForTheSend() = runBlocking {
-        sentAfter = listOf(theSend.copy(amount = BigDecimal("1.49")), earlier)
-
-        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
-    }
-
-    // A wallet that did not record the send itself may list it with the amount of its change
-    @Test
-    fun transferToSelfIsFoundWhateverAmountTheWalletLists() = runBlocking {
-        sentAfter = listOf(theSend.copy(amount = BigDecimal("1.5099"), toSelf = true), earlier)
-
-        assertEquals(
-            Delivery.Found("the-send"),
-            failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, toSelf = true),
-        )
-    }
-
-    @Test
-    fun transferToSelfOfAnotherAmountIsNotTakenForASendToSomeoneElse() = runBlocking {
-        sentAfter = listOf(theSend.copy(amount = BigDecimal("1.5099"), toSelf = true), earlier)
-
-        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
-    }
-
-    @Test
-    fun transferToSomeoneElseOfAnotherAmountIsNotTakenForASendToSelf() = runBlocking {
-        sentAfter = listOf(theSend.copy(amount = BigDecimal("1.5099")), earlier)
-
-        assertEquals(
-            Delivery.NotFound("node-b"),
-            failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, toSelf = true),
-        )
-    }
-
-    // An old transfer the wallet only now lists, as after a resync
-    @Test
-    fun transferFromLongBeforeTheSendIsNotTakenForIt() = runBlocking {
-        sentAfter = listOf(theSend.copy(timestamp = sendStartedAt / 1000 - 3_600), earlier)
-
-        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
-    }
-
-    // A transfer in a block carries the block's time, which can be a little behind
-    @Test
-    fun transferTimedShortlyBeforeTheSendIsFound() = runBlocking {
-        sentAfter = listOf(theSend.copy(timestamp = sendStartedAt / 1000 - 120), earlier)
-
-        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
-    }
-
-    // Without the list from before, an older transfer cannot be told from the send
-    @Test
-    fun nothingIsFoundWhenTheListCannotBeReadBeforehand() = runBlocking {
-        listFails = true
-
-        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
-        assertEquals(1, switches)
-    }
-
     @Test
     fun deliveryIsLookedForOnTheSameNodeWhenThereIsNoOther() = runBlocking {
         otherNode = null
-        sentAfter = listOf(theSend, earlier)
+        sentAfter = listOf("the-send", "earlier")
 
-        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
+        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery("the-send"))
     }
 
     @Test
     fun notFoundNamesNoNodeWhenThereIsNoOther() = runBlocking {
         otherNode = null
 
-        assertEquals(Delivery.NotFound(null), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
+        assertEquals(Delivery.NotFound(null), failover.confirmDelivery("the-send"))
     }
 
     // The chain was already moved once on this screen, before the send
@@ -491,7 +418,7 @@ class SendNodeFailoverTest {
     fun chainIsNotMovedASecondTimeToLookForTheSend() = runBlocking {
         failover.handle(BeforeBroadcast())
 
-        assertEquals(Delivery.NotFound(null), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
+        assertEquals(Delivery.NotFound(null), failover.confirmDelivery("the-send"))
         assertEquals(1, switches)
     }
 
@@ -505,8 +432,9 @@ class SendNodeFailoverTest {
     @Test
     fun failedSwitchStillLooksForTheSend() = runBlocking {
         onSwitch = { throw IOException("no network") }
+        sentAfter = listOf("the-send", "earlier")
 
-        assertEquals(Delivery.NotFound(null), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
+        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery("the-send"))
     }
 
     // The user left the screen while the chain was being moved

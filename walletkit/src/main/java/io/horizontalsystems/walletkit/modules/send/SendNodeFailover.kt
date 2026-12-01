@@ -8,10 +8,6 @@ import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.chain.NodeError
 import io.horizontalsystems.walletkit.core.chain.NodeSwitchUnfinishedException
-import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
-import io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin.BitcoinOutgoingTransactionRecord
-import io.horizontalsystems.walletkit.entities.transactionrecords.monero.MoneroOutgoingTransactionRecord
-import io.horizontalsystems.walletkit.entities.transactionrecords.zano.ZanoOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -19,7 +15,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import timber.log.Timber
-import java.math.BigDecimal
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 
@@ -40,8 +35,8 @@ class SendNodeFailover(
     private val classify: (Throwable) -> NodeError?,
     private val switchNode: suspend (Token) -> String?,
     private val backgroundScope: CoroutineScope,
-    // The newest transfers the wallet lists as sent, on the node the chain runs on now
-    private val sentTransfers: suspend () -> List<SentTransfer> = { emptyList() },
+    // The ids of the newest transfers the wallet lists as sent, on the node the chain runs on now
+    private val sentTransferIds: suspend () -> List<String> = { emptyList() },
     private val lookupTimeMs: Long = LOOKUP_TIME_MS,
     private val lookupIntervalMs: Long = LOOKUP_INTERVAL_MS,
     private val now: () -> Long = System::currentTimeMillis,
@@ -84,14 +79,6 @@ class SendNodeFailover(
          */
         data class MaybeSent(val transactionHash: String? = null, val partlySent: Boolean = false) : Outcome()
     }
-
-    /** Enough of a transfer the wallet lists as sent to recognise the one a failed send left. */
-    data class SentTransfer(
-        val hash: String,
-        val amount: BigDecimal,
-        val timestamp: Long,
-        val toSelf: Boolean = false,
-    )
 
     sealed class Delivery {
         /** The wallet lists the transfer: it was sent. */
@@ -199,19 +186,17 @@ class SendNodeFailover(
 
     /**
      * After [Outcome.MaybeSent]: moves the chain to another node, where the wallet syncs and
-     * shows what happened, and looks there for a transfer of [amount] that the wallet did not
-     * list before. [sendStartedAt] is when the send began, in milliseconds.
+     * shows what happened, and looks there for the transfer.
      *
-     * [toSelf] is a send to the wallet's own address. A wallet that did not record the send
-     * itself may list such a transfer with another amount, such as that of its change, so it
-     * is recognised by being a new transfer to self.
+     * [transactionHash] is the id of the transfer, when the chain named it. Only that
+     * transfer counts. It is looked for in the wallet's list and asked of the chain's nodes,
+     * where the chain can do that: the list may lag behind, or not move at all while its
+     * node does not answer.
      *
-     * [transactionHash] is the id of the transfer, when the chain named it. Then only that
-     * transfer counts: a new one of the same amount is another payment. Amount and time are
-     * what is left to go by when the chain did not name it.
-     *
-     * A named transfer is also asked of the chain's nodes, where the chain can do that: the
-     * wallet's list may lag behind, or not move at all while its node does not answer.
+     * A transfer the chain did not name is not looked for. Its amount and time would be all
+     * there is to go by, and another payment of the same amount, made elsewhere a moment
+     * before, would pass for it. The chain is still moved, and the user is left to check the
+     * history.
      *
      * [partlySent] is a transfer of several transactions of which a later one was refused
      * after an earlier one was taken. Nothing is looked for then, and the transfer is never
@@ -219,46 +204,29 @@ class SendNodeFailover(
      *
      * The node is changed even if the caller stops waiting, as when the screen is closed.
      */
-    suspend fun confirmDelivery(
-        amount: BigDecimal,
-        sendStartedAt: Long,
-        toSelf: Boolean = false,
-        transactionHash: String? = null,
-        partlySent: Boolean = false,
-    ): Delivery {
+    suspend fun confirmDelivery(transactionHash: String? = null, partlySent: Boolean = false): Delivery {
         // A transaction of the transfer that is out is only a part of it: finding one would
         // not show that the transfer was sent. Its node took what it was given, so the chain
         // stays where it is.
         if (partlySent) return Delivery.NotFound(null)
-
-        // Without the list from before, an older transfer cannot be told from this one
-        val knownBefore = sentTransfersOrNull()?.map { it.hash }?.toSet()
 
         val nodeName = if (switched.compareAndSet(false, true)) {
             backgroundScope.async { switchQuietly() }.await()
         } else {
             null
         }
-        val isTheSend: ((SentTransfer) -> Boolean)? = when {
-            transactionHash != null -> { transfer -> transfer.hash.equals(transactionHash, ignoreCase = true) }
-            knownBefore != null -> { transfer ->
-                transfer.hash !in knownBefore &&
-                    (transfer.amount.compareTo(amount) == 0 || (toSelf && transfer.toSelf)) &&
-                    transfer.timestamp * 1000 >= sendStartedAt - EARLIEST_MARGIN_MS
-            }
-            else -> null
-        }
-        val found = isTheSend?.let { deliveredTransfer(it, transactionHash) }
-        return found?.let { Delivery.Found(it) } ?: Delivery.NotFound(nodeName)
+        val found = transactionHash?.let { deliveredTransfer(it) }
+        // Only a transfer that was looked for can be said not to be on the new node
+        return found?.let { Delivery.Found(it) } ?: Delivery.NotFound(nodeName.takeIf { transactionHash != null })
     }
 
     // Looks until the wallet lists the transfer, or a node has it, or the lookup time is over.
-    // Gives the transfer's id.
-    private suspend fun deliveredTransfer(isTheSend: (SentTransfer) -> Boolean, transactionHash: String?): String? {
+    // Gives the transfer's id as the wallet lists it.
+    private suspend fun deliveredTransfer(transactionHash: String): String? {
         val deadline = now() + lookupTimeMs
         while (true) {
-            val found = sentTransfersOrNull()?.firstOrNull(isTheSend)?.hash
-                ?: transactionHash?.takeIf { sentOnChainOrNot(it) }
+            val found = sentTransferIdsOrNull()?.firstOrNull { it.equals(transactionHash, ignoreCase = true) }
+                ?: transactionHash.takeIf { sentOnChainOrNot(it) }
             if (found != null || now() >= deadline) return found
             wait(lookupIntervalMs)
         }
@@ -273,9 +241,9 @@ class SendNodeFailover(
         false
     }
 
-    // A list that cannot be read is a list that is not known: the caller says so
-    private suspend fun sentTransfersOrNull(): List<SentTransfer>? = try {
-        sentTransfers()
+    // A list that cannot be read is a list that is not known
+    private suspend fun sentTransferIdsOrNull(): List<String>? = try {
+        sentTransferIds()
     } catch (e: CancellationException) {
         throw e
     } catch (_: Throwable) {
@@ -305,9 +273,6 @@ class SendNodeFailover(
         private const val LOOKUP_TIME_MS = 15_000L
         private const val LOOKUP_INTERVAL_MS = 1_000L
 
-        // A transfer in a block carries the block's time, which can be minutes behind
-        private const val EARLIEST_MARGIN_MS = 10 * 60 * 1000L
-
         // The transfer looked for is the newest one
         private const val SENT_LIST_SIZE = 20
 
@@ -318,7 +283,7 @@ class SendNodeFailover(
                 classify = { error -> plugin?.classifyNodeError(error) },
                 switchNode = { plugin?.failoverForSend(it) },
                 backgroundScope = backgroundScope,
-                sentTransfers = { sentTransfers(token) },
+                sentTransferIds = { sentTransferIds(token) },
                 currentAdapter = { App.adapterManager.getAdapterForToken<IAdapter>(token) },
                 switchesNode = plugin?.switchesNodeForSend ?: false,
                 sentOnChain = { hash -> plugin?.isTransactionSent(hash) ?: false },
@@ -326,25 +291,13 @@ class SendNodeFailover(
         }
 
         // Read anew on every call: the chain's adapter is rebuilt when its node changes
-        private suspend fun sentTransfers(token: Token): List<SentTransfer> =
+        private suspend fun sentTransferIds(token: Token): List<String> =
             App.walletManager.activeWallets.firstOrNull { it.token == token }
                 ?.let { App.transactionAdapterManager.getAdapter(it.transactionSource) }
                 ?.getTransactions(null, token, SENT_LIST_SIZE, FilterTransactionType.Outgoing, null)
                 // a transfer the wallet lists as failed was not delivered
                 ?.filterNot { it.failed }
-                ?.mapNotNull { record ->
-                    record.mainValue?.decimalValue?.abs()?.let { amount ->
-                        SentTransfer(record.transactionHash, amount, record.timestamp, record.isToSelf())
-                    }
-                }
+                ?.map { it.transactionHash }
                 ?: emptyList()
-
-        // The records of the chains that classify their send errors
-        private fun TransactionRecord.isToSelf(): Boolean = when (this) {
-            is ZanoOutgoingTransactionRecord -> sentToSelf
-            is MoneroOutgoingTransactionRecord -> sentToSelf
-            is BitcoinOutgoingTransactionRecord -> sentToSelf
-            else -> false
-        }
     }
 }

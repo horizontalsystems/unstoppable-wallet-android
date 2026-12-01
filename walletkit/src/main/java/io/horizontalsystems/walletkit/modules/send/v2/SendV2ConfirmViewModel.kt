@@ -413,14 +413,6 @@ class SendV2ConfirmViewModel(
             sendResult = it
             return
         }
-        val startedAt = System.currentTimeMillis()
-        // Read before the send: a node change rebuilds the adapter
-        val toSelf = try {
-            App.adapterManager.getReceiveAdapterForWallet(wallet)?.receiveAddress == address.hex
-        } catch (_: Throwable) {
-            // An address that cannot be read is treated as someone else's
-            false
-        }
         val result = try {
             sendTransactionService.sendTransaction()
         } catch (e: Throwable) {
@@ -433,9 +425,7 @@ class SendV2ConfirmViewModel(
                 // found. The button stays in its sending state either way.
                 is SendNodeFailover.Outcome.MaybeSent -> {
                     showChecking()
-                    val delivery = nodeFailover.confirmDelivery(
-                        submittedAmount ?: amount, startedAt, toSelf, outcome.transactionHash, outcome.partlySent
-                    )
+                    val delivery = nodeFailover.confirmDelivery(outcome.transactionHash, outcome.partlySent)
                     when (delivery) {
                         is SendNodeFailover.Delivery.Found -> {
                             maybeSentCaution = null
