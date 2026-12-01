@@ -1,9 +1,12 @@
 package io.horizontalsystems.walletkit.uiv3.components.controls
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -11,13 +14,21 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.marketkit.models.Token
@@ -33,7 +44,13 @@ import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.headline1_leah
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
+import kotlinx.coroutines.delay
 import java.math.BigDecimal
+
+/** Space above the token amount and under the fiat amount; taps on it reach the field beside it. */
+private val AmountTopPadding = 16.dp
+private val AmountBottomPadding = 24.dp
+private val AmountEndPadding = 16.dp
 
 @Composable
 fun TokenAmountInput(
@@ -48,15 +65,36 @@ fun TokenAmountInput(
     amountExceedsBalance: Boolean,
     onTokenClick: (() -> Unit)?,
     amountInputModifier: Modifier = Modifier,
+    fiatAmountInputModifier: Modifier = Modifier,
     tokenSelectorModifier: Modifier = Modifier,
+    // While the fiat amount cannot be entered, says so in its place instead of showing the
+    // last known amount
+    showFiatUnavailable: Boolean = false,
 ) {
+    // The fiat field leaves the block when its rate is lost. If the user was typing in it,
+    // typing goes on in the token amount, which keeps the last calculated value.
+    val fiatInputEnabled by rememberUpdatedState(fiatAmountInputEnabled)
+    val fiatFocused = remember { mutableStateOf(false) }
+    LaunchedEffect(fiatAmountInputEnabled) {
+        if (!fiatAmountInputEnabled && fiatFocused.value) {
+            fiatFocused.value = false
+            focusRequester.requestFocus()
+        }
+    }
+
     BoxBordered(bottom = true) {
         Row(
-            modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 24.dp),
+            modifier = Modifier.padding(start = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TokenSelector(token = token, onClick = onTokenClick, modifier = tokenSelectorModifier)
+            TokenSelector(
+                token = token,
+                onClick = onTokenClick,
+                modifier = tokenSelectorModifier.padding(top = AmountTopPadding, bottom = AmountBottomPadding),
+            )
             HSpacer(8.dp)
+            // The paddings of the block belong to the fields, so the upper half of it focuses
+            // the token amount and the lower half the fiat amount.
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                 AmountInput(
                     value = amount,
@@ -64,16 +102,100 @@ fun TokenAmountInput(
                     focusRequester = focusRequester,
                     error = amountExceedsBalance,
                     modifier = amountInputModifier,
+                    contentPadding = PaddingValues(top = AmountTopPadding, end = AmountEndPadding),
                 )
-                if (fiatAmountInputEnabled || fiatAmount != null) {
+                val fiatPadding = PaddingValues(end = AmountEndPadding, bottom = AmountBottomPadding)
+                if (!fiatAmountInputEnabled && showFiatUnavailable) {
+                    FiatUnavailable(currency, fiatAmountInputModifier, fiatPadding)
+                } else if (fiatAmountInputEnabled || fiatAmount != null) {
                     FiatAmountInput(
                         value = fiatAmount,
                         currency = currency,
                         onValueChange = onFiatValueChange,
                         enabled = fiatAmountInputEnabled,
+                        // Losing focus because the field is being removed is not recorded:
+                        // the effect above needs to know the field had it.
+                        modifier = fiatAmountInputModifier.onFocusChanged {
+                            if (it.isFocused) {
+                                fiatFocused.value = true
+                            } else if (fiatInputEnabled) {
+                                fiatFocused.value = false
+                            }
+                        },
+                        contentPadding = fiatPadding,
                     )
                 } else {
-                    FiatLinePlaceholder(currency)
+                    FiatLinePlaceholder(currency, Modifier.padding(fiatPadding))
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The line above the amount: the balance that can be spent and the shortcuts that fill a share
+ * of it, or Clear once an amount is entered. A shortcut is shown disabled while there is nothing
+ * to take a share of, and for the shares listed in [disabledPercents].
+ */
+@Composable
+fun AvailableBalanceRow(
+    balanceToken: Token?,
+    availableBalance: BigDecimal?,
+    // Shows the row with a dash while the balance is unknown, instead of hiding it
+    showPlaceholder: Boolean = false,
+    onPercentClick: ((Int) -> Unit)? = null,
+    disabledPercents: Set<Int> = emptySet(),
+    percentTestTag: ((Int) -> String)? = null,
+    onClearClick: (() -> Unit)? = null,
+    showClear: Boolean = false,
+    clearTestTag: String? = null,
+) {
+    if (balanceToken != null && (availableBalance != null || showPlaceholder)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 16.dp, start = 16.dp, end = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                modifier = Modifier.size(20.dp),
+                painter = painterResource(R.drawable.wallet_24),
+                contentDescription = null,
+                tint = ComposeAppTheme.colors.grey,
+            )
+            HSpacer(6.dp)
+            Text(
+                modifier = Modifier.weight(1f),
+                text = availableBalance?.let {
+                    App.numberFormatter.formatCoinFull(it, balanceToken.coin.code, balanceToken.decimals)
+                } ?: "---",
+                style = ComposeAppTheme.typography.caption,
+                color = ComposeAppTheme.colors.grey,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            HSpacer(16.dp)
+
+            if (showClear) {
+                BalanceRowButton(
+                    text = stringResource(R.string.Action_Clear),
+                    enabled = true,
+                    testTag = clearTestTag,
+                    onClick = { onClearClick?.invoke() },
+                )
+            } else if (onPercentClick != null) {
+                val hasBalance = availableBalance != null && availableBalance > BigDecimal.ZERO
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    for (percent in listOf(25, 50, 75, 100)) {
+                        BalanceRowButton(
+                            text = if (percent == 100) stringResource(R.string.Send_Max) else "$percent%",
+                            enabled = hasBalance && percent !in disabledPercents,
+                            testTag = percentTestTag?.invoke(percent),
+                            onClick = { onPercentClick(percent) },
+                        )
+                    }
                 }
             }
         }
@@ -81,75 +203,26 @@ fun TokenAmountInput(
 }
 
 @Composable
-fun AvailableBalanceRow(
-    balanceToken: Token?,
-    availableBalance: BigDecimal?,
-    // Shows the row with a dash while the balance is unknown, instead of hiding it
-    showPlaceholder: Boolean = false,
-    onAvailableBalanceClick: (() -> Unit)? = null,
-    onPercentClick: ((Int) -> Unit)? = null,
-    onClearClick: (() -> Unit)? = null,
-    showClear: Boolean = false,
+private fun BalanceRowButton(
+    text: String,
+    enabled: Boolean,
+    testTag: String?,
+    onClick: () -> Unit,
 ) {
-    if (balanceToken != null && (availableBalance != null || showPlaceholder)) {
-        val clickable = availableBalance != null && onAvailableBalanceClick != null
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp, start = 16.dp, end = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(
-                modifier = if (clickable) {
-                    Modifier.clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = onAvailableBalanceClick!!,
-                    )
-                } else {
-                    Modifier
-                },
-                text = stringResource(
-                    R.string.Send_Available,
-                    availableBalance?.let {
-                        App.numberFormatter.formatCoinFull(it, balanceToken.coin.code, balanceToken.decimals)
-                    } ?: "---"
-                ),
-                style = ComposeAppTheme.typography.caption,
-                color = if (clickable) ComposeAppTheme.colors.ocean else ComposeAppTheme.colors.grey,
-            )
-
-            if (showClear) {
-                Text(
-                    modifier = Modifier.clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = { onClearClick?.invoke() }
-                    ),
-                    text = stringResource(R.string.Action_Clear),
-                    style = ComposeAppTheme.typography.caption,
-                    color = ComposeAppTheme.colors.ocean,
-                )
-            } else if (onPercentClick != null) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                ) {
-                    for (percent in listOf(25, 50, 75)) {
-                        Text(
-                            modifier = Modifier.clickable(
-                                interactionSource = remember { MutableInteractionSource() },
-                                indication = null,
-                                onClick = { onPercentClick(percent) }
-                            ),
-                            text = "$percent%",
-                            style = ComposeAppTheme.typography.caption,
-                            color = ComposeAppTheme.colors.ocean,
-                        )
-                    }
-                }
-            }
-        }
-    }
+    Text(
+        modifier = Modifier
+            .then(testTag?.let { Modifier.testTag(it) } ?: Modifier)
+            .clickable(
+                enabled = enabled,
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick,
+            ),
+        text = text,
+        style = ComposeAppTheme.typography.captionSB,
+        color = if (enabled) ComposeAppTheme.colors.orange else ComposeAppTheme.colors.andy,
+        maxLines = 1,
+    )
 }
 
 /**
@@ -199,11 +272,61 @@ fun TokenSelector(
     }
 }
 
+private const val RATE_UNAVAILABLE_HINT_MILLIS = 2_000L
+
+/**
+ * Stands in the fiat amount's place while the token has no fiat rate. A tap spells the reason
+ * out in the same place for a moment. Both texts are laid out all the time, so nothing moves
+ * when one gives way to the other.
+ */
+@Composable
+fun FiatUnavailable(
+    currency: Currency,
+    modifier: Modifier = Modifier,
+    // Inside the tap area
+    contentPadding: PaddingValues = PaddingValues(),
+) {
+    var hintShown by remember { mutableStateOf(false) }
+    LaunchedEffect(hintShown) {
+        if (hintShown) {
+            delay(RATE_UNAVAILABLE_HINT_MILLIS)
+            hintShown = false
+        }
+    }
+    val hintAlpha by animateFloatAsState(if (hintShown) 1f else 0f, label = "rateUnavailableHint")
+
+    Box(
+        modifier = modifier
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = { hintShown = true },
+            )
+            .padding(contentPadding),
+        contentAlignment = Alignment.CenterEnd,
+    ) {
+        Text(
+            modifier = Modifier.alpha(1f - hintAlpha),
+            text = "${currency.symbol} ${stringResource(R.string.NotAvailable)}",
+            style = ComposeAppTheme.typography.body,
+            color = ComposeAppTheme.colors.andy,
+            maxLines = 1,
+        )
+        Text(
+            modifier = Modifier.alpha(hintAlpha),
+            text = stringResource(R.string.Swap_RateUnavailable),
+            style = ComposeAppTheme.typography.body,
+            color = ComposeAppTheme.colors.jacob,
+            maxLines = 1,
+        )
+    }
+}
+
 /** Invisible fiat line reserving the space the fiat text or input takes once a rate is known. */
 @Composable
-fun FiatLinePlaceholder(currency: Currency) {
+fun FiatLinePlaceholder(currency: Currency, modifier: Modifier = Modifier) {
     Text(
-        modifier = Modifier.alpha(0f),
+        modifier = modifier.alpha(0f),
         text = "${currency.symbol}0",
         style = ComposeAppTheme.typography.body,
         color = ComposeAppTheme.colors.andy,

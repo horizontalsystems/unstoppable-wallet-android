@@ -1,22 +1,20 @@
 package io.horizontalsystems.walletkit.entities
 
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.google.gson.annotations.SerializedName
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.WithTranslatableTitle
 
-enum class LaunchPage(@StringRes val titleRes: Int, @DrawableRes val iconRes: Int):
-    WithTranslatableTitle {
+enum class LaunchPage(@StringRes val titleRes: Int) : WithTranslatableTitle {
     @SerializedName("auto")
-    Auto(R.string.SettingsLaunchScreen_Auto, R.drawable.ic_settings_20),
+    Auto(R.string.SettingsLaunchScreen_Auto),
     @SerializedName("balance")
-    Balance(R.string.SettingsLaunchScreen_Balance, R.drawable.ic_wallet_20),
+    Balance(R.string.SettingsLaunchScreen_Balance),
     @SerializedName("market")
-    Market(R.string.SettingsLaunchScreen_MarketOverview, R.drawable.ic_market_20),
+    Market(R.string.SettingsLaunchScreen_MarketOverview),
     @SerializedName("watchlist")
-    Watchlist(R.string.SettingsLaunchScreen_Watchlist, R.drawable.ic_star_20);
+    Watchlist(R.string.SettingsLaunchScreen_Watchlist);
 
     override val title: TranslatableString
         get() = TranslatableString.ResString(titleRes)

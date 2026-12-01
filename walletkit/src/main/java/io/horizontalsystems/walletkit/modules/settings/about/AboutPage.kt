@@ -96,7 +96,7 @@ private fun SettingSections(
         listOf {
             HsSettingCell(
                 title = R.string.SettingsAboutApp_AppVersion,
-                icon = R.drawable.ic_info_20,
+                icon = R.drawable.info_24,
                 value = viewModel.appVersion,
                 onClick = {
                     navigation.add(ReleaseNotesPage)
@@ -125,7 +125,7 @@ private fun SettingSections(
             // The screen this row opened is gone and its replacement is not built yet
             HsSettingCell(
                 R.string.Settings_Terms,
-                R.drawable.ic_terms_20,
+                R.drawable.list_24,
                 testTag = TestTags.ABOUT_TERMS,
                 onClick = {}
             )

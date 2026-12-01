@@ -184,7 +184,7 @@ fun ManageAccountScreen(navigation: HSNavigation, accountId: String) {
                     listOf {
                         RedActionItem(
                             title = stringResource(id = R.string.ManageAccount_Unlink),
-                            icon = painterResource(id = R.drawable.ic_delete_20),
+                            icon = painterResource(id = R.drawable.trash_24),
                             modifier = Modifier.testTag(TestTags.ACCOUNT_UNLINK),
                         ) {
                             navigation.slideFromBottom(
@@ -219,7 +219,7 @@ private fun BackupActions(
                     BackupActionItem(
                         title = stringResource(id = R.string.ManageAccount_RecoveryPhraseBackup),
                         modifier = Modifier.testTag(TestTags.ACCOUNT_MANUAL_BACKUP),
-                        icon = painterResource(id = R.drawable.ic_edit_24),
+                        icon = painterResource(id = R.drawable.pen_24),
                         attention = action.showAttention,
                         completed = action.completed,
                         onClick = navigation.authorizedAction {
@@ -241,7 +241,7 @@ private fun BackupActions(
                     BackupActionItem(
                         title = stringResource(id = R.string.ManageAccount_LocalBackup),
                         modifier = Modifier.testTag(TestTags.ACCOUNT_LOCAL_BACKUP),
-                        icon = painterResource(id = R.drawable.ic_file_24),
+                        icon = painterResource(id = R.drawable.folder_24),
                         attention = action.showAttention,
                         onClick = navigation.authorizedAction {
                             navigation.slideFromBottom(BackupLocalPage(account))
@@ -295,7 +295,7 @@ private fun KeyActions(
                     }
                     AccountActionItem(
                         title = stringResource(id = R.string.RecoveryPhrase_Title),
-                        icon = painterResource(id = R.drawable.icon_paper_contract_20),
+                        icon = painterResource(id = R.drawable.list_24),
                         onClick = authorizedAction
                     )
                 }
@@ -305,7 +305,7 @@ private fun KeyActions(
                 actionItems.add {
                     AccountActionItem(
                         title = stringResource(id = R.string.PrivateKeys_Title),
-                        icon = painterResource(id = R.drawable.ic_key_20)
+                        icon = painterResource(id = R.drawable.key_24)
                     ) {
                         navigation.slideFromRight(
                             PrivateKeysPage(viewModel.account)
@@ -323,7 +323,7 @@ private fun KeyActions(
                 actionItems.add {
                     AccountActionItem(
                         title = stringResource(id = R.string.PublicKeys_Title),
-                        icon = painterResource(id = R.drawable.icon_binocule_20)
+                        icon = painterResource(id = R.drawable.binocular_24)
                     ) {
                         navigation.slideFromRight(
                             PublicKeysPage(viewModel.account)
@@ -387,8 +387,8 @@ private fun AccountActionItem(
 
         if (attention) {
             Icon(
-                modifier = Modifier.padding(horizontal = 16.dp),
-                painter = painterResource(id = R.drawable.ic_attention_20),
+                modifier = Modifier.padding(horizontal = 16.dp).size(20.dp),
+                painter = painterResource(id = R.drawable.warning_24),
                 contentDescription = null,
                 tint = ComposeAppTheme.colors.lucian
             )
@@ -454,8 +454,8 @@ private fun BackupActionItem(
 
         if (attention) {
             Icon(
-                modifier = Modifier.padding(horizontal = 16.dp),
-                painter = painterResource(id = R.drawable.ic_attention_20),
+                modifier = Modifier.padding(horizontal = 16.dp).size(20.dp),
+                painter = painterResource(id = R.drawable.warning_24),
                 contentDescription = null,
                 tint = ComposeAppTheme.colors.lucian
             )

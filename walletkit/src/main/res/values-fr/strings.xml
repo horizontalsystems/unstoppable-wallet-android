@@ -1850,7 +1850,6 @@
     <string name="Send_EnterAmount">Entrer le montant</string>
     <string name="Send_EnterField">Entrez %s</string>
     <string name="Send_ToAddress">Vers l\'adresse</string>
-    <string name="Send_Available">Disponible: %s</string>
     <string name="Send_Tab_Standard">Standard</string>
     <string name="Send_Tab_Private">Privé</string>
     <string name="CrossPay_YouWillPay">Vous paierez</string>
@@ -1936,9 +1935,9 @@
     <string name="SwapConfirm_CommitFailed">Le swap n\'a pas pu être lancé. Une nouvelle cotation a été chargée.</string>
     <string name="Zcash_Confirming">Confirmation</string>
     <string name="Swap_Tab_Standard">Standard</string>
-    <string name="Swap_Tab_Private">Privé</string>
-    <string name="SplitSwap_Caution_Title">Swap privé</string>
-    <string name="SplitSwap_Caution_Text">Le swap privé répartit le montant reçu entre plusieurs adresses, ce qui rend le flux de la transaction plus difficile à tracer.</string>
+    <string name="Swap_Tab_Split">Fractionné</string>
+    <string name="SplitSwap_Caution_Title">Swap fractionné</string>
+    <string name="SplitSwap_Caution_Text">Le swap fractionné répartit le montant reçu entre plusieurs adresses, ce qui rend le flux de la transaction plus difficile à tracer et améliore la confidentialité.</string>
     <string name="SplitSwap_Recipients_Title">Destinataires</string>
     <string name="SplitSwap_Recipients_Description">Ajoutez les adresses des destinataires et choisissez comment le montant reçu est réparti entre elles.</string>
     <string name="SplitSwap_Address">Adresse %d</string>
@@ -1980,11 +1979,10 @@
     <string name="Activity_Empty_CrossPay">Vous n\'avez encore aucun paiement CrossPay en cours ou passé.</string>
     <string name="Transactions_FromUnknown">d\'un expéditeur inconnu</string>
     <string name="Welcome_Description">Privé par principe. Indépendant par conception</string>
-    <string name="Welcome_CreateNewWallet">Créer un nouveau wallet</string>
-    <string name="Welcome_AddExistingWallet">Ajouter un wallet existant</string>
-    <string name="Welcome_Consent">En continuant, j\'accepte les %1$s et je consens à la %2$s</string>
-    <string name="Welcome_TermsOfUse">Conditions d\'utilisation</string>
-    <string name="Welcome_PrivacyPolicy">Politique de confidentialité</string>
+    <string name="Welcome_CreateWallet">Créer un wallet</string>
+    <string name="Welcome_ImportWallet">Importer un wallet</string>
+    <string name="Welcome_Consent">En continuant, j\'accepte les %1$s.</string>
+    <string name="Welcome_TermsAndPrivacyPolicy">Conditions et Politique de confidentialité</string>
     <string name="ImportWallet_ViewOnly">Wallet en lecture seule</string>
     <string name="ImportWallet_ViewOnly_Description">Solde et activité uniquement</string>
     <string name="Balance_NoWallets">Aucun portefeuille. Ajoutez-en un ci-dessous.</string>
@@ -1999,4 +1997,6 @@
     <string name="EvmNetwork_AutoSelectDescription">Passer à un autre fournisseur si celui sélectionné ne répond plus</string>
     <string name="Send_MaybeSent_Checking">Le nœud n\'a pas confirmé la transaction. Le portefeuille passe à un autre nœud pour vérifier si elle a été envoyée.</string>
     <string name="Send_MaybeSent_NotFound">Le portefeuille est passé à %s et n\'y a pas trouvé la transaction. Vérifiez l\'historique des transactions avant d\'envoyer à nouveau.</string>
+    <string name="Send_Max">MAX</string>
+    <string name="Swap_RateUnavailable">taux indisponible</string>
 </resources>

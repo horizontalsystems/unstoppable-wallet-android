@@ -207,7 +207,6 @@
     <ID>ComposableParamOrder:SharedTransactionViews.kt:@Composable fun AddressCell</ID>
     <ID>ComposableParamOrder:SwapPage.kt:@Composable fun AmountInput</ID>
     <ID>ComposableParamOrder:SwapPage.kt:@Composable private fun SwapScreenInner</ID>
-    <ID>ComposableParamOrder:SwapPage.kt:@Composable private fun SwapTime</ID>
     <ID>ComposableParamOrder:TextImportant.kt:@Composable fun TextAttention</ID>
     <ID>ComposableParamOrder:TextImportant.kt:@Composable fun TextImportant</ID>
     <ID>ComposableParamOrder:TextImportant.kt:@Composable fun TextImportantError</ID>
@@ -343,7 +342,6 @@
     <ID>EmptyCatchBlock:CreateAccountPasskeyPage.kt:{ }</ID>
     <ID>EmptyCatchBlock:EvmAccountManager.kt:EvmAccountManager${ }</ID>
     <ID>EmptyCatchBlock:ImportWalletPage.kt:{ }</ID>
-    <ID>EmptyCatchBlock:SwapPage.kt:{ }</ID>
     <ID>EmptyCatchBlock:TransactionRecordRepository.kt:TransactionRecordRepository${ }</ID>
     <ID>EmptyCatchBlock:TronAccountManager.kt:TronAccountManager${ }</ID>
     <ID>EmptyCatchBlock:WatchAddressService.kt:WatchAddressService${ }</ID>
@@ -602,8 +600,6 @@
     <ID>LongMethod:SwapInfoPage.kt:@Composable private fun SplitSwapInfoContent</ID>
     <ID>LongMethod:SwapInfoPage.kt:@Composable private fun SwapInfoContent</ID>
     <ID>LongMethod:SwapInfoViewModel.kt:SwapInfoViewModel$private suspend fun loadData</ID>
-    <ID>LongMethod:SwapPage.kt:@Composable fun AmountInput</ID>
-    <ID>LongMethod:SwapPage.kt:@Composable private fun ProviderCellInfo</ID>
     <ID>LongMethod:SwapPage.kt:@Composable private fun SwapActionButton</ID>
     <ID>LongMethod:SwapPage.kt:@Composable private fun SwapScreenInner</ID>
     <ID>LongMethod:SwapPage.kt:@OptIn(ExperimentalMaterial3Api::class) @SuppressLint("LocalContextGetResourceValueCall") @Composable private fun SwapTabScreen</ID>
@@ -990,7 +986,6 @@
     <ID>ModifierMissing:SwapConfirmPage.kt:@Composable fun TokenRowPure</ID>
     <ID>ModifierMissing:SwapInfoPage.kt:@Composable fun SwapInfoScreen</ID>
     <ID>ModifierMissing:SwapInfoSheet.kt:@Composable fun SwapInfoView</ID>
-    <ID>ModifierMissing:SwapPage.kt:@Composable fun FiatAmountInput</ID>
     <ID>ModifierMissing:SwapPage.kt:@Composable fun SwapScreen</ID>
     <ID>ModifierMissing:SwapSettingsSlippagePage.kt:@Composable fun SwapSlippageSettingsScreen</ID>
     <ID>ModifierMissing:TabsSectionButtons.kt:@Composable fun TabsSectionButtons</ID>
@@ -1000,7 +995,6 @@
     <ID>ModifierMissing:Title.kt:@Composable fun Title</ID>
     <ID>ModifierMissing:TitleAndValueCell.kt:@Composable fun TitleAndValueCell</ID>
     <ID>ModifierMissing:TokenAmountInput.kt:@Composable fun AvailableBalanceRow</ID>
-    <ID>ModifierMissing:TokenAmountInput.kt:@Composable fun FiatLinePlaceholder</ID>
     <ID>ModifierMissing:TokenBalanceScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun InfoBottomSheet</ID>
     <ID>ModifierMissing:TokenBalanceScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ReserveLockedBalanceBottomSheet</ID>
     <ID>ModifierMissing:TokenBalanceScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun TokenBalanceScreen</ID>
@@ -1479,7 +1473,6 @@
     <ID>SwallowedException:StellarChainPlugin.kt:StellarChainPlugin$e: Exception</ID>
     <ID>SwallowedException:StellarTransactionsAdapter.kt:StellarTransactionsAdapter$e: NotSupportedException</ID>
     <ID>SwallowedException:SwapConfirmViewModel.kt:SwapConfirmViewModel$e: RetryableSwapError</ID>
-    <ID>SwallowedException:SwapPage.kt:e: Exception</ID>
     <ID>SwallowedException:SwapPathCandidateProvider.kt:CoinListSwapPathCandidateProvider$e: Throwable</ID>
     <ID>SwallowedException:SwapPathCandidateProvider.kt:NativeSwapPathCandidateProvider$e: Throwable</ID>
     <ID>SwallowedException:SwapRecordOutput.kt:SwapRecordOutput.Companion$e: Throwable</ID>
@@ -1767,7 +1760,6 @@
     <ID>TooGenericExceptionCaught:SwapConfirmPage.kt:t: Throwable</ID>
     <ID>TooGenericExceptionCaught:SwapConfirmViewModel.kt:SwapConfirmViewModel$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:SwapConfirmViewModel.kt:SwapConfirmViewModel$t: Throwable</ID>
-    <ID>TooGenericExceptionCaught:SwapPage.kt:e: Exception</ID>
     <ID>TooGenericExceptionCaught:SwapPage.kt:e: Throwable</ID>
     <ID>TooGenericExceptionCaught:SwapPathCandidateProvider.kt:CoinListSwapPathCandidateProvider$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:SwapPathCandidateProvider.kt:NativeSwapPathCandidateProvider$e: Throwable</ID>

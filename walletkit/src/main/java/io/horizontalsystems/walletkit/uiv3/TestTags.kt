@@ -46,6 +46,7 @@ object TestTags {
     const val CREATE_PASSPHRASE_EYE = "create_passphrase_eye"
     const val CREATE_PASSPHRASE_CONFIRM_INPUT = "create_passphrase_confirm_input"
     const val CREATE_PASSPHRASE_CONFIRM_EYE = "create_passphrase_confirm_eye"
+    const val CREATE_ADVANCED_OPTIONS = "create_advanced_options"
     const val CREATE_SUBMIT = "create_submit"
 
     const val IMPORT_RECOVERY_PHRASE = "import_recovery_phrase"
@@ -61,6 +62,7 @@ object TestTags {
     const val RESTORE_WORDLIST = "restore_wordlist"
     const val RESTORE_NEXT = "restore_next"
     const val RESTORE_ERROR = "restore_error"
+    const val RESTORE_ADVANCED_OPTIONS = "restore_advanced_options"
     fun restoreChain(blockchainUid: String) = "restore_chain_$blockchainUid"
     const val RESTORE_SUBMIT = "restore_submit"
 
@@ -111,6 +113,9 @@ object TestTags {
     fun manageCoin(coinCode: String, blockchainUid: String) = "manage_coin_${coinCode}_$blockchainUid"
 
     const val SEND_AMOUNT_INPUT = "send_amount_input"
+    // percent: 25, 50, 75 or 100 (the MAX button)
+    fun sendPercent(percent: Int) = "send_percent_$percent"
+    const val SEND_CLEAR = "send_clear"
     const val SEND_SETTINGS_UTXOS = "send_settings_utxos"
     const val SEND_SETTINGS_INPUTS_OUTPUTS = "send_settings_inputs_outputs"
     const val SEND_SETTINGS_TIME_LOCK = "send_settings_time_lock"
@@ -156,7 +161,19 @@ object TestTags {
     const val SWAP_NEXT = "swap_next"
     // Replaces swap_next while the swap cannot go on: no quote, insufficient balance, sync
     const val SWAP_ERROR = "swap_error"
+    // The route's score on the Swap screen; opens the list of routes
     const val SWAP_PROVIDER = "swap_provider"
+    // The rate beside it; a tap turns it around
+    const val SWAP_PRICE = "swap_price"
+    const val SWAP_TAB_STANDARD = "swap_tab_standard"
+    const val SWAP_TAB_SPLIT = "swap_tab_split"
+    // The fiat lines; each reads "$ n/a" while its token has no fiat rate
+    const val SWAP_FIAT_AMOUNT_IN = "swap_fiat_amount_in"
+    const val SWAP_FIAT_AMOUNT_OUT = "swap_fiat_amount_out"
+    // percent: 25, 50, 75 or 100 (the MAX button)
+    fun swapPercent(percent: Int) = "swap_percent_$percent"
+    const val SWAP_CLEAR = "swap_clear"
+    const val SWAP_SUGGESTED_PATH = "swap_suggested_path"
     const val SWAP_INFO_MORE = "swap_info_more"
     const val SWAP_INFO_COPY_RAW_DATA = "swap_info_copy_raw_data"
     fun swapCoin(coinCode: String, blockchainUid: String) = "swap_coin_${coinCode}_$blockchainUid"
@@ -230,6 +247,7 @@ object TestTags {
 
     const val SECURITY_PASSCODE = "security_passcode"
     const val SECURITY_BIOMETRICS = "security_biometrics"
+    const val SECURITY_BALANCE_AUTO_HIDE = "security_balance_auto_hide"
     const val SECURITY_AUTOLOCK = "security_autolock"
     // The dropdown button inside the row above; it opens the same list
     const val SECURITY_AUTOLOCK_VALUE = "security_autolock_value"
@@ -289,6 +307,8 @@ object TestTags {
 
     const val ADD_TOKEN_BLOCKCHAIN = "add_token_blockchain"
     const val CONTACT_ADDRESS_BLOCKCHAIN = "contact_address_blockchain"
+
+    const val CONTACTS_ADD = "contacts_add"
 }
 
 // Read once; previews have no App, so they get false

@@ -1844,7 +1844,6 @@
     <string name="Send_EnterAmount">금액 입력</string>
     <string name="Send_EnterField">%s 입력</string>
     <string name="Send_ToAddress">주소로</string>
-    <string name="Send_Available">사용 가능: %s</string>
     <string name="Send_Tab_Standard">표준</string>
     <string name="Send_Tab_Private">비공개</string>
     <string name="CrossPay_YouWillPay">지불할 금액</string>
@@ -1929,9 +1928,9 @@
     <string name="SwapConfirm_CommitFailed">스왑을 시작할 수 없습니다. 새 견적을 불러왔습니다.</string>
     <string name="Zcash_Confirming">확인 중</string>
     <string name="Swap_Tab_Standard">표준</string>
-    <string name="Swap_Tab_Private">프라이빗</string>
-    <string name="SplitSwap_Caution_Title">프라이빗 스왑</string>
-    <string name="SplitSwap_Caution_Text">프라이빗 스왑은 받은 금액을 여러 주소로 분할하여 거래 흐름을 추적하기 어렵게 만듭니다.</string>
+    <string name="Swap_Tab_Split">분할</string>
+    <string name="SplitSwap_Caution_Title">분할 스왑</string>
+    <string name="SplitSwap_Caution_Text">분할 스왑은 받은 금액을 여러 주소로 나누어 거래 흐름을 추적하기 어렵게 하고 프라이버시를 높입니다.</string>
     <string name="SplitSwap_Recipients_Title">수신자</string>
     <string name="SplitSwap_Recipients_Description">수신자 주소를 추가하고 받은 금액을 어떻게 나눌지 선택하세요.</string>
     <string name="SplitSwap_Address">주소 %d</string>
@@ -1973,11 +1972,10 @@
     <string name="Activity_Empty_CrossPay">대기 중이거나 완료된 CrossPay 결제가 없습니다.</string>
     <string name="Transactions_FromUnknown">알 수 없는 발신자</string>
     <string name="Welcome_Description">원칙으로 지키는 프라이버시. 설계로 지키는 독립성</string>
-    <string name="Welcome_CreateNewWallet">새 지갑 만들기</string>
-    <string name="Welcome_AddExistingWallet">기존 지갑 추가</string>
-    <string name="Welcome_Consent">계속하면 %1$s에 동의하고 %2$s을 수락하게 됩니다</string>
-    <string name="Welcome_TermsOfUse">이용약관</string>
-    <string name="Welcome_PrivacyPolicy">개인정보 처리방침</string>
+    <string name="Welcome_CreateWallet">지갑 만들기</string>
+    <string name="Welcome_ImportWallet">지갑 가져오기</string>
+    <string name="Welcome_Consent">계속하면 %1$s에 동의하게 됩니다.</string>
+    <string name="Welcome_TermsAndPrivacyPolicy">이용약관 및 개인정보 처리방침</string>
     <string name="ImportWallet_ViewOnly">조회 전용 지갑</string>
     <string name="ImportWallet_ViewOnly_Description">잔액과 활동만 확인</string>
     <string name="Balance_NoWallets">지갑이 없습니다. 아래에서 추가하세요.</string>
@@ -1992,4 +1990,6 @@
     <string name="EvmNetwork_AutoSelectDescription">선택한 제공자에 문제가 생기면 다른 제공자로 전환</string>
     <string name="Send_MaybeSent_Checking">노드가 거래를 확인해 주지 않았습니다. 전송되었는지 확인하기 위해 지갑이 다른 노드로 전환하고 있습니다.</string>
     <string name="Send_MaybeSent_NotFound">지갑이 %s(으)로 전환했지만 그곳에서 거래를 찾지 못했습니다. 다시 보내기 전에 거래 내역을 확인하세요.</string>
+    <string name="Send_Max">최대</string>
+    <string name="Swap_RateUnavailable">환율 정보 없음</string>
 </resources>

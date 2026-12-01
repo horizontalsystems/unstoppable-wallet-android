@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ime
@@ -26,6 +27,21 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
+import io.horizontalsystems.walletkit.modules.multiswap.ui.riskLevelColor
+import io.horizontalsystems.walletkit.modules.multiswap.providers.RiskLevel
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Icon
@@ -33,6 +49,8 @@ import androidx.compose.material.Text
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -75,7 +93,6 @@ import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.core.stats.stat
 import io.horizontalsystems.walletkit.entities.Currency
-import io.horizontalsystems.walletkit.modules.multiswap.ui.RiskScore
 import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.AccountPickerResult
 import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.RestoreSettingsViewModel
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
@@ -85,19 +102,16 @@ import io.horizontalsystems.walletkit.modules.restoreconfig.BirthdayHeightConfig
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.TestTags
-import io.horizontalsystems.walletkit.uiv3.components.controls.FiatLinePlaceholder
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenSelector
 import io.horizontalsystems.walletkit.modules.send.v2.InfoCard
-import io.horizontalsystems.walletkit.ui.compose.components.subhead2_leah
 import io.horizontalsystems.walletkit.modules.multiswap.ui.SwapSuggestedPathCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
-import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfoTextIcon
-import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightControlsButtonText
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellSecondary
 import io.horizontalsystems.walletkit.uiv3.components.cell.hs
@@ -106,6 +120,7 @@ import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
+import io.horizontalsystems.walletkit.uiv3.components.controls.FiatUnavailable
 import kotlinx.coroutines.flow.first
 import io.horizontalsystems.walletkit.helpers.HudHelper
 import kotlinx.coroutines.CancellationException
@@ -136,7 +151,7 @@ data class SwapPage(val input: Input? = null) : HSPage() {
 /** What a tab of the swap screen offers: one output, or a Private split between several addresses. */
 enum class SwapTab {
     Standard,
-    Private,
+    Split,
 }
 
 @Composable
@@ -161,8 +176,15 @@ fun SwapScreen(
         Column(modifier = Modifier.fillMaxSize()) {
             TabsFolder(
                 tabs = listOf(
-                    TabFolderItem(stringResource(R.string.Swap_Tab_Standard)),
-                    TabFolderItem(stringResource(R.string.Swap_Tab_Private), R.drawable.fraud_24),
+                    TabFolderItem(
+                        title = stringResource(R.string.Swap_Tab_Standard),
+                        testTag = TestTags.SWAP_TAB_STANDARD,
+                    ),
+                    TabFolderItem(
+                        title = stringResource(R.string.Swap_Tab_Split),
+                        icon = R.drawable.doublesend_24,
+                        testTag = TestTags.SWAP_TAB_SPLIT,
+                    ),
                 ),
                 selectedIndex = selectedTab.ordinal,
                 onSelect = {
@@ -186,7 +208,7 @@ fun SwapScreen(
                     autofocus = autofocus,
                 )
 
-                SwapTab.Private -> SwapTabScreen(
+                SwapTab.Split -> SwapTabScreen(
                     navigation = navigation,
                     parentScreenContentKey = parentScreenContentKey,
                     tokenIn = tokenIn,
@@ -545,15 +567,7 @@ private fun SwapScreenInner(
                     focusRequester = amountInputFocusRequester,
                     availableBalance = uiState.availableBalance,
                     showBalancePlaceholder = uiState.tokenInWalletState != TokenInWalletState.Ready,
-                    // The line doubles as the 100% shortcut whenever that percent is offered.
-                    onAvailableBalanceClick = if (100 in uiState.disabledPercents) {
-                        null
-                    } else {
-                        {
-                            focusManager.clearFocus()
-                            onEnterAmountPercentage(100)
-                        }
-                    },
+                    disabledPercents = uiState.disabledPercents,
                     onPercentClick = {
                         focusManager.clearFocus()
                         onEnterAmountPercentage(it)
@@ -562,16 +576,22 @@ private fun SwapScreenInner(
                         onEnterAmount(null)
                     }
                 )
-                Column(
+                // The action button lies over the end of the scrolled content and its container
+                // has no background, so the content shows through around the button.
+                var actionButtonHeight by remember { mutableIntStateOf(0) }
+                Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
+                        // The space kept for the bottom bar counts as covered keyboard height,
+                        // so the two are not added up while the keyboard is open.
+                        .padding(bottom = bottomPadding)
+                        .consumeWindowInsets(PaddingValues(bottom = bottomPadding))
                         .imePadding()
                 ) {
                     Column(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
+                            .fillMaxSize()
                             .verticalScroll(rememberScrollState())
                     ) {
                         var showRegularPrice by remember(uiState.initialShowRegularPrice, uiState.tokenIn, uiState.tokenOut) {
@@ -581,7 +601,6 @@ private fun SwapScreenInner(
                         if (quote != null) {
                             ProviderCellInfo(
                                 quote = quote,
-                                swapTimeStatus = uiState.swapTimeStatus,
                                 showRegularPrice = showRegularPrice,
                                 onClickPrice = {
                                     showRegularPrice = !showRegularPrice
@@ -589,23 +608,6 @@ private fun SwapScreenInner(
                                 onClickProvider = {
                                     navigateAfterKeyboardClosed(onClickProvider)
                                 },
-                                onClickProviderScoreInfo = {
-                                    navigation.slideFromBottom(RiskLevelInfoSheet)
-                                },
-                                onClickSwapTimeInfo = { infoTitle, infoText ->
-                                    navigation.slideFromBottom(
-                                        SwapInfoSheet(SwapInfoSheet.Input(infoTitle, infoText, R.drawable.clock_24))
-                                    )
-                                }
-                            )
-                        }
-
-                        if (uiState.split) {
-                            VSpacer(height = 64.dp)
-                            InfoCard(
-                                modifier = Modifier.padding(horizontal = 16.dp),
-                                title = stringResource(R.string.SplitSwap_Caution_Title),
-                                text = stringResource(R.string.SplitSwap_Caution_Text)
                             )
                         }
 
@@ -613,40 +615,64 @@ private fun SwapScreenInner(
                             VSpacer(height = 16.dp)
                             SwapSuggestedPathCard(
                                 path = uiState.suggestedPath,
-                                modifier = Modifier.padding(horizontal = 16.dp),
+                                modifier = Modifier
+                                    .padding(horizontal = 16.dp)
+                                    .testTag(TestTags.SWAP_SUGGESTED_PATH),
                                 onSwapFirstHop = onSwapFirstHop,
                             )
                         }
 
-                        if (uiState.currentStep is SwapStep.ActionRequired) {
-                            uiState.currentStep.action.getDescription()?.let { actionDescription ->
-                                VSpacer(height = 16.dp)
-                                AlertCard(
-                                    modifier = Modifier.padding(horizontal = 16.dp),
-                                    format = AlertFormat.Structured,
-                                    type = AlertType.Caution,
-                                    text = actionDescription
-                                )
-                            }
-                        }
-
                         VSpacer(height = 32.dp)
+                        // Lets the last of the content scroll clear of the button
+                        VSpacer(height = with(density) { actionButtonHeight.toDp() })
                     }
 
-                    SwapActionButton(
-                        currentStep = uiState.currentStep,
-                        navigation = navigation,
-                        onActionCompleted = onActionCompleted,
-                        onActionStarted = onActionStarted,
-                        onEnableTokenIn = {
-                            focusManager.clearFocus()
-                            onEnableTokenIn()
-                        },
-                        proceedEnabled = proceedEnabled,
-                        onClickNext = onClickNext
-                    )
-                    VSpacer(height = bottomPadding)
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .onSizeChanged { actionButtonHeight = it.height }
+                    ) {
+                        HiddenWithKeyboard {
+                            SwapNotices(split = uiState.split, currentStep = uiState.currentStep)
+                        }
+                        SwapActionButton(
+                            currentStep = uiState.currentStep,
+                            navigation = navigation,
+                            onActionCompleted = onActionCompleted,
+                            onActionStarted = onActionStarted,
+                            onEnableTokenIn = {
+                                focusManager.clearFocus()
+                                onEnableTokenIn()
+                            },
+                            proceedEnabled = proceedEnabled,
+                            onClickNext = onClickNext
+                        )
+                    }
                 }
+            }
+        }
+    }
+}
+
+/** The notices pinned above the action button: the Split Swap note and what an action is for. */
+@Composable
+private fun SwapNotices(split: Boolean, currentStep: SwapStep) {
+    Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+        if (split) {
+            InfoCard(
+                modifier = Modifier.fillMaxWidth(),
+                title = stringResource(R.string.SplitSwap_Caution_Title),
+                text = stringResource(R.string.SplitSwap_Caution_Text)
+            )
+        }
+        if (currentStep is SwapStep.ActionRequired) {
+            currentStep.action.getDescription()?.let { actionDescription ->
+                if (split) VSpacer(height = 16.dp)
+                AlertCard(
+                    format = AlertFormat.Structured,
+                    type = AlertType.Caution,
+                    text = actionDescription
+                )
             }
         }
     }
@@ -801,15 +827,16 @@ private fun SwapActionButton(
     }
 }
 
+/**
+ * The quote in one row: the route's score, which opens the list of routes, and the rate, which
+ * a tap turns around.
+ */
 @Composable
 private fun ProviderCellInfo(
     quote: SwapProviderQuote,
-    swapTimeStatus: SwapTimeStatus,
     showRegularPrice: Boolean,
     onClickPrice: () -> Unit,
     onClickProvider: () -> Unit,
-    onClickProviderScoreInfo: () -> Unit,
-    onClickSwapTimeInfo: (title: String, text: String) -> Unit,
 ) {
     val swapPriceUIHelper = SwapPriceUIHelper(
         quote.tokenIn,
@@ -823,25 +850,37 @@ private fun ProviderCellInfo(
         swapPriceUIHelper.priceInvStr
     }
 
-    Column(
-        modifier = Modifier
-            .padding(vertical = 8.dp)
-            .testTag(TestTags.SWAP_PROVIDER)
-    ) {
-        CellSecondary(
-            middle = {
-                LeftSelector(
-                    title = stringResource(R.string.Swap_Providers),
-                    onClick = onClickProvider
-                )
-            },
-            right = {
-                CellRightControlsButtonText(
-                    subhead = priceStr.hs(color = ComposeAppTheme.colors.leah),
-                    onClick = onClickPrice
+    Column(modifier = Modifier.padding(vertical = 8.dp)) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(modifier = Modifier.weight(1f)) {
+                RouteSelector(
+                    riskLevel = quote.venue.riskLevel,
+                    onClick = onClickProvider,
+                    modifier = Modifier.testTag(TestTags.SWAP_PROVIDER),
                 )
             }
-        )
+            Text(
+                modifier = Modifier
+                    .testTag(TestTags.SWAP_PRICE)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onClickPrice,
+                    ),
+                text = priceStr,
+                style = ComposeAppTheme.typography.subheadSB,
+                color = ComposeAppTheme.colors.leah,
+                textAlign = TextAlign.End,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
         if (BuildConfig.DEBUG && App.localStorage.showSwapProviderName) {
             CellSecondary(
                 middle = {
@@ -852,95 +891,47 @@ private fun ProviderCellInfo(
                 }
             )
         }
-        quote.venue.riskLevel?.let { riskLevel ->
-            CellSecondary(
-                middle = {
-                    CellMiddleInfoTextIcon(
-                        text = stringResource(R.string.RiskLevel_ProviderRiskLevel).hs,
-                        icon = painterResource(R.drawable.info_24),
-                        iconTint = ComposeAppTheme.colors.grey,
-                    )
-                },
-                right = {
-                    RiskScore(riskLevel)
-                },
-                onClick = onClickProviderScoreInfo
-            )
-        }
-        quote.estimationTime?.let { estimationTime ->
-            val infoTitle = stringResource(R.string.Swap_SwapTime)
-            val infoText = stringResource(R.string.Swap_EstimatedTimeDescription)
-            CellSecondary(
-                middle = {
-                    CellMiddleInfoTextIcon(
-                        text = infoTitle.hs,
-                        icon = painterResource(R.drawable.info_24),
-                        iconTint = ComposeAppTheme.colors.grey,
-                    )
-                },
-                right = {
-                    SwapTime(
-                        estimationTime = estimationTime,
-                        timeStatus = swapTimeStatus,
-                    )
-                },
-                onClick = {
-                    onClickSwapTimeInfo(infoTitle, infoText)
-                }
-            )
-        }
     }
 }
 
+/** The route's score with its icon, or the plain "Routes" label for a route that has none. */
 @Composable
-private fun SwapTime(
+private fun RouteSelector(
+    riskLevel: RiskLevel?,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    estimationTime: Long,
-    timeStatus: SwapTimeStatus,
 ) {
-    val color = if (timeStatus == SwapTimeStatus.Attention) {
-        ComposeAppTheme.colors.jacob
-    } else {
-        ComposeAppTheme.colors.grey
-    }
+    val color = riskLevel?.let { riskLevelColor(it) } ?: ComposeAppTheme.colors.leah
     Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically
+        modifier = modifier.clickable(
+            interactionSource = remember { MutableInteractionSource() },
+            indication = null,
+            onClick = onClick,
+        ),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (riskLevel != null) {
+            Icon(
+                modifier = Modifier.size(20.dp),
+                painter = painterResource(riskLevel.icon),
+                contentDescription = null,
+                tint = color,
+            )
+            HSpacer(6.dp)
+        }
         Text(
-            text = formatSwapTime(estimationTime),
+            text = stringResource(riskLevel?.title ?: R.string.Swap_Providers),
             style = ComposeAppTheme.typography.subheadSB,
             color = color,
-            overflow = TextOverflow.Ellipsis,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
-        HSpacer(4.dp)
+        HSpacer(8.dp)
         Icon(
-            painter = painterResource(R.drawable.clock_filled_24),
             modifier = Modifier.size(20.dp),
-            tint = color,
-            contentDescription = null
-        )
-    }
-}
-
-@Composable
-private fun LeftSelector(
-    title: String,
-    onClick: () -> Unit
-) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.clickable { onClick.invoke() }
-    ) {
-        subhead2_leah(title)
-        Icon(
-            modifier = Modifier
-                .size(20.dp),
             painter = painterResource(R.drawable.arrow_s_down_24),
             contentDescription = null,
-            tint = ComposeAppTheme.colors.leah
+            tint = ComposeAppTheme.colors.leah,
         )
     }
 }
@@ -1018,7 +1009,7 @@ private fun SwapInput(
     focusRequester: FocusRequester,
     availableBalance: BigDecimal?,
     showBalancePlaceholder: Boolean,
-    onAvailableBalanceClick: (() -> Unit)?,
+    disabledPercents: Set<Int>,
     onPercentClick: (Int) -> Unit,
     onClearClick: (() -> Unit)
 ) {
@@ -1029,10 +1020,13 @@ private fun SwapInput(
             balanceToken = tokenIn,
             availableBalance = availableBalance,
             showPlaceholder = showBalancePlaceholder,
-            onAvailableBalanceClick = onAvailableBalanceClick,
             onPercentClick = onPercentClick,
+            disabledPercents = disabledPercents,
+            percentTestTag = TestTags::swapPercent,
             onClearClick = onClearClick,
-            showClear = amountIn != null
+            // An amount typed as fiat may not have its token amount yet
+            showClear = amountIn != null || fiatAmountIn != null,
+            clearTestTag = TestTags.SWAP_CLEAR,
         )
         Box {
             Column {
@@ -1048,6 +1042,8 @@ private fun SwapInput(
                     amountExceedsBalance = false,
                     onTokenClick = onClickCoinFrom,
                     amountInputModifier = Modifier.testTag(TestTags.SWAP_AMOUNT_IN),
+                    fiatAmountInputModifier = Modifier.testTag(TestTags.SWAP_FIAT_AMOUNT_IN),
+                    showFiatUnavailable = true,
                     tokenSelectorModifier = Modifier.testTag(TestTags.SWAP_TOKEN_IN),
                 )
                 SwapCoinInputTo(
@@ -1095,17 +1091,25 @@ private fun SwapCoinInputTo(
             TokenSelector(token = token, onClick = onClickCoin, modifier = Modifier.testTag(TestTags.SWAP_TOKEN_OUT))
             HSpacer(8.dp)
             Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                Text(
+                val amountColor = if (coinAmount == null) ComposeAppTheme.colors.grey else ComposeAppTheme.colors.leah
+                BasicText(
                     modifier = Modifier.testTag(TestTags.SWAP_AMOUNT_OUT),
                     text = (coinAmount ?: BigDecimal.ZERO).toPlainString(),
-                    style = ComposeAppTheme.typography.headline1,
-                    color = if (coinAmount == null) ComposeAppTheme.colors.grey else ComposeAppTheme.colors.leah,
+                    style = ComposeAppTheme.typography.headline1.copy(textAlign = TextAlign.End),
+                    color = { amountColor },
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                    autoSize = TextAutoSize.StepBased(
+                        minFontSize = AmountFontSizes.last(),
+                        maxFontSize = AmountFontSizes.first(),
+                        stepSize = AmountFontSizeStep,
+                    ),
                 )
                 if (hasRate) {
                     Row {
                         Text(
+                            modifier = Modifier.testTag(TestTags.SWAP_FIAT_AMOUNT_OUT),
                             text = "${currency.symbol}${(fiatAmount ?: BigDecimal.ZERO).toPlainString()}",
                             style = ComposeAppTheme.typography.body,
                             color = if (fiatAmount == null) ComposeAppTheme.colors.andy else ComposeAppTheme.colors.grey,
@@ -1125,10 +1129,28 @@ private fun SwapCoinInputTo(
                         }
                     }
                 } else {
-                    FiatLinePlaceholder(currency)
+                    FiatUnavailable(currency, Modifier.testTag(TestTags.SWAP_FIAT_AMOUNT_OUT))
                 }
             }
         }
+    }
+}
+
+/** Shows [symbol] in front of a non-empty amount without making it part of the edited text. */
+private fun currencySymbolPrefix(symbol: String) = VisualTransformation { originalText ->
+    if (originalText.text.isEmpty()) {
+        TransformedText(originalText, OffsetMapping.Identity)
+    } else {
+        val prefixLen = symbol.length
+        TransformedText(
+            text = AnnotatedString(symbol + originalText.text),
+            offsetMapping = object : OffsetMapping {
+                override fun originalToTransformed(offset: Int) =
+                    offset + prefixLen
+                override fun transformedToOriginal(offset: Int) =
+                    (offset - prefixLen).coerceIn(0, originalText.text.length)
+            }
+        )
     }
 }
 
@@ -1138,45 +1160,21 @@ fun FiatAmountInput(
     currency: Currency,
     onValueChange: (BigDecimal?) -> Unit,
     enabled: Boolean,
+    modifier: Modifier = Modifier,
+    // Inside the field, so a tap on it focuses the field
+    contentPadding: PaddingValues = PaddingValues(),
 ) {
-    var text by remember(value) {
-        mutableStateOf(value?.toPlainString() ?: "")
-    }
-    val displayTransformation = remember(currency.symbol) {
-        VisualTransformation { originalText ->
-            if (originalText.text.isEmpty()) {
-                TransformedText(originalText, OffsetMapping.Identity)
-            } else {
-                val prefixLen = currency.symbol.length
-                val visual = AnnotatedString(currency.symbol + originalText.text)
-                TransformedText(
-                    text = visual,
-                    offsetMapping = object : OffsetMapping {
-                        override fun originalToTransformed(offset: Int) =
-                            offset + prefixLen
-                        override fun transformedToOriginal(offset: Int) =
-                            (offset - prefixLen).coerceIn(0, originalText.text.length)
-                    }
-                )
-            }
-        }
-    }
-    BasicTextField(
-        modifier = Modifier.fillMaxWidth(),
-        value = text,
-        onValueChange = {
-            try {
-                val amount = if (it.isBlank()) {
-                    null
-                } else {
-                    it.toBigDecimal()
-                }
-                text = it
-                onValueChange.invoke(amount)
-            } catch (e: Exception) {
+    val state = remember { AmountFieldState(value) }
+    LaunchedEffect(value) { state.sync(value) }
+    val text = state.textFieldValue.text
 
-            }
-        },
+    val displayTransformation = remember(currency.symbol) { currencySymbolPrefix(currency.symbol) }
+    BasicTextField(
+        modifier = modifier
+            .fillMaxWidth()
+            .onFocusChanged { state.onFocusChanged(it.isFocused) },
+        value = state.textFieldValue,
+        onValueChange = { state.onValueChange(it, onValueChange) },
         enabled = enabled,
         textStyle = ColoredTextStyle(
             color = ComposeAppTheme.colors.grey,
@@ -1190,16 +1188,23 @@ fun FiatAmountInput(
         cursorBrush = SolidColor(ComposeAppTheme.colors.leah),
         visualTransformation = displayTransformation,
         decorationBox = { innerTextField ->
-            if (text.isEmpty()) {
-                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                    Text(
-                        text = "${currency.symbol}0",
-                        style = ComposeAppTheme.typography.body,
-                        color = ComposeAppTheme.colors.andy,
-                    )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(contentPadding),
+                contentAlignment = Alignment.CenterEnd,
+            ) {
+                if (text.isEmpty()) {
+                    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                        Text(
+                            text = "${currency.symbol}0",
+                            style = ComposeAppTheme.typography.body,
+                            color = ComposeAppTheme.colors.andy,
+                        )
+                    }
                 }
+                innerTextField()
             }
-            innerTextField()
         }
     )
 }
@@ -1211,64 +1216,40 @@ fun AmountInput(
     focusRequester: FocusRequester = FocusRequester(),
     error: Boolean,
     modifier: Modifier = Modifier,
+    // Inside the field, so a tap on it focuses the field
+    contentPadding: PaddingValues = PaddingValues(),
 ) {
     val textColor = if (error) ComposeAppTheme.colors.lucian else ComposeAppTheme.colors.leah
-    var amount by rememberSaveable {
-        mutableStateOf(value)
-    }
+    val state = rememberSaveable(saver = AmountFieldState.Saver) { AmountFieldState(value) }
+    LaunchedEffect(value) { state.sync(value) }
+    val textFieldValue = state.textFieldValue
 
-    var textFieldValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(TextFieldValue(text = amount?.toPlainString() ?: ""))
-    }
-
-    LaunchedEffect(value) {
-        if (value?.stripTrailingZeros() != amount?.stripTrailingZeros()) {
-            amount = value
-
-            textFieldValue = TextFieldValue(text = amount?.toPlainString() ?: "")
-        }
-    }
-
-    var setCursorToEndOnFocused by remember {
-        mutableStateOf(false)
+    var fieldWidth by remember { mutableIntStateOf(0) }
+    val largestStyle = ComposeAppTheme.typography.headline1
+    val textStyle = fittingAmountTextStyle(
+        text = textFieldValue.text,
+        style = largestStyle,
+        fieldWidth = fieldWidth,
+        contentPadding = contentPadding,
+    )
+    // The line keeps the height of the largest size, so the block does not move when the
+    // amount shrinks
+    val textMeasurer = rememberTextMeasurer()
+    val lineHeight = with(LocalDensity.current) {
+        remember(largestStyle) { textMeasurer.measure("0", largestStyle).size.height }.toDp()
     }
 
     BasicTextField(
         modifier = modifier
             .fillMaxWidth()
+            .onSizeChanged { fieldWidth = it.width }
             .focusRequester(focusRequester)
-            .onFocusChanged {
-                setCursorToEndOnFocused = it.isFocused
-
-                if (!it.isFocused) {
-                    textFieldValue = textFieldValue.copy(selection = TextRange.Zero)
-                }
-            },
+            .onFocusChanged { state.onFocusChanged(it.isFocused) },
         value = textFieldValue,
-        onValueChange = { newValue ->
-            try {
-                val text = newValue.text
-                amount = if (text.isBlank()) {
-                    null
-                } else {
-                    text.toBigDecimal()
-                }
-
-                if (!setCursorToEndOnFocused) {
-                    textFieldValue = newValue
-                } else {
-                    textFieldValue = newValue.copy(selection = TextRange(text.length))
-                    setCursorToEndOnFocused = false
-                }
-
-                onValueChange.invoke(amount)
-            } catch (e: Exception) {
-
-            }
-        },
+        onValueChange = { state.onValueChange(it, onValueChange) },
         textStyle = ColoredTextStyle(
             color = textColor,
-            textStyle = ComposeAppTheme.typography.headline1,
+            textStyle = textStyle,
             textAlign = TextAlign.End
         ),
         singleLine = true,
@@ -1277,18 +1258,120 @@ fun AmountInput(
         ),
         cursorBrush = SolidColor(textColor),
         decorationBox = { innerTextField ->
-            if (textFieldValue.text.isEmpty()) {
-                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                    Text(
-                        text = "0",
-                        style = ComposeAppTheme.typography.headline1,
-                        color = ComposeAppTheme.colors.grey,
-                    )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(contentPadding)
+                    .heightIn(min = lineHeight),
+                contentAlignment = Alignment.CenterEnd,
+            ) {
+                if (textFieldValue.text.isEmpty()) {
+                    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                        Text(
+                            text = "0",
+                            style = largestStyle,
+                            color = ComposeAppTheme.colors.grey,
+                        )
+                    }
                 }
+                innerTextField()
             }
-            innerTextField()
         },
     )
+}
+
+/**
+ * What an amount field shows and where its cursor is. Typing goes on at the end of the amount
+ * wherever the tap that focused the field landed.
+ */
+@Stable
+internal class AmountFieldState(initial: BigDecimal?) {
+    private var amount = initial
+    var textFieldValue by mutableStateOf(TextFieldValue(initial?.toPlainString() ?: ""))
+        private set
+
+    private var focused = false
+
+    // Covers the cursor move that the focusing tap makes after the field has gained focus
+    private var cursorToEndPending = false
+
+    /** Takes an amount set from outside; one that equals what is typed leaves the text as it is. */
+    fun sync(value: BigDecimal?) {
+        if (value?.stripTrailingZeros() != amount?.stripTrailingZeros()) {
+            amount = value
+            val text = value?.toPlainString() ?: ""
+            // Typing goes on after an amount that changed under the cursor
+            textFieldValue = TextFieldValue(text, if (focused) TextRange(text.length) else TextRange.Zero)
+        }
+    }
+
+    fun onFocusChanged(focused: Boolean) {
+        this.focused = focused
+        cursorToEndPending = focused
+        // A tap that moves no cursor, such as one left of the text, leaves this in place
+        textFieldValue = textFieldValue.copy(
+            selection = if (focused) TextRange(textFieldValue.text.length) else TextRange.Zero
+        )
+    }
+
+    /** Text that is not a number is refused, so the field keeps what it had. */
+    fun onValueChange(newValue: TextFieldValue, onAmountChange: (BigDecimal?) -> Unit) {
+        val newAmount = if (newValue.text.isBlank()) {
+            null
+        } else {
+            newValue.text.toBigDecimalOrNull() ?: return
+        }
+        amount = newAmount
+        textFieldValue = if (cursorToEndPending) {
+            newValue.copy(selection = TextRange(newValue.text.length))
+        } else {
+            newValue
+        }
+        cursorToEndPending = false
+        onAmountChange(newAmount)
+    }
+
+    companion object {
+        val Saver = Saver<AmountFieldState, String>(
+            save = { it.textFieldValue.text },
+            restore = { text ->
+                AmountFieldState(text.toBigDecimalOrNull()).apply { textFieldValue = TextFieldValue(text) }
+            },
+        )
+    }
+}
+
+/** The sizes an amount steps down through while it does not fit on one line. */
+private val AmountFontSizes = listOf(20.sp, 18.sp, 16.sp)
+private val AmountFontSizeStep = 2.sp
+
+/**
+ * [style] at the largest of [AmountFontSizes] at which [text] fits the field on one line, or at
+ * the smallest when none does; the field then scrolls.
+ */
+@Composable
+private fun fittingAmountTextStyle(
+    text: String,
+    style: TextStyle,
+    fieldWidth: Int,
+    contentPadding: PaddingValues,
+): TextStyle {
+    val textMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val layoutDirection = LocalLayoutDirection.current
+
+    return remember(text, style, fieldWidth, contentPadding, density, layoutDirection) {
+        val padding = with(density) {
+            (contentPadding.calculateStartPadding(layoutDirection) +
+                contentPadding.calculateEndPadding(layoutDirection)).roundToPx()
+        }
+        val available = fieldWidth - padding
+        val fontSize = AmountFontSizes.firstOrNull { size ->
+            available <= 0 ||
+                textMeasurer.measure(text, style.copy(fontSize = size), maxLines = 1).size.width <= available
+        } ?: AmountFontSizes.last()
+        style.copy(fontSize = fontSize)
+    }
 }
 
 @Composable

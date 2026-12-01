@@ -1848,7 +1848,6 @@
     <string name="Send_EnterAmount">输入金额</string>
     <string name="Send_EnterField">输入 %s</string>
     <string name="Send_ToAddress">接收地址</string>
-    <string name="Send_Available">可用余额: %s</string>
     <string name="Send_Tab_Standard">标准</string>
     <string name="Send_Tab_Private">隐私</string>
     <string name="CrossPay_YouWillPay">您将支付</string>
@@ -1933,9 +1932,9 @@
     <string name="SwapConfirm_CommitFailed">无法开始兑换。已加载新的报价。</string>
     <string name="Zcash_Confirming">确认中</string>
     <string name="Swap_Tab_Standard">标准</string>
-    <string name="Swap_Tab_Private">私密</string>
-    <string name="SplitSwap_Caution_Title">私密兑换</string>
-    <string name="SplitSwap_Caution_Text">私密兑换将收到的金额拆分到多个地址，使交易流向更难被追踪。</string>
+    <string name="Swap_Tab_Split">拆分</string>
+    <string name="SplitSwap_Caution_Title">拆分兑换</string>
+    <string name="SplitSwap_Caution_Text">拆分兑换将收到的金额拆分到多个地址，使交易流向更难被追踪，并提升隐私性。</string>
     <string name="SplitSwap_Recipients_Title">收款人</string>
     <string name="SplitSwap_Recipients_Description">添加收款地址，并选择如何在它们之间拆分收到的金额。</string>
     <string name="SplitSwap_Address">地址 %d</string>
@@ -1977,11 +1976,10 @@
     <string name="Activity_Empty_CrossPay">您还没有任何待处理或已完成的 CrossPay 付款记录。</string>
     <string name="Transactions_FromUnknown">发送人未知</string>
     <string name="Welcome_Description">以隐私为原则，以独立为设计</string>
-    <string name="Welcome_CreateNewWallet">创建新钱包</string>
-    <string name="Welcome_AddExistingWallet">添加已有钱包</string>
-    <string name="Welcome_Consent">继续即表示我同意%1$s并接受%2$s</string>
-    <string name="Welcome_TermsOfUse">使用条款</string>
-    <string name="Welcome_PrivacyPolicy">隐私政策</string>
+    <string name="Welcome_CreateWallet">创建钱包</string>
+    <string name="Welcome_ImportWallet">导入钱包</string>
+    <string name="Welcome_Consent">继续即表示我同意%1$s。</string>
+    <string name="Welcome_TermsAndPrivacyPolicy">条款与隐私政策</string>
     <string name="ImportWallet_ViewOnly">仅查看钱包</string>
     <string name="ImportWallet_ViewOnly_Description">仅查看余额和活动</string>
     <string name="Balance_NoWallets">暂无钱包。请在下方添加。</string>
@@ -1996,4 +1994,6 @@
     <string name="EvmNetwork_AutoSelectDescription">当所选提供商不可用时切换到其他提供商</string>
     <string name="Send_MaybeSent_Checking">节点未确认该交易。钱包正在切换到其他节点，以检查交易是否已发送。</string>
     <string name="Send_MaybeSent_NotFound">钱包已切换到 %s，但未在那里找到该交易。重新发送前请先查看交易记录。</string>
+    <string name="Send_Max">最大</string>
+    <string name="Swap_RateUnavailable">汇率不可用</string>
 </resources>

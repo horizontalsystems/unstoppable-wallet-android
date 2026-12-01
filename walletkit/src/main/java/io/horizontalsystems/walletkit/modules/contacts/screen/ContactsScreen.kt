@@ -55,6 +55,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.ScreenMessageWithAct
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.headline2_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
@@ -144,8 +145,9 @@ fun ContactsScreen(
                 add(
                     MenuItem(
                         title = TranslatableString.ResString(R.string.Contacts_NewContact),
-                        icon = R.drawable.icon_user_plus,
-                        onClick = onNavigateToCreateContact
+                        icon = R.drawable.user_add_24,
+                        onClick = onNavigateToCreateContact,
+                        testTag = TestTags.CONTACTS_ADD
                     )
                 )
             }
@@ -153,7 +155,7 @@ fun ContactsScreen(
                 add(
                     MenuItem(
                         title = TranslatableString.ResString(R.string.Contacts_ActionMore),
-                        icon = R.drawable.ic_more2_20,
+                        icon = R.drawable.threedots_24,
                         enabled = true,
                         onClick = {
                             showMoreSelectorDialog = true
@@ -219,12 +221,12 @@ fun ContactsScreen(
                 if (uiState.searchMode) {
                     ListEmptyView(
                         text = stringResource(R.string.EmptyResults),
-                        icon = R.drawable.ic_not_found
+                        icon = R.drawable.warning_filled_24
                     )
                 } else {
                     ScreenMessageWithAction(
                         text = stringResource(R.string.Contacts_NoContacts),
-                        icon = R.drawable.icon_user_plus
+                        icon = R.drawable.user_add_24
                     ) {
                         HSButton(
                             modifier = Modifier
@@ -291,7 +293,7 @@ fun ContactsScreen(
                         ConfirmationBottomSheet(
                             title = stringResource(R.string.Alert_TitleWarning),
                             text = warningMessage ?: "",
-                            iconPainter = painterResource(R.drawable.icon_warning_2_20),
+                            iconPainter = painterResource(R.drawable.warning_24),
                             iconTint = ColorFilter.tint(ComposeAppTheme.colors.jacob),
                             confirmText = stringResource(R.string.Contacts_AddAddress_Replace),
                             cautionType = Caution.Type.Warning,
@@ -318,7 +320,7 @@ fun ContactsScreen(
                         ConfirmationBottomSheet(
                             title = stringResource(R.string.Alert_TitleWarning),
                             text = stringResource(R.string.Contacts_Restore_Warning),
-                            iconPainter = painterResource(R.drawable.icon_warning_2_20),
+                            iconPainter = painterResource(R.drawable.warning_24),
                             iconTint = ColorFilter.tint(ComposeAppTheme.colors.jacob),
                             confirmText = stringResource(R.string.Contacts_AddAddress_Replace),
                             cautionType = Caution.Type.Error,

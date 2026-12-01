@@ -35,8 +35,8 @@ import io.horizontalsystems.walletkit.modules.send.v2.InfoCard
 import io.horizontalsystems.walletkit.modules.send.v2.SectionArrow
 import io.horizontalsystems.walletkit.modules.send.v2.SendAddressPage
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_grey
+import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
@@ -158,18 +158,17 @@ fun CrossPayTabBody(
                 SectionArrow()
             }
 
-            Box {
-                YouWillPayRow(uiState)
-                Column {
-                    VSpacer(64.dp)
-                    InfoCard(
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                        title = stringResource(R.string.CrossPay_Info_Title),
-                        text = stringResource(R.string.CrossPay_Info_Description, uiState.tokenIn.coin.code)
-                    )
-                    VSpacer(32.dp)
-                }
-            }
+            YouWillPayRow(uiState)
+        }
+
+        HiddenWithKeyboard {
+            InfoCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                title = stringResource(R.string.CrossPay_Info_Title),
+                text = stringResource(R.string.CrossPay_Info_Description, uiState.tokenIn.coin.code)
+            )
         }
 
         val buttonTitle = when (val step = uiState.step) {
@@ -217,7 +216,6 @@ fun CrossPayTabBody(
                 }
             }
         }
-        VSpacer(16.dp)
     }
 }
 

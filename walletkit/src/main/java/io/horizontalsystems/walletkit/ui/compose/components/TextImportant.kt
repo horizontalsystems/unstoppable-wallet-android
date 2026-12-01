@@ -89,6 +89,7 @@ fun TextImportant(
             ) {
                 icon?.let {
                     Icon(
+                        modifier = Modifier.size(20.dp),
                         painter = painterResource(id = icon),
                         contentDescription = null,
                         tint = iconColor
@@ -118,7 +119,7 @@ fun TextAttention(
         modifier = modifier,
         text = text,
         title = stringResource(R.string.Attention_Title),
-        icon = R.drawable.ic_warning_filled_20
+        icon = R.drawable.warning_filled_24
     )
 }
 

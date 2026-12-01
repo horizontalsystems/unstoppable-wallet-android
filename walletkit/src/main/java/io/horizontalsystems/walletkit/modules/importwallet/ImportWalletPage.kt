@@ -236,7 +236,7 @@ internal fun ImportWalletHost(
             ConfirmationBottomSheet(
                 title = stringResource(R.string.ImportWallet_WarningInvalidJson),
                 text = stringResource(R.string.ImportWallet_WarningInvalidJsonDescription),
-                iconPainter = painterResource(R.drawable.icon_warning_2_20),
+                iconPainter = painterResource(R.drawable.warning_24),
                 iconTint = ColorFilter.tint(ComposeAppTheme.colors.lucian),
                 confirmText = stringResource(R.string.ImportWallet_SelectAnotherFile),
                 cautionType = Caution.Type.Warning,
@@ -321,7 +321,7 @@ internal fun ImportWalletWays(
                 onClick = actions.passkey,
             )
             Way(
-                icon = R.drawable.ic_edit_24,
+                icon = R.drawable.pen_24,
                 title = R.string.ImportWallet_RecoveryPhrase,
                 subtitle = R.string.ImportWallet_RecoveryPhrase_Description,
                 tag = TestTags.IMPORT_RECOVERY_PHRASE,

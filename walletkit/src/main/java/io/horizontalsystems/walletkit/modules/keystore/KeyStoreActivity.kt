@@ -170,7 +170,7 @@ private fun NoSystemLockWarning() {
     Column() {
         Spacer(Modifier.height(12.dp))
         Image(
-            painter = painterResource(id = R.drawable.ic_attention_24),
+            painter = painterResource(id = R.drawable.warning_24),
             contentDescription = null,
             modifier = Modifier.size(48.dp).align(Alignment.CenterHorizontally)
         )
@@ -195,7 +195,7 @@ private fun KeysInvalidatedDialog(onClick: () -> Unit) {
                 .background(ComposeAppTheme.colors.lawrence)
         ) {
             BottomSheetsElementsHeader(
-                icon = painterResource(R.drawable.icon_key_24),
+                icon = painterResource(R.drawable.key_24),
                 title = stringResource(R.string.Alert_KeysInvalidatedTitle),
                 subtitle = stringResource(R.string.Error),
                 onClickClose = onClick

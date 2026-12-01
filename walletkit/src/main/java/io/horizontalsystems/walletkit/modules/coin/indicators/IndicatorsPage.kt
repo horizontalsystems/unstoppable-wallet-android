@@ -69,7 +69,7 @@ fun IndicatorsScreen(navigation: HSNavigation) {
                     checked = indicator.enabled,
                     leftIcon = {
                         Icon(
-                            painter = painterResource(R.drawable.ic_chart_type_2_24),
+                            painter = painterResource(R.drawable.chart_24),
                             tint = Color(indicatorDataMa.color),
                             contentDescription = null,
                         )
@@ -131,7 +131,7 @@ private fun IndicatorCell(
         ) {
             Icon(
                 modifier = Modifier.size(20.dp),
-                painter = painterResource(R.drawable.ic_edit_20),
+                painter = painterResource(R.drawable.pen_24),
                 contentDescription = null,
                 tint = ComposeAppTheme.colors.grey
             )

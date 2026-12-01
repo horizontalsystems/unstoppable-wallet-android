@@ -364,10 +364,6 @@ class SwapViewModel(
             hasRateOut = hasRateOut,
             amlChecking = amlChecking,
             initialShowRegularPrice = initialShowRegularPrice,
-            swapTimeStatus = swapTimeStatus(
-                quoteState.quote?.estimationTime,
-                quoteState.quotes.map { it.estimationTime }
-            ),
             allowanceActionSuppressed = allowanceActionSuppressed(),
             // A split's recipients are always entered on their own page.
             externalRecipientRequired = !split && externalRecipientRequired(quoteState.tokenOut),
@@ -734,7 +730,6 @@ data class SwapUiState(
     val fiatPriceImpactLevel: PriceImpactLevel?,
     val amlChecking: Boolean,
     val initialShowRegularPrice: Boolean,
-    val swapTimeStatus: SwapTimeStatus,
     val allowanceActionSuppressed: Boolean = false,
     val externalRecipientRequired: Boolean = false,
     val disabledPercents: Set<Int> = emptySet(),

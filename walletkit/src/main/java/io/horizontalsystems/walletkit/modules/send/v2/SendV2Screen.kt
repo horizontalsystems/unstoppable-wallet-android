@@ -73,6 +73,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.headline1_leah
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
@@ -261,15 +262,8 @@ private fun ColumnScope.SendFormTab(
             AvailableBalanceRow(
                 balanceToken = wallet.token,
                 availableBalance = uiState.availableBalance,
-                // The line doubles as the 100% shortcut whenever that percent is offered.
-                onAvailableBalanceClick = if (100 in uiState.disabledPercents) {
-                    null
-                } else {
-                    {
-                        focusManager.clearFocus()
-                        viewModel.onEnterAmountPercentage(100)
-                    }
-                },
+                disabledPercents = uiState.disabledPercents,
+                percentTestTag = TestTags::sendPercent,
                 onPercentClick = {
                     focusManager.clearFocus()
                     viewModel.onEnterAmountPercentage(it)
@@ -277,7 +271,8 @@ private fun ColumnScope.SendFormTab(
                 onClearClick = {
                     viewModel.onEnterAmount(null)
                 },
-                showClear = uiState.amount != null
+                showClear = uiState.amount != null,
+                clearTestTag = TestTags.SEND_CLEAR,
             )
             Box {
                 Column {
@@ -341,14 +336,17 @@ private fun ColumnScope.SendFormTab(
                     onValueChange = viewModel::onEnterMemo,
                 )
             }
-            if (isPrivateSend) {
-                VSpacer(64.dp)
+        }
+
+        if (isPrivateSend) {
+            HiddenWithKeyboard {
                 InfoCard(
-                    modifier = Modifier.padding(horizontal = 16.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
                     title = stringResource(R.string.PrivateSend_Toggle_Title),
                     text = stringResource(R.string.PrivateSend_Tab_Description)
                 )
-                VSpacer(32.dp)
             }
         }
 

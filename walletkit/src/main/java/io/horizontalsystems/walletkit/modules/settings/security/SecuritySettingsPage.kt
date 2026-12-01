@@ -159,6 +159,7 @@ private fun SecurityCenterScreen(
                     },
                     right = {
                         CellRightControlsSwitcher(
+                            modifier = Modifier.testTag(TestTags.SECURITY_BALANCE_AUTO_HIDE),
                             checked = uiState.balanceAutoHideEnabled,
                             onCheckedChange = {
                                 securitySettingsViewModel.onSetBalanceAutoHidden(it)
@@ -277,7 +278,7 @@ private fun SecurityCenterScreen(
                                         variant = ButtonVariant.Secondary,
                                         style = ButtonStyle.Solid,
                                         size = ButtonSize.Small,
-                                        icon = painterResource(R.drawable.ic_edit_24),
+                                        icon = painterResource(R.drawable.pen_24),
                                         contentDescription = stringResource(R.string.EditDuressPin_Title),
                                         onClick = onClick
                                     )

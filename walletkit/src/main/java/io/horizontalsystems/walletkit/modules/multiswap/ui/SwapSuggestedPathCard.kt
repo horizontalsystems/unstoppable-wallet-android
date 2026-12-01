@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.multiswap.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,9 +36,9 @@ import io.horizontalsystems.walletkit.uiv3.components.cell.CellLeftCoinIcon
 import io.horizontalsystems.walletkit.uiv3.components.cell.CoinIconSize
 
 /**
- * Shown under the swap form when the pair gets no quote but a one-hop route exists. Tapping the
- * highlighted first leg hands its intermediate token to [onSwapFirstHop] so the user can make that
- * swap right away.
+ * Shown under the swap form when the pair gets no quote but a one-hop route exists. A tap
+ * anywhere on it hands the intermediate token to [onSwapFirstHop] so the user can make the first
+ * leg's swap right away; the highlighted first leg says what the tap does.
  */
 @Composable
 fun SwapSuggestedPathCard(
@@ -50,6 +51,7 @@ fun SwapSuggestedPathCard(
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(ComposeAppTheme.colors.tyler)
+            .clickable { onSwapFirstHop(path.intermediateToken) }
             .padding(16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically,

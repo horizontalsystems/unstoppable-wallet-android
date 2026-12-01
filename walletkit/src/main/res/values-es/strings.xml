@@ -1848,7 +1848,6 @@
     <string name="Send_EnterAmount">Ingrese el monto</string>
     <string name="Send_EnterField">Ingrese %s</string>
     <string name="Send_ToAddress">Dirección de destino</string>
-    <string name="Send_Available">Disponible: %s</string>
     <string name="Send_Tab_Standard">Estándar</string>
     <string name="Send_Tab_Private">Privado</string>
     <string name="CrossPay_YouWillPay">Pagarás</string>
@@ -1934,9 +1933,9 @@
     <string name="SwapConfirm_CommitFailed">No se pudo iniciar el swap. Se ha cargado una nueva cotización.</string>
     <string name="Zcash_Confirming">Confirmando</string>
     <string name="Swap_Tab_Standard">Estándar</string>
-    <string name="Swap_Tab_Private">Privado</string>
-    <string name="SplitSwap_Caution_Title">Swap privado</string>
-    <string name="SplitSwap_Caution_Text">El swap privado divide el importe recibido entre varias direcciones, lo que dificulta rastrear el flujo de la transacción.</string>
+    <string name="Swap_Tab_Split">Dividido</string>
+    <string name="SplitSwap_Caution_Title">Swap dividido</string>
+    <string name="SplitSwap_Caution_Text">El swap dividido reparte el importe recibido entre varias direcciones, lo que dificulta rastrear el flujo de la transacción y mejora la privacidad.</string>
     <string name="SplitSwap_Recipients_Title">Destinatarios</string>
     <string name="SplitSwap_Recipients_Description">Añade las direcciones de los destinatarios y elige cómo se reparte el importe recibido entre ellas.</string>
     <string name="SplitSwap_Address">Dirección %d</string>
@@ -1978,11 +1977,10 @@
     <string name="Activity_Empty_CrossPay">Aún no tienes pagos CrossPay pendientes o anteriores.</string>
     <string name="Transactions_FromUnknown">de desconocido</string>
     <string name="Welcome_Description">Privada por principio. Independiente por diseño</string>
-    <string name="Welcome_CreateNewWallet">Crear nueva billetera</string>
-    <string name="Welcome_AddExistingWallet">Añadir billetera existente</string>
-    <string name="Welcome_Consent">Al continuar, acepto los %1$s y doy mi consentimiento a la %2$s</string>
-    <string name="Welcome_TermsOfUse">Términos de uso</string>
-    <string name="Welcome_PrivacyPolicy">Política de privacidad</string>
+    <string name="Welcome_CreateWallet">Crear billetera</string>
+    <string name="Welcome_ImportWallet">Importar billetera</string>
+    <string name="Welcome_Consent">Al continuar, acepto los %1$s.</string>
+    <string name="Welcome_TermsAndPrivacyPolicy">Términos y Política de privacidad</string>
     <string name="ImportWallet_ViewOnly">Billetera de solo lectura</string>
     <string name="ImportWallet_ViewOnly_Description">Solo saldo y actividad</string>
     <string name="Balance_NoWallets">No hay monederos. Añade uno abajo.</string>
@@ -1997,4 +1995,6 @@
     <string name="EvmNetwork_AutoSelectDescription">Cambiar a otro proveedor cuando el seleccionado falle</string>
     <string name="Send_MaybeSent_Checking">El nodo no confirmó la transacción. La billetera está cambiando a otro nodo para comprobar si se envió.</string>
     <string name="Send_MaybeSent_NotFound">La billetera cambió a %s y no encontró allí la transacción. Revise el historial de transacciones antes de enviar de nuevo.</string>
+    <string name="Send_Max">MÁX</string>
+    <string name="Swap_RateUnavailable">tipo de cambio no disponible</string>
 </resources>
