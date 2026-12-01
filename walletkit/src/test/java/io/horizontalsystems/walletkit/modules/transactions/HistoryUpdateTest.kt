@@ -129,6 +129,26 @@ class HistoryUpdateTest {
         assertEquals(listOf<String>(), result.uids())
     }
 
+    // A reload or another filter loads the history from its first page again. If that page
+    // holds only hidden suspicious transfers, the next one has to be asked for as it was the
+    // first time: the services forget what was known when the history starts over
+    @Test
+    fun `a first page of hidden suspicious transfers asks for the next page after a restart`() {
+        val firstPage = listOf(record("dust-2", 3, spam = true), record("dust-1", 2, spam = true))
+        val received = record("received", 1)
+        val shown = first(firstPage).next(firstPage + received)
+        assertEquals(listOf("received"), shown.uids())
+
+        // The history starts over. With what was known kept, nothing would be new
+        val stuck = shown.next(firstPage)
+        assertFalse(stuck.loadNext)
+        assertEquals(listOf<String>(), stuck.uids())
+
+        // With it forgotten, the first page asks for the next one
+        val restarted = historyUpdate(shown.items, setOf(), firstPage, true, ::item)
+        assertTrue(restarted.loadNext)
+    }
+
     @Test
     fun `a new transfer is shown without asking for the next page`() {
         val received = record("received", 1)

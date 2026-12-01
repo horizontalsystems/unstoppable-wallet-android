@@ -88,6 +88,7 @@ class TokenTransactionsService(
                 if (!adaptersMap.containsKey(wallet.transactionSource)) return@collect
 
                 transactionRecordRepository.invalidateAdapters()
+                historyStartsOver()
                 transactionRecordRepository.set(
                     listOf(transactionWallet),
                     transactionWallet,
@@ -97,6 +98,13 @@ class TokenTransactionsService(
                 )
             }
         }
+    }
+
+    // The history is loaded from its first page again. Records that were known count as new
+    // there: a first page of hidden suspicious transfers must ask for the next one again
+    @Synchronized
+    private fun historyStartsOver() {
+        knownRecordUids = setOf()
     }
 
     @Synchronized

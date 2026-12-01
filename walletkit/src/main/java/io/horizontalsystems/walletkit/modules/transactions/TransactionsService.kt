@@ -73,6 +73,7 @@ class TransactionsService(
         blockchain: Blockchain?,
         contact: Contact?
     ) {
+        historyStartsOver()
         transactionRecordRepository.set(
             transactionWallets,
             transactionWallet,
@@ -189,8 +190,16 @@ class TransactionsService(
 
     fun reload() {
         executorService.submit {
+            historyStartsOver()
             transactionRecordRepository.reload()
         }
+    }
+
+    // The history is loaded from its first page again. Records that were known count as new
+    // there: a first page of hidden suspicious transfers must ask for the next one again
+    @Synchronized
+    private fun historyStartsOver() {
+        knownRecordUids = setOf()
     }
 
     fun loadNext() {
