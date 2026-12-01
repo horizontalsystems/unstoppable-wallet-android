@@ -215,8 +215,14 @@ class SendNodeFailoverTest {
         }
 
         try {
-            // the second caller is held back while the first replaces the service
-            second.join(300)
+            // The second caller has got as far as the replacement and is held back there. One
+            // that only had not started yet would not be blocked, and one that was let
+            // through would have ended
+            val deadline = System.currentTimeMillis() + 5_000
+            while (second.state != Thread.State.BLOCKED && second.isAlive && System.currentTimeMillis() < deadline) {
+                Thread.sleep(5)
+            }
+            assertEquals(Thread.State.BLOCKED, second.state)
             assertEquals(emptyList<Any>(), events.toList())
         } finally {
             // whatever the assertion says, the first worker is not left waiting
