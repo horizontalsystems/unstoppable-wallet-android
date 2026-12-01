@@ -103,10 +103,9 @@ class NodeAutoSelector<T>(
             // The user may have picked a node or turned Auto-Select off while the probe ran
             !isEnabled() || current() != before -> Reselection.Skipped
             fastest == null || fastest == before -> Reselection.Stayed
-            else -> {
-                switchTo(fastest)
-                Reselection.Switched
-            }
+            // A move that was not made leaves the chain on its node, with a restart as the
+            // recovery that is left
+            else -> if (moved(fastest)) Reselection.Switched else Reselection.Stayed
         }
     }
 
@@ -148,8 +147,14 @@ class NodeAutoSelector<T>(
     // The user may have picked a node or turned Auto-Select off while the probe ran.
     private fun switchIfUnchanged(before: T, winner: T): Boolean {
         if (winner == before || !isEnabled() || current() != before) return false
-        switchTo(winner)
-        return true
+        return moved(winner)
+    }
+
+    // [switchTo] may refuse: a node the user deleted while the probe ran is not saved again.
+    // Only a chain that is on the node afterwards was moved to it.
+    private fun moved(node: T): Boolean {
+        switchTo(node)
+        return current() == node
     }
 
     companion object {

@@ -257,6 +257,40 @@ class NodeAutoSelectorTest {
         assertEquals(0, restarts)
     }
 
+    // The probe's winner is a node the user deleted while the probe ran, so the move to it is
+    // refused. The chain is still on its node, and is restarted there
+    private fun selectorThatRefuses(refused: String) = NodeAutoSelector(
+        isEnabled = { enabled },
+        current = { current },
+        probe = { probes() },
+        switchTo = {
+            if (it != refused) {
+                switches.add(it)
+                current = it
+            }
+        },
+        startupChoice = { current, probes -> SourceRepick.choose(current, probes, lagThreshold = 5, switchForSpeed = false) },
+        lagThreshold = 5,
+    )
+
+    @Test
+    fun moveThatWasRefusedLeavesARestart() = runBlocking {
+        probes = { listOf(down("a"), up("b", 100.0)) }
+        var restarts = 0
+
+        assertEquals(Reselection.Stayed, selectorThatRefuses("b").reselect { restarts++ })
+        assertEquals(1, restarts)
+        assertEquals("a", current)
+    }
+
+    @Test
+    fun moveForASendThatWasRefusedIsNotReportedAsAMove() = runBlocking {
+        probes = { listOf(down("a"), up("b", 100.0)) }
+
+        assertEquals(null, selectorThatRefuses("b").switchAway())
+        assertEquals("a", current)
+    }
+
     // A reselection that begins while the chain is being restarted could move it under the
     // restart, so none can begin until the restart has run
     @Test
