@@ -528,7 +528,8 @@ class ZcashAdapter(
             return when (result) {
                 is ZcashSendResult.Sent -> result.transactionHashes
                 is ZcashSendResult.NotSent -> throw ZcashSubmitException(result.message, grpcError = false)
-                is ZcashSendResult.Unknown -> throw ZcashSubmitException(result.message, grpcError = true)
+                is ZcashSendResult.Unknown ->
+                    throw ZcashSubmitException(result.message, grpcError = true, transactionHash = result.transactionHash)
             }
         } catch (e: IllegalArgumentException) {
             throw IllegalArgumentException("Invalid proposal: ${e.message}", e)
@@ -866,7 +867,12 @@ class ZcashAdapter(
      * and submits it again by itself until it expires. Otherwise a server answered and
      * refused it.
      */
-    class ZcashSubmitException(message: String, val grpcError: Boolean) : IllegalStateException(message)
+    class ZcashSubmitException(
+        message: String,
+        val grpcError: Boolean,
+        // the id of the transaction that was not taken, when the send names one
+        val transactionHash: String? = null,
+    ) : IllegalStateException(message)
 
     sealed class ZcashError : Exception() {
         object InvalidAddress : ZcashError()

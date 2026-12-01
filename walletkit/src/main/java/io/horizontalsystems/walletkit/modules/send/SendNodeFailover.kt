@@ -60,8 +60,10 @@ class SendNodeFailover(
         /**
          * The transaction may have reached the network. It must not be sent again from here;
          * [confirmDelivery] finds out what can be found out.
+         *
+         * @param transactionHash the transaction's id, when the chain named it.
          */
-        object MaybeSent : Outcome()
+        data class MaybeSent(val transactionHash: String? = null) : Outcome()
     }
 
     /** Enough of a transfer the wallet lists as sent to recognise the one a failed send left. */
@@ -95,7 +97,7 @@ class SendNodeFailover(
         val nodeError = classify(error)
         return when {
             nodeError == null -> Outcome.Unhandled
-            !nodeError.preBroadcast -> Outcome.MaybeSent
+            !nodeError.preBroadcast -> Outcome.MaybeSent(nodeError.transactionHash)
             !switched.compareAndSet(false, true) -> Outcome.Unhandled
             else -> switchQuietly()?.let { Outcome.Switched(it) } ?: Outcome.Unhandled
         }
@@ -125,9 +127,18 @@ class SendNodeFailover(
      * itself may list such a transfer with another amount, such as that of its change, so it
      * is recognised by being a new transfer to self.
      *
+     * [transactionHash] is the id of the transfer, when the chain named it. Then only that
+     * transfer counts: a new one of the same amount is another payment. Amount and time are
+     * what is left to go by when the chain did not name it.
+     *
      * The node is changed even if the caller stops waiting, as when the screen is closed.
      */
-    suspend fun confirmDelivery(amount: BigDecimal, sendStartedAt: Long, toSelf: Boolean = false): Delivery {
+    suspend fun confirmDelivery(
+        amount: BigDecimal,
+        sendStartedAt: Long,
+        toSelf: Boolean = false,
+        transactionHash: String? = null,
+    ): Delivery {
         // Without the list from before, an older transfer cannot be told from this one
         val knownBefore = sentTransfersOrNull()?.map { it.hash }?.toSet()
 
@@ -136,24 +147,24 @@ class SendNodeFailover(
         } else {
             null
         }
-        val found = knownBefore?.let { newTransfer(it, amount, sendStartedAt, toSelf) }
+        val isTheSend: ((SentTransfer) -> Boolean)? = when {
+            transactionHash != null -> { transfer -> transfer.hash.equals(transactionHash, ignoreCase = true) }
+            knownBefore != null -> { transfer ->
+                transfer.hash !in knownBefore &&
+                    (transfer.amount.compareTo(amount) == 0 || (toSelf && transfer.toSelf)) &&
+                    transfer.timestamp * 1000 >= sendStartedAt - EARLIEST_MARGIN_MS
+            }
+            else -> null
+        }
+        val found = isTheSend?.let { listedTransfer(it) }
         return found?.let { Delivery.Found(it.hash) } ?: Delivery.NotFound(nodeName)
     }
 
     // Looks until the transfer is listed or the lookup time is over
-    private suspend fun newTransfer(
-        knownBefore: Set<String>,
-        amount: BigDecimal,
-        sendStartedAt: Long,
-        toSelf: Boolean,
-    ): SentTransfer? {
+    private suspend fun listedTransfer(isTheSend: (SentTransfer) -> Boolean): SentTransfer? {
         val deadline = now() + lookupTimeMs
         while (true) {
-            val found = sentTransfersOrNull()?.firstOrNull {
-                it.hash !in knownBefore &&
-                    (it.amount.compareTo(amount) == 0 || (toSelf && it.toSelf)) &&
-                    it.timestamp * 1000 >= sendStartedAt - EARLIEST_MARGIN_MS
-            }
+            val found = sentTransfersOrNull()?.firstOrNull(isTheSend)
             if (found != null || now() >= deadline) return found
             wait(lookupIntervalMs)
         }

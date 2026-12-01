@@ -14,4 +14,4 @@ internal fun zcashNodeError(error: Throwable): NodeError? =
         .filterIsInstance<ZcashSubmitException>()
         .firstOrNull()
         ?.takeIf { it.grpcError }
-        ?.let { NodeError(preBroadcast = false) }
+        ?.let { NodeError(preBroadcast = false, transactionHash = it.transactionHash) }

@@ -15,11 +15,12 @@ class ZanoNodeErrorTest {
         { error("BackgroundManager is not needed to classify an error") },
     )
 
-    // No node the kit could ask confirmed the transfer, so sending again could pay twice
+    // No node the kit could ask confirmed the transfer, so sending again could pay twice. The
+    // transaction the kit named goes along, for the lookup of what became of it
     @Test
     fun transferNoNodeConfirmedMayHaveBeenSent() {
         assertEquals(
-            NodeError(preBroadcast = false),
+            NodeError(preBroadcast = false, transactionHash = "c7475d1c"),
             plugin.classifyNodeError(ZanoSendUnknownException("c7475d1c", "no answer to the broadcast")),
         )
     }

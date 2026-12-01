@@ -31,4 +31,11 @@ class ZcashNodeErrorTest {
         assertNull(zcashNodeError(wrapped(IllegalStateException("Transaction not attempted. TxId: abc"))))
         assertNull(zcashNodeError(IllegalArgumentException("Invalid proposal: bad memo")))
     }
+
+    @Test
+    fun transactionThatMayBeOutIsNamed() {
+        val error = wrapped(ZcashSubmitException("Transaction submission failed.", grpcError = true, transactionHash = "abc123"))
+
+        assertEquals("abc123", zcashNodeError(error)?.transactionHash)
+    }
 }

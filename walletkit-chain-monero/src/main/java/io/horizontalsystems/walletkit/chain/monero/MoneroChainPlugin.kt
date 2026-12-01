@@ -167,7 +167,7 @@ class MoneroChainPlugin(
     // same signed transaction to the other nodes. What is left for the screen is a transfer
     // no node confirmed.
     override fun classifyNodeError(error: Throwable): NodeError? = when (error) {
-        is MoneroSendUnknownException -> NodeError(preBroadcast = false)
+        is MoneroSendUnknownException -> NodeError(preBroadcast = false, transactionHash = error.transactionHash)
         else -> null
     }
 

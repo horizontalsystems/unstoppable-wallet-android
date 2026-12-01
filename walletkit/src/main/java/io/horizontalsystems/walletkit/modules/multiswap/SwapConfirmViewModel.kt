@@ -605,9 +605,12 @@ class SwapConfirmViewModel(
                     // As on the send screen: the screen says what is being done while the
                     // chain is moved to another node and the deposit is looked for there.
                     // Nothing is sent again from here either way.
-                    SendNodeFailover.Outcome.MaybeSent -> {
+                    is SendNodeFailover.Outcome.MaybeSent -> {
                         showMaybeSent(Translator.getString(R.string.Send_MaybeSent_Checking))
-                        when (val delivery = nodeFailover.confirmDelivery(amountIn, startedAt)) {
+                        val delivery = nodeFailover.confirmDelivery(
+                            amountIn, startedAt, transactionHash = outcome.transactionHash
+                        )
+                        when (delivery) {
                             is SendNodeFailover.Delivery.Found -> {
                                 maybeSentCaution = null
                                 emitState()

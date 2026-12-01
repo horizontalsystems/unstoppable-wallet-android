@@ -405,14 +405,17 @@ class SendV2ConfirmViewModel(
         val result = try {
             sendTransactionService.sendTransaction()
         } catch (e: Throwable) {
-            sendResult = when (switchNodeAfter(e)) {
+            sendResult = when (val outcome = switchNodeAfter(e)) {
                 is SendNodeFailover.Outcome.Switched -> reviewOnNewNode()
 
                 // The screen says what is being done while the chain is moved to another node
                 // and the transfer is looked for there. The button stays in its sending state.
-                SendNodeFailover.Outcome.MaybeSent -> {
+                is SendNodeFailover.Outcome.MaybeSent -> {
                     showMaybeSent(Translator.getString(R.string.Send_MaybeSent_Checking))
-                    when (val delivery = nodeFailover.confirmDelivery(submittedAmount ?: amount, startedAt, toSelf)) {
+                    val delivery = nodeFailover.confirmDelivery(
+                        submittedAmount ?: amount, startedAt, toSelf, outcome.transactionHash
+                    )
+                    when (delivery) {
                         is SendNodeFailover.Delivery.Found -> {
                             maybeSentCaution = null
                             SendResult.Sent(txHash = delivery.transactionHash)

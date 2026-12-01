@@ -26,6 +26,7 @@ class SendNodeFailoverTest {
 
     private class BeforeBroadcast : Exception("node is unreachable")
     private class MaybeBroadcast : Exception("no answer to the broadcast")
+    private class MaybeBroadcastOf(val hash: String) : Exception("no answer to the broadcast of $hash")
 
     private var otherNode: String? = "node-b"
     private var switches = 0
@@ -50,6 +51,7 @@ class SendNodeFailoverTest {
             when (it) {
                 is BeforeBroadcast -> NodeError(preBroadcast = true)
                 is MaybeBroadcast -> NodeError(preBroadcast = false)
+                is MaybeBroadcastOf -> NodeError(preBroadcast = false, transactionHash = it.hash)
                 else -> null
             }
         },
@@ -137,8 +139,44 @@ class SendNodeFailoverTest {
     // screen asks what became of the send.
     @Test
     fun sendThatMayHaveGoneOutIsNotRetried() = runBlocking {
-        assertEquals(Outcome.MaybeSent, failover.handle(MaybeBroadcast()))
+        assertEquals(Outcome.MaybeSent(), failover.handle(MaybeBroadcast()))
         assertEquals(0, switches)
+    }
+
+    @Test
+    fun sendThatMayHaveGoneOutCarriesTheTransactionTheChainNamed() = runBlocking {
+        assertEquals(Outcome.MaybeSent("the-send"), failover.handle(MaybeBroadcastOf("the-send")))
+    }
+
+    // The chain named the transaction: only that one is the send, whatever else is new
+
+    @Test
+    fun namedTransferIsFoundByItsIdWhateverAmountTheWalletLists() = runBlocking {
+        sentAfter = listOf(theSend, earlier)
+
+        val delivery = failover.confirmDelivery(BigDecimal("9"), sendStartedAt, transactionHash = "THE-SEND")
+
+        assertEquals(Delivery.Found("the-send"), delivery)
+    }
+
+    @Test
+    fun anotherNewTransferOfTheSameAmountIsNotTakenForTheNamedOne() = runBlocking {
+        sentAfter = listOf(SentTransfer("another-payment", BigDecimal("1.5"), sendStartedAt / 1000 + 5), earlier)
+
+        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, transactionHash = "the-send")
+
+        assertEquals(Delivery.NotFound("node-b"), delivery)
+    }
+
+    // The id is enough: the list from before the node change is not needed to tell it apart
+    @Test
+    fun namedTransferIsFoundAlthoughItWasListedBeforeTheNodeChange() = runBlocking {
+        sentBefore = listOf(theSend, earlier)
+        sentAfter = listOf(theSend, earlier)
+
+        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, transactionHash = "the-send")
+
+        assertEquals(Delivery.Found("the-send"), delivery)
     }
 
     @Test

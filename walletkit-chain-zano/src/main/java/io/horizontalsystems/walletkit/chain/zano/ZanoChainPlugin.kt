@@ -191,7 +191,7 @@ class ZanoChainPlugin(
     // another node and builds the transfer again, after it it settles the same transaction
     // with the other nodes. What is left for the screen is a transfer no node confirmed.
     override fun classifyNodeError(error: Throwable): NodeError? = when (error) {
-        is ZanoSendUnknownException -> NodeError(preBroadcast = false)
+        is ZanoSendUnknownException -> NodeError(preBroadcast = false, transactionHash = error.transactionHash)
         else -> null
     }
 

@@ -44,8 +44,9 @@ import kotlin.reflect.KClass
  * @param preBroadcast true when the failed step is known to come before the broadcast, so
  * nothing was sent and trying again on another node is safe. False when the transaction may
  * have reached the network: sending again could pay twice.
+ * @param transactionHash the id of the transaction that may be out, when the chain names it.
  */
-data class NodeError(val preBroadcast: Boolean)
+data class NodeError(val preBroadcast: Boolean, val transactionHash: String? = null)
 
 /**
  * For [ChainPlugin.failoverForSend]: runs [switchNode] and waits until [token] has a new
