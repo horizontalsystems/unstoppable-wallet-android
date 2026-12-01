@@ -12,10 +12,14 @@ import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Adoption
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Delivery
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Outcome
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import java.io.IOException
@@ -220,6 +224,35 @@ class SendNodeFailoverTest {
 
         assertEquals("service replaced", events.first())
         assertEquals(setOf(Adoption.Adopted("node-b"), Adoption.None), events.drop(1).toSet())
+    }
+
+    // A quote that another one replaces is cancelled while the chain is being moved. The move
+    // goes on to the end, and the send service still has to follow it
+    @Test
+    fun nodeChangeItsCallerDidNotWaitForIsStillFollowed() = runBlocking {
+        val moving = CompletableDeferred<Unit>()
+        val moved = CompletableDeferred<String?>()
+        val failover = SendNodeFailover(
+            token = monero,
+            classify = { NodeError(preBroadcast = true) },
+            switchNode = {
+                moving.complete(Unit)
+                moved.await()
+            },
+            backgroundScope = CoroutineScope(Dispatchers.Unconfined),
+        )
+
+        val caller = launch { failover.handle(BeforeBroadcast()) }
+        moving.await()
+        caller.cancelAndJoin()
+
+        // the chain is still being moved: nothing goes through the old service meanwhile
+        val refused = failover.adoptPendingSwitch { fail("no adapter to put a service on yet") } as Adoption.Failed
+        assertTrue(refused.error is NodeSwitchInProgressException)
+
+        moved.complete("node-b")
+        assertEquals(Adoption.Adopted("node-b"), failover.adoptPendingSwitch { })
+        assertEquals(Adoption.None, failover.adoptPendingSwitch { })
     }
 
     // The hand-over of a late switch is given once. A replacement that fails must not use it up
