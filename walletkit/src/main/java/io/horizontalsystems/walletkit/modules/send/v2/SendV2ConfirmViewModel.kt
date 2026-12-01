@@ -501,7 +501,16 @@ class SendV2ConfirmViewModel(
                 extraInput = input.extraInput,
                 chainSettings = chainSettings,
                 sendTransactionService = SendTransactionServiceFactory.create(input.wallet.token),
-                createSendTransactionService = { SendTransactionServiceFactory.create(input.wallet.token) },
+                createSendTransactionService = {
+                    // The factory goes by the token, so by the active account. A replacement
+                    // is only made while that account still owns the wallet on this screen:
+                    // otherwise it would send from another account's wallet under this
+                    // confirmation
+                    check(App.accountManager.activeAccount?.id == input.wallet.account.id) {
+                        "The wallet on the confirm screen is not the active account's any more"
+                    }
+                    SendTransactionServiceFactory.create(input.wallet.token)
+                },
                 nodeFailover = SendNodeFailover.forToken(input.wallet.token),
                 xRateService = XRateService(App.marketKit, App.currencyManager.baseCurrency),
                 contactsRepository = App.contactsRepository,

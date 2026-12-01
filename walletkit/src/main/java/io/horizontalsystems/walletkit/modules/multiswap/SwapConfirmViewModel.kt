@@ -263,6 +263,11 @@ class SwapConfirmViewModel(
     // that was stopped, so a new one takes its place. Collecting its settings asks for a new
     // quote unless a swap is being sent; then the caller re-quotes.
     private fun replaceSendTransactionService() {
+        // The factory goes by the token, so by the active account. A replacement is only made
+        // while that is still the account this swap was opened with
+        check(App.accountManager.activeAccount?.id == confirmingAccountId) {
+            "The account this swap was opened with is not the active one any more"
+        }
         val replacement = SendTransactionServiceFactory.create(tokenIn)
         sendTransactionServiceJob?.cancel()
         sendTransactionService.clear()
