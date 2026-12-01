@@ -28,7 +28,9 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.marketkit.models.Token
@@ -91,6 +93,8 @@ fun TokenAmountInput(
                 token = token,
                 onClick = onTokenClick,
                 modifier = tokenSelectorModifier.padding(top = AmountTopPadding, bottom = AmountBottomPadding),
+                // The end padding of this row is inside the amount fields
+                rowEndPadding = AmountEndPadding,
             )
             HSpacer(8.dp)
             // The paddings of the block belong to the fields, so the upper half of it focuses
@@ -228,30 +232,38 @@ private fun BalanceRowButton(
 /**
  * The token half of [TokenAmountInput]: icon, code, and chain badge. With an [onClick] it
  * is a selector with a drop-down arrow. An unchosen token shows a prompt in the code's place
- * and an invisible badge, so the block already has its final height.
+ * and an invisible badge, so the block already has its final height. It takes at most half of
+ * its row, and a code too long for that is ellipsized. [rowEndPadding] is the part of the offered
+ * width that the row pads at its end by other means than its own padding.
  */
 @Composable
 fun TokenSelector(
     token: Token?,
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    rowEndPadding: Dp = 0.dp,
 ) {
+    val selectorModifier = modifier.widthAtMostHalf(rowEndPadding)
     Row(
         modifier = if (onClick != null) {
-            modifier.clickable(
+            selectorModifier.clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
             )
         } else {
-            modifier
+            selectorModifier
         },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CellLeftCoinIcon(token = token)
         HSpacer(16.dp)
-        Column {
-            headline1_leah(text = token?.coin?.code ?: stringResource(R.string.CrossPay_ChooseCoin))
+        Column(modifier = Modifier.weight(1f, fill = false)) {
+            headline1_leah(
+                text = token?.coin?.code ?: stringResource(R.string.CrossPay_ChooseCoin),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
             VSpacer(5.dp)
             BadgeText(
                 modifier = if (token == null) Modifier.alpha(0f) else Modifier,
@@ -270,6 +282,17 @@ fun TokenSelector(
             )
         }
     }
+}
+
+private fun Modifier.widthAtMostHalf(rowEndPadding: Dp) = layout { measurable, constraints ->
+    val halfConstraints = if (constraints.hasBoundedWidth) {
+        val maxWidth = ((constraints.maxWidth - rowEndPadding.roundToPx()) / 2).coerceAtLeast(0)
+        constraints.copy(minWidth = minOf(constraints.minWidth, maxWidth), maxWidth = maxWidth)
+    } else {
+        constraints
+    }
+    val placeable = measurable.measure(halfConstraints)
+    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }
 
 private const val RATE_UNAVAILABLE_HINT_MILLIS = 2_000L
