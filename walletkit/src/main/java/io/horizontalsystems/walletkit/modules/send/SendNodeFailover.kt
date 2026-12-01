@@ -1,6 +1,8 @@
 package io.horizontalsystems.walletkit.modules.send
 
+import androidx.annotation.StringRes
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
@@ -46,7 +48,23 @@ class SendNodeFailover(
     private val wait: suspend (Long) -> Unit = { delay(it) },
     // The adapter the chain runs on now; a node change replaces it
     private val currentAdapter: () -> Any? = { null },
+    // Whether the chain has another node to be moved to at all
+    private val switchesNode: Boolean = true,
+    // Whether the chain's nodes hold the transaction with this id, asked of them directly
+    private val sentOnChain: suspend (String) -> Boolean = { false },
 ) {
+    /**
+     * What the screen says while [confirmDelivery] looks for the transfer, on a chain that is
+     * moved to another node for that: the wallet has to sync there, which takes a while.
+     *
+     * Null on a chain that is not moved. There the lookup asks the nodes directly and is over
+     * in seconds, most often with the transfer found, so the screen stays in its sending
+     * state and shows a warning only if the transfer is not found.
+     */
+    @get:StringRes
+    val checkingText: Int?
+        get() = if (switchesNode) R.string.Send_MaybeSent_Checking else null
+
     sealed class Outcome {
         /** Not a node failure, or no other node to move to: the error stands as it is. */
         object Unhandled : Outcome()
@@ -184,6 +202,9 @@ class SendNodeFailover(
      * transfer counts: a new one of the same amount is another payment. Amount and time are
      * what is left to go by when the chain did not name it.
      *
+     * A named transfer is also asked of the chain's nodes, where the chain can do that: the
+     * wallet's list may lag behind, or not move at all while its node does not answer.
+     *
      * The node is changed even if the caller stops waiting, as when the screen is closed.
      */
     suspend fun confirmDelivery(
@@ -209,18 +230,29 @@ class SendNodeFailover(
             }
             else -> null
         }
-        val found = isTheSend?.let { listedTransfer(it) }
-        return found?.let { Delivery.Found(it.hash) } ?: Delivery.NotFound(nodeName)
+        val found = isTheSend?.let { deliveredTransfer(it, transactionHash) }
+        return found?.let { Delivery.Found(it) } ?: Delivery.NotFound(nodeName)
     }
 
-    // Looks until the transfer is listed or the lookup time is over
-    private suspend fun listedTransfer(isTheSend: (SentTransfer) -> Boolean): SentTransfer? {
+    // Looks until the wallet lists the transfer, or a node has it, or the lookup time is over.
+    // Gives the transfer's id.
+    private suspend fun deliveredTransfer(isTheSend: (SentTransfer) -> Boolean, transactionHash: String?): String? {
         val deadline = now() + lookupTimeMs
         while (true) {
-            val found = sentTransfersOrNull()?.firstOrNull(isTheSend)
+            val found = sentTransfersOrNull()?.firstOrNull(isTheSend)?.hash
+                ?: transactionHash?.takeIf { sentOnChainOrNot(it) }
             if (found != null || now() >= deadline) return found
             wait(lookupIntervalMs)
         }
+    }
+
+    // Nodes that cannot be asked do not have it, as far as anyone knows
+    private suspend fun sentOnChainOrNot(transactionHash: String): Boolean = try {
+        sentOnChain(transactionHash)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Throwable) {
+        false
     }
 
     // A list that cannot be read is a list that is not known: the caller says so
@@ -270,6 +302,8 @@ class SendNodeFailover(
                 backgroundScope = backgroundScope,
                 sentTransfers = { sentTransfers(token) },
                 currentAdapter = { App.adapterManager.getAdapterForToken<IAdapter>(token) },
+                switchesNode = plugin?.switchesNodeForSend ?: false,
+                sentOnChain = { hash -> plugin?.isTransactionSent(hash) ?: false },
             )
         }
 

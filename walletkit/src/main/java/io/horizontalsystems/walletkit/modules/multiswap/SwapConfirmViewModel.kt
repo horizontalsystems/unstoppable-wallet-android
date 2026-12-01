@@ -625,10 +625,11 @@ class SwapConfirmViewModel(
                     }
 
                     // As on the send screen: the screen says what is being done while the
-                    // chain is moved to another node and the deposit is looked for there.
+                    // chain is moved to another node and the deposit is looked for there, and
+                    // shows nothing while a chain that is not moved is asked directly.
                     // Nothing is sent again from here either way.
                     is SendNodeFailover.Outcome.MaybeSent -> {
-                        showMaybeSent(Translator.getString(R.string.Send_MaybeSent_Checking))
+                        showChecking()
                         val delivery = nodeFailover.confirmDelivery(
                             amountIn, startedAt, transactionHash = outcome.transactionHash
                         )
@@ -730,6 +731,11 @@ class SwapConfirmViewModel(
             if (service !== sendTransactionService) service.clear()
             throw e
         }
+    }
+
+    // Only a chain that is moved to another node has something to say while it checks
+    private fun showChecking() {
+        nodeFailover.checkingText?.let { showMaybeSent(Translator.getString(it)) }
     }
 
     private fun showMaybeSent(text: String) {

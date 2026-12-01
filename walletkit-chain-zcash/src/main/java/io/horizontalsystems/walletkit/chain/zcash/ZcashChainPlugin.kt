@@ -143,6 +143,8 @@ class ZcashChainPlugin(
 
     override fun classifyNodeError(error: Throwable): NodeError? = zcashNodeError(error)
 
+    override val switchesNodeForSend: Boolean = true
+
     override suspend fun failoverForSend(token: Token): String? =
         switchNodeForSend(token) { endpointManager().switchAwayFromEndpoint()?.name }
 

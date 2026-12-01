@@ -195,6 +195,8 @@ class ZanoChainPlugin(
         else -> null
     }
 
+    override val switchesNodeForSend: Boolean = true
+
     // The node changes with the wallet open, so the adapter stays and there is nothing to wait for
     override suspend fun failoverForSend(token: Token): String? =
         zanoNodeManager().switchAwayFromNode()?.name

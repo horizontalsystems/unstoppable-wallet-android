@@ -275,6 +275,21 @@ interface ChainPlugin {
     suspend fun failoverForSend(token: Token): String? = null
 
     /**
+     * Whether [failoverForSend] can move the chain to another node. False for a chain whose
+     * kit goes through its nodes by itself: there the screen has no node to move to, and
+     * does not say that it is switching.
+     */
+    val switchesNodeForSend: Boolean get() = false
+
+    /**
+     * Whether the chain's nodes hold the transaction with this id in a block, for a send that
+     * [classifyNodeError] named as possibly out. The screen asks again and again while it
+     * waits, so one call asks once. False when no node that could be asked has it, and on a
+     * chain that has no such lookup.
+     */
+    suspend fun isTransactionSent(transactionHash: String): Boolean = false
+
+    /**
      * Whether this chain's sync looks stalled right now. Asked by StalledSyncWatcher on every
      * check, so it must be cheap when all is well. A chain whose kit cannot tell that its node
      * has died adds its own check to the adapters' state.

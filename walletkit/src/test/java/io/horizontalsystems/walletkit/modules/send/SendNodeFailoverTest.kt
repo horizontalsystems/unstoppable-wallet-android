@@ -5,6 +5,7 @@ import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Coin
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.NodeError
 import io.horizontalsystems.walletkit.core.chain.NodeSwitchUnfinishedException
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover.Adoption
@@ -45,6 +46,10 @@ class SendNodeFailoverTest {
     // The adapter the chain runs on; a node change replaces it
     private var adapter: Any? = "adapter on node-a"
 
+    // What the chain's nodes say when asked for a transaction directly
+    private var nodesHaveIt: () -> Boolean = { false }
+    private val askedOfTheNodes = mutableListOf<String>()
+
     // The switch runs right away, so a test sees it
     private val failover = SendNodeFailover(
         token = monero,
@@ -71,6 +76,10 @@ class SendNodeFailoverTest {
         now = { time },
         wait = { time += it },
         currentAdapter = { adapter },
+        sentOnChain = { hash ->
+            askedOfTheNodes.add(hash)
+            nodesHaveIt()
+        },
     )
 
     @Test
@@ -251,6 +260,45 @@ class SendNodeFailoverTest {
         assertEquals(Delivery.NotFound("node-b"), delivery)
     }
 
+    // The wallet's list does not move while its node does not answer; another node has it
+    @Test
+    fun namedTransferANodeHasIsFoundAlthoughTheWalletDoesNotListIt() = runBlocking {
+        nodesHaveIt = { true }
+
+        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, transactionHash = "the-send")
+
+        assertEquals(Delivery.Found("the-send"), delivery)
+    }
+
+    // The block comes a few seconds after the broadcast, so the nodes are asked again
+    @Test
+    fun namedTransferIsFoundOnceANodeHasIt() = runBlocking {
+        nodesHaveIt = { time >= sendStartedAt + 2_000 }
+
+        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, transactionHash = "the-send")
+
+        assertEquals(Delivery.Found("the-send"), delivery)
+        assertEquals(listOf("the-send", "the-send", "the-send"), askedOfTheNodes)
+    }
+
+    @Test
+    fun namedTransferNoNodeCanBeAskedAboutIsNotFound() = runBlocking {
+        nodesHaveIt = { throw IOException("no network") }
+
+        val delivery = failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt, transactionHash = "the-send")
+
+        assertEquals(Delivery.NotFound("node-b"), delivery)
+    }
+
+    // Without an id there is nothing to ask a node for
+    @Test
+    fun transferTheChainDidNotNameIsNotAskedOfTheNodes() = runBlocking {
+        nodesHaveIt = { true }
+
+        assertEquals(Delivery.NotFound("node-b"), failover.confirmDelivery(BigDecimal("1.5"), sendStartedAt))
+        assertEquals(emptyList<String>(), askedOfTheNodes)
+    }
+
     // The id is enough: the list from before the node change is not needed to tell it apart
     @Test
     fun namedTransferIsFoundAlthoughItWasListedBeforeTheNodeChange() = runBlocking {
@@ -411,5 +459,20 @@ class SendNodeFailoverTest {
         } catch (e: CancellationException) {
             assertEquals("screen closed", e.message)
         }
+    }
+
+    // A chain whose kit goes through its nodes by itself has no node to be moved to
+    @Test
+    fun screenSaysNothingWhileAChainThatIsNotMovedIsAskedDirectly() {
+        val noSwitch = SendNodeFailover(
+            token = monero,
+            classify = { null },
+            switchNode = { null },
+            backgroundScope = CoroutineScope(Dispatchers.Unconfined),
+            switchesNode = false,
+        )
+
+        assertEquals(null, noSwitch.checkingText)
+        assertEquals(R.string.Send_MaybeSent_Checking, failover.checkingText)
     }
 }

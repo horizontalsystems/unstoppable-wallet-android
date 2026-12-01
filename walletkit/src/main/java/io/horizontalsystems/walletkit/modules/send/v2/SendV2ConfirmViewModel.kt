@@ -385,6 +385,11 @@ class SendV2ConfirmViewModel(
         }
     }
 
+    // Only a chain that is moved to another node has something to say while it checks
+    private fun showChecking() {
+        nodeFailover.checkingText?.let { showMaybeSent(Translator.getString(it)) }
+    }
+
     private fun showMaybeSent(text: String) {
         maybeSentCaution = CautionViewItem(
             title = Translator.getString(R.string.Send_MaybeSent_Title),
@@ -423,9 +428,11 @@ class SendV2ConfirmViewModel(
                 is SendNodeFailover.Outcome.Switched -> reviewOnNewNode()
 
                 // The screen says what is being done while the chain is moved to another node
-                // and the transfer is looked for there. The button stays in its sending state.
+                // and the transfer is looked for there. A chain that is not moved is asked
+                // directly, which takes seconds: nothing is shown unless the transfer is not
+                // found. The button stays in its sending state either way.
                 is SendNodeFailover.Outcome.MaybeSent -> {
-                    showMaybeSent(Translator.getString(R.string.Send_MaybeSent_Checking))
+                    showChecking()
                     val delivery = nodeFailover.confirmDelivery(
                         submittedAmount ?: amount, startedAt, toSelf, outcome.transactionHash
                     )
