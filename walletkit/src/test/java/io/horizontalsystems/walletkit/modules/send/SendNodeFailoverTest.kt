@@ -267,6 +267,28 @@ class SendNodeFailoverTest {
         assertEquals(Adoption.None, failover.adoptPendingSwitch { })
     }
 
+    // The move is marked as running before its first step. Asked from inside the move, the
+    // screen is told to wait, and not that there is nothing to follow
+    @Test
+    fun nodeChangeCountsAsRunningFromItsFirstStep() = runBlocking {
+        var duringTheMove: Adoption? = null
+        lateinit var failover: SendNodeFailover
+        failover = SendNodeFailover(
+            token = monero,
+            classify = { NodeError(preBroadcast = true) },
+            switchNode = {
+                duringTheMove = failover.adoptPendingSwitch { fail("no adapter to put a service on yet") }
+                "node-b"
+            },
+            backgroundScope = CoroutineScope(Dispatchers.Unconfined),
+        )
+
+        val outcome = failover.handle(BeforeBroadcast())
+
+        assertTrue((duringTheMove as Adoption.Failed).error is NodeSwitchInProgressException)
+        assertEquals(Outcome.Switched("node-b"), outcome)
+    }
+
     // The hand-over of a late switch is given once. A replacement that fails must not use it up
     @Test
     fun lateSwitchWhoseServiceCannotBeReplacedIsKept() = runBlocking {
