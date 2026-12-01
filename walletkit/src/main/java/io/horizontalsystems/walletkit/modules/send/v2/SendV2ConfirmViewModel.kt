@@ -402,8 +402,16 @@ class SendV2ConfirmViewModel(
     // The service's fields are read while broadcasting, so this takes the same confined
     // thread and lock as the submissions that write them.
     private suspend fun send() = withContext(serviceDispatcher) {
-        submitMutex.withLock { broadcast() }
+        submitMutex.withLock {
+            if (maySend()) broadcast()
+        }
     }
+
+    // A press can be queued behind another one before the screen shows that it is sending.
+    // By the time it gets its turn, the first may have sent the transfer, or left it open
+    // whether it did: this one must not send it again. After a failure that sent nothing, a
+    // press sends as before.
+    private fun maySend(): Boolean = maybeSentCaution == null && sendResult !is SendResult.Sent
 
     private suspend fun broadcast() {
         sendResult = SendResult.Sending
