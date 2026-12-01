@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Icon
-import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -69,7 +68,7 @@ import io.horizontalsystems.walletkit.modules.walletconnect.WCAccountTypeNotSupp
 import io.horizontalsystems.walletkit.modules.walletconnect.WCErrorNoAccountSheet
 import io.horizontalsystems.walletkit.modules.walletconnect.WCManager
 import io.horizontalsystems.walletkit.modules.walletconnect.list.WCListPage
-import io.horizontalsystems.walletkit.ui.compose.components.AppBar
+import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.ui.compose.components.CellUniversalLawrenceSection
 import io.horizontalsystems.walletkit.ui.compose.components.RowUniversal
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
@@ -93,26 +92,20 @@ fun SettingsScreen(
     viewModel: MainSettingsViewModel = viewModel(factory = MainSettingsModule.Factory()),
 ) {
 
-    Surface(
-        color = ComposeAppTheme.colors.tyler
+    HSScaffold(
+        title = stringResource(R.string.Settings_Title),
     ) {
-        Column {
-            AppBar(
-                stringResource(R.string.Settings_Title),
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(top = 16.dp, bottom = 36.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            SettingSections(
+                viewModel = viewModel,
+                navigation = navigation,
             )
-
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(top = 16.dp, bottom = 36.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                SettingSections(
-                    viewModel = viewModel,
-                    navigation = navigation,
-                )
-                SettingsFooter(viewModel.appVersion)
-            }
+            SettingsFooter(viewModel.appVersion)
         }
     }
 }
