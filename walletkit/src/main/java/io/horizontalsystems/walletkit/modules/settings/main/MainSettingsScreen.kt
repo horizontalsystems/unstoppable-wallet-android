@@ -8,14 +8,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Icon
@@ -107,9 +104,7 @@ fun SettingsScreen(
             Column(
                 modifier = Modifier
                     .verticalScroll(rememberScrollState())
-                    .windowInsetsPadding(WindowInsets.navigationBars)
-                    // The tab bar is drawn over the bottom of this screen
-                    .padding(top = 16.dp, bottom = TabBarHeight + 36.dp),
+                    .padding(top = 16.dp, bottom = 36.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 SettingSections(
@@ -121,8 +116,6 @@ fun SettingsScreen(
         }
     }
 }
-
-private val TabBarHeight = 56.dp
 
 @Composable
 private fun SettingSections(

@@ -41,9 +41,6 @@ fun BalanceNoAccount(navigation: HSNavigation) {
         title = stringResource(R.string.Wallet_Title)
     ) {
         NoWalletsMessage(
-            // Leaves out the bottom navigation's height, so the message is
-            // centred in what is visible
-            modifier = Modifier.padding(bottom = 56.dp),
             onNewWalletClick = {
                 navigation.slideFromRight(CreateAccountPage())
                 stat(page = StatPage.Balance, event = StatEvent.Open(StatPage.NewWallet))

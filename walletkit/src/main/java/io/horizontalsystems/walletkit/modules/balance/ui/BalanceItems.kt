@@ -424,7 +424,7 @@ fun BalanceItems(
         AnimatedVisibility(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = BottomNavigationHeight + 24.dp),
+                .padding(bottom = 24.dp),
             visible = balanceViewItems.isNotEmpty() && addButtonVisible,
             enter = slideInVertically { it } + fadeIn(),
             exit = slideOutVertically { it } + fadeOut(),
@@ -581,11 +581,8 @@ private fun NoCoinsBlock(onAddClick: () -> Unit) {
     }
 }
 
-// The Balance tab is drawn behind the bottom navigation.
-private val BottomNavigationHeight = 56.dp
-
 // Lets the last row scroll clear of the floating Add button.
-private val ListBottomPadding = BottomNavigationHeight + 80.dp
+private val ListBottomPadding = 80.dp
 
 // Shown once the list has left its top, and always when the list cannot
 // scroll at all. The bottom content padding counts as scrollable content on

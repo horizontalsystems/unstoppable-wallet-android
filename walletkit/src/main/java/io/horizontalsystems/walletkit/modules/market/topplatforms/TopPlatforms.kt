@@ -201,7 +201,7 @@ private fun TopPlatformsList(
             }
         }
         item {
-            VSpacer(height = 140.dp)
+            VSpacer(height = 84.dp)
         }
     }
 }

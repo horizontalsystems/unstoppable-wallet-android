@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ime
@@ -82,7 +81,6 @@ import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -161,7 +159,6 @@ fun SwapScreen(
     tokenIn: Token? = null,
     tokenOut: Token? = null,
     onClickClose: (() -> Unit)? = null,
-    bottomPadding: Dp = 0.dp,
     closeAfterSwap: Boolean = true,
     autofocus: Boolean = true
 ) {
@@ -203,7 +200,6 @@ fun SwapScreen(
                     tokenIn = tokenIn,
                     tokenOut = tokenOut,
                     split = false,
-                    bottomPadding = bottomPadding,
                     closeAfterSwap = closeAfterSwap,
                     autofocus = autofocus,
                 )
@@ -214,7 +210,6 @@ fun SwapScreen(
                     tokenIn = tokenIn,
                     tokenOut = tokenOut,
                     split = true,
-                    bottomPadding = bottomPadding,
                     closeAfterSwap = closeAfterSwap,
                     autofocus = false,
                 )
@@ -232,7 +227,6 @@ private fun SwapTabScreen(
     tokenIn: Token?,
     tokenOut: Token?,
     split: Boolean,
-    bottomPadding: Dp,
     closeAfterSwap: Boolean,
     autofocus: Boolean,
 ) {
@@ -470,7 +464,6 @@ private fun SwapTabScreen(
         navigation = navigation,
         onResume = viewModel::onResume,
         onPause = viewModel::onPause,
-        bottomPadding = bottomPadding,
         autofocus = autofocus
     )
 }
@@ -494,7 +487,6 @@ private fun SwapScreenInner(
     navigation: HSNavigation,
     onResume: () -> Unit,
     onPause: () -> Unit,
-    bottomPadding: Dp = 0.dp,
     autofocus: Boolean,
 ) {
     LifecycleResumeEffect(Unit) {
@@ -583,10 +575,6 @@ private fun SwapScreenInner(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        // The space kept for the bottom bar counts as covered keyboard height,
-                        // so the two are not added up while the keyboard is open.
-                        .padding(bottom = bottomPadding)
-                        .consumeWindowInsets(PaddingValues(bottom = bottomPadding))
                         .imePadding()
                 ) {
                     Column(
