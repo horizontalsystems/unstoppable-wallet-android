@@ -124,7 +124,7 @@ fun HSTopAppBar(
                                                 onClick = menuItem.onClick
                                             ),
                                         painter = painterResource(menuItem.icon),
-                                        contentDescription = null,
+                                        contentDescription = menuItem.title.getString(),
                                         tint = menuItem.tint
                                     )
                                     if (menuItem.showAlertDot) {
