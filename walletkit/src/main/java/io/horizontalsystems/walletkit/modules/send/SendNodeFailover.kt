@@ -206,8 +206,8 @@ class SendNodeFailover(
      */
     suspend fun confirmDelivery(transactionHash: String? = null, partlySent: Boolean = false): Delivery {
         // A transaction of the transfer that is out is only a part of it: finding one would
-        // not show that the transfer was sent. Its node took what it was given, so the chain
-        // stays where it is.
+        // not show that the transfer was sent. Nothing is looked for, so the chain is not
+        // moved for it either; a node that has stopped answering is left by Auto-Select.
         if (partlySent) return Delivery.NotFound(null)
 
         val nodeName = if (switched.compareAndSet(false, true)) {

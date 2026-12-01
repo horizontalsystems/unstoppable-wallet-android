@@ -17,10 +17,12 @@ internal sealed class ZcashSendResult {
     data class Unknown(val transactionHash: String, val message: String) : ZcashSendResult()
 
     /**
-     * An earlier transaction of the transfer is with a server and a later one was refused. The
-     * transfer is not complete, and sending it again would pay the part that is out a second
-     * time. Nothing the wallet lists can show the whole transfer as sent: the transaction
-     * that is out is only a part of it.
+     * A part of the transfer is out, or may be, and the rest of it was not sent: a later
+     * transaction was refused after an earlier one was taken, or a transaction that is not
+     * the last one got no answer, and the ones after it were not submitted. The transfer is
+     * not complete, and sending it again would pay the part that is out a second time.
+     * Nothing the wallet lists can show the whole transfer as sent: a transaction of it that
+     * is found is only a part of it.
      */
     data class PartlySent(val message: String) : ZcashSendResult()
 }
@@ -74,8 +76,9 @@ internal class ZcashSendFlow<T, E>(
     private var taker: E? = null
 
     suspend fun run(): ZcashSendResult {
+        val transactions = create()
         val sent = mutableListOf<String>()
-        for (transaction in create()) {
+        for ((index, transaction) in transactions.withIndex()) {
             val failure = when (val outcome = submitThroughServers(transaction)) {
                 is Submission.Taken -> null
                 // An earlier transaction of the transfer is with a server: "not sent" would
@@ -83,7 +86,15 @@ internal class ZcashSendFlow<T, E>(
                 // would let it be taken for the whole transfer
                 is Submission.Refused ->
                     if (sent.isEmpty()) ZcashSendResult.NotSent(outcome.message) else ZcashSendResult.PartlySent(outcome.message)
-                is Submission.Unanswered -> ZcashSendResult.Unknown(hashOf(transaction), outcome.message)
+                // The last transaction is what is left of the transfer: found later, it shows
+                // that all of it is out. One before the last would be found while the ones
+                // after it were never submitted
+                is Submission.Unanswered ->
+                    if (index == transactions.lastIndex) {
+                        ZcashSendResult.Unknown(hashOf(transaction), outcome.message)
+                    } else {
+                        ZcashSendResult.PartlySent(outcome.message)
+                    }
             }
             if (failure != null) return failure
             sent += hashOf(transaction)
