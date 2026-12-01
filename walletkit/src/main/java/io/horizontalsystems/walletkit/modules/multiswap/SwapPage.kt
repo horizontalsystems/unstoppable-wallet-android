@@ -109,6 +109,7 @@ import io.horizontalsystems.walletkit.uiv3.components.AlertCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellSecondary
@@ -605,15 +606,6 @@ private fun SwapScreenInner(
                             )
                         }
 
-                        if (uiState.split) {
-                            VSpacer(height = 64.dp)
-                            InfoCard(
-                                modifier = Modifier.padding(horizontal = 16.dp),
-                                title = stringResource(R.string.SplitSwap_Caution_Title),
-                                text = stringResource(R.string.SplitSwap_Caution_Text)
-                            )
-                        }
-
                         if (quote == null && uiState.suggestedPath != null) {
                             VSpacer(height = 16.dp)
                             SwapSuggestedPathCard(
@@ -623,18 +615,6 @@ private fun SwapScreenInner(
                                     .testTag(TestTags.SWAP_SUGGESTED_PATH),
                                 onSwapFirstHop = onSwapFirstHop,
                             )
-                        }
-
-                        if (uiState.currentStep is SwapStep.ActionRequired) {
-                            uiState.currentStep.action.getDescription()?.let { actionDescription ->
-                                VSpacer(height = 16.dp)
-                                AlertCard(
-                                    modifier = Modifier.padding(horizontal = 16.dp),
-                                    format = AlertFormat.Structured,
-                                    type = AlertType.Caution,
-                                    text = actionDescription
-                                )
-                            }
                         }
 
                         VSpacer(height = 32.dp)
@@ -647,6 +627,9 @@ private fun SwapScreenInner(
                             .align(Alignment.BottomCenter)
                             .onSizeChanged { actionButtonHeight = it.height }
                     ) {
+                        HiddenWithKeyboard {
+                            SwapNotices(split = uiState.split, currentStep = uiState.currentStep)
+                        }
                         SwapActionButton(
                             currentStep = uiState.currentStep,
                             navigation = navigation,
@@ -662,6 +645,30 @@ private fun SwapScreenInner(
                         VSpacer(height = bottomPadding)
                     }
                 }
+            }
+        }
+    }
+}
+
+/** The notices pinned above the action button: the Split Swap note and what an action is for. */
+@Composable
+private fun SwapNotices(split: Boolean, currentStep: SwapStep) {
+    Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+        if (split) {
+            InfoCard(
+                modifier = Modifier.fillMaxWidth(),
+                title = stringResource(R.string.SplitSwap_Caution_Title),
+                text = stringResource(R.string.SplitSwap_Caution_Text)
+            )
+        }
+        if (currentStep is SwapStep.ActionRequired) {
+            currentStep.action.getDescription()?.let { actionDescription ->
+                if (split) VSpacer(height = 16.dp)
+                AlertCard(
+                    format = AlertFormat.Structured,
+                    type = AlertType.Caution,
+                    text = actionDescription
+                )
             }
         }
     }
