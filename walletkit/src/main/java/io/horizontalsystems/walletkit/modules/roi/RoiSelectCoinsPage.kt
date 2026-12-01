@@ -1,16 +1,12 @@
 package io.horizontalsystems.walletkit.modules.roi
 
-import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.LocalMinimumInteractiveComponentEnforcement
-import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -25,12 +21,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.ButtonVariant
-import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.components.HSDropdownButton
-import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.helpers.HudHelper
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.ui.compose.Select
@@ -38,13 +31,19 @@ import io.horizontalsystems.walletkit.ui.compose.components.HFillSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.HsCheckbox
 import io.horizontalsystems.walletkit.ui.compose.components.HsImage
-import io.horizontalsystems.walletkit.ui.compose.components.SearchBar
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
 import io.horizontalsystems.walletkit.ui.compose.components.cell.CellUniversal
 import io.horizontalsystems.walletkit.ui.compose.components.cell.SectionUniversalLawrence
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_grey
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuGroup
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
+import io.horizontalsystems.walletkit.ui.compose.TranslatableString
+import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
+import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -56,41 +55,42 @@ data object RoiSelectCoinsPage : HSPage(accessibleWhileLocked = true) {
 
 }
 
-@OptIn(ExperimentalMaterialApi::class, ExperimentalAnimationApi::class)
+@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun RoiSelectCoinsScreen(navigation: HSNavigation) {
     val viewModel = viewModel<RoiSelectCoinsViewModel>(factory = RoiSelectCoinsViewModel.Factory())
 
     val uiState = viewModel.uiState
 
-    Scaffold(
-        topBar = {
-            SearchBar(
-                title = stringResource(R.string.ROI_SelectCoin_Title),
-                searchHintText = stringResource(R.string.Market_Search),
-                menuItems = listOf(),
-                onClose = { navigation.removeLastOrNull() },
-                onSearchTextChanged = { text ->
-                    viewModel.onFilter(text)
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var isSearchActive by remember { mutableStateOf(false) }
+    val lazyListState = rememberLazyListState()
+
+    // The query outlives the view model when the process is recreated; a new view model starts
+    // unfiltered, so give it the restored query.
+    LaunchedEffect(viewModel) {
+        viewModel.onFilter(searchQuery)
+    }
+
+    LaunchedEffect(lazyListState.isScrollInProgress) {
+        if (lazyListState.isScrollInProgress && isSearchActive) {
+            isSearchActive = false
+        }
+    }
+
+    HSScaffold(
+        title = stringResource(R.string.ROI_SelectCoin_Title),
+        onBack = { navigation.removeLastOrNull() },
+        menuItems = listOf(
+            MenuItem(
+                title = TranslatableString.ResString(R.string.Button_Apply),
+                enabled = uiState.isSaveable,
+                onClick = {
+                    viewModel.onApply()
+                    navigation.removeLastOrNull()
                 }
             )
-        },
-        bottomBar = {
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp),
-                    title = stringResource(R.string.Button_Apply),
-                    enabled = uiState.isSaveable,
-                    onClick = {
-                        viewModel.onApply()
-                        navigation.removeLastOrNull()
-                    }
-                )
-            }
-        },
-        backgroundColor = ComposeAppTheme.colors.tyler,
+        ),
     ) {
         // remember, not rememberSaveable: PeriodSelectorDialog is not Bundleable, so saving it
         // threw IllegalStateException on every backgrounding while the picker was open. The state
@@ -98,9 +98,7 @@ fun RoiSelectCoinsScreen(navigation: HSNavigation) {
         // letting it close when the process goes away is the behaviour we want anyway.
         var dialog: PeriodSelectorDialog? by remember { mutableStateOf(null) }
 
-        Column(
-            modifier = Modifier.padding(it),
-        ) {
+        Column {
             VSpacer(12.dp)
             SectionUniversalLawrence {
                 uiState.selectedPeriods.forEachIndexed { i, period ->
@@ -128,7 +126,10 @@ fun RoiSelectCoinsScreen(navigation: HSNavigation) {
                 body_leah(text = "${uiState.selectedCoins.size}/3")
             }
 
-            LazyColumn {
+            LazyColumn(
+                modifier = Modifier.imePadding(),
+                state = lazyListState,
+            ) {
                 items(uiState.coinItems) { item ->
                     val checked = uiState.selectedCoins.contains(item.performanceCoin)
                     val view = LocalView.current
@@ -168,8 +169,22 @@ fun RoiSelectCoinsScreen(navigation: HSNavigation) {
                         )
                     }
                 }
+                item {
+                    // room for the search bar, which floats over the end of the list
+                    VSpacer(88.dp)
+                }
             }
         }
+
+        BottomSearchBar(
+            searchQuery = searchQuery,
+            isSearchActive = isSearchActive,
+            onActiveChange = { isSearchActive = it },
+            onSearchQueryChange = { query ->
+                searchQuery = query
+                viewModel.onFilter(query)
+            },
+        )
 
         dialog?.let {
             MenuGroup(

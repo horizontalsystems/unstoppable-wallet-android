@@ -199,7 +199,6 @@
     <ID>ComposableParamOrder:ReceiveAddressScreen.kt:@Composable fun AmountInputDialog</ID>
     <ID>ComposableParamOrder:ReceiveAddressScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ReceiveAddressScreen</ID>
     <ID>ComposableParamOrder:RestorePhraseScreen.kt:@Composable fun SuggestionsBar</ID>
-    <ID>ComposableParamOrder:SearchBar.kt:@OptIn(ExperimentalMaterial3Api::class) @ExperimentalAnimationApi @Composable fun SearchBar</ID>
     <ID>ComposableParamOrder:SectionHeader.kt:@Composable fun SectionHeader</ID>
     <ID>ComposableParamOrder:SectionHeader.kt:@Composable fun SectionHeaderColored</ID>
     <ID>ComposableParamOrder:SemiCircleChart.kt:@Composable fun SemiCircleChart</ID>
@@ -560,9 +559,8 @@
     <ID>LongMethod:RestorePhraseScreen.kt:@Composable fun RestorePhrase</ID>
     <ID>LongMethod:RestorePrivateKeyScreen.kt:@Composable fun RestorePrivateKey</ID>
     <ID>LongMethod:Roi.kt:@Composable fun Roi</ID>
-    <ID>LongMethod:RoiSelectCoinsPage.kt:@OptIn(ExperimentalMaterialApi::class, ExperimentalAnimationApi::class) @Composable fun RoiSelectCoinsScreen</ID>
+    <ID>LongMethod:RoiSelectCoinsPage.kt:@OptIn(ExperimentalMaterialApi::class) @Composable fun RoiSelectCoinsScreen</ID>
     <ID>LongMethod:RsiSettingsScreen.kt:@Composable fun RsiSettingsScreen</ID>
-    <ID>LongMethod:SearchBar.kt:@OptIn(ExperimentalMaterial3Api::class) @ExperimentalAnimationApi @Composable fun SearchBar</ID>
     <ID>LongMethod:SectorsSelectorPage.kt:@Composable fun SectorsSelectorScreen</ID>
     <ID>LongMethod:SecureSendConfigSheet.kt:@Composable private fun SecureSendConfigScreen</ID>
     <ID>LongMethod:SecuritySettingsPage.kt:@Composable private fun SecurityCenterScreen</ID>
@@ -923,10 +921,9 @@
     <ID>ModifierMissing:RestorePrivateKeyScreen.kt:@Composable fun RestorePrivateKey</ID>
     <ID>ModifierMissing:RiskLevelInfoSheet.kt:@Composable fun RiskLevelInfoScreen</ID>
     <ID>ModifierMissing:Roi.kt:@Composable fun Roi</ID>
-    <ID>ModifierMissing:RoiSelectCoinsPage.kt:@OptIn(ExperimentalMaterialApi::class, ExperimentalAnimationApi::class) @Composable fun RoiSelectCoinsScreen</ID>
+    <ID>ModifierMissing:RoiSelectCoinsPage.kt:@OptIn(ExperimentalMaterialApi::class) @Composable fun RoiSelectCoinsScreen</ID>
     <ID>ModifierMissing:RootedDeviceScreen.kt:@Composable fun RootedDeviceScreen</ID>
     <ID>ModifierMissing:RsiSettingsScreen.kt:@Composable fun RsiSettingsScreen</ID>
-    <ID>ModifierMissing:SearchBar.kt:@OptIn(ExperimentalMaterial3Api::class) @ExperimentalAnimationApi @Composable fun SearchBar</ID>
     <ID>ModifierMissing:SecretKeyScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun SecretKeyScreen</ID>
     <ID>ModifierMissing:Section.kt:@Composable fun Section</ID>
     <ID>ModifierMissing:SectorsSelectorPage.kt:@Composable fun SectorsSelectorScreen</ID>
@@ -1116,7 +1113,6 @@
     <ID>ParameterNaming:LocalNetworkAccess.kt:onGranted: () -&gt; Unit</ID>
     <ID>ParameterNaming:MarketFiltersPage.kt:onChecked: (Boolean) -&gt; Unit</ID>
     <ID>ParameterNaming:RootedDeviceScreen.kt:onIgnoreWarningClicked: () -&gt; Unit</ID>
-    <ID>ParameterNaming:SearchBar.kt:onSearchTextChanged: (String) -&gt; Unit = {}</ID>
     <ID>ParameterNaming:SecretKeyScreen.kt:onToggleHidden: () -&gt; Unit</ID>
     <ID>ParameterNaming:SelectSwapCoinDialogScreen.kt:onSearchTextChanged: (String) -&gt; Unit</ID>
     <ID>ParameterNaming:SendConfirmationScreen.kt:onFailureShown: (() -&gt; Unit)? = null</ID>
