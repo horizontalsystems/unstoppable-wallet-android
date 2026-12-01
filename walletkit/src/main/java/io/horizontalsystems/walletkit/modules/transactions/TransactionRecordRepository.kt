@@ -228,7 +228,7 @@ class TransactionRecordRepository(
         // If a load is already in flight, the request is kept and taken up when that load
         // finishes — otherwise an update arriving mid-load is lost and the list stays stale
         // until the screen is reopened
-        if (!pageLoads.begin(page)) return
+        val history = pageLoads.begin(page) ?: return
 
         coroutineScope.launch {
             var pageToLoad: Int? = page
@@ -240,12 +240,13 @@ class TransactionRecordRepository(
                         .awaitAll()
                         .flatten()
 
-                    handleRecords(records, pageToLoad)
+                    // Not what a load brings that was begun before the adapters were replaced
+                    if (pageLoads.isCurrent(history)) handleRecords(records, pageToLoad)
                 } catch (e: Throwable) {
 
                 }
                 // The page that was asked for meanwhile, if any, is loaded by this same load
-                pageToLoad = pageLoads.end(loadedPageNumber)
+                pageToLoad = pageLoads.end(history, loadedPageNumber)
             }
         }
     }
