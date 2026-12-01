@@ -214,11 +214,14 @@ class SendNodeFailoverTest {
             events.add(failover.adoptPendingSwitch { events.add("replaced twice") })
         }
 
-        // the second caller is held back while the first replaces the service
-        second.join(300)
-        assertEquals(emptyList<Any>(), events.toList())
-
-        letItFinish.countDown()
+        try {
+            // the second caller is held back while the first replaces the service
+            second.join(300)
+            assertEquals(emptyList<Any>(), events.toList())
+        } finally {
+            // whatever the assertion says, the first worker is not left waiting
+            letItFinish.countDown()
+        }
         first.join()
         second.join()
 
