@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Icon
-import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -22,13 +21,13 @@ import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.walletkit.ui.compose.components.AppBar
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.body_grey
 import io.horizontalsystems.walletkit.ui.compose.components.cell.CellBlockchainChecked
 import io.horizontalsystems.walletkit.ui.compose.components.cell.CellUniversal
 import io.horizontalsystems.walletkit.ui.compose.components.cell.SectionUniversalLawrence
+import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -51,32 +50,24 @@ private fun FilterByBlockchainsScreen(
 ) {
     val uiState = viewModel.uiState
 
-    Scaffold(
-        topBar = {
-            AppBar(
-                title = stringResource(R.string.Market_Filter_Blockchains),
-                navigationIcon = {
-                    Icon(
-                        modifier = Modifier.padding(start = 24.dp),
-                        painter = painterResource(id = R.drawable.ic_blocks_24),
-                        contentDescription = null,
-                        tint = ComposeAppTheme.colors.orange
-                    )
-                },
-                menuItems = listOf(
-                    MenuItem(
-                        title = TranslatableString.ResString(R.string.Button_Close),
-                        icon = R.drawable.close_24,
-                        onClick = navigation::removeLastOrNull
-                    )
-                ),
+    HSScaffold(
+        title = stringResource(R.string.Market_Filter_Blockchains),
+        leadingIcon = {
+            Icon(
+                painter = painterResource(id = R.drawable.ic_blocks_24),
+                contentDescription = null,
+                tint = ComposeAppTheme.colors.orange
             )
         },
-        backgroundColor = ComposeAppTheme.colors.tyler,
+        menuItems = listOf(
+            MenuItem(
+                title = TranslatableString.ResString(R.string.Button_Close),
+                icon = R.drawable.close_24,
+                onClick = navigation::removeLastOrNull
+            )
+        ),
     ) {
-        Column(
-            modifier = Modifier.padding(it)
-        ) {
+        Column {
             Column(
                 modifier = Modifier
                     .weight(1f)

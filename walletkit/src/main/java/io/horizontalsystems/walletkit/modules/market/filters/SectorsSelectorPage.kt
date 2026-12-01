@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Icon
-import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,13 +26,13 @@ import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.walletkit.ui.compose.components.AppBar
 import io.horizontalsystems.walletkit.ui.compose.components.CellUniversalLawrenceSection
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.RowUniversal
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.body_grey
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
+import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -60,32 +59,24 @@ fun SectorsSelectorScreen(
     var selectedItems by remember { mutableStateOf(uiState.sectors) }
     val sectorItems = viewModel.sectorsViewItemOptions
 
-    Scaffold(
-        topBar = {
-            AppBar(
-                title = stringResource(R.string.Market_Filter_Sectors),
-                navigationIcon = {
-                    Icon(
-                        modifier = Modifier.padding(start = 24.dp),
-                        painter = painterResource(id = R.drawable.prem_portfolio_24),
-                        contentDescription = null,
-                        tint = ComposeAppTheme.colors.orange
-                    )
-                },
-                menuItems = listOf(
-                    MenuItem(
-                        title = TranslatableString.ResString(R.string.Button_Close),
-                        icon = R.drawable.close_24,
-                        onClick = navigation::removeLastOrNull
-                    )
-                ),
+    HSScaffold(
+        title = stringResource(R.string.Market_Filter_Sectors),
+        leadingIcon = {
+            Icon(
+                painter = painterResource(id = R.drawable.prem_portfolio_24),
+                contentDescription = null,
+                tint = ComposeAppTheme.colors.orange
             )
         },
-        backgroundColor = ComposeAppTheme.colors.tyler,
+        menuItems = listOf(
+            MenuItem(
+                title = TranslatableString.ResString(R.string.Button_Close),
+                icon = R.drawable.close_24,
+                onClick = navigation::removeLastOrNull
+            )
+        ),
     ) {
-        Column(
-            modifier = Modifier.padding(it)
-        ) {
+        Column {
             Column(
                 modifier = Modifier
                     .weight(1f)
