@@ -234,7 +234,9 @@ class SwapConfirmViewModel(
                 service.sendTransactionSettingsFlow.collect {
                     sendTransactionSettings = it
 
-                    if (!isInBackground && !sending) {
+                    // Not under the warning of a swap that may have been sent: the amounts
+                    // on screen are those of that swap, as in refresh()
+                    if (!isInBackground && !sending && maybeSentCaution == null) {
                         fetchFinalQuote()
                     }
                 }
