@@ -1,8 +1,30 @@
 package io.horizontalsystems.walletkit.core.managers
 
-/** One probe of a sync source: round trip and reported chain height, both null when it failed. */
-data class SourceProbe<T>(val source: T, val responseTimeMs: Double?, val height: Long?) {
+/**
+ * One probe of a sync source: round trip and reported chain height, both null when it failed.
+ *
+ * @param failure why it failed, where the probe can tell. A failed source is not picked
+ * whatever the reason; the reason is kept so that the three are not taken for one another.
+ */
+data class SourceProbe<T>(
+    val source: T,
+    val responseTimeMs: Double?,
+    val height: Long?,
+    val failure: ProbeFailure? = null,
+) {
     val isHealthy: Boolean get() = responseTimeMs != null && height != null
+}
+
+/** Why a probe of a sync source failed. */
+enum class ProbeFailure {
+    /** No answer: no connection, a timeout, or an HTTP error. */
+    Network,
+
+    /** An answer that could not be read. */
+    InvalidResponse,
+
+    /** A readable answer without the chain height in it. */
+    NoData,
 }
 
 /**
