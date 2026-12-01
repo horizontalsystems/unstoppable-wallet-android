@@ -37,7 +37,7 @@ class TransactionRecordRepository(
     private var loadedPageNumber = 0
     private val items = CopyOnWriteArrayList<TransactionRecord>()
     private val loading = AtomicBoolean(false)
-    private val reloadRequested = AtomicBoolean(false)
+    private val pendingPage = PendingPage()
     private var allLoaded = AtomicBoolean(false)
     private val adaptersMap = mutableMapOf<TransactionWallet, TransactionAdapterWrapper>()
 
@@ -230,7 +230,7 @@ class TransactionRecordRepository(
         // current load finishes — otherwise an update arriving mid-load is lost and the
         // list stays stale until the screen is reopened
         if (!loading.compareAndSet(false, true)) {
-            reloadRequested.set(true)
+            pendingPage.ask(page)
             return
         }
 
@@ -248,9 +248,7 @@ class TransactionRecordRepository(
 
             } finally {
                 loading.set(false)
-                if (reloadRequested.compareAndSet(true, false)) {
-                    loadItems(loadedPageNumber)
-                }
+                pendingPage.take(loadedPageNumber)?.let { loadItems(it) }
             }
         }
     }
@@ -288,9 +286,10 @@ class TransactionRecordRepository(
 
                 items.clear()
                 items.addAll(it)
-                _itemsFlow.tryEmit(items)
-
+                // Before the page is announced: whoever asks for the next one on seeing it
+                // counts from this number
                 loadedPageNumber = page
+                _itemsFlow.tryEmit(items)
             }
     }
 
