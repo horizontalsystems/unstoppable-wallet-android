@@ -44,6 +44,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.math.BigDecimal
+import java.util.Collections
 import java.net.UnknownHostException
 
 data class SendV2ConfirmUiState(
@@ -124,7 +125,8 @@ class SendV2ConfirmViewModel(
     private var adjusting = sendMax
     // Targets already submitted in this session. A fee-settings edit yields a new target and
     // is followed; a fee that alternates between amounts revisits one and is stopped there.
-    private val triedTargets = mutableSetOf<BigDecimal>()
+    // Read where the service's state is collected and cleared where the service is replaced
+    private val triedTargets: MutableSet<BigDecimal> = Collections.synchronizedSet(mutableSetOf())
     private var maxSendCaution: CautionViewItem? = null
     private var rate = xRateService.getRate(token.coin.uid)
     private var feeCoinRate: CurrencyValue? = null
@@ -179,6 +181,9 @@ class SendV2ConfirmViewModel(
         serviceStateJob?.cancel()
         sendTransactionService.clear()
         sendTransactionService = replacement
+        // The fee on the new node may differ, so an amount that was tried on the old one is
+        // not a repeat here
+        triedTargets.clear()
         serviceState = replacement.stateFlow.value
         collectServiceState()
         replacement.start(serviceScope)
