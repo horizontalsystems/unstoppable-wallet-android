@@ -25,6 +25,10 @@ class TransactionAdapterWrapper(
 
     private val transactionRecords = CopyOnWriteArrayList<TransactionRecord>()
     private var allLoaded = false
+
+    // Counts the changes of the history, so that a read can tell whether one happened under it
+    private var historyVersion = 0
+
     private val coroutineScope = CoroutineScope(Dispatchers.Default)
     private var updatesJob: Job? = null
 
@@ -39,22 +43,19 @@ class TransactionAdapterWrapper(
     }
 
     fun reload() {
-        transactionRecords.clear()
-        allLoaded = false
+        dropRecords()
         subscribeForUpdates()
     }
 
     fun setTransactionType(transactionType: FilterTransactionType) {
         this.transactionType = transactionType
-        transactionRecords.clear()
-        allLoaded = false
+        dropRecords()
         subscribeForUpdates()
     }
 
     fun setContact(contact: Contact?) {
         this.contact = contact
-        transactionRecords.clear()
-        allLoaded = false
+        dropRecords()
         subscribeForUpdates()
     }
 
@@ -67,29 +68,52 @@ class TransactionAdapterWrapper(
             transactionsAdapter
                 .getTransactionRecordsFlow(transactionWallet.token, transactionType, address)
                 .collect {
-                    transactionRecords.clear()
-                    allLoaded = false
+                    dropRecords()
                     _updatedFlow.tryEmit(Unit)
                 }
         }
     }
 
-    suspend fun get(limit: Int): List<TransactionRecord> = when {
-        transactionRecords.size >= limit || allLoaded -> transactionRecords.take(limit)
-        contact != null && address == null -> listOf()
-        else -> {
-            val numberOfRecordsToRequest = limit - transactionRecords.size
-            val result = transactionsAdapter.getTransactions(
-                transactionRecords.lastOrNull(),
-                transactionWallet.token,
-                numberOfRecordsToRequest,
-                transactionType,
-                address
-            )
-            allLoaded = result.size < numberOfRecordsToRequest
-            transactionRecords.addAll(result)
-            transactionRecords.toList()
+    suspend fun get(limit: Int): List<TransactionRecord> {
+        val (records, complete, version) = kept()
+
+        return when {
+            records.size >= limit || complete -> records.take(limit)
+            contact != null && address == null -> listOf()
+            else -> {
+                val numberOfRecordsToRequest = limit - records.size
+                val result = transactionsAdapter.getTransactions(
+                    records.lastOrNull(),
+                    transactionWallet.token,
+                    numberOfRecordsToRequest,
+                    transactionType,
+                    address
+                )
+                keep(result, numberOfRecordsToRequest, version)
+                records + result
+            }
         }
+    }
+
+    @Synchronized
+    private fun kept() = Triple(transactionRecords.toList(), allLoaded, historyVersion)
+
+    // What was read while the history changed may be from before the change. Kept, it would be
+    // given again to the load that the change asks for, and a transaction that got confirmed
+    // in between would stay pending.
+    @Synchronized
+    private fun keep(result: List<TransactionRecord>, requested: Int, version: Int) {
+        if (version != historyVersion) return
+
+        allLoaded = result.size < requested
+        transactionRecords.addAll(result)
+    }
+
+    @Synchronized
+    private fun dropRecords() {
+        historyVersion++
+        transactionRecords.clear()
+        allLoaded = false
     }
 
     override fun clear() {
