@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.nearnetwork
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.Icon
-import androidx.compose.material.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -22,20 +20,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil.compose.rememberAsyncImagePainter
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.imageUrl
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
-import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.walletkit.ui.compose.components.AppBar
 import io.horizontalsystems.walletkit.ui.compose.components.CellUniversalLawrenceSection
-import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.RowUniversal
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
+import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.ui.compose.TranslatableString
+import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
+import io.horizontalsystems.walletkit.uiv3.components.bars.TopBarBlockchainIcon
+import io.horizontalsystems.walletkit.core.imageUrl
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -65,58 +63,40 @@ private fun NearNetworkScreen(
         }
     }
 
-    Surface(color = ComposeAppTheme.colors.tyler) {
-        Column {
-            AppBar(
-                title = viewModel.title,
-                navigationIcon = {
-                    Image(
-                        painter = rememberAsyncImagePainter(
-                            model = viewModel.blockchainType.imageUrl,
-                            error = painterResource(R.drawable.ic_platform_placeholder_32)
-                        ),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .padding(start = 14.dp)
-                            .size(24.dp)
-                    )
-                },
-                menuItems = listOf(
-                    MenuItem(
-                        title = TranslatableString.ResString(R.string.Button_Close),
-                        icon = R.drawable.close_24,
-                        onClick = {
-                            navigation.removeLastOrNull()
-                        }
-                    )
-                )
+    HSScaffold(
+        title = viewModel.title,
+        leadingIcon = { TopBarBlockchainIcon(viewModel.blockchainType.imageUrl) },
+        menuItems = listOf(
+            MenuItem(
+                title = TranslatableString.ResString(R.string.Button_Close),
+                icon = R.drawable.close_24,
+                onClick = navigation::removeLastOrNull
             )
+        ),
+    ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth(),
+        ) {
 
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-
-                item {
-                    VSpacer(12.dp)
-                    subhead2_grey(
-                        modifier = Modifier.padding(horizontal = 32.dp),
-                        text = stringResource(R.string.BtcBlockchainSettings_RestoreSourceSettingsDescription)
-                    )
-                    VSpacer(32.dp)
-                }
-
-                item {
-                    CellUniversalLawrenceSection(uiState.viewItems) { item ->
-                        NetworkSettingCell(item.name, item.url, item.selected) {
-                            viewModel.onSelectViewItem(item)
-                        }
-                    }
-                    Spacer(Modifier.height(32.dp))
-                }
-
+            item {
+                VSpacer(12.dp)
+                subhead2_grey(
+                    modifier = Modifier.padding(horizontal = 32.dp),
+                    text = stringResource(R.string.BtcBlockchainSettings_RestoreSourceSettingsDescription)
+                )
+                VSpacer(32.dp)
             }
-        }
 
+            item {
+                CellUniversalLawrenceSection(uiState.viewItems) { item ->
+                    NetworkSettingCell(item.name, item.url, item.selected) {
+                        viewModel.onSelectViewItem(item)
+                    }
+                }
+                Spacer(Modifier.height(32.dp))
+            }
+
+        }
     }
 }
 

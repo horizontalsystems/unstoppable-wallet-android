@@ -106,7 +106,7 @@ fun TopCoins(
                             )
                         },
                         onCoinClick = onCoinClick,
-                        bottomPadding = 70.dp,
+                        bottomPadding = 14.dp,
                         preItems = {
                             stickyHeader {
                                 HeaderSorting(

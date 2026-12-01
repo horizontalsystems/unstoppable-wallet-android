@@ -9,10 +9,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -181,7 +184,14 @@ private fun MainScreen(
             }
         }
     ) { paddingValues ->
-        Column {
+        // The tabs end at the bottom bar. Its height counts as consumed, so that neither the
+        // system bar padding nor the keyboard padding inside a tab is added to it.
+        val barPadding = PaddingValues(bottom = paddingValues.calculateBottomPadding())
+        Column(
+            modifier = Modifier
+                .padding(barPadding)
+                .consumeWindowInsets(barPadding)
+        ) {
             Crossfade(
                 targetState = uiState.selectedTabItem,
                 // snapTabSwitch arrives in the same UiState emission as the tab itself, so a
@@ -197,7 +207,6 @@ private fun MainScreen(
                         navigation = navigation,
                         parentScreenContentKey = parentScreenContentKey,
                         onClickClose = null,
-                        bottomPadding = navigationBarHeight,
                         closeAfterSwap = false,
                         autofocus = false
                     )

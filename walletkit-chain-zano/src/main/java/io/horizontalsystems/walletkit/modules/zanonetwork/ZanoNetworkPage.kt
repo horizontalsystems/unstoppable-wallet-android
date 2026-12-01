@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.zanonetwork
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -18,7 +17,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.Icon
-import androidx.compose.material.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,10 +33,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil.compose.rememberAsyncImagePainter
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.imageUrl
 import io.horizontalsystems.walletkit.core.managers.ZanoNodeManager.ZanoNode
 import io.horizontalsystems.walletkit.helpers.HudHelper
 import io.horizontalsystems.walletkit.modules.btcblockchainsettings.BlockchainSettingCell
@@ -50,19 +46,21 @@ import io.horizontalsystems.walletkit.modules.zanonetwork.addnode.AddZanoNodeScr
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.ConcealOnScroll
 import io.horizontalsystems.walletkit.uiv3.components.HSSwipeToReveal
-import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.walletkit.ui.compose.components.AppBar
 import io.horizontalsystems.walletkit.ui.compose.components.CellUniversalLawrenceSection
 import io.horizontalsystems.walletkit.ui.compose.components.HeaderText
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.HsIconButton
 import io.horizontalsystems.walletkit.ui.compose.components.HsSwitch
-import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.RowUniversal
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
 import io.horizontalsystems.walletkit.ui.compose.components.headline2_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
+import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.ui.compose.TranslatableString
+import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
+import io.horizontalsystems.walletkit.uiv3.components.bars.TopBarBlockchainIcon
+import io.horizontalsystems.walletkit.core.imageUrl
 import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.serialization.Serializable
 
@@ -99,73 +97,58 @@ private fun ZanoNetworkScreen(
     ConcealOnScroll(listState) { revealedCardId = null }
     val view = LocalView.current
 
-    Surface(color = ComposeAppTheme.colors.tyler) {
-        Column {
-            AppBar(
-                title = viewModel.title,
-                navigationIcon = {
-                    Image(
-                        painter = rememberAsyncImagePainter(
-                            model = BlockchainType.Zano.imageUrl,
-                            error = painterResource(R.drawable.ic_platform_placeholder_32)
-                        ),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .padding(start = 14.dp)
-                            .size(24.dp)
-                    )
-                },
-                menuItems = listOf(
-                    MenuItem(
-                        title = TranslatableString.ResString(R.string.Button_Close),
-                        icon = R.drawable.close_24,
-                        onClick = onBackPress
-                    )
-                )
+    HSScaffold(
+        title = viewModel.title,
+        leadingIcon = { TopBarBlockchainIcon(BlockchainType.Zano.imageUrl) },
+        menuItems = listOf(
+            MenuItem(
+                title = TranslatableString.ResString(R.string.Button_Close),
+                icon = R.drawable.close_24,
+                onClick = onBackPress
             )
+        ),
+    ) {
+        LazyColumn(modifier = Modifier.fillMaxWidth(), state = listState) {
+            item {
+                VSpacer(12.dp)
+                subhead2_grey(
+                    modifier = Modifier.padding(horizontal = 32.dp),
+                    text = stringResource(R.string.ZanoNodeSettings_Description)
+                )
+                VSpacer(24.dp)
+                AutoSelectCell(
+                    enabled = viewModel.uiState.autoSelect,
+                    onCheckedChange = { viewModel.onToggleAutoSelect(it) }
+                )
+                VSpacer(24.dp)
+            }
 
-            LazyColumn(modifier = Modifier.fillMaxWidth(), state = listState) {
-                item {
-                    VSpacer(12.dp)
-                    subhead2_grey(
-                        modifier = Modifier.padding(horizontal = 32.dp),
-                        text = stringResource(R.string.ZanoNodeSettings_Description)
-                    )
-                    VSpacer(24.dp)
-                    AutoSelectCell(
-                        enabled = viewModel.uiState.autoSelect,
-                        onCheckedChange = { viewModel.onToggleAutoSelect(it) }
-                    )
-                    VSpacer(24.dp)
-                }
-
-                item {
-                    CellUniversalLawrenceSection(viewModel.uiState.defaultItems) { item ->
-                        BlockchainSettingCell(item.name, item.url, item.selected, null) {
-                            viewModel.onSelectNode(item.node)
-                        }
+            item {
+                CellUniversalLawrenceSection(viewModel.uiState.defaultItems) { item ->
+                    BlockchainSettingCell(item.name, item.url, item.selected, null) {
+                        viewModel.onSelectNode(item.node)
                     }
                 }
+            }
 
-                if (viewModel.uiState.customItems.isNotEmpty()) {
-                    customNodeListSection(
-                        items = viewModel.uiState.customItems,
-                        revealedCardId = revealedCardId,
-                        onClick = { viewModel.onSelectNode(it) },
-                        onReveal = { id -> if (revealedCardId != id) revealedCardId = id },
-                        onConceal = { revealedCardId = null },
-                        onDelete = {
-                            viewModel.onRemoveCustomNode(it)
-                            HudHelper.showErrorMessage(view, R.string.Hud_Removed)
-                        }
-                    )
-                }
+            if (viewModel.uiState.customItems.isNotEmpty()) {
+                customNodeListSection(
+                    items = viewModel.uiState.customItems,
+                    revealedCardId = revealedCardId,
+                    onClick = { viewModel.onSelectNode(it) },
+                    onReveal = { id -> if (revealedCardId != id) revealedCardId = id },
+                    onConceal = { revealedCardId = null },
+                    onDelete = {
+                        viewModel.onRemoveCustomNode(it)
+                        HudHelper.showErrorMessage(view, R.string.Hud_Removed)
+                    }
+                )
+            }
 
-                item {
-                    Spacer(Modifier.height(32.dp))
-                    AddButton { navigation.add(AddNodePage) }
-                    Spacer(Modifier.height(60.dp))
-                }
+            item {
+                Spacer(Modifier.height(32.dp))
+                AddButton { navigation.add(AddNodePage) }
+                Spacer(Modifier.height(60.dp))
             }
         }
     }

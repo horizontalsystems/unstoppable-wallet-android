@@ -62,6 +62,9 @@ import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
 import kotlinx.coroutines.launch
+import io.horizontalsystems.walletkit.uiv3.components.bars.TopBarBlockchainIcon
+import io.horizontalsystems.walletkit.core.imageUrl
+import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -110,12 +113,17 @@ private fun MoneroNetworkScreen(
 
     HSScaffold(
         title = viewModel.title,
-        onBack = onBackPress,
+        leadingIcon = { TopBarBlockchainIcon(BlockchainType.Monero.imageUrl) },
         menuItems = listOf(
             MenuItem(
                 title = TranslatableString.ResString(R.string.Button_Refresh),
                 icon = R.drawable.reset_24,
                 onClick = { viewModel.refresh() }
+            ),
+            MenuItem(
+                title = TranslatableString.ResString(R.string.Button_Close),
+                icon = R.drawable.close_24,
+                onClick = onBackPress
             )
         ),
     ) {

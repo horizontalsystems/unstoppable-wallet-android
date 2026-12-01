@@ -126,7 +126,7 @@ fun TopSectorsScreen(
                                 }
                             }
                             item {
-                                VSpacer(height = 140.dp)
+                                VSpacer(height = 84.dp)
                             }
                         }
                     }

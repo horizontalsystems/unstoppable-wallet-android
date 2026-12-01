@@ -247,7 +247,7 @@ fun VaultList(
             HsDivider()
         }
         item {
-            VSpacer(140.dp)
+            VSpacer(84.dp)
         }
         if (scrollToTop) {
             coroutineScope.launch {
