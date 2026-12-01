@@ -11,7 +11,6 @@ import io.horizontalsystems.walletkit.core.chain.NodeSwitchUnfinishedException
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
@@ -119,10 +118,14 @@ class SendNodeFailover(
     // to say so. So the node change is recorded by the move itself, and stays recorded until
     // the send service has followed it: see adopt
     private suspend fun switchForCaller(): Outcome.Switched? {
+        // Before the move starts, and replaced by its outcome in one step when it ends: there
+        // is no moment at which a move is neither running nor recorded
+        unfollowed.set(Unfollowed.Moving)
         val moving = backgroundScope.async {
-            switchQuietly()?.let { Outcome.Switched(it) }?.also { unadopted.set(it) }
+            val switched = switchQuietly()?.let { Outcome.Switched(it) }
+            unfollowed.set(switched?.let { Unfollowed.Moved(it) })
+            switched
         }
-        switching = moving
         return moving.await()
     }
 
@@ -156,13 +159,18 @@ class SendNodeFailover(
         data class Failed(val error: Throwable) : Adoption()
     }
 
-    // A node change the screen's send service has not followed yet: it has just been made,
-    // or replacing the service failed
-    private val unadopted = AtomicReference<Outcome.Switched?>(null)
+    // A node change the screen's send service has not followed yet
+    private sealed class Unfollowed {
+        /** The chain is being moved. The move goes on when the caller of [handle] is cancelled. */
+        object Moving : Unfollowed()
 
-    // The move [handle] started, which goes on when its caller is cancelled
-    @Volatile
-    private var switching: Deferred<*>? = null
+        /** The chain was moved: the change has just been made, or replacing the service failed. */
+        data class Moved(val switched: Outcome.Switched) : Unfollowed()
+    }
+
+    // One value for both, so that "being moved" turns into "moved" in a single step and
+    // adoptPendingSwitch reads the two together
+    private val unfollowed = AtomicReference<Unfollowed?>(null)
 
     // One replacement at a time. A second caller, such as a swap commit that overlaps a quote,
     // waits until the first has put the new service in place: told that there is nothing to
@@ -178,12 +186,13 @@ class SendNodeFailover(
     fun adopt(switched: Outcome.Switched, replaceService: () -> Unit): Throwable? = synchronized(adoption) {
         try {
             replaceService()
-            if (unadopted.get() == switched) unadopted.set(null)
+            val state = unfollowed.get()
+            if (state == Unfollowed.Moved(switched)) unfollowed.compareAndSet(state, null)
             null
         } catch (e: CancellationException) {
             throw e
         } catch (expected: Throwable) {
-            unadopted.set(switched)
+            unfollowed.set(Unfollowed.Moved(switched))
             expected
         }
     }
@@ -199,17 +208,18 @@ class SendNodeFailover(
      * node change that is still being made, after the caller that asked for it was cancelled.
      */
     fun adoptPendingSwitch(replaceService: () -> Unit): Adoption = synchronized(adoption) {
-        val switched = unadopted.getAndSet(null) ?: lateSwitch()
-        when {
-            switched != null ->
-                adopt(switched, replaceService)?.let { Adoption.Failed(it) } ?: Adoption.Adopted(switched.nodeName)
+        when (val state = unfollowed.get()) {
             // The caller of handle was cancelled and the chain is still being moved
-            switching?.isActive == true -> Adoption.Failed(NodeSwitchInProgressException())
-            else -> unfinishedSwitch.get()
-                ?.let { Adoption.Failed(NodeSwitchUnfinishedException(it.nodeName)) }
+            Unfollowed.Moving -> Adoption.Failed(NodeSwitchInProgressException())
+            is Unfollowed.Moved -> follow(state.switched, replaceService)
+            null -> lateSwitch()?.let { follow(it, replaceService) }
+                ?: unfinishedSwitch.get()?.let { Adoption.Failed(NodeSwitchUnfinishedException(it.nodeName)) }
                 ?: Adoption.None
         }
     }
+
+    private fun follow(switched: Outcome.Switched, replaceService: () -> Unit): Adoption =
+        adopt(switched, replaceService)?.let { Adoption.Failed(it) } ?: Adoption.Adopted(switched.nodeName)
 
     /**
      * After [Outcome.MaybeSent]: moves the chain to another node, where the wallet syncs and
