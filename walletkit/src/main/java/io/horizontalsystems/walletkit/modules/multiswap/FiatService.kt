@@ -43,7 +43,7 @@ class FiatService(private val marketKit: MarketKitWrapper) : ServiceState<FiatSe
         fiatAmount = amount?.let { amount ->
             coinPrice?.let { coinPrice ->
                 currency?.let { currency ->
-                    (amount * coinPrice.value).setScale(currency.decimal, RoundingMode.DOWN).stripTrailingZeros()
+                    fiatAmountOf(amount, coinPrice.value, currency.decimal)
                 }
             }
         }
@@ -53,7 +53,7 @@ class FiatService(private val marketKit: MarketKitWrapper) : ServiceState<FiatSe
         amount = fiatAmount?.let { fiatAmount ->
             coinPrice?.let { coinPrice ->
                 token?.let { token ->
-                    fiatAmount.divide(coinPrice.value, token.decimals, RoundingMode.DOWN).stripTrailingZeros()
+                    coinAmountOf(fiatAmount, coinPrice.value, token.decimals)
                 }
             }
         }
@@ -126,4 +126,18 @@ class FiatService(private val marketKit: MarketKitWrapper) : ServiceState<FiatSe
         val fiatAmount: BigDecimal?,
         val coinPrice: CoinPrice?
     )
+}
+
+// An amount can be any number BigDecimal holds, and one with a huge exponent (1e999999999)
+// or a zero price makes the conversion throw. Such an amount has no value to show.
+internal fun fiatAmountOf(amount: BigDecimal, price: BigDecimal, decimals: Int): BigDecimal? = try {
+    (amount * price).setScale(decimals, RoundingMode.DOWN).stripTrailingZeros()
+} catch (_: ArithmeticException) {
+    null
+}
+
+internal fun coinAmountOf(fiatAmount: BigDecimal, price: BigDecimal, decimals: Int): BigDecimal? = try {
+    fiatAmount.divide(price, decimals, RoundingMode.DOWN).stripTrailingZeros()
+} catch (_: ArithmeticException) {
+    null
 }

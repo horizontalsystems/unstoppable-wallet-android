@@ -28,9 +28,14 @@ class AddressUri(
         return value as? T
     }
 
+    // A link can carry any number BigDecimal parses, such as 1e999999999, and arithmetic on
+    // such a value overflows. An amount out of range is left out, as an unreadable one is.
     val amount: Amount?
-        get() = value<BigDecimal>(Field.Value)?.let { Amount.Points(it) }
-            ?: (value<BigDecimal>(Field.Amount) ?: value<BigDecimal>(Field.TxAmount))?.let { Amount.Decimals(it) }
+        get() = supportedAmount(Field.Value)?.let { Amount.Points(it) }
+            ?: (supportedAmount(Field.Amount) ?: supportedAmount(Field.TxAmount))?.let { Amount.Decimals(it) }
+
+    private fun supportedAmount(field: Field): BigDecimal? =
+        value<BigDecimal>(field)?.takeIf { isSupportedAmount(it) }
 
     val memo: String?
         get() = value(Field.TxDescription)
@@ -73,6 +78,18 @@ class AddressUri(
                     }
                 }
             }
+        }
+    }
+
+    companion object {
+        // uint256, the widest amount any supported chain has, is 78 digits long.
+        private const val MAX_AMOUNT_DIGITS = 78
+
+        fun isSupportedAmount(amount: BigDecimal): Boolean {
+            val integerDigits = amount.precision().toLong() - amount.scale()
+            return amount.signum() >= 0 &&
+                amount.scale() <= MAX_AMOUNT_DIGITS &&
+                integerDigits <= MAX_AMOUNT_DIGITS
         }
     }
 
