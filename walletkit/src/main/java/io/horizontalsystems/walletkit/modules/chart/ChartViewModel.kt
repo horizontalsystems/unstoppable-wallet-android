@@ -15,6 +15,7 @@ import io.horizontalsystems.walletkit.modules.coin.overview.ui.SelectedItem
 import io.horizontalsystems.walletkit.modules.market.Value
 import io.horizontalsystems.walletkit.uiv3.components.tabs.TabItem
 import io.horizontalsystems.marketkit.models.HsTimePeriod
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -61,7 +62,17 @@ open class ChartViewModel(
             }
         }
 
-        viewModelScope.launch(Dispatchers.IO) {
+        // A service's start() may fail on anything the market API or its client throws;
+        // the state is updated on the main thread, as the collectors above do.
+        val startErrorHandler = CoroutineExceptionHandler { _, error ->
+            viewModelScope.launch {
+                viewState = ViewState.Error(error)
+                loading = false
+                emitState()
+            }
+        }
+
+        viewModelScope.launch(Dispatchers.IO + startErrorHandler) {
             service.start()
         }
     }
