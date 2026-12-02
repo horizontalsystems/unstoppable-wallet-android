@@ -77,7 +77,7 @@ class PrivateSendManager(
     /**
      * Prices the private send for the confirmation screen without creating an order: one
      * exact-output `/v3/rate` over the confidential privacy levels chooses the venue (every
-     * route delivers the identical requested output, so the cheapest deposit wins), and the
+     * route delivers the identical requested output, so the lowest expected deposit wins), and the
      * preview is made with that venue. Re-run freely; [commit] turns the preview into an order
      * when the user presses Send. Every economic value below prefers the preview response.
      *
@@ -175,8 +175,8 @@ class PrivateSendManager(
         )
     }
 
-    // One unnamed exact-output rate over the confidential levels: the venue with the cheapest
-    // deposit among those that list the token wins. No route anywhere surfaces an authored
+    // One unnamed exact-output rate over the confidential levels: the venue expected to take the
+    // least among those that list the token wins. No route anywhere surfaces an authored
     // reason when a venue named one.
     // Null when the round fails or no listed venue priced the output: the preview then runs on the
     // first venue and reports its own refusal, rather than the comparison refusing for it.
@@ -195,11 +195,7 @@ class PrivateSendManager(
             return null
         }
 
-        val ids = venueIds.map { it.uppercase() }
-        return rate.routes.orEmpty()
-            .filter { route -> route.providerId?.uppercase() in ids && route.sellAmount != null }
-            .minByOrNull { it.sellAmount!! }
-            ?.providerId
+        return cheapestVenueId(rate.routes.orEmpty(), venueIds)
     }
 
     /**
@@ -372,6 +368,19 @@ class PrivateSendManager(
     }
 
     companion object {
+        /**
+         * Among the routes served by [venueIds], the venue expected to take the least for the
+         * requested output. A route without a deposit amount cannot be funded, so it never
+         * competes.
+         */
+        fun cheapestVenueId(routes: List<UnstoppableAPI.Response.Route>, venueIds: List<String>): String? {
+            val ids = venueIds.map { it.uppercase() }
+            return routes
+                .filter { route -> route.providerId?.uppercase() in ids && route.sellAmount != null }
+                .minByOrNull { it.exactOutputCost!! }
+                ?.providerId
+        }
+
         /**
          * Chains where the provider's payout cannot reach the recipient the way it usually
          * has to. Recipients on XRP and Stellar are mostly exchanges that credit a deposit

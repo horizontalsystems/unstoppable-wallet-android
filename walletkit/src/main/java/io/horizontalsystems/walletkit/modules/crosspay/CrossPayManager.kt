@@ -319,17 +319,24 @@ class CrossPayManager(
         /**
          * The route to pay with: among the venues that settle as a plain transfer (anything else,
          * signed_transaction or thorchain_deposit, needs real transaction building and must not
-         * silently join), the one asking for the smallest deposit.
+         * silently join), the one expected to take the least for the requested output. A route
+         * without a deposit amount cannot be shown or funded, so it never competes.
          */
         fun bestTransferRoute(
             rate: UnstoppableAPI.Response.Rate,
             providerInfoManager: SwapProviderInfoManager,
-        ): UnstoppableAPI.Response.Route? = rate.routes.orEmpty()
+        ): UnstoppableAPI.Response.Route? =
+            bestTransferRoute(rate.routes.orEmpty(), providerInfoManager::executionType)
+
+        fun bestTransferRoute(
+            routes: List<UnstoppableAPI.Response.Route>,
+            executionType: (String) -> String?,
+        ): UnstoppableAPI.Response.Route? = routes
             .filter { route ->
                 val providerId = route.providerId ?: return@filter false
                 route.sellAmount != null &&
-                    providerInfoManager.executionType(providerId) == SwapProviderIds.TRANSFER_EXECUTION_TYPE
+                    executionType(providerId) == SwapProviderIds.TRANSFER_EXECUTION_TYPE
             }
-            .minByOrNull { it.sellAmount!! }
+            .minByOrNull { it.exactOutputCost!! }
     }
 }

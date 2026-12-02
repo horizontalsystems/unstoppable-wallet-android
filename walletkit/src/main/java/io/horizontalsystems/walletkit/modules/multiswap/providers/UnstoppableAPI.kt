@@ -468,6 +468,9 @@ interface UnstoppableAPI {
             // In exact-output mode this is the answer: the amount to deposit, carrying the
             // slippage buffer over meta.near.minSellAmount.
             val sellAmount: BigDecimal? = null,
+            // Exact-output mode: what the venue expects to take out of `sellAmount`. Equal to it
+            // for a fixed order; lower where `sellAmount` carries a refundable slippage buffer.
+            val expectedSellAmount: BigDecimal? = null,
             val meta: Meta? = null,
             // Opaque handle of a previewed route, passed to /v3/commit. Valid for about ten
             // minutes, less when `expiresAt` comes first. Null on a rate route and once consumed.
@@ -527,6 +530,12 @@ interface UnstoppableAPI {
 
             val minSellAmount: BigDecimal?
                 get() = meta?.near?.minSellAmount
+
+            // What ranks exact-output routes against each other: `sellAmount` is the most a
+            // venue may take, and a buffered ceiling would lose to a fixed price that costs more.
+            // The ceiling stands in only for a route that states no usable expectation.
+            val exactOutputCost: BigDecimal?
+                get() = expectedSellAmount?.takeIf { it > BigDecimal.ZERO } ?: sellAmount
         }
 
         // /v3/commit 200 body. Transfer providers: the committed order is a fresh quote, so the
