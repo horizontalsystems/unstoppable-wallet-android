@@ -94,11 +94,12 @@ object EvmSourcePinger {
             ?.takeUnless { it.isJsonNull }
             ?.let { it.asString.removePrefix("0x").toLong(16) }
 
-    // Sends the source's auth the way ethereum-kit does, or a source that needs it would
-    // always look dead.
+    // Sends the source's auth and headers the way ethereum-kit does, or a source that needs
+    // them would always look dead.
     internal fun request(source: EvmSyncSource, uri: URI = source.uri): Request =
         Request.Builder()
             .url(uri.toString())
+            .apply { source.headers.forEach { (name, value) -> header(name, value) } }
             .apply { source.auth?.let { header("Authorization", Credentials.basic("", it)) } }
             .post(BLOCK_NUMBER_REQUEST.toRequestBody(jsonMediaType))
             .build()

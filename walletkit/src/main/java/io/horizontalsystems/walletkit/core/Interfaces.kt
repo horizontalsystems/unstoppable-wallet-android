@@ -213,7 +213,11 @@ interface INetworkManager {
     suspend fun getMarkdown(host: String, path: String): String
     suspend fun getReleaseNotes(host: String, path: String): JsonObject
     suspend fun registerApp(userId: String, referralCode: String): RegisterAppResponse
-    suspend fun getWCWhiteList(host: String, path: String): List<ServiceWCWhitelist.WCWhiteList>
+    suspend fun getWCWhiteList(
+        host: String,
+        path: String,
+        headers: Map<String, String>,
+    ): List<ServiceWCWhitelist.WCWhiteList>
 }
 
 interface IClipboardManager {

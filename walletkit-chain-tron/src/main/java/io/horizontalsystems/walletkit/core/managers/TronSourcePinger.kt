@@ -65,6 +65,7 @@ class TronSourcePinger(private val tronGridApiKeys: List<String>) {
                 } else {
                     // tron-kit encodes the auth string as it is, unlike ethereum-kit
                     source.auth?.let { header("Authorization", "Basic " + it.encodeUtf8().base64()) }
+                    source.headers.forEach { (name, value) -> header(name, value) }
                 }
             }
             .post("{}".toRequestBody(jsonMediaType))

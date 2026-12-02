@@ -16,7 +16,7 @@ val EvmSyncSource.isTronGrid: Boolean
  * One source over the URLs of the given sources, in order; tron-kit falls over to the next URL
  * when one fails and sticks with the one that answered. The sources belong to different
  * providers, so each URL carries its own credentials: the TronGrid API keys go to TronGrid
- * only, and a source's auth to that source only.
+ * only, and a source's auth and headers to that source only.
  */
 fun List<EvmSyncSource>.tronRpcSource(network: Network, tronGridApiKeys: List<String>): RpcSource =
     RpcSource(flatMap { it.tronEndpoints(network, tronGridApiKeys) })
@@ -25,5 +25,5 @@ private fun EvmSyncSource.tronEndpoints(network: Network, tronGridApiKeys: List<
     if (isTronGrid) {
         listOf(RpcSource.Endpoint(network.tronGridUrl, apiKeys = tronGridApiKeys))
     } else {
-        uris.map { RpcSource.Endpoint(URL(it.toString()), auth = auth) }
+        uris.map { RpcSource.Endpoint(URL(it.toString()), auth = auth, headers = headers) }
     }

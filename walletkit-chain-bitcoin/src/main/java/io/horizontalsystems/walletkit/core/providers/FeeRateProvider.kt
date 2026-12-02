@@ -6,6 +6,7 @@ import io.horizontalsystems.feeratekit.FeeRateKit
 import io.horizontalsystems.feeratekit.model.FeeProviderConfig
 import io.horizontalsystems.feeratekit.providers.BitcoinFeeProvider
 import java.math.BigInteger
+import java.net.URI
 import kotlin.math.max
 
 class FeeRateProvider(appConfig: IAppConfigProvider) {
@@ -15,6 +16,7 @@ class FeeRateProvider(appConfig: IAppConfigProvider) {
             FeeProviderConfig(
                 ethEvmUrl = appConfig.blocksDecodedEthereumRpc,
                 ethEvmAuth = null,
+                ethEvmHeaders = HsApiKey.headers(URI(appConfig.blocksDecodedEthereumRpc), appConfig.marketApiKey),
                 bscEvmUrl = FeeProviderConfig.defaultBscEvmUrl(),
                 mempoolSpaceUrl = appConfig.mempoolSpaceUrl,
                 blockCypherUrl = appConfig.blockCypherUrl,

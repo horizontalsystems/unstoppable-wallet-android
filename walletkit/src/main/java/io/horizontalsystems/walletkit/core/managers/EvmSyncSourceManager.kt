@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.core.managers
 
 import android.net.Uri
+import io.horizontalsystems.walletkit.core.providers.HsApiKey
 import io.horizontalsystems.walletkit.core.providers.IAppConfigProvider
 import io.horizontalsystems.walletkit.core.storage.BlockchainSettingsStorage
 import io.horizontalsystems.walletkit.core.storage.EvmSyncSourceStorage
@@ -315,6 +316,7 @@ class EvmSyncSourceManager(
             name = name,
             uris = uris,
             displayUrl = displayUrl,
+            headers = if (uris.all(HsApiKey::isOwnHost)) HsApiKey.headers(appConfigProvider.marketApiKey) else emptyMap(),
         )
 
     fun allSyncSources(blockchainType: BlockchainType): List<EvmSyncSource> =

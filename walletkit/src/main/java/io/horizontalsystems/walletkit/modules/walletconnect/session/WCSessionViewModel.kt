@@ -9,6 +9,7 @@ import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.managers.ConnectivityManager
 import io.horizontalsystems.walletkit.core.managers.PaidActionSettingsManager
 import io.horizontalsystems.walletkit.core.managers.ServiceWCWhitelist
+import io.horizontalsystems.walletkit.core.providers.HsApiKey
 import io.horizontalsystems.walletkit.core.providers.IAppConfigProvider
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.entities.Account
@@ -52,6 +53,7 @@ class WCSessionViewModel(
 ) : ViewModelUiState<WCSessionUiState>() {
 
     val marketApiBaseUrl = appConfigProvider.marketApiBaseUrl
+    private val marketApiKey = appConfigProvider.marketApiKey
 
     val closeLiveEvent = SingleLiveEvent<Unit>()
     val showErrorLiveEvent = SingleLiveEvent<String?>()
@@ -258,7 +260,7 @@ class WCSessionViewModel(
         val url = URL(marketApiBaseUrl)
         val path = "/v1/defi-protocols/dapps"
         return try {
-            networkManager.getWCWhiteList("${url.protocol}://${url.host}", path)
+            networkManager.getWCWhiteList("${url.protocol}://${url.host}", path, HsApiKey.headers(marketApiKey))
         } catch (e: Exception) {
             emptyList()
         }

@@ -52,6 +52,7 @@ import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.chain.SendMemoSupport
 import io.horizontalsystems.walletkit.modules.memo.MemoVisibility
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.bitcoincore.apisync.HsApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.merge
@@ -123,6 +124,9 @@ abstract class BitcoinFamilyPlugin : ChainPlugin {
     protected val btcBlockchainManager get() = App.btcBlockchainManager
 
     override fun createAdapter(wallet: Wallet, restoreSettings: RestoreSettings): IAdapter? {
+        // The kits call our API for block hashes and for restore; this is the one place every
+        // Bitcoin family kit is created, so the key is in place before any of those requests.
+        HsApi.apiKey = App.appConfigProvider.marketApiKey
         val syncMode = btcBlockchainManager.syncMode(blockchainType, wallet.account.origin)
         return when (val tokenType = wallet.token.type) {
             is TokenType.Derived -> when (blockchainType) {

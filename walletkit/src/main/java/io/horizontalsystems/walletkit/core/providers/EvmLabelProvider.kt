@@ -8,7 +8,7 @@ import retrofit2.http.GET
 class EvmLabelProvider {
     private val apiURL = App.appConfigProvider.marketApiBaseUrl + "/v1/"
     private val apiService: HsLabelApi by lazy {
-        APIClient.retrofit(apiURL, 60).create(HsLabelApi::class.java)
+        APIClient.retrofit(apiURL, 60, HsApiKey.headers(App.appConfigProvider.marketApiKey)).create(HsLabelApi::class.java)
     }
 
     suspend fun updatesStatus(): UpdatesStatus = apiService.updatesStatus()

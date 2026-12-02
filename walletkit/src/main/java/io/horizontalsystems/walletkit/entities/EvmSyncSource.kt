@@ -11,6 +11,8 @@ data class EvmSyncSource(
     val auth: String? = null,
     // Shown in settings instead of the real URL when that URL carries an API key.
     val displayUrl: String? = null,
+    // Sent with every request to each of the uris, so all of them must be hosts the values are meant for.
+    val headers: Map<String, String> = emptyMap(),
 ) {
     val isHttp: Boolean get() = !isWebSocket
 

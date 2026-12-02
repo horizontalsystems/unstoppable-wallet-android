@@ -85,4 +85,30 @@ class TronSyncSourceTest {
         assertNull(pinger.request(custom).header("TRON-PRO-API-KEY"))
         assertEquals("Basic " + "user:secret".encodeUtf8().base64(), pinger.request(custom).header("Authorization"))
     }
+
+    private val headers = mapOf("X-API-Key" to "key")
+    private val own = EvmSyncSource(id = "Own", name = "Own", uris = listOf(URI("https://own.node/")), headers = headers)
+
+    @Test
+    fun headersGoToTheirOwnSourceOnly() {
+        val rpcSource = listOf(own, tronGrid, pocket).tronRpcSource(Network.Mainnet, keys)
+
+        assertEquals(
+            listOf(
+                RpcSource.Endpoint(URL("https://own.node/"), headers = headers),
+                endpoint("https://api.trongrid.io/", apiKeys = keys),
+                endpoint("https://tron.api.pocket.network"),
+            ),
+            rpcSource.endpoints
+        )
+    }
+
+    @Test
+    fun probeSendsHeadersToTheirOwnSourceOnly() {
+        val pinger = TronSourcePinger(keys)
+
+        assertEquals("key", pinger.request(own).header("X-API-Key"))
+        assertNull(pinger.request(tronGrid).header("X-API-Key"))
+        assertNull(pinger.request(pocket).header("X-API-Key"))
+    }
 }

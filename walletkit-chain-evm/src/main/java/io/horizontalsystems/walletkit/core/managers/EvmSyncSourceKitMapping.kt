@@ -11,19 +11,20 @@ val EvmSyncSource.rpcSource: RpcSource
     get() = if (isWebSocket) {
         RpcSource.WebSocket(uri, auth)
     } else {
-        RpcSource.Http(uris, auth)
+        RpcSource.Http(uris, auth, headers)
     }
 
 /**
  * One HTTP source over every URI of the given sources, in order; ethereum-kit falls over to the
  * next URI when one fails and sticks with the one that answered. The sources belong to different
- * providers, so each URI carries the auth of its own source and no provider receives another's.
+ * providers, so each URI carries the auth and the headers of its own source and no provider
+ * receives another's.
  */
 val List<EvmSyncSource>.failoverRpcSource: RpcSource
     get() = if (size == 1) {
         first().rpcSource
     } else {
-        RpcSource.Http(flatMap { source -> source.uris.map { RpcSource.Endpoint(it, source.auth) } })
+        RpcSource.Http(flatMap { source -> source.uris.map { RpcSource.Endpoint(it, source.auth, source.headers) } })
     }
 
 fun evmTransactionSource(blockchainType: BlockchainType, appConfigProvider: IAppConfigProvider): TransactionSource =

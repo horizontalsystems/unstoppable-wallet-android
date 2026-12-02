@@ -34,9 +34,10 @@ class NetworkManager : INetworkManager {
 
     override suspend fun getWCWhiteList(
         host: String,
-        path: String
+        path: String,
+        headers: Map<String, String>,
     ): List<ServiceWCWhitelist.WCWhiteList> {
-        return ServiceWCWhitelist.service(host).getWhiteList(path)
+        return ServiceWCWhitelist.service(host, headers).getWhiteList(path)
     }
 }
 
@@ -88,8 +89,8 @@ object MiniAppRegisterService {
 }
 
 object ServiceWCWhitelist {
-    fun service(apiURL: String): WCWhiteListAPI {
-        return APIClient.retrofit(apiURL, 60)
+    fun service(apiURL: String, headers: Map<String, String>): WCWhiteListAPI {
+        return APIClient.retrofit(apiURL, 60, headers)
             .create(WCWhiteListAPI::class.java)
     }
 
@@ -154,11 +155,19 @@ object APIClient {
         gsonBuilder.create()
     }
 
-    fun retrofit(apiURL: String, timeout: Long = 60): Retrofit {
+    fun retrofit(apiURL: String, timeout: Long = 60, headers: Map<String, String> = emptyMap()): Retrofit {
 
         val httpClient = okHttpClient.newBuilder()
             .connectTimeout(timeout, TimeUnit.SECONDS)
             .readTimeout(timeout, TimeUnit.SECONDS)
+
+        if (headers.isNotEmpty()) {
+            httpClient.addInterceptor { chain ->
+                val requestBuilder = chain.request().newBuilder()
+                headers.forEach { (name, value) -> requestBuilder.header(name, value) }
+                chain.proceed(requestBuilder.build())
+            }
+        }
 
         return Retrofit.Builder()
             .baseUrl(apiURL)
