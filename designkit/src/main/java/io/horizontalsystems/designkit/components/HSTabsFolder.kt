@@ -1,0 +1,290 @@
+package io.horizontalsystems.designkit.components
+
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material.Icon
+import androidx.compose.material.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import io.horizontalsystems.designkit.R
+import io.horizontalsystems.designkit.theme.ComposeAppTheme
+
+/**
+ * A tab of [HSTabsFolder]. The [indicator] shows only while the tab is
+ * inactive. The [modifier] goes on the tab, for a test tag.
+ */
+@Immutable
+class HSFolderTab(
+    val title: String,
+    val modifier: Modifier = Modifier,
+    val icon: Painter? = null,
+    val indicator: IndicatorType? = null,
+)
+
+/**
+ * Folder-style tabs: the active tab is a flap in the surface colour joined to
+ * the content below, the others are plain labels on the page background.
+ */
+@Composable
+fun HSTabsFolder(
+    tabs: List<HSFolderTab>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(52.dp)
+            .background(ComposeAppTheme.colors.tyler)
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp),
+        // Each tab reaches over the slanted edge of the one before, so that two
+        // flaps crossing over during a switch leave no gap between them.
+        horizontalArrangement = Arrangement.spacedBy(-TabOverlap),
+        verticalAlignment = Alignment.Bottom,
+    ) {
+        tabs.forEachIndexed { index, tab ->
+            HSFolderButton(
+                title = tab.title,
+                active = index == selectedIndex,
+                onClick = { onSelect(index) },
+                modifier = tab.modifier,
+                icon = tab.icon,
+                indicator = tab.indicator,
+            )
+        }
+    }
+}
+
+/**
+ * One tab of [HSTabsFolder]. Its size is the same in both states, so a switch
+ * moves no label: the flap fades and the whole tab shifts by 1 dp.
+ */
+@Composable
+fun HSFolderButton(
+    title: String,
+    active: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: Painter? = null,
+    indicator: IndicatorType? = null,
+) {
+    val activeFraction by animateFloatAsState(
+        targetValue = if (active) 1f else 0f,
+        animationSpec = tween(FADE_MILLIS, easing = FadeEasing),
+        label = "folder button fade",
+    )
+    // Longer than the fade: the flap is already there while it settles the last pixel.
+    val drop by animateFloatAsState(
+        targetValue = if (active) 0f else 1f,
+        animationSpec = tween(SHIFT_MILLIS, easing = ShiftEasing),
+        label = "folder button shift",
+    )
+    val fill = ComposeAppTheme.colors.lawrence
+
+    Box(
+        modifier = modifier
+            .height(43.dp)
+            .selectable(
+                selected = active,
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                role = Role.Tab,
+                onClick = onClick,
+            )
+    ) {
+        FolderButtonContent(
+            title = title,
+            icon = icon,
+            color = lerp(ComposeAppTheme.colors.grey, ComposeAppTheme.colors.leah, activeFraction),
+            modifier = Modifier
+                .fillMaxHeight()
+                .graphicsLayer { translationY = drop * InactiveDrop.toPx() }
+                .drawWithCache {
+                    val flap = folderButtonPath(size, density)
+                    onDrawBehind { drawPath(flap, fill, alpha = activeFraction) }
+                },
+        )
+        indicator?.let {
+            HSIndicator(
+                type = it,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 6.dp, end = 14.dp)
+                    .graphicsLayer { alpha = 1f - activeFraction },
+            )
+        }
+    }
+}
+
+@Composable
+private fun FolderButtonContent(
+    title: String,
+    icon: Painter?,
+    color: Color,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.padding(start = 16.dp, end = 24.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        icon?.let {
+            Icon(
+                modifier = Modifier.size(16.dp),
+                painter = it,
+                contentDescription = null,
+                tint = color,
+            )
+        }
+        Text(
+            text = title,
+            color = color,
+            style = ComposeAppTheme.typography.subheadSB,
+            maxLines = 1,
+        )
+    }
+}
+
+private const val FADE_MILLIS = 220
+private const val SHIFT_MILLIS = 300
+private val FadeEasing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f)
+private val ShiftEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+private val InactiveDrop = 1.dp
+private val TabOverlap = 4.dp
+
+/**
+ * The flap's outline: an 8dp rounded top-left corner, a flat top, and a 22dp wide
+ * slanted right edge that curves off the top and runs down to the bottom-right corner.
+ */
+private fun folderButtonPath(size: Size, density: Float): Path {
+    val w = size.width
+    val h = size.height
+    val radius = 8f * density
+    val slantStart = w - 22f * density
+
+    return Path().apply {
+        moveTo(0f, radius)
+        arcTo(Rect(0f, 0f, radius * 2, radius * 2), 180f, 90f, false)
+        lineTo(slantStart + 0.89f * density, 0f)
+        cubicTo(
+            slantStart + 6.276f * density, 0f,
+            slantStart + 11.001f * density, 3.587f * density,
+            slantStart + 12.449f * density, 8.774f * density,
+        )
+        lineTo(w, h)
+        lineTo(0f, h)
+        close()
+    }
+}
+
+enum class IndicatorType {
+    New,
+    Unread,
+}
+
+/** The 10 dp mark for something new (a green badge) or unread (a red dot). */
+@Composable
+fun HSIndicator(
+    type: IndicatorType,
+    modifier: Modifier = Modifier,
+) {
+    val color = when (type) {
+        IndicatorType.New -> ComposeAppTheme.colors.remus
+        IndicatorType.Unread -> ComposeAppTheme.colors.lucian
+    }
+    val badge = remember { PathParser().parsePathString(NEW_BADGE).toPath() }
+
+    Canvas(modifier.size(SIZE.dp)) {
+        when (type) {
+            IndicatorType.New -> scale(size.width / SIZE, Offset.Zero) { drawPath(badge, color) }
+            IndicatorType.Unread -> drawCircle(color, radius = size.width * UNREAD_RADIUS / SIZE)
+        }
+    }
+}
+
+private const val SIZE = 10f
+private const val UNREAD_RADIUS = 4f
+
+// The badge outline in its 10 x 10 box.
+private const val NEW_BADGE =
+    "M4.77776 0.431366C4.87084 0.250696 5.12916 0.250696 5.22224 0.431366L6.05115 2.04027" +
+        "C6.10708 2.14883 6.23326 2.2011 6.34957 2.16388L8.07337 1.61234" +
+        "C8.26694 1.55041 8.44959 1.73306 8.38766 1.92663L7.83612 3.65043" +
+        "C7.7989 3.76674 7.85117 3.89292 7.95973 3.94885L9.56863 4.77776" +
+        "C9.7493 4.87084 9.7493 5.12916 9.56863 5.22224L7.95973 6.05115" +
+        "C7.85117 6.10708 7.7989 6.23326 7.83612 6.34957L8.38766 8.07337" +
+        "C8.44959 8.26694 8.26694 8.44959 8.07337 8.38766L6.34957 7.83612" +
+        "C6.23326 7.7989 6.10708 7.85117 6.05115 7.95973L5.22224 9.56863" +
+        "C5.12916 9.7493 4.87084 9.7493 4.77776 9.56863L3.94885 7.95973" +
+        "C3.89292 7.85117 3.76674 7.7989 3.65043 7.83612L1.92663 8.38766" +
+        "C1.73306 8.44959 1.55041 8.26694 1.61234 8.07337L2.16388 6.34957" +
+        "C2.2011 6.23326 2.14883 6.10708 2.04027 6.05115L0.431366 5.22224" +
+        "C0.250696 5.12916 0.250696 4.87084 0.431366 4.77776L2.04027 3.94885" +
+        "C2.14883 3.89292 2.2011 3.76674 2.16388 3.65043L1.61234 1.92663" +
+        "C1.55041 1.73306 1.73306 1.55041 1.92663 1.61234L3.65043 2.16388" +
+        "C3.76674 2.2011 3.89292 2.14883 3.94885 2.04027L4.77776 0.431366Z"
+
+@Preview
+@Composable
+private fun Preview_HSTabsFolder() {
+    ComposeAppTheme(darkTheme = true) {
+        var selected by remember { mutableIntStateOf(0) }
+        Column {
+            HSTabsFolder(
+                tabs = listOf(
+                    HSFolderTab("One"),
+                    HSFolderTab("Two", icon = painterResource(R.drawable.heart_24)),
+                    HSFolderTab("Three", indicator = IndicatorType.New),
+                    HSFolderTab("Four", indicator = IndicatorType.Unread),
+                ),
+                selectedIndex = selected,
+                onSelect = { selected = it },
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(80.dp)
+                    .background(ComposeAppTheme.colors.lawrence)
+            )
+        }
+    }
+}

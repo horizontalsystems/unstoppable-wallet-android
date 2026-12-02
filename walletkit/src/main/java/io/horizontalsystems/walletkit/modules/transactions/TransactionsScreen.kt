@@ -39,6 +39,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.horizontalsystems.designkit.components.HSFolderTab
+import io.horizontalsystems.designkit.components.HSTabsFolder
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.imageUrl
@@ -67,8 +69,6 @@ import io.horizontalsystems.walletkit.uiv3.components.TransactionIcon
 import io.horizontalsystems.walletkit.uiv3.components.TransactionIconState
 import io.horizontalsystems.walletkit.uiv3.components.pulsingTextColor
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellPrimary
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabFolderItem
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsFolder
 import kotlinx.coroutines.delay
 
 private const val SlideDurationMillis = 300L
@@ -426,8 +426,8 @@ private fun ActivityTabs(
     onSelect: (ActivityTab) -> Unit
 ) {
     val tabs = ActivityTab.entries
-    TabsFolder(
-        tabs = tabs.map { TabFolderItem(stringResource(it.title), testTag = it.testTag) },
+    HSTabsFolder(
+        tabs = tabs.map { HSFolderTab(stringResource(it.title), Modifier.testTag(it.testTag)) },
         selectedIndex = tabs.indexOf(selectedTab),
         onSelect = { onSelect(tabs[it]) },
     )

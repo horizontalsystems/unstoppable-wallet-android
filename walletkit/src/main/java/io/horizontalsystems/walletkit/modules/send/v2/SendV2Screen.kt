@@ -47,6 +47,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSFolderTab
+import io.horizontalsystems.designkit.components.HSTabsFolder
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
@@ -77,8 +79,6 @@ import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabFolderItem
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsFolder
 import java.net.UnknownHostException
 import kotlin.reflect.KClass
 
@@ -138,7 +138,7 @@ fun SendV2Screen(
         }
 
         Column(modifier = Modifier.fillMaxSize()) {
-            TabsFolder(
+            HSTabsFolder(
                 tabs = tabs.map { it.tabItem() },
                 selectedIndex = tabs.indexOf(uiState.tab).coerceAtLeast(0),
                 onSelect = {
@@ -432,13 +432,13 @@ fun BoxScope.SectionArrow() {
 
 @Composable
 private fun SendTab.tabItem() = when (this) {
-    SendTab.Standard -> TabFolderItem(stringResource(R.string.Send_Tab_Standard))
-    SendTab.Private -> TabFolderItem(
+    SendTab.Standard -> HSFolderTab(stringResource(R.string.Send_Tab_Standard))
+    SendTab.Private -> HSFolderTab(
         title = stringResource(R.string.Send_Tab_Private),
-        icon = R.drawable.fraud_24,
+        icon = painterResource(R.drawable.fraud_24),
     )
 
-    SendTab.CrossPay -> TabFolderItem(stringResource(R.string.Send_Tab_CrossPay))
+    SendTab.CrossPay -> HSFolderTab(stringResource(R.string.Send_Tab_CrossPay))
 }
 
 @Composable

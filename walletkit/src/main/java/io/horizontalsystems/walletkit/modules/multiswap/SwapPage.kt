@@ -8,11 +8,11 @@ import io.horizontalsystems.designkit.components.ButtonSize
 import io.horizontalsystems.designkit.components.ButtonStyle
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSFolderTab
 import io.horizontalsystems.designkit.components.HSIconButton
+import io.horizontalsystems.designkit.components.HSTabsFolder
 import io.horizontalsystems.designkit.theme.ColoredTextStyle
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabFolderItem
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsFolder
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -171,16 +171,16 @@ fun SwapScreen(
         onBack = onClickClose,
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            TabsFolder(
+            HSTabsFolder(
                 tabs = listOf(
-                    TabFolderItem(
+                    HSFolderTab(
                         title = stringResource(R.string.Swap_Tab_Standard),
-                        testTag = TestTags.SWAP_TAB_STANDARD,
+                        modifier = Modifier.testTag(TestTags.SWAP_TAB_STANDARD),
                     ),
-                    TabFolderItem(
+                    HSFolderTab(
                         title = stringResource(R.string.Swap_Tab_Split),
-                        icon = R.drawable.doublesend_24,
-                        testTag = TestTags.SWAP_TAB_SPLIT,
+                        modifier = Modifier.testTag(TestTags.SWAP_TAB_SPLIT),
+                        icon = painterResource(R.drawable.doublesend_24),
                     ),
                 ),
                 selectedIndex = selectedTab.ordinal,
