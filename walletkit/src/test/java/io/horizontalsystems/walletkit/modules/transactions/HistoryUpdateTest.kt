@@ -21,10 +21,10 @@ class HistoryUpdateTest {
     private fun item(record: TransactionRecord) = TransactionItem(record, null, lastBlockInfo)
 
     private fun first(records: List<TransactionRecord>, hideSpam: Boolean = true) =
-        historyUpdate(listOf(), setOf(), records, hideSpam, ::item)
+        historyUpdate(listOf(), setOf(), records, hideSpam, newItem = ::item)
 
     private fun HistoryUpdate.next(records: List<TransactionRecord>, hideSpam: Boolean = true) =
-        historyUpdate(items, recordUids, records, hideSpam, ::item)
+        historyUpdate(items, recordUids, records, hideSpam, newItem = ::item)
 
     private fun HistoryUpdate.uids() = items.map { it.record.uid }
 
@@ -155,7 +155,7 @@ class HistoryUpdateTest {
         val oldHistory = firstPage + received
 
         // the services forget what was known, then the old history comes once more
-        val lateUpdate = historyUpdate(listOf(), setOf(), oldHistory, true, ::item)
+        val lateUpdate = historyUpdate(listOf(), setOf(), oldHistory, true, newItem = ::item)
         val restarted = lateUpdate.next(firstPage)
 
         assertTrue(restarted.loadNext)
@@ -192,12 +192,30 @@ class HistoryUpdateTest {
     }
 
     @Test
-    fun `a row keeps its rate and block height when its record is replaced`() {
+    fun `a row keeps its block height when the chain's height is not known`() {
         val pending = record("sent", 1, blockHeight = null)
         val shown = listOf(TransactionItem(pending, null, LastBlockInfo(7)))
 
-        val result = historyUpdate(shown, setOf("sent"), listOf(record("sent", 1, blockHeight = 101)), true, ::item)
+        val result = historyUpdate(shown, setOf("sent"), listOf(record("sent", 1, blockHeight = 101)), true, newItem = ::item)
 
         assertEquals(LastBlockInfo(7), result.items.single().lastBlockInfo)
+    }
+
+    // The new block was announced while the send was still pending, which changes nothing for
+    // a pending row, so the row kept the height before it. Then the send's record comes with
+    // that block. Shown at the old height it would count no confirmation until the next block
+    @Test
+    fun `a send that gets its block is completed at once when the chain is already there`() {
+        val pending = record("sent", 1, blockHeight = null)
+        val shown = listOf(TransactionItem(pending, null, LastBlockInfo(100)))
+        val confirmed = record("sent", 1, blockHeight = 101)
+
+        val stale = historyUpdate(shown, setOf("sent"), listOf(confirmed), true, newItem = ::item)
+        assertNotEquals(TransactionStatus.Completed, stale.status("sent"))
+
+        val result = historyUpdate(
+            shown, setOf("sent"), listOf(confirmed), true, lastBlockInfo = { LastBlockInfo(101) }, newItem = ::item,
+        )
+        assertEquals(TransactionStatus.Completed, result.status("sent"))
     }
 }

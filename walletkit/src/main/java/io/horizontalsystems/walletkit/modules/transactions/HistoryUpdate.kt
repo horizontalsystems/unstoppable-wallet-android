@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.transactions
 
+import io.horizontalsystems.walletkit.entities.LastBlockInfo
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 
 /**
@@ -28,6 +29,10 @@ internal class HistoryUpdate(
  * arrive after the restart and before the new first page.
  * @param records the history as loaded so far
  * @param hideSpam whether suspicious transfers are left out
+ * @param lastBlockInfo the chain's height now, for a row whose record is replaced. A row
+ * keeps the height it was made at while its record does not change with the height, as a
+ * pending one does not. When that record then gets its block, the old height would show it
+ * as not yet confirmed until the next block comes, which on Bitcoin is ten minutes.
  * @param newItem makes the row of a record that has none yet
  */
 internal fun historyUpdate(
@@ -35,6 +40,7 @@ internal fun historyUpdate(
     knownUids: Set<String>,
     records: List<TransactionRecord>,
     hideSpam: Boolean,
+    lastBlockInfo: (TransactionRecord) -> LastBlockInfo? = { null },
     newItem: (TransactionRecord) -> TransactionItem,
 ): HistoryUpdate {
     val items = mutableListOf<TransactionItem>()
@@ -52,7 +58,8 @@ internal fun historyUpdate(
 
         if (record.spam && hideSpam) return@forEach
 
-        items.add(shownItem?.copy(record = record) ?: newItem(record))
+        val row = shownItem?.copy(record = record, lastBlockInfo = lastBlockInfo(record) ?: shownItem.lastBlockInfo)
+        items.add(row ?: newItem(record))
     }
 
     val onlySpamIsNew = newRecords.isNotEmpty() && newRecords.all { it.spam }

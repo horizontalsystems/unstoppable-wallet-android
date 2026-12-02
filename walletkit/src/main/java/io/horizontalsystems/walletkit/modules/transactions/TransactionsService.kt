@@ -150,7 +150,13 @@ class TransactionsService(
 
     @Synchronized
     private fun handleUpdatedRecords(transactionRecords: List<TransactionRecord>) {
-        val update = historyUpdate(transactionItems, knownRecordUids, transactionRecords, spamManager.hideSuspiciousTx) { record ->
+        val update = historyUpdate(
+            shownItems = transactionItems,
+            knownUids = knownRecordUids,
+            records = transactionRecords,
+            hideSpam = spamManager.hideSuspiciousTx,
+            lastBlockInfo = { transactionSyncStateRepository.getLastBlockInfo(it.source) },
+        ) { record ->
             val lastBlockInfo = transactionSyncStateRepository.getLastBlockInfo(record.source)
             val currencyValue = getCurrencyValue(record)
 
