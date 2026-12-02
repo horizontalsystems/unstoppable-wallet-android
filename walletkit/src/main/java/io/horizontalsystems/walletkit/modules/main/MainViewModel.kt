@@ -513,7 +513,9 @@ class MainViewModel(
         if (!isWalletConnectDeeplink) {
             val plugin = ChainRegistry.all.firstOrNull { it.isDeepLinkSupported(deeplinkString, fromScanner = false) }
             if (plugin != null) {
-                val returnParam = uri.getQueryParameter("ret")
+                // getQueryParameter throws on an opaque URI (no `//` after the scheme, e.g. `tc:x`),
+                // and this runs outside the try below.
+                val returnParam = if (uri.isHierarchical) uri.getQueryParameter("ret") else null
                 // when app is opened from camera app, it returns "none" as ret param
                 // so we don't need closing app in this case
                 val closeApp = returnParam != "none"
