@@ -12,7 +12,7 @@ import io.horizontalsystems.walletkit.modules.multiswap.providers.UnstoppableAPI
 object SwapTrackRequestBuilder {
 
     // The track endpoint a record is tracked through.
-    //   Recorded  — our USwap-mediated swaps; tracked by the record uuid alone.
+    //   Recorded  — our USwap-mediated swaps; tracked by the record uuid.
     //   Evm       — native single-tx EVM swaps (1inch/Uniswap/Pancake); stateless reader.
     //   Thorchain — native THORChain/Mayachain swaps; stateless reader.
     enum class Endpoint { Recorded, Evm, Thorchain }
@@ -68,14 +68,20 @@ object SwapTrackRequestBuilder {
                 )
             )
 
-            // Our recorded swaps: every order the server created, tracked by the record uuid
-            // alone; the server resolves the provider + all details from it, and rejects any
-            // other field. The inbound tx hash reaches the server through /v3/signed from the
-            // send path, never from here.
+            // Our recorded swaps: every order the server created, tracked by the record uuid;
+            // the server resolves the provider + all details from it, and rejects any field
+            // other than the inbound tx hash. The hash is repeated on every poll because the
+            // /v3/signed report from the send path is a single attempt that may not arrive.
             else -> {
                 val uuid = record.providerSwapId?.takeIf { it.isNotBlank() }
                     ?: throw IllegalArgumentException("No tracking uuid for ${record.providerId}")
-                TrackCall(Endpoint.Recorded, UnstoppableAPI.Request.Track(uuid = uuid))
+                TrackCall(
+                    Endpoint.Recorded,
+                    UnstoppableAPI.Request.Track(
+                        uuid = uuid,
+                        inboundTxHash = record.transactionHash?.takeIf { it.isNotBlank() },
+                    )
+                )
             }
         }
     }

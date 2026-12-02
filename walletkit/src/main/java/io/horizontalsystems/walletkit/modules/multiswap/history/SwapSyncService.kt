@@ -96,7 +96,7 @@ class SwapSyncService(
         try {
             val call = SwapTrackRequestBuilder.build(record)
             var request = call.request
-            // Only the stateless readers take the debug flag; /v3/track accepts the uuid alone.
+            // Only the stateless readers take the debug flag; /v3/track refuses it.
             if (BuildConfig.DEBUG &&
                 App.localStorage.simulateFailSwap == SimulateFailSwapMode.Server &&
                 call.endpoint != SwapTrackRequestBuilder.Endpoint.Recorded
@@ -147,12 +147,18 @@ class SwapSyncService(
         }
     }
 
-    // A split is tracked by its splitUuid alone; the answer carries the whole split as one swap
-    // with a payout leg per output, which advances each output on its own.
+    // A split is tracked by its splitUuid, with the deposit hash once it is known; the answer
+    // carries the whole split as one swap with a payout leg per output, which advances each
+    // output on its own.
     private suspend fun syncSplitRecord(record: SwapRecord) {
         try {
             val splitUuid = record.providerSwapId ?: return
-            val response = unstoppableAPI.splitTrack(UnstoppableAPI.Request.SplitTrack(splitUuid))
+            val response = unstoppableAPI.splitTrack(
+                UnstoppableAPI.Request.SplitTrack(
+                    splitUuid = splitUuid,
+                    inboundTxHash = record.transactionHash?.takeIf { it.isNotBlank() },
+                )
+            )
 
             if (record.transactionHash == null && response.hash != null) {
                 swapRecordManager.updateTransactionHash(record.id, response.hash)

@@ -175,6 +175,9 @@ class USwapSplitContractTest {
 
         val track = JsonParser.parseString(gson.toJson(UnstoppableAPI.Request.SplitTrack("split"))).asJsonObject
         assertEquals(setOf("splitUuid"), track.keySet())
+
+        val trackWithHash = JsonParser.parseString(gson.toJson(UnstoppableAPI.Request.SplitTrack("split", "0xhash"))).asJsonObject
+        assertEquals(setOf("splitUuid", "inboundTxHash"), trackWithHash.keySet())
     }
 
     @Test

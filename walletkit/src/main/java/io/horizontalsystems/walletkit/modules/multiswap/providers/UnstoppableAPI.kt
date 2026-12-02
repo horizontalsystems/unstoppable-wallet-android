@@ -54,8 +54,9 @@ interface UnstoppableAPI {
         @Body request: Request.Signed,
     ): Response.Signed
 
-    // /v3/track — our recorded swaps, tracked by the route's uuid ALONE (the server resolves the
-    // provider and every swap detail from the record; any other field in the body is a 400).
+    // /v3/track — our recorded swaps, tracked by the route's uuid (the server resolves the
+    // provider and every swap detail from the record). The only other field it accepts is the
+    // inbound tx hash; anything else in the body is a 400.
     // Before the deposit is observed the answer is the record's own state (`not_started` or
     // `signed`) with empty legs.
     @POST("track")
@@ -225,11 +226,13 @@ interface UnstoppableAPI {
         )
 
         data class Track(
-            // Recorded swaps (/v3/track): the route's uuid resolves provider + all details, and
-            // must be the only field sent.
+            // Recorded swaps (/v3/track): the route's uuid resolves provider + all details. Only
+            // `inboundTxHash` may accompany it.
             val uuid: String? = null,
-            // Stateless readers (/v3/track/evm, /v3/track/thorchain) carry full context.
+            // The broadcast hash of the user's deposit, sent to /v3/track and /v3/track/thorchain
+            // whenever it is known.
             val inboundTxHash: String? = null,
+            // Stateless readers (/v3/track/evm, /v3/track/thorchain) carry full context.
             val provider: String? = null,
             val hash: String? = null,
             val chainId: String? = null,
@@ -241,7 +244,7 @@ interface UnstoppableAPI {
             val toAmount: String? = null,
             val depositAddress: String? = null,
             // Debug-only: forces the stateless readers to return an action_required swap. Null in
-            // release builds, and never sent to /v3/track, whose body is the uuid alone.
+            // release builds, and never sent to /v3/track, which refuses it.
             val testActionRequired: Boolean? = null,
         )
 

@@ -97,6 +97,15 @@ class USwapV3ContractTest {
     }
 
     @Test
+    fun `a recorded swap's track body adds only the inbound tx hash`() {
+        val body = JsonParser.parseString(
+            gson.toJson(UnstoppableAPI.Request.Track(uuid = "uuid", inboundTxHash = "0xhash"))
+        ).asJsonObject
+
+        assertEquals(setOf("uuid", "inboundTxHash"), body.keySet())
+    }
+
+    @Test
     fun `the fee setting is sent in the server's shape and only for its own chain`() {
         val legacy = JsonParser.parseString(
             gson.toJson(UnstoppableAPI.Request.NetworkFee(kind = "legacy", gasPrice = "30000000000"))
