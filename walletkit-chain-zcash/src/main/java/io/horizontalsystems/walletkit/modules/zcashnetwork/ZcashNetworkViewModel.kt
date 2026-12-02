@@ -6,6 +6,7 @@ import io.horizontalsystems.walletkit.core.managers.ZcashLightWalletEndpointMana
 import io.horizontalsystems.walletkit.core.managers.ZcashLightWalletEndpointManager.EndpointPingResult
 import io.horizontalsystems.walletkit.core.managers.ZcashLightWalletEndpointManager.ZcashEndpoint
 import io.horizontalsystems.walletkit.uiv3.components.PingState
+import io.horizontalsystems.walletkit.uiv3.components.PingStates
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -107,7 +108,7 @@ class ZcashNetworkViewModel(
 
     fun onToggleAutoSelect(enabled: Boolean) {
         endpointManager.autoSelectEnabled = enabled
-        // re-ping; when enabled the fastest reachable endpoint is selected once results arrive
+        // re-ping; when enabled the endpoint is left once results arrive if it turns out to be bad
         pingEndpoints()
     }
 
@@ -130,37 +131,32 @@ class ZcashNetworkViewModel(
 
         pingJob?.cancel()
         pingJob = viewModelScope.launch {
-            pingStates = try {
-                val results = endpointManager.pingEndpoints(endpoints.map { it.url })
-                    .associateBy { it.url }
-                endpoints.associate { endpoint ->
-                    endpoint.url to (results[endpoint.url]?.let(::pingState) ?: PingState.Unreachable)
-                }
+            var failure: Exception? = null
+            val results = try {
+                endpointManager.pingEndpoints(endpoints.map { it.url })
             } catch (e: CancellationException) {
                 // A newer ping has replaced this one and owns the states now.
                 throw e
             } catch (e: Exception) {
-                endpoints.associate { it.url to PingState.Unreachable }
+                // The ping itself failed: that says nothing about any server
+                failure = e
+                null
             }
-            if (endpointManager.autoSelectEnabled) {
-                selectFastestEndpoint(endpoints)
+            pingStates = PingStates.of(endpoints.map { it.url }, results?.associate { it.url to pingState(it) }, failure)
+            if (results != null && endpointManager.autoSelectEnabled) {
+                leaveABadEndpoint(endpoints, results)
             }
             emitState()
         }
     }
 
-    private fun selectFastestEndpoint(endpoints: List<ZcashEndpoint>) {
-        val fastest = endpoints
-            .mapNotNull { endpoint ->
-                (pingStates[endpoint.url] as? PingState.Reachable)?.let { endpoint to it.responseTimeMs }
-            }
-            .minByOrNull { it.second }
-            ?.first
+    // The same rule Auto-Select applies at startup: the endpoint is kept unless it did not
+    // answer, is behind or is clearly slower than the fastest one
+    private fun leaveABadEndpoint(endpoints: List<ZcashEndpoint>, results: List<EndpointPingResult>) {
+        val better = ZcashLightWalletEndpointManager.endpointToMoveTo(endpointManager.currentEndpoint, endpoints, results)
             ?: return
 
-        if (fastest.url != endpointManager.currentEndpoint.url) {
-            endpointManager.save(fastest)
-        }
+        endpointManager.save(better)
     }
 
     private fun pingState(result: EndpointPingResult): PingState {

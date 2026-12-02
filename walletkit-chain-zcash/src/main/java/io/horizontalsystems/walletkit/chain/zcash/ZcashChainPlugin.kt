@@ -9,12 +9,15 @@ import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.walletkit.core.adapters.zcash.ZcashAdapter
 import io.horizontalsystems.walletkit.core.chain.ChainPlugin
+import io.horizontalsystems.walletkit.core.chain.NodeError
+import io.horizontalsystems.walletkit.core.chain.switchNodeForSend
 import io.horizontalsystems.walletkit.core.managers.NoActiveAccount
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.managers.ZcashBirthdayProvider
 import io.horizontalsystems.walletkit.core.managers.ZcashLightWalletEndpointManager
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.entities.Account
+import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.ChainKeyRow
@@ -126,6 +129,7 @@ class ZcashChainPlugin(
             restoreSettings,
             localStorage(),
             endpointManager().currentEndpoint.toLightWalletEndpoint(),
+            otherEndpointsThatAnswer = { endpointManager().otherEndpointsThatAnswer() },
         )
 
     override suspend fun onAppStart() {
@@ -135,8 +139,19 @@ class ZcashChainPlugin(
                 ZcashLightWalletEndpointManager.ZcashEndpoint(url, url).toLightWalletEndpoint()
             }
         }
-        manager.autoSelectFastestEndpointOnStartup()
+        manager.repickEndpointOnStartup()
     }
+
+    override fun classifyNodeError(error: Throwable): NodeError? = zcashNodeError(error)
+
+    // The wallet builds and stores a transaction before it submits it, and lists it from then
+    // on, whether or not a server took it. Only a block shows that it went out
+    override fun listedTransferIsOut(record: TransactionRecord): Boolean = record.blockHeight != null
+
+    override val switchesNodeForSend: Boolean = true
+
+    override suspend fun failoverForSend(token: Token): String? =
+        switchNodeForSend(token) { endpointManager().switchAwayFromEndpoint()?.name }
 
     override suspend fun onEnterForeground() = reselectFastestIfUnsynced(retryIfNoSwitch = false)
 
@@ -164,9 +179,13 @@ class ZcashChainPlugin(
         // walletReloadTrigger. The manager guards with a mutex, so overlapping calls collapse.
         reselectScope.launch {
             try {
-                val switched = endpointManager().reselectFastestEndpoint()
-                if (!switched && retryIfNoSwitch && hasUnsyncedWallet()) {
-                    endpointManager().retryCurrentEndpoint()
+                // The restart runs when no server was moved to. Also with Auto-Select off: a
+                // sync that stopped for good only comes back with a fresh start, and the
+                // server stays the one the user picked. Not after a reselection that was
+                // skipped: another one is at work, or the user has just taken over, and a
+                // restart would cut across that. It runs before another reselection can begin.
+                endpointManager().reselectFastestEndpoint {
+                    if (retryIfNoSwitch && hasUnsyncedWallet()) endpointManager().retryCurrentEndpoint()
                 }
             } catch (e: CancellationException) {
                 throw e

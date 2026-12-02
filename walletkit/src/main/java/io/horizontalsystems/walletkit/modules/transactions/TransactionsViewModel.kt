@@ -31,6 +31,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import java.util.Calendar
 import java.util.Date
+import java.util.Objects
 
 class TransactionsViewModel(
     private val service: TransactionsService,
@@ -265,6 +266,16 @@ data class TransactionItem(
     val lastBlockInfo: LastBlockInfo?
 ) {
     val createdAt = System.currentTimeMillis()
+
+    // A record equals any other state of its transaction, a pending one the confirmed one. An
+    // item has to differ then: a state flow does not pass on a list that equals the one before.
+    override fun equals(other: Any?): Boolean =
+        other is TransactionItem &&
+            record === other.record &&
+            currencyValue == other.currencyValue &&
+            lastBlockInfo == other.lastBlockInfo
+
+    override fun hashCode(): Int = Objects.hash(System.identityHashCode(record), currencyValue, lastBlockInfo)
 }
 
 @Immutable

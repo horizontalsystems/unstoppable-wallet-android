@@ -36,8 +36,7 @@ class TransactionRecordRepository(
 
     private var loadedPageNumber = 0
     private val items = CopyOnWriteArrayList<TransactionRecord>()
-    private val loading = AtomicBoolean(false)
-    private val reloadRequested = AtomicBoolean(false)
+    private val pageLoads = PageLoads()
     private var allLoaded = AtomicBoolean(false)
     private val adaptersMap = mutableMapOf<TransactionWallet, TransactionAdapterWrapper>()
 
@@ -226,31 +225,28 @@ class TransactionRecordRepository(
     }
 
     private fun loadItems(page: Int) {
-        // If a load is already in flight, remember the request and replay it after the
-        // current load finishes — otherwise an update arriving mid-load is lost and the
-        // list stays stale until the screen is reopened
-        if (!loading.compareAndSet(false, true)) {
-            reloadRequested.set(true)
-            return
-        }
-
-        val itemsCount = page * itemsPerPage
+        // If a load is already in flight, the request is kept and taken up when that load
+        // finishes — otherwise an update arriving mid-load is lost and the list stays stale
+        // until the screen is reopened
+        val history = pageLoads.begin(page) ?: return
 
         coroutineScope.launch {
-            try {
-                val records = activeAdapters
-                    .map { async { it.get(itemsCount) } }
-                    .awaitAll()
-                    .flatten()
+            var pageToLoad: Int? = page
+            while (pageToLoad != null) {
+                try {
+                    val itemsCount = pageToLoad * itemsPerPage
+                    val records = activeAdapters
+                        .map { async { it.get(itemsCount) } }
+                        .awaitAll()
+                        .flatten()
 
-                handleRecords(records, page)
-            } catch (e: Throwable) {
+                    // Not what a load brings that was begun before the adapters were replaced
+                    if (pageLoads.isCurrent(history)) handleRecords(records, pageToLoad)
+                } catch (e: Throwable) {
 
-            } finally {
-                loading.set(false)
-                if (reloadRequested.compareAndSet(true, false)) {
-                    loadItems(loadedPageNumber)
                 }
+                // The page that was asked for meanwhile, if any, is loaded by this same load
+                pageToLoad = pageLoads.end(history, loadedPageNumber)
             }
         }
     }
@@ -261,7 +257,7 @@ class TransactionRecordRepository(
         adaptersMap.clear()
         items.clear()
         loadedPageNumber = 0
-        loading.set(false)
+        pageLoads.reset()
         allLoaded.set(false)
         selectedWallet = null
         _itemsFlow.tryEmit(emptyList())
@@ -288,9 +284,10 @@ class TransactionRecordRepository(
 
                 items.clear()
                 items.addAll(it)
-                _itemsFlow.tryEmit(items)
-
+                // Before the page is announced: whoever asks for the next one on seeing it
+                // counts from this number
                 loadedPageNumber = page
+                _itemsFlow.tryEmit(items)
             }
     }
 

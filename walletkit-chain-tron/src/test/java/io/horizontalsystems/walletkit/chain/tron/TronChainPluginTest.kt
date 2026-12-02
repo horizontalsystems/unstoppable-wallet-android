@@ -1,15 +1,41 @@
 package io.horizontalsystems.walletkit.chain.tron
 
+import io.horizontalsystems.tronkit.TronKit
+import io.horizontalsystems.walletkit.core.chain.NodeError
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.modules.manageaccount.evmprivatekey.PrivateKeyPage
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.IOException
 import java.math.BigInteger
 
 class TronChainPluginTest {
+
+    // A broadcast the kit could not confirm may be out: the screen must not offer another send
+
+    @Test
+    fun unconfirmedBroadcastMayHaveBeenSentAndNamesTheTransaction() {
+        val error = TronKit.TransactionError.BroadcastUnconfirmed("abc123", IOException("timeout"))
+
+        assertEquals(NodeError(preBroadcast = false, transactionHash = "abc123"), TronChainPlugin().classifyNodeError(error))
+    }
+
+    @Test
+    fun unconfirmedBroadcastIsFoundUnderAnErrorThatWrapsIt() {
+        val error = RuntimeException("send failed", TronKit.TransactionError.BroadcastUnconfirmed("abc123", null))
+
+        assertEquals("abc123", TronChainPlugin().classifyNodeError(error)?.transactionHash)
+    }
+
+    @Test
+    fun otherSendErrorsAreNotTheNodes() {
+        assertNull(TronChainPlugin().classifyNodeError(IOException("timeout")))
+        assertNull(TronChainPlugin().classifyNodeError(IllegalStateException("balance is not sufficient")))
+    }
 
     private fun privateKeyRows(key: BigInteger) = TronChainPlugin().privateKeyRows(
         Account("", "test", AccountType.TronPrivateKey(key), AccountOrigin.Restored, 0)

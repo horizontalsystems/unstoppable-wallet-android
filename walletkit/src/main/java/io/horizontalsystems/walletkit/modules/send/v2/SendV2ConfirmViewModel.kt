@@ -28,6 +28,7 @@ import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.Abstract
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionResult
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceFactory
 import io.horizontalsystems.walletkit.modules.multiswap.ui.DataField
+import io.horizontalsystems.walletkit.modules.send.SendNodeFailover
 import io.horizontalsystems.walletkit.modules.send.SendResult
 import io.horizontalsystems.walletkit.modules.xrate.XRateService
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
@@ -37,11 +38,13 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.math.BigDecimal
+import java.util.Collections
 import java.net.UnknownHostException
 
 data class SendV2ConfirmUiState(
@@ -83,7 +86,11 @@ class SendV2ConfirmViewModel(
     private val memo: String?,
     private val extraInput: String?,
     private val chainSettings: SendChainSettings?,
-    val sendTransactionService: AbstractSendTransactionService,
+    sendTransactionService: AbstractSendTransactionService,
+    // A new service for the same transfer, for when the chain's adapter was rebuilt on
+    // another node and the current service is bound to the one that was stopped.
+    private val createSendTransactionService: () -> AbstractSendTransactionService,
+    private val nodeFailover: SendNodeFailover,
     private val xRateService: XRateService,
     private val contactsRepository: ContactsRepository,
     private val recentAddressManager: RecentAddressManager,
@@ -93,9 +100,18 @@ class SendV2ConfirmViewModel(
     var sendResult by mutableStateOf<SendResult?>(null)
         private set
 
+    @Volatile
+    var sendTransactionService: AbstractSendTransactionService = sendTransactionService
+        private set
+
     private val token = wallet.token
     private val chainPlugin = ChainRegistry[token.blockchainType]
     private var serviceState = sendTransactionService.stateFlow.value
+    private var serviceStateJob: Job? = null
+    // Set once the chain was moved to another node because the first one failed this transfer
+    private var nodeSwitchedCaution: CautionViewItem? = null
+    // A send whose outcome the node never confirmed: sending again from here could pay twice
+    private var maybeSentCaution: CautionViewItem? = null
 
     // Sending everything: the fee has to come out of the amount, since the balance cannot
     // cover both. Detected from the amount alone, so a typed full balance counts as well.
@@ -109,7 +125,8 @@ class SendV2ConfirmViewModel(
     private var adjusting = sendMax
     // Targets already submitted in this session. A fee-settings edit yields a new target and
     // is followed; a fee that alternates between amounts revisits one and is stopped there.
-    private val triedTargets = mutableSetOf<BigDecimal>()
+    // Read where the service's state is collected and cleared where the service is replaced
+    private val triedTargets: MutableSet<BigDecimal> = Collections.synchronizedSet(mutableSetOf())
     private var maxSendCaution: CautionViewItem? = null
     private var rate = xRateService.getRate(token.coin.uid)
     private var feeCoinRate: CurrencyValue? = null
@@ -137,19 +154,39 @@ class SendV2ConfirmViewModel(
                 emitState()
             }
         }
-        viewModelScope.launch {
-            sendTransactionService.stateFlow.collect {
+        collectServiceState()
+
+        refreshFeeCoinRate()
+        sendTransactionService.start(serviceScope)
+
+        viewModelScope.launch { submit(amount) }
+    }
+
+    private fun collectServiceState() {
+        val service = sendTransactionService
+        serviceStateJob = viewModelScope.launch {
+            service.stateFlow.collect {
                 serviceState = it
                 refreshFeeCoinRate()
                 if (sendMax) reconcileMaxSend()
                 emitState()
             }
         }
+    }
 
-        refreshFeeCoinRate()
-        sendTransactionService.start(serviceScope)
-
-        viewModelScope.launch { submit(amount) }
+    // The chain's adapter was rebuilt on another node. The service in use holds the adapter
+    // that was stopped, so a new one takes its place.
+    private fun replaceSendTransactionService() {
+        val replacement = createSendTransactionService()
+        serviceStateJob?.cancel()
+        sendTransactionService.clear()
+        sendTransactionService = replacement
+        // The fee on the new node may differ, so an amount that was tried on the old one is
+        // not a repeat here
+        triedTargets.clear()
+        serviceState = replacement.stateFlow.value
+        collectServiceState()
+        replacement.start(serviceScope)
     }
 
     // Services may reach the network while taking the transfer (fee estimates, account
@@ -161,24 +198,99 @@ class SendV2ConfirmViewModel(
                 error = null
                 emitState()
             }
-            try {
-                val data = chainPlugin?.sendTransactionData(token, value, address.hex, memo, extraInput, chainSettings)
-                    ?: throw UnsupportedOperationException(token.blockchainType.uid)
-                submittedAmount = value
-                // reconcileMaxSend only runs when the service's StateFlow emits, and StateFlow
-                // drops a value equal to the current one. A reduced amount whose estimate
-                // matches the previous one would leave the screen adjusting forever.
-                sendTransactionService.refreshUuid()
-                sendTransactionService.setSendTransactionData(data)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Throwable) {
-                error = e
+            // Nothing is estimated through a service that holds a stopped adapter
+            var failure = (pendingNodeSwitch() as? SendNodeFailover.Adoption.Failed)?.error ?: estimate(value)
+            if (failure != null && switchNodeAfter(failure) is SendNodeFailover.Outcome.Switched) {
+                // The node failed the estimate, so nothing was sent: estimate on the new one.
+                failure = estimate(value)
+            }
+            if (failure != null) {
+                error = failure
                 // Nothing will settle the adjustment now; let the screen show the failure.
                 adjusting = false
                 emitState()
             }
         }
+    }
+
+    /** Hands the transfer to the service. Returns what went wrong, or null. */
+    private suspend fun estimate(value: BigDecimal): Throwable? = try {
+        val data = chainPlugin?.sendTransactionData(token, value, address.hex, memo, extraInput, chainSettings)
+            ?: throw UnsupportedOperationException(token.blockchainType.uid)
+        submittedAmount = value
+        // reconcileMaxSend only runs when the service's StateFlow emits, and StateFlow
+        // drops a value equal to the current one. A reduced amount whose estimate
+        // matches the previous one would leave the screen adjusting forever.
+        sendTransactionService.refreshUuid()
+        sendTransactionService.setSendTransactionData(data)
+        null
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Throwable) {
+        e
+    }
+
+    /**
+     * Lets the chain move to another node if [failure] was its node's. On a switch the send
+     * service is replaced and the screen says so; the caller estimates again.
+     */
+    private suspend fun switchNodeAfter(failure: Throwable): SendNodeFailover.Outcome {
+        val outcome = nodeFailover.handle(failure)
+        if (outcome !is SendNodeFailover.Outcome.Switched) return outcome
+
+        return if (serviceOnNewNode(outcome)) outcome else SendNodeFailover.Outcome.Unhandled
+    }
+
+    /**
+     * Takes up a node change the send service has not followed yet: one that finished after
+     * the screen stopped waiting for it, or one after which the service could not be replaced.
+     * Until then the service holds the adapter that was stopped, and nothing can be estimated
+     * or sent through it.
+     */
+    private fun pendingNodeSwitch(): SendNodeFailover.Adoption =
+        nodeFailover.adoptPendingSwitch(::replaceSendTransactionService).also {
+            if (it is SendNodeFailover.Adoption.Adopted) showNodeSwitched(it.nodeName)
+        }
+
+    // What a send ends with when the send service had a node change to follow: a look at the
+    // transfer on the new node, or the failure to get a service there. Null when there was none.
+    private suspend fun afterPendingNodeSwitch(): SendResult.Failed? = when (val adoption = pendingNodeSwitch()) {
+        SendNodeFailover.Adoption.None -> null
+        is SendNodeFailover.Adoption.Adopted -> reviewOnNewNode()
+        is SendNodeFailover.Adoption.Failed -> SendResult.Failed(createCaution(adoption.error), expected = false)
+    }
+
+    // The chain's adapter was rebuilt on another node: a new send service takes the place of
+    // the one that holds the old adapter, and the screen says so. If there is none to be had,
+    // the change is kept and taken up again before the next estimate or send.
+    private fun serviceOnNewNode(outcome: SendNodeFailover.Outcome.Switched): Boolean {
+        val failure = nodeFailover.adopt(outcome, ::replaceSendTransactionService)
+        if (failure == null) {
+            showNodeSwitched(outcome.nodeName)
+        } else {
+            Log.w("SendV2ConfirmViewModel", "send service not replaced after a node switch", failure)
+        }
+        return failure == null
+    }
+
+    private fun showNodeSwitched(nodeName: String) {
+        nodeSwitchedCaution = CautionViewItem(
+            title = Translator.getString(R.string.Send_NodeSwitched_Title),
+            text = Translator.getString(R.string.Send_NodeSwitched_Description, nodeName),
+            type = CautionViewItem.Type.Warning,
+        )
+    }
+
+    // Nothing was sent. The transfer is estimated on the new node, and the user sends again
+    // after a look at it: the fee may differ.
+    private suspend fun reviewOnNewNode(): SendResult.Failed {
+        error = estimate(submittedAmount ?: amount)
+        emitState()
+        return SendResult.Failed(
+            HSCaution(TranslatableString.PlainString(nodeSwitchedCaution?.text.orEmpty())),
+            expected = true,
+            shownOnScreen = true,
+        )
     }
 
     // Runs on every service update while sending the maximum. The service's own cautions
@@ -255,8 +367,9 @@ class SendV2ConfirmViewModel(
         feeCoinDecimals = feeCoinValue()?.decimal ?: token.decimals,
         feeCoinRate = feeCoinRate,
         fields = serviceState.fields,
-        cautions = if (adjusting) listOf() else listOfNotNull(maxSendCaution) + serviceState.cautions,
-        sendable = serviceState.sendable && !adjusting && maxSendCaution == null,
+        cautions = listOfNotNull(maybeSentCaution, nodeSwitchedCaution) +
+            if (adjusting) listOf() else listOfNotNull(maxSendCaution) + serviceState.cautions,
+        sendable = serviceState.sendable && !adjusting && maxSendCaution == null && maybeSentCaution == null,
         loading = serviceState.loading || adjusting,
         hasSettings = sendTransactionService.hasSettings,
         hasNonceSettings = sendTransactionService.hasNonceSettings,
@@ -277,26 +390,89 @@ class SendV2ConfirmViewModel(
         }
     }
 
+    // Only a chain that is moved to another node has something to say while it checks
+    private fun showChecking() {
+        nodeFailover.checkingText?.let { showMaybeSent(Translator.getString(it)) }
+    }
+
+    private fun showMaybeSent(text: String) {
+        maybeSentCaution = CautionViewItem(
+            title = Translator.getString(R.string.Send_MaybeSent_Title),
+            text = text,
+            type = CautionViewItem.Type.Error,
+        )
+        emitState()
+    }
+
     // The service's fields are read while broadcasting, so this takes the same confined
     // thread and lock as the submissions that write them.
     private suspend fun send() = withContext(serviceDispatcher) {
-        submitMutex.withLock { broadcast() }
+        submitMutex.withLock {
+            if (maySend()) broadcast()
+        }
     }
+
+    // A press can be queued behind another one before the screen shows that it is sending.
+    // By the time it gets its turn, the first may have sent the transfer, or left it open
+    // whether it did: this one must not send it again. After a failure that sent nothing, a
+    // press sends as before.
+    private fun maySend(): Boolean = maybeSentCaution == null && sendResult !is SendResult.Sent
 
     private suspend fun broadcast() {
         sendResult = SendResult.Sending
+        // The service has changed under a transfer the user reviewed on the old one, or could
+        // not be changed and holds a stopped adapter: nothing is sent through either
+        afterPendingNodeSwitch()?.let {
+            sendResult = it
+            return
+        }
         val result = try {
             sendTransactionService.sendTransaction()
         } catch (e: Throwable) {
-            sendResult = SendResult.Failed(
-                createCaution(e),
-                expected = e is UnknownHostException || e is LocalizedException,
-            )
+            sendResult = when (val outcome = switchNodeAfter(e)) {
+                is SendNodeFailover.Outcome.Switched -> reviewOnNewNode()
+
+                // The screen says what is being done while the chain is moved to another node
+                // and the transfer is looked for there. A chain that is not moved is asked
+                // directly, which takes seconds: nothing is shown unless the transfer is not
+                // found. The button stays in its sending state either way.
+                is SendNodeFailover.Outcome.MaybeSent -> {
+                    showChecking()
+                    val delivery = nodeFailover.confirmDelivery(outcome.transactionHash, outcome.partlySent)
+                    when (delivery) {
+                        is SendNodeFailover.Delivery.Found -> {
+                            maybeSentCaution = null
+                            SendResult.Sent(txHash = delivery.transactionHash)
+                        }
+
+                        is SendNodeFailover.Delivery.NotFound -> {
+                            val text = delivery.nodeName
+                                ?.let { Translator.getString(R.string.Send_MaybeSent_NotFound, it) }
+                                ?: Translator.getString(R.string.Send_MaybeSent_Description)
+                            showMaybeSent(text)
+                            SendResult.Failed(
+                                HSCaution(TranslatableString.PlainString(text)),
+                                expected = true,
+                                shownOnScreen = true,
+                            )
+                        }
+                    }
+                }
+
+                SendNodeFailover.Outcome.Unhandled -> SendResult.Failed(
+                    createCaution(e),
+                    expected = e is UnknownHostException || e is LocalizedException,
+                )
+            }
+            if (sendResult is SendResult.Sent) rememberRecipient()
             return
         }
         sendResult = SendResult.Sent(txHash = txHash(result))
+        rememberRecipient()
+    }
 
-        // Bookkeeping after a broadcast transaction; its failure is not the send's.
+    // Bookkeeping after a broadcast transaction; its failure is not the send's.
+    private fun rememberRecipient() {
         try {
             recentAddressManager.setRecentAddress(address, token.blockchainType)
         } catch (e: Throwable) {
@@ -349,6 +525,17 @@ class SendV2ConfirmViewModel(
                 extraInput = input.extraInput,
                 chainSettings = chainSettings,
                 sendTransactionService = SendTransactionServiceFactory.create(input.wallet.token),
+                createSendTransactionService = {
+                    // The factory goes by the token, so by the active account. A replacement
+                    // is only made while that account still owns the wallet on this screen:
+                    // otherwise it would send from another account's wallet under this
+                    // confirmation
+                    check(App.accountManager.activeAccount?.id == input.wallet.account.id) {
+                        "The wallet on the confirm screen is not the active account's any more"
+                    }
+                    SendTransactionServiceFactory.create(input.wallet.token)
+                },
+                nodeFailover = SendNodeFailover.forToken(input.wallet.token),
                 xRateService = XRateService(App.marketKit, App.currencyManager.baseCurrency),
                 contactsRepository = App.contactsRepository,
                 recentAddressManager = App.recentAddressManager,

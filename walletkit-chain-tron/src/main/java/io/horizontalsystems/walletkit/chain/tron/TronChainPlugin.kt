@@ -5,6 +5,7 @@ import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.tronkit.TronKit
 import io.horizontalsystems.tronkit.network.Network
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
@@ -20,9 +21,11 @@ import io.horizontalsystems.walletkit.core.adapters.TronTransactionConverter
 import io.horizontalsystems.walletkit.core.adapters.TronTransactionsAdapter
 import io.horizontalsystems.walletkit.core.chain.ChainKeyRow
 import io.horizontalsystems.walletkit.core.chain.ChainPlugin
+import io.horizontalsystems.walletkit.core.chain.NodeError
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.managers.TronAccountManager
 import io.horizontalsystems.walletkit.core.managers.TronKitManager
+import io.horizontalsystems.walletkit.core.managers.TronSourcePinger
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.core.toRawHexString
 import io.horizontalsystems.walletkit.entities.Account
@@ -53,6 +56,21 @@ import io.horizontalsystems.tronkit.transaction.Signer as TronSigner
 
 class TronChainPlugin : ChainPlugin {
 
+    // A broadcast no node answered, for a transaction no node has yet: it may be out, or still
+    // get there. The kit names it, so the screen looks for that transaction and does not offer
+    // another send, which would be a second transaction. The kit already goes through its
+    // other nodes by itself, so there is no node for the screen to move to.
+    override fun classifyNodeError(error: Throwable): NodeError? =
+        generateSequence(error) { it.cause }
+            .filterIsInstance<TronKit.TransactionError.BroadcastUnconfirmed>()
+            .firstOrNull()
+            ?.let { NodeError(preBroadcast = false, transactionHash = it.txId) }
+
+    // Besides the nodes of the selected source the kit asks TronGrid, which serves the history
+    // whatever source is selected: a source that has died does not leave the question open
+    override suspend fun isTransactionSent(transactionHash: String): Boolean =
+        kitManager.tronKitWrapper?.tronKit?.confirmSent(transactionHash) ?: false
+
     override fun sendTransactionData(
         token: Token,
         amount: BigDecimal,
@@ -78,6 +96,16 @@ class TronChainPlugin : ChainPlugin {
 
     override suspend fun onAppStart() {
         accountManager.start()
+
+        // Auto-Select: probe only when Tron is in use. The kit already falls over between
+        // built-in sources on its own; this only moves the preferred one when the stored
+        // source is dead, stale or clearly slower.
+        if (!isInUseAtStartup()) return
+        App.evmSyncSourceManager.autoSelect.repickOnStartup(
+            BlockchainType.Tron,
+            TronSourcePinger.LAG_THRESHOLD,
+            TronSourcePinger(App.appConfigProvider.trongridApiKeys)::probe,
+        )
     }
 
     override fun createAdapter(wallet: Wallet, restoreSettings: RestoreSettings): IAdapter? =

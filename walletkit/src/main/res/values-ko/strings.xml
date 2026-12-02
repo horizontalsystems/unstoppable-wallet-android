@@ -1405,6 +1405,7 @@
     <string name="AddZanoNode_AddNode">노드 추가</string>
     <string name="AddZanoNode_NodeUrl">노드 URL</string>
     <string name="ZanoNodeSettings_Description">Unstoppable 앱이 지갑 동기화에 사용해야 할 노드를 선택하세요.</string>
+    <string name="ZanoNodeSettings_AutoSelectDescription">선택한 노드에 문제가 생기면 다른 노드로 전환</string>
     <string name="LocalBackup_ProtectBackup">백업 보호</string>
     <string name="LocalBackup_ProtectBackupDescription">백업 파일을 보호하기 위한 비밀번호를 생성하세요.</string>
     <string name="LocalBackup_BackupName">백업 이름</string>
@@ -1697,7 +1698,7 @@
     <string name="Watch_Monero_Warning">Monero 워치 지갑은 입금 거래만 표시합니다. 표시된 잔액이 정확하지 않을 수 있습니다.</string>
     <string name="CoinPage_Buy">구매</string>
     <string name="CoinPage_Sell">판매</string>
-    <string name="MoneroNodeSettings_AutoSelectDescription">가장 빠른 노드를 자동으로 사용</string>
+    <string name="MoneroNodeSettings_AutoSelectDescription">선택한 노드에 문제가 생기거나 훨씬 느리면 다른 노드로 전환</string>
     <string name="Send_Memo_PublicWarning">이 메모는 블록체인에 공개됩니다.</string>
     <string name="Send_Memo_EncryptedInfo">이 메모는 암호화되어 있으며 귀하와 수신자에게만 표시됩니다.</string>
     <string name="Send_Memo_OffchainInfo">이 기기에만 저장됨 — 블록체인에 기록되지 않음.</string>
@@ -1777,7 +1778,7 @@
     <string name="NetworkSettings_AutoSelect">자동 선택</string>
     <string name="NetworkSettings_Unreachable">연결 불가</string>
     <string name="NetworkSettings_Latency">%d ms</string>
-    <string name="ZcashEndpointSettings_AutoSelectDescription">가장 빠른 서버를 자동으로 사용</string>
+    <string name="ZcashEndpointSettings_AutoSelectDescription">선택한 서버에 문제가 생기거나 훨씬 느리면 다른 서버로 전환</string>
     <string name="Send_Hodler_PrivateSendUnavailable">Private Send가 켜져 있을 때는 사용할 수 없습니다.</string>
     <string name="Appearance_ChartButton">차트 버튼</string>
     <string name="Appearance_ChartButton_Tip">토큰 잔액 페이지에 차트 버튼을 표시합니다.</string>
@@ -1867,6 +1868,10 @@
     <string name="Send_DestinationTag_Title">대상 태그</string>
     <string name="SwapHistory_StatusActionRequired">조치 필요</string>
     <string name="Send_Error_MemoTooLong">메모가 너무 깁니다</string>
+    <string name="Send_NodeSwitched_Title">노드가 변경됨</string>
+    <string name="Send_NodeSwitched_Description">노드가 응답하지 않아 지갑이 %s(으)로 전환했습니다. 내용을 확인하고 다시 보내세요.</string>
+    <string name="Send_MaybeSent_Title">거래가 전송되었을 수 있음</string>
+    <string name="Send_MaybeSent_Description">노드가 거래를 확인해 주지 않아 이미 전송되었을 수 있습니다. 다시 보내기 전에 거래 내역을 확인하세요.</string>
     <string name="Transactions_TrustLimit">신뢰 한도</string>
     <plurals name="WalletConnect_Solana_SignTransactionsCount">
         <item quantity="other">거래 %d건 서명</item>
@@ -1982,6 +1987,9 @@
     <string name="NetworkSettings_NotSynced">동기화되지 않음</string>
     <string name="WalletName_Default">지갑 %d</string>
     <string name="WalletName_WatchDefault">조회 전용 지갑 %d</string>
+    <string name="EvmNetwork_AutoSelectDescription">선택한 제공자에 문제가 생기면 다른 제공자로 전환</string>
+    <string name="Send_MaybeSent_Checking">노드가 거래를 확인해 주지 않았습니다. 전송되었는지 확인하기 위해 지갑이 다른 노드로 전환하고 있습니다.</string>
+    <string name="Send_MaybeSent_NotFound">지갑이 %s(으)로 전환했지만 그곳에서 거래를 찾지 못했습니다. 다시 보내기 전에 거래 내역을 확인하세요.</string>
     <string name="Send_Max">최대</string>
     <string name="Swap_RateUnavailable">환율 정보 없음</string>
 </resources>

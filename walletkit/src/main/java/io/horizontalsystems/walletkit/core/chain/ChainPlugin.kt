@@ -15,6 +15,7 @@ import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.core.IBalanceAdapter
 import androidx.compose.runtime.Composable
 import io.horizontalsystems.walletkit.entities.Address
@@ -28,11 +29,67 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.AccountPickerResult
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.util.Date
 import kotlin.reflect.KClass
+
+/**
+ * A node failed a fee estimate or a send.
+ *
+ * @param preBroadcast true when the failed step is known to come before the broadcast, so
+ * nothing was sent and trying again on another node is safe. False when the transaction may
+ * have reached the network: sending again could pay twice.
+ * @param transactionHash the id of the transaction that may be out, when the chain names it.
+ * @param partlySent a part of the transfer is out and the rest was refused. No transaction the
+ * wallet lists stands for the whole transfer, so none is looked for.
+ */
+data class NodeError(
+    val preBroadcast: Boolean,
+    val transactionHash: String? = null,
+    val partlySent: Boolean = false,
+)
+
+/**
+ * For [ChainPlugin.failoverForSend]: runs [switchNode] and waits until [token] has a new
+ * adapter that has synced on the new node, so a send right after has a wallet that is ready.
+ * Gives the node's name back as soon as the adapter exists if syncing takes longer than that.
+ *
+ * @throws NodeSwitchUnfinishedException when the node was changed and the new adapter did not
+ * appear in time. It will appear later, and whatever holds the old one must then let go of it.
+ */
+suspend fun switchNodeForSend(token: Token, switchNode: suspend () -> String?): String? {
+    val previous = App.adapterManager.getAdapterForToken<IAdapter>(token)
+    val nodeName = switchNode() ?: return null
+
+    withTimeoutOrNull(ADAPTER_REBUILD_TIMEOUT) {
+        while (App.adapterManager.getAdapterForToken<IAdapter>(token).let { it == null || it === previous }) {
+            delay(ADAPTER_POLL_INTERVAL)
+        }
+    } ?: throw NodeSwitchUnfinishedException(nodeName)
+
+    withTimeoutOrNull(ADAPTER_SYNC_TIMEOUT) {
+        while (App.adapterManager.getAdapterForToken<IBalanceAdapter>(token)?.balanceState !is AdapterState.Synced) {
+            delay(ADAPTER_POLL_INTERVAL)
+        }
+    }
+    return nodeName
+}
+
+/** The chain was moved to [nodeName], and its adapter on that node was not there in time. */
+class NodeSwitchUnfinishedException(val nodeName: String) : Exception("The adapter on $nodeName was not rebuilt in time")
+
+private val ADAPTER_REBUILD_TIMEOUT = 15.seconds
+private val ADAPTER_SYNC_TIMEOUT = 30.seconds
+private val ADAPTER_POLL_INTERVAL = 250.milliseconds
+
+// How long startup work waits for the wallets to be read before giving up on this launch
+private val WALLETS_LOAD_TIMEOUT = 30.seconds
 
 /**
  * Per-blockchain extension point. Optional chains implement this and register in
@@ -182,6 +239,17 @@ interface ChainPlugin {
     suspend fun onAppStart() = Unit
 
     /**
+     * Whether the active account has a wallet of this chain, for startup work that only
+     * matters to a chain in use. Waits for the wallets to be read first: [onAppStart] runs
+     * while they are still loading. False when they do not load in time, e.g. while the
+     * device keystore is locked.
+     */
+    suspend fun isInUseAtStartup(): Boolean {
+        withTimeoutOrNull(WALLETS_LOAD_TIMEOUT) { App.walletManager.awaitLoaded() } ?: return false
+        return App.walletManager.activeWallets.any { it.token.blockchainType == blockchainType }
+    }
+
+    /**
      * Work when the app returns to the foreground. Runs on every foreground transition,
      * including the first one after launch, so implementations must be idempotent and cheap
      * when there is nothing to do (e.g. Auto-Select only re-picks a node when one has died).
@@ -194,6 +262,54 @@ interface ChainPlugin {
      * themselves, but must tolerate being called while a previous attempt is still running.
      */
     suspend fun onSyncStalled() = Unit
+
+    /**
+     * Whether a failed fee estimate or send was the node's failure, not the transaction's.
+     * Null when it was not, or when the chain cannot tell.
+     */
+    fun classifyNodeError(error: Throwable): NodeError? = null
+
+    /**
+     * Moves the chain off its current node now, for a send that the node failed, and returns
+     * the new node's name once [token]'s adapter runs on it. Null when Auto-Select is off or
+     * no other node answers: the send error then stands as it is.
+     *
+     * The adapter is rebuilt, so a send service created before the call must be replaced.
+     *
+     * @throws NodeSwitchUnfinishedException when the node was changed and the adapter was not
+     * rebuilt in time; the send service must still be replaced once it is.
+     */
+    suspend fun failoverForSend(token: Token): String? = null
+
+    /**
+     * Whether [failoverForSend] can move the chain to another node. False for a chain whose
+     * kit goes through its nodes by itself: there the screen has no node to move to, and
+     * does not say that it is switching.
+     */
+    val switchesNodeForSend: Boolean get() = false
+
+    /**
+     * Whether the chain's nodes hold the transaction with this id in a block, for a send that
+     * [classifyNodeError] named as possibly out. The screen asks again and again while it
+     * waits, so one call asks once. False when no node that could be asked has it, and on a
+     * chain that has no such lookup.
+     */
+    suspend fun isTransactionSent(transactionHash: String): Boolean = false
+
+    /**
+     * Whether a transfer the wallet lists as sent shows that it reached the network. True of a
+     * wallet that lists what its node told it. A wallet that lists a transaction it has built
+     * and stored before any node took it must tell the two apart here: such a record would
+     * otherwise pass for a delivered send.
+     */
+    fun listedTransferIsOut(record: TransactionRecord): Boolean = true
+
+    /**
+     * Whether this chain's sync looks stalled right now. Asked by StalledSyncWatcher on every
+     * check, so it must be cheap when all is well. A chain whose kit cannot tell that its node
+     * has died adds its own check to the adapters' state.
+     */
+    suspend fun isSyncStalled(): Boolean = hasUnsyncedWallet()
 
     /**
      * True when an active wallet of this chain has an adapter reporting [AdapterState.NotSynced].

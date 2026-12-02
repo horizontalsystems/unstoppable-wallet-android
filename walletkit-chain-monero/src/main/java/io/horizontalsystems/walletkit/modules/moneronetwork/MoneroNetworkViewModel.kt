@@ -6,7 +6,9 @@ import io.horizontalsystems.walletkit.core.managers.MoneroNodeManager
 import io.horizontalsystems.walletkit.core.managers.MoneroNodeManager.MoneroNode
 import io.horizontalsystems.walletkit.core.managers.MoneroNodeManager.NodePingResult
 import io.horizontalsystems.walletkit.uiv3.components.PingState
+import io.horizontalsystems.walletkit.uiv3.components.PingStates
 import io.horizontalsystems.monerokit.NodePingResult as KitNodePingResult
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
@@ -61,7 +63,7 @@ class MoneroNetworkViewModel(
 
     fun onToggleAutoSelect(enabled: Boolean) {
         moneroNodeManager.autoSelectEnabled = enabled
-        // re-ping; when enabled the fastest reachable node is selected once results arrive
+        // re-ping; when enabled the node is left once results arrive if it turns out to be bad
         pingNodes()
     }
 
@@ -81,34 +83,32 @@ class MoneroNetworkViewModel(
 
         pingJob?.cancel()
         pingJob = viewModelScope.launch {
-            pingStates = try {
-                val results = moneroNodeManager.pingNodes(nodes.map { it.serialized })
-                    .associateBy { it.serialized }
-                nodes.associate { node ->
-                    node.serialized to (results[node.serialized]?.let(::pingState) ?: PingState.Unreachable)
-                }
+            var failure: Exception? = null
+            val results = try {
+                moneroNodeManager.pingNodes(nodes.map { it.serialized })
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                nodes.associate { it.serialized to PingState.Unreachable }
+                // The ping itself failed: that says nothing about any node
+                failure = e
+                null
             }
-            if (moneroNodeManager.autoSelectEnabled) {
-                selectFastestNode(nodes)
+            pingStates = PingStates.of(
+                nodes.map { it.serialized }, results?.associate { it.serialized to pingState(it) }, failure
+            )
+            if (results != null && moneroNodeManager.autoSelectEnabled) {
+                leaveABadNode(nodes, results)
             }
             emitState()
         }
     }
 
-    private fun selectFastestNode(nodes: List<MoneroNode>) {
-        val fastest = nodes
-            .mapNotNull { node ->
-                (pingStates[node.serialized] as? PingState.Reachable)?.let { node to it.responseTimeMs }
-            }
-            .minByOrNull { it.second }
-            ?.first
-            ?: return
+    // The same rule Auto-Select applies at startup: the node is kept unless it did not answer,
+    // is behind the others or is clearly slower than the fastest one
+    private fun leaveABadNode(nodes: List<MoneroNode>, results: List<NodePingResult>) {
+        val better = MoneroNodeManager.nodeToMoveTo(moneroNodeManager.currentNode, nodes, results) ?: return
 
-        if (fastest.host != moneroNodeManager.currentNode.host) {
-            moneroNodeManager.save(fastest)
-        }
+        moneroNodeManager.save(better)
     }
 
     private fun pingState(result: NodePingResult): PingState {

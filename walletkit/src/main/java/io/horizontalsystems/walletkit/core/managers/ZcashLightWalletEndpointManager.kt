@@ -6,22 +6,16 @@ import io.horizontalsystems.walletkit.core.storage.ZcashEndpointStorage
 import io.horizontalsystems.walletkit.entities.ZcashEndpointRecord
 import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.marketkit.models.BlockchainType
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
-import kotlin.time.Duration.Companion.seconds
 
 class ZcashLightWalletEndpointManager(
     private val blockchainSettingsStorage: BlockchainSettingsStorage,
     private val endpointStorage: ZcashEndpointStorage,
     private val marketKitWrapper: MarketKitWrapper,
 ) {
-    private val reselectMutex = Mutex()
-
     private val _currentEndpointUpdatedFlow = MutableSharedFlow<String>(replay = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
     val currentEndpointUpdatedFlow = _currentEndpointUpdatedFlow.asSharedFlow()
 
@@ -121,49 +115,47 @@ class ZcashLightWalletEndpointManager(
     suspend fun pingEndpoints(urls: List<String>): List<EndpointPingResult> =
         endpointPinger?.invoke(urls) ?: emptyList()
 
-    suspend fun autoSelectFastestEndpointOnStartup() {
-        if (!autoSelectEnabled || endpointPinger == null) return
+    // The probe is capped so a slow gRPC/TLS handshake cannot stall the startup gate.
+    //
+    // At startup the endpoint is kept unless it is clearly worse (see SourceRepick.choose).
+    // Moving rebuilds the synchronizer, one ping's timing is noisy, and always moving to the
+    // fastest ping took the wallet off a server that worked, to another operator, at every
+    // start.
+    private val autoSelector = NodeAutoSelector(
+        isEnabled = { autoSelectEnabled && endpointPinger != null },
+        current = { currentEndpoint },
+        probe = ::probeEndpoints,
+        switchTo = ::save,
+        startupChoice = { current, probes -> SourceRepick.choose(current, probes, NO_LAG) },
+    )
 
-        try {
-            // The adapter starts on the stored endpoint right away — deferring its creation until
-            // the probe finished left wallet rows interactive with no adapter behind them, which
-            // crashed the send/shield/migration screens. Capped so a slow gRPC/TLS handshake
-            // cannot stall the startup gate.
-            withTimeoutOrNull(STARTUP_PING_TIMEOUT) {
-                val fastest = pickFastest() ?: return@withTimeoutOrNull
-                // save() emits, so a change rebuilds the adapter once onto the winner; when the
-                // stored endpoint is still the fastest nothing is emitted and nothing reconnects.
-                if (fastest.url != currentEndpoint.url) save(fastest)
-            }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            // keep the stored endpoint on any ping failure
-        }
-    }
+    /**
+     * Startup probe: moves off an endpoint that is down, behind or clearly slower than the
+     * fastest.
+     *
+     * The adapter starts on the stored endpoint right away: deferring its creation until the
+     * probe finished left wallet rows interactive with no adapter behind them, which crashed
+     * the send/shield/migration screens. save() emits, so a change rebuilds the adapter once
+     * onto the winner; when the stored endpoint is kept nothing is emitted and nothing
+     * reconnects.
+     */
+    suspend fun repickEndpointOnStartup() = autoSelector.pickOnStartup()
 
     /**
      * Re-runs the probe and switches to the fastest reachable endpoint, for when the current one
      * has died while the app was running. Unlike the startup path this emits, so the adapter is
      * rebuilt on the new endpoint.
-     *
-     * @return true when the endpoint actually changed.
      */
-    suspend fun reselectFastestEndpoint(): Boolean {
-        if (!autoSelectEnabled || endpointPinger == null) return false
-        if (!reselectMutex.tryLock()) return false // a probe is already in flight
+    suspend fun reselectFastestEndpoint(restart: () -> Unit = {}): NodeAutoSelector.Reselection =
+        autoSelector.reselect(restart)
 
-        return try {
-            val fastest = withTimeoutOrNull(STARTUP_PING_TIMEOUT) { pickFastest() } ?: return false
-            // Every endpoint failing means the device has no usable network, not that the current
-            // one is bad — pickFastest returns null there, so nothing is switched.
-            if (fastest.url == currentEndpoint.url) return false
-            save(fastest)
-            true
-        } finally {
-            reselectMutex.unlock()
-        }
-    }
+    /**
+     * Leaves the current endpoint for the fastest other one that answers, for an endpoint
+     * that failed a send although it may still answer pings.
+     *
+     * @return the endpoint moved to, or null when Auto-Select is off or no other one answers.
+     */
+    suspend fun switchAwayFromEndpoint(): ZcashEndpoint? = autoSelector.switchAway()
 
     /**
      * Re-emits the current endpoint so the wallet reload rebuilds the adapter on it. For a stalled
@@ -175,19 +167,9 @@ class ZcashLightWalletEndpointManager(
         _currentEndpointUpdatedFlow.tryEmit(currentEndpoint.url)
     }
 
-    /** Pings every endpoint and returns the fastest valid one, or null if none responded. */
-    private suspend fun pickFastest(): ZcashEndpoint? {
+    private suspend fun probeEndpoints(): List<SourceProbe<ZcashEndpoint>> {
         val endpoints = allEndpoints
-        val results = pingEndpoints(endpoints.map { it.url }).associateBy { it.url }
-
-        return endpoints
-            .mapNotNull { endpoint ->
-                results[endpoint.url]
-                    ?.takeIf { it.isValid && it.responseTime < Double.MAX_VALUE }
-                    ?.let { endpoint to it.responseTime }
-            }
-            .minByOrNull { it.second }
-            ?.first
+        return probes(endpoints, pingEndpoints(endpoints.map { it.url }))
     }
 
     val blockchain: Blockchain?
@@ -239,6 +221,32 @@ class ZcashLightWalletEndpointManager(
     }
 
     companion object {
-        private val STARTUP_PING_TIMEOUT = 8.seconds
+        // Every probe that answered carries the same height, so none is behind another
+        private const val NO_LAG = 0L
+
+        /**
+         * Ping results as Auto-Select probes. The pings report no height: an endpoint that is
+         * behind comes back as not valid, so every valid one counts as current.
+         */
+        internal fun probes(endpoints: List<ZcashEndpoint>, results: List<EndpointPingResult>): List<SourceProbe<ZcashEndpoint>> {
+            val byUrl = results.associateBy { it.url }
+            return endpoints.map { endpoint ->
+                val responseTime = byUrl[endpoint.url]
+                    ?.takeIf { it.isValid && it.responseTime < Double.MAX_VALUE }
+                    ?.responseTime
+                SourceProbe(endpoint, responseTime, responseTime?.let { 0L })
+            }
+        }
+
+        /**
+         * The endpoint Auto-Select moves to from [current], or null to stay on it. [current] is
+         * left only when it did not answer, is behind, or is clearly slower than the fastest
+         * endpoint that answered.
+         */
+        fun endpointToMoveTo(
+            current: ZcashEndpoint,
+            endpoints: List<ZcashEndpoint>,
+            results: List<EndpointPingResult>,
+        ): ZcashEndpoint? = SourceRepick.choose(current, probes(endpoints, results), NO_LAG)
     }
 }

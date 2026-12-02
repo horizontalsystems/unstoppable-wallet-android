@@ -29,6 +29,9 @@ import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.Abstract
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionResult
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.FeePriority
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceFactory
+import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.providers.Translator
+import io.horizontalsystems.walletkit.modules.send.SendNodeFailover
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionSettings
 import io.horizontalsystems.walletkit.modules.multiswap.ui.DataField
 import io.horizontalsystems.walletkit.modules.multiswap.ui.DataFieldDepositAddress
@@ -42,6 +45,7 @@ import kotlinx.coroutines.withContext
 import java.math.BigDecimal
 import java.math.RoundingMode
 import kotlin.coroutines.cancellation.CancellationException
+import timber.log.Timber
 
 class SwapConfirmViewModel(
     private val swapProvider: IMultiSwapProvider,
@@ -50,7 +54,7 @@ class SwapConfirmViewModel(
     private val fiatServiceIn: FiatService,
     private val fiatServiceOut: FiatService,
     private val fiatServiceOutMin: FiatService,
-    val sendTransactionService: AbstractSendTransactionService,
+    sendTransactionService: AbstractSendTransactionService,
     private val timerService: TimerService,
     private val priceImpactService: PriceImpactService,
     private val swapDefenseSystemService: SwapDefenseSystemService,
@@ -64,6 +68,20 @@ class SwapConfirmViewModel(
     private var sendTransactionSettings: SendTransactionSettings? = null
     private val currency = currencyManager.baseCurrency
     private val tokenIn = swapQuote.tokenIn
+
+    // Replaced when the chain is moved to another node: see replaceSendTransactionService
+    @Volatile
+    var sendTransactionService: AbstractSendTransactionService = sendTransactionService
+        private set
+    private var sendTransactionServiceJob: Job? = null
+
+    private val nodeFailover = SendNodeFailover.forToken(tokenIn)
+    // The deposit may have reached the network although its send failed. Sending it again could
+    // pay twice, so this screen offers neither Swap nor a new quote any more, and the swap it
+    // shows is not edited; the record saved before the broadcast tracks the swap.
+    // Set while sending, off the main thread.
+    @Volatile
+    private var maybeSentCaution: CautionViewItem? = null
     private val tokenOut = swapQuote.tokenOut
 
     val isSplit: Boolean = splitRecipients != null
@@ -159,32 +177,7 @@ class SwapConfirmViewModel(
             }
         }
 
-        viewModelScope.launch {
-            sendTransactionService.sendTransactionSettingsFlow.collect {
-                sendTransactionSettings = it
-
-                if (!isInBackground && !sending) {
-                    fetchFinalQuote()
-                }
-            }
-        }
-
-        viewModelScope.launch {
-            sendTransactionService.stateFlow.collect { transactionState ->
-                sendTransactionState = transactionState
-
-                initialLoading = initialLoading && transactionState.loading
-                loading = transactionState.loading
-
-                swapDefenseSystemService.setSendable(sendTransactionState.sendable)
-
-                emitState()
-
-                if (sendTransactionState.sendable) {
-                    timerService.start(20)
-                }
-            }
-        }
+        collectSendTransactionService()
 
         viewModelScope.launch {
             timerService.stateFlow.collect {
@@ -234,6 +227,107 @@ class SwapConfirmViewModel(
         swapDefenseSystemService.start(viewModelScope)
     }
 
+    private fun collectSendTransactionService() {
+        val service = sendTransactionService
+        sendTransactionServiceJob = viewModelScope.launch {
+            launch {
+                service.sendTransactionSettingsFlow.collect {
+                    sendTransactionSettings = it
+
+                    // Not under the warning of a swap that may have been sent: the amounts
+                    // on screen are those of that swap, as in refresh()
+                    if (!isInBackground && !sending && maybeSentCaution == null) {
+                        fetchFinalQuote()
+                    }
+                }
+            }
+
+            launch {
+                service.stateFlow.collect { transactionState ->
+                    sendTransactionState = transactionState
+
+                    initialLoading = initialLoading && transactionState.loading
+                    loading = transactionState.loading
+
+                    swapDefenseSystemService.setSendable(sendTransactionState.sendable)
+
+                    emitState()
+
+                    if (sendTransactionState.sendable) {
+                        timerService.start(20)
+                    }
+                }
+            }
+        }
+    }
+
+    // The chain's adapter was rebuilt on another node. The service in use holds the adapter
+    // that was stopped, so a new one takes its place. Collecting its settings asks for a new
+    // quote unless a swap is being sent; then the caller re-quotes.
+    private fun replaceSendTransactionService() {
+        // The factory goes by the token, so by the active account. A replacement is only made
+        // while that is still the account this swap was opened with
+        check(App.accountManager.activeAccount?.id == confirmingAccountId) {
+            "The account this swap was opened with is not the active one any more"
+        }
+        val replacement = SendTransactionServiceFactory.create(tokenIn)
+        sendTransactionServiceJob?.cancel()
+        sendTransactionService.clear()
+        sendTransactionService = replacement
+        sendTransactionState = replacement.stateFlow.value
+        collectSendTransactionService()
+        replacement.start(viewModelScope)
+    }
+
+    /**
+     * Lets the chain move to another node if [failure] was its node's and nothing was sent.
+     * Returns what to tell the user, or null when the failure stands as it is.
+     */
+    private suspend fun switchNodeAfter(failure: Throwable): String? {
+        val outcome = nodeFailover.handle(failure) as? SendNodeFailover.Outcome.Switched ?: return null
+        return serviceOnNewNode(outcome)
+    }
+
+    /**
+     * Takes up a node change the send service has not followed yet: one that finished after
+     * the screen stopped waiting for it, or one after which the service could not be replaced.
+     * Until then the send service holds the adapter that was stopped, so nothing is committed
+     * through it: the swap is quoted again on the new node, or fails with what kept the
+     * service from being replaced. Returns normally when there was no such change.
+     */
+    private fun followPendingNodeSwitch() {
+        when (val adoption = nodeFailover.adoptPendingSwitch(::replaceSendTransactionService)) {
+            SendNodeFailover.Adoption.None -> Unit
+            is SendNodeFailover.Adoption.Adopted -> {
+                requote()
+                val nodeSwitched = Translator.getString(R.string.Send_NodeSwitched_Description, adoption.nodeName)
+                throw SwapCommitFailedException(SwapCommitFailure.Failed, DepositNotSendableException(nodeSwitched))
+            }
+            is SendNodeFailover.Adoption.Failed ->
+                throw SwapCommitFailedException(SwapCommitFailure.Failed, adoption.error)
+        }
+    }
+
+    // For a quote: whether the send service was replaced after a node change it had not
+    // followed. Throws what kept it from being replaced, so that nothing is estimated through
+    // a service that holds a stopped adapter.
+    private fun pendingNodeSwitchAdopted(): Boolean =
+        when (val adoption = nodeFailover.adoptPendingSwitch(::replaceSendTransactionService)) {
+            SendNodeFailover.Adoption.None -> false
+            is SendNodeFailover.Adoption.Adopted -> true
+            is SendNodeFailover.Adoption.Failed -> throw adoption.error
+        }
+
+    // If there is no send service to be had on the new node, the change is kept and taken up
+    // again before the next quote or commit.
+    private fun serviceOnNewNode(outcome: SendNodeFailover.Outcome.Switched): String? {
+        val failure = nodeFailover.adopt(outcome, ::replaceSendTransactionService)
+        if (failure != null) {
+            Timber.e(failure, "No send service for %s on the node moved to", tokenIn.blockchainType.uid)
+        }
+        return if (failure == null) Translator.getString(R.string.Send_NodeSwitched_Description, outcome.nodeName) else null
+    }
+
     private fun handleUpdatedPriceImpactState(priceImpactState: PriceImpactService.State) {
         this.priceImpactState = priceImpactState
 
@@ -260,7 +354,9 @@ class SwapConfirmViewModel(
             fiatAmountOutMin = fiatAmountOutMin,
             currency = currency,
             networkFee = if (unpriced) null else sendTransactionState.networkFee,
-            cautions = if (unpriced) listOfNotNull(unpricedCaution) else sendTransactionState.cautions,
+            cautions = listOfNotNull(maybeSentCaution) +
+                if (unpriced) listOfNotNull(unpricedCaution) else sendTransactionState.cautions,
+            maybeSent = maybeSentCaution != null,
             // Frozen while sending: the committed deposit is re-estimated through the on-screen
             // service on chains without a fresh instance, and its interim not-sendable state
             // must not swap the button out from under the send running in its scope.
@@ -308,7 +404,7 @@ class SwapConfirmViewModel(
     }
 
     fun refresh(silent: Boolean = false) {
-        if (isInBackground || sending) return
+        if (isInBackground || sending || maybeSentCaution != null) return
 
         if (!silent) {
             loading = true
@@ -331,33 +427,14 @@ class SwapConfirmViewModel(
             try {
                 error = null
 
+                // The new send service asks for a fresh quote as soon as it is collected
+                if (pendingNodeSwitchAdopted()) return@launch
+
                 if (App.accountManager.activeAccount?.isWatchAccount != false) {
                     throw WatchAccountException()
                 }
 
-                val finalQuote = if (splitRecipients != null) {
-                    val splitProvider = swapProvider as? ISplitSwapProvider
-                        ?: throw IllegalStateException("${swapProvider.id} cannot split a swap")
-                    splitProvider.fetchSplitFinalQuote(
-                        tokenIn,
-                        tokenOut,
-                        amountIn,
-                        splitRecipients,
-                        sendTransactionSettings,
-                        swapQuote,
-                        slippage ?: IMultiSwapProvider.DEFAULT_SLIPPAGE,
-                    )
-                } else {
-                    swapProvider.fetchFinalQuote(
-                        tokenIn,
-                        tokenOut,
-                        amountIn,
-                        sendTransactionSettings,
-                        swapQuote,
-                        recipient,
-                        slippage ?: IMultiSwapProvider.DEFAULT_SLIPPAGE,
-                    )
-                }
+                val finalQuote = finalQuoteFromProvider()
 
                 ensureActive()
 
@@ -413,6 +490,10 @@ class SwapConfirmViewModel(
                 // in this case we should keep state as loading
                 // temp solution. need find better one
             } catch (t: Throwable) {
+                // The node failed the estimate, so the chain moves to another one. The new
+                // send service asks for a fresh quote as soon as it is collected.
+                if (switchNodeAfter(t) != null) return@launch
+
                 loading = false
                 initialLoading = false
                 error = t
@@ -420,6 +501,33 @@ class SwapConfirmViewModel(
                 emitState()
             }
         }
+    }
+
+    private suspend fun finalQuoteFromProvider(): SwapFinalQuote {
+        val maxSlippage = slippage ?: IMultiSwapProvider.DEFAULT_SLIPPAGE
+        if (splitRecipients == null) {
+            return swapProvider.fetchFinalQuote(
+                tokenIn,
+                tokenOut,
+                amountIn,
+                sendTransactionSettings,
+                swapQuote,
+                recipient,
+                maxSlippage,
+            )
+        }
+
+        val splitProvider = swapProvider as? ISplitSwapProvider
+            ?: throw IllegalStateException("${swapProvider.id} cannot split a swap")
+        return splitProvider.fetchSplitFinalQuote(
+            tokenIn,
+            tokenOut,
+            amountIn,
+            splitRecipients,
+            sendTransactionSettings,
+            swapQuote,
+            maxSlippage,
+        )
     }
 
     /**
@@ -435,6 +543,8 @@ class SwapConfirmViewModel(
         val recipient = this@SwapConfirmViewModel.recipient
 
         synchronized(this@SwapConfirmViewModel) {
+            // Checked here and not only by the button: nothing may send this swap again
+            maybeSentCaution?.let { throw DepositMaybeSentException(it.text) }
             if (sending) throw IllegalStateException("A swap is already being sent")
             sending = true
         }
@@ -456,6 +566,10 @@ class SwapConfirmViewModel(
                 throw WatchAccountException()
             }
 
+            // Before an order exists: the quote was estimated through a send service that
+            // holds a stopped adapter, so the swap is quoted again on the new node.
+            followPendingNodeSwitch()
+
             // The only step with side effects. On failure the quote is spent either way, so a
             // fresh preview replaces it; the reason is surfaced by the caller.
             val commitment = try {
@@ -474,8 +588,12 @@ class SwapConfirmViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
+                val nodeSwitched = switchNodeAfter(e)
                 requote()
-                throw SwapCommitFailedException(SwapCommitFailure.Failed, e)
+                throw SwapCommitFailedException(
+                    SwapCommitFailure.Failed,
+                    nodeSwitched?.let { DepositNotSendableException(it) } ?: e,
+                )
             }
 
             // Saved before broadcasting so the record survives the app dying between the two, and
@@ -486,13 +604,57 @@ class SwapConfirmViewModel(
             // the next press, through a notice.
             val recordId = saveSwapRecord(commitment, recipient)
 
+            // Set when the send failed but the wallet lists the deposit afterwards
+            var deliveredHash: String? = null
             val result = try {
-                service.sendTransaction(swapDefenseState.mevProtectionEnabled)
-            } finally {
-                if (service !== sendTransactionService) service.clear()
+                try {
+                    service.sendTransaction(swapDefenseState.mevProtectionEnabled)
+                } finally {
+                    if (service !== sendTransactionService) service.clear()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                when (val outcome = nodeFailover.handle(e)) {
+                    // The node failed before anything was sent: the order lapses unfunded like
+                    // one whose deposit could not be built, and the next press commits a new
+                    // one on the node the chain was moved to.
+                    is SendNodeFailover.Outcome.Switched -> {
+                        val nodeSwitched = serviceOnNewNode(outcome) ?: throw e
+                        requote()
+                        throw SwapCommitFailedException(SwapCommitFailure.Failed, DepositNotSendableException(nodeSwitched))
+                    }
+
+                    // As on the send screen: the screen says what is being done while the
+                    // chain is moved to another node and the deposit is looked for there, and
+                    // shows nothing while a chain that is not moved is asked directly.
+                    // Nothing is sent again from here either way.
+                    is SendNodeFailover.Outcome.MaybeSent -> {
+                        showChecking()
+                        val delivery = nodeFailover.confirmDelivery(outcome.transactionHash, outcome.partlySent)
+                        when (delivery) {
+                            is SendNodeFailover.Delivery.Found -> {
+                                maybeSentCaution = null
+                                emitState()
+                                deliveredHash = delivery.transactionHash
+                                null
+                            }
+
+                            is SendNodeFailover.Delivery.NotFound -> {
+                                val text = delivery.nodeName
+                                    ?.let { Translator.getString(R.string.Send_MaybeSent_NotFound, it) }
+                                    ?: Translator.getString(R.string.Send_MaybeSent_Description)
+                                showMaybeSent(text)
+                                throw DepositMaybeSentException(text)
+                            }
+                        }
+                    }
+
+                    SendNodeFailover.Outcome.Unhandled -> throw e
+                }
             }
 
-            val txHash = transactionHash(result)
+            val txHash = deliveredHash ?: result?.let { transactionHash(it) }
             val providerSwapId = commitment.providerSwapId
             if (txHash != null) {
                 App.swapRecordManager.updateTransactionHash(recordId, txHash)
@@ -570,6 +732,20 @@ class SwapConfirmViewModel(
         }
     }
 
+    // Only a chain that is moved to another node has something to say while it checks
+    private fun showChecking() {
+        nodeFailover.checkingText?.let { showMaybeSent(Translator.getString(it)) }
+    }
+
+    private fun showMaybeSent(text: String) {
+        maybeSentCaution = CautionViewItem(
+            title = Translator.getString(R.string.Send_MaybeSent_Title),
+            text = text,
+            type = CautionViewItem.Type.Error,
+        )
+        emitState()
+    }
+
     private fun transactionHash(result: SendTransactionResult): String? = when (result) {
         is SendTransactionResult.Evm -> result.transactionHash
         is SendTransactionResult.Btc -> result.transactionRecord?.transactionHash
@@ -637,10 +813,15 @@ class SwapConfirmViewModel(
     }
 
     fun setRecipient(recipient: Address?) {
-        // A split's recipients were fixed before this screen.
-        if (isSplit) return
-        // a mandatory external recipient can be changed but never cleared
-        if (recipient == null && recipientRequired) return
+        val fixed = when {
+            // The swap that may have been sent pays the recipient on screen
+            maybeSentCaution != null -> true
+            // A split's recipients were fixed before this screen.
+            isSplit -> true
+            // a mandatory external recipient can be changed but never cleared
+            else -> recipient == null && recipientRequired
+        }
+        if (fixed) return
 
         this.recipient = recipient
 
@@ -648,6 +829,7 @@ class SwapConfirmViewModel(
     }
 
     fun setSlippage(slippage: BigDecimal) {
+        if (maybeSentCaution != null) return
         if (slippage == this.slippage) return
 
         this.slippage = slippage
@@ -702,6 +884,8 @@ data class SwapConfirmUiState(
     val currency: Currency,
     val networkFee: SendModule.AmountData?,
     val cautions: List<CautionViewItem>,
+    // The deposit may have been sent: the screen shows why and offers nothing to press
+    val maybeSent: Boolean,
     val validQuote: Boolean,
     val priceImpact: BigDecimal?,
     val priceImpactLevel: PriceImpactLevel?,

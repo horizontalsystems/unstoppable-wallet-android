@@ -1618,6 +1618,7 @@
     <string name="AddZanoNode_AddNode">Adicionar nó</string>
     <string name="AddZanoNode_NodeUrl">URL do nó</string>
     <string name="ZanoNodeSettings_Description">Escolha o nó que o aplicativo Unstoppable deve usar para sincronizar a(s) carteira(s).</string>
+    <string name="ZanoNodeSettings_AutoSelectDescription">Mudar para outro nó quando o selecionado falhar</string>
     <string name="LocalBackup_ProtectBackup">Proteger backup</string>
     <string name="LocalBackup_ProtectBackupDescription">Crie uma senha para proteger seu arquivo de backup.</string>
     <string name="LocalBackup_BackupName">Nome do backup</string>
@@ -1706,7 +1707,7 @@
     <string name="PasskeyTerms_Responsibility_Description">Você é responsável pelo acesso ao seu dispositivo. A Unstoppable não pode recuperar esta carteira se o acesso for perdido.</string>
     <string name="CoinPage_Buy">Comprar</string>
     <string name="CoinPage_Sell">Vender</string>
-    <string name="MoneroNodeSettings_AutoSelectDescription">Usar automaticamente o nó mais rápido</string>
+    <string name="MoneroNodeSettings_AutoSelectDescription">Mudar para outro nó quando o selecionado falhar ou estiver muito mais lento</string>
     <string name="Send_Memo_PublicWarning">Este memorando será público na blockchain.</string>
     <string name="Send_Memo_EncryptedInfo">Este memorando está criptografado e é visível apenas para você e o destinatário.</string>
     <string name="Send_Memo_OffchainInfo">Armazenado apenas neste dispositivo — não na blockchain.</string>
@@ -1786,7 +1787,7 @@
     <string name="NetworkSettings_AutoSelect">Seleção automática</string>
     <string name="NetworkSettings_Unreachable">Inacessível</string>
     <string name="NetworkSettings_Latency">%d ms</string>
-    <string name="ZcashEndpointSettings_AutoSelectDescription">Usar automaticamente o servidor mais rápido</string>
+    <string name="ZcashEndpointSettings_AutoSelectDescription">Mudar para outro servidor quando o selecionado falhar ou estiver muito mais lento</string>
     <string name="Send_Hodler_PrivateSendUnavailable">Não disponível quando Private Send está ativado.</string>
     <string name="Appearance_ChartButton">Botão de Gráfico</string>
     <string name="Appearance_ChartButton_Tip">Mostrar o botão de gráfico na página de saldo de tokens.</string>
@@ -1876,6 +1877,10 @@
     <string name="Send_DestinationTag_Title">Tag de destino</string>
     <string name="SwapHistory_StatusActionRequired">Ação necessária</string>
     <string name="Send_Error_MemoTooLong">Memo é muito longo</string>
+    <string name="Send_NodeSwitched_Title">Nó alterado</string>
+    <string name="Send_NodeSwitched_Description">O nó parou de responder, então a carteira mudou para %s. Confira os detalhes e envie novamente.</string>
+    <string name="Send_MaybeSent_Title">A transação pode ter sido enviada</string>
+    <string name="Send_MaybeSent_Description">O nó não confirmou a transação, então ela pode ter sido enviada. Confira o histórico de transações antes de enviar novamente.</string>
     <string name="Transactions_TrustLimit">Limite de Confiança</string>
     <plurals name="WalletConnect_Solana_SignTransactionsCount">
         <item quantity="one">Assinar %d transação</item>
@@ -1992,6 +1997,9 @@
     <string name="NetworkSettings_NotSynced">Não sincronizado</string>
     <string name="WalletName_Default">Carteira %d</string>
     <string name="WalletName_WatchDefault">Carteira de observação %d</string>
+    <string name="EvmNetwork_AutoSelectDescription">Mudar para outro provedor quando o selecionado falhar</string>
+    <string name="Send_MaybeSent_Checking">O nó não confirmou a transação. A carteira está mudando para outro nó para verificar se ela foi enviada.</string>
+    <string name="Send_MaybeSent_NotFound">A carteira mudou para %s e não encontrou a transação lá. Confira o histórico de transações antes de enviar novamente.</string>
     <string name="Send_Max">MÁX</string>
     <string name="Swap_RateUnavailable">cotação indisponível</string>
 </resources>
