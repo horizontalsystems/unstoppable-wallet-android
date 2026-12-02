@@ -29,4 +29,18 @@ class MarketDeepLinksTest {
         assertFalse(isMarket("https://unstoppable.money/referral?userId=1"))
         assertFalse(isMarket("myscheme://coin-page?uid=bitcoin"))
     }
+
+    @Test
+    fun `coin and platform uids are valid`() {
+        listOf("bitcoin", "binance-smart-chain", "0x", "usd-coin", "terrausd_wormhole", "token-v1.5").forEach {
+            assertTrue(it, MarketDeepLinks.isValidUid(it))
+        }
+    }
+
+    @Test
+    fun `uids that are not a plain path segment are invalid`() {
+        listOf("", ".", "..", "...", ".bitcoin", "../coins", "a/b", "a\\b", "%2e%2e", "bit coin", "bitcoin?x=1", "bitcoin#x").forEach {
+            assertFalse(it, MarketDeepLinks.isValidUid(it))
+        }
+    }
 }
