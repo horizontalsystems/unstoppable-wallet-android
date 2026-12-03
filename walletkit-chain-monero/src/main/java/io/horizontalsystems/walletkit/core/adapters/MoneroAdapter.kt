@@ -16,6 +16,7 @@ import io.horizontalsystems.walletkit.core.ISendMoneroAdapter
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
 import io.horizontalsystems.walletkit.core.LocalizedException
 import io.horizontalsystems.walletkit.core.MoneroAccountInfo
+import io.horizontalsystems.walletkit.core.MoneroSendAll
 import io.horizontalsystems.walletkit.core.MoneroUnspentOutput
 import io.horizontalsystems.walletkit.core.managers.MoneroNodeManager
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
@@ -225,8 +226,20 @@ class MoneroAdapter(
         address: String,
         memo: String?,
         selectedOutputs: List<String>?
+    ): String = send(amount.movePointRight(DECIMALS).toLong(), address, memo, selectedOutputs)
+
+    override suspend fun sendAll(
+        address: String,
+        memo: String?,
+        selectedOutputs: List<String>?
+    ): String = send(MoneroKit.SEND_ALL, address, memo, selectedOutputs)
+
+    private suspend fun send(
+        amountInPiconero: Long,
+        address: String,
+        memo: String?,
+        selectedOutputs: List<String>?
     ): String = withContext(Dispatchers.IO) {
-        val amountInPiconero = amount.movePointRight(DECIMALS).toLong()
         val result = withOpenWallet { kit.send(amountInPiconero, address, memo, selectedOutputs, activeAccount) }
         when (result) {
             is SendResult.Sent -> result.transactionHash
@@ -247,6 +260,16 @@ class MoneroAdapter(
     ): BigDecimal = withContext(Dispatchers.IO) {
         val amountInPiconero = amount.movePointRight(DECIMALS).toLong()
         withOpenWallet { kit.estimateFee(amountInPiconero, address, memo, activeAccount) }.scaledDown(DECIMALS)
+    }
+
+    // JNI: builds and signs the transfer, as long as a send takes, and drops it
+    override suspend fun estimateSendAll(
+        address: String,
+        memo: String?,
+        selectedOutputs: List<String>?
+    ): MoneroSendAll = withContext(Dispatchers.IO) {
+        val estimate = withOpenWallet { kit.estimateSendAll(address, memo, selectedOutputs, activeAccount) }
+        MoneroSendAll(amount = estimate.amount.scaledDown(DECIMALS), fee = estimate.fee.scaledDown(DECIMALS))
     }
 
     // Set by stop(): the kit keeps its last sync state after it stops, so a replaced adapter

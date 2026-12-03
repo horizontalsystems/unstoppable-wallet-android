@@ -455,7 +455,19 @@ interface ISendMoneroAdapter {
     suspend fun getUnspentOutputs(): List<MoneroUnspentOutput>
     suspend fun send(amount: BigDecimal, address: String, memo: String?, selectedOutputs: List<String>? = null): String
     suspend fun estimateFee(amount: BigDecimal, address: String, memo: String?) : BigDecimal
+
+    /**
+     * What a transfer of everything that can be spent (the selected outputs, when given) comes
+     * to. Built and signed, then dropped: takes as long as a send.
+     */
+    suspend fun estimateSendAll(address: String, memo: String?, selectedOutputs: List<String>? = null): MoneroSendAll
+
+    /** Sends everything that can be spent (the selected outputs, when given), less the fee. */
+    suspend fun sendAll(address: String, memo: String?, selectedOutputs: List<String>? = null): String
 }
+
+/** A transfer of everything that can be spent: what reaches the recipient, and the fee. */
+data class MoneroSendAll(val amount: BigDecimal, val fee: BigDecimal)
 
 data class MoneroUnspentOutput(
     val keyImage: String,

@@ -199,10 +199,14 @@ class SendV2ConfirmViewModel(
                 emitState()
             }
             // Nothing is estimated through a service that holds a stopped adapter
-            var failure = (pendingNodeSwitch() as? SendNodeFailover.Adoption.Failed)?.error ?: estimate(value)
+            var failure = when (val adoption = pendingNodeSwitch()) {
+                is SendNodeFailover.Adoption.Failed -> adoption.error
+                is SendNodeFailover.Adoption.Adopted -> estimate(amountForNewService(value))
+                SendNodeFailover.Adoption.None -> estimate(value)
+            }
             if (failure != null && switchNodeAfter(failure) is SendNodeFailover.Outcome.Switched) {
                 // The node failed the estimate, so nothing was sent: estimate on the new one.
-                failure = estimate(value)
+                failure = estimate(amountForNewService(value))
             }
             if (failure != null) {
                 error = failure
@@ -211,6 +215,15 @@ class SendV2ConfirmViewModel(
                 emitState()
             }
         }
+    }
+
+    // A service that took the place of another knows nothing of the rounds before it. Sending
+    // the maximum starts over from the whole balance, so that the new service sees what it is:
+    // Monero, for one, prices and sends the whole balance as a sweep, not as a lowered amount.
+    private fun amountForNewService(value: BigDecimal): BigDecimal {
+        if (!sendMax) return value
+        adjusting = true
+        return amount
     }
 
     /** Hands the transfer to the service. Returns what went wrong, or null. */
@@ -284,7 +297,8 @@ class SendV2ConfirmViewModel(
     // Nothing was sent. The transfer is estimated on the new node, and the user sends again
     // after a look at it: the fee may differ.
     private suspend fun reviewOnNewNode(): SendResult.Failed {
-        error = estimate(submittedAmount ?: amount)
+        error = estimate(amountForNewService(submittedAmount ?: amount))
+        if (error != null) adjusting = false
         emitState()
         return SendResult.Failed(
             HSCaution(TranslatableString.PlainString(nodeSwitchedCaution?.text.orEmpty())),
