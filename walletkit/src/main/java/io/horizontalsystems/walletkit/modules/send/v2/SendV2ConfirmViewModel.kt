@@ -429,8 +429,10 @@ class SendV2ConfirmViewModel(
     // A press can be queued behind another one before the screen shows that it is sending.
     // By the time it gets its turn, the first may have sent the transfer, or left it open
     // whether it did: this one must not send it again. After a failure that sent nothing, a
-    // press sends as before.
-    private fun maySend(): Boolean = maybeSentCaution == null && sendResult !is SendResult.Sent
+    // press sends as before. Nor while a max send is still being lowered to what fits: the
+    // screen shows it as not sendable then, and the transfer is not the one to be sent.
+    private fun maySend(): Boolean =
+        !adjusting && maybeSentCaution == null && sendResult !is SendResult.Sent
 
     private suspend fun broadcast() {
         sendResult = SendResult.Sending
