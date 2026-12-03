@@ -455,6 +455,26 @@ interface ISendMoneroAdapter {
     suspend fun getUnspentOutputs(): List<MoneroUnspentOutput>
     suspend fun send(amount: BigDecimal, address: String, memo: String?, selectedOutputs: List<String>? = null): String
     suspend fun estimateFee(amount: BigDecimal, address: String, memo: String?) : BigDecimal
+
+    /**
+     * Builds and signs the transfer of everything that can be spent (the selected outputs, when
+     * given), and says what it comes to. Nothing is sent: the wallet keeps it, and
+     * [MoneroSendAll.send] broadcasts it. Takes as long as a send.
+     */
+    suspend fun estimateSendAll(address: String, memo: String?, selectedOutputs: List<String>? = null): MoneroSendAll
+}
+
+/**
+ * A transfer of everything that can be spent, as the wallet built, signed and kept it: what
+ * reaches the recipient, and the fee. [send] broadcasts those bytes and builds nothing. When the
+ * wallet no longer holds them, it throws a not-sent error with the reason EstimateExpired.
+ */
+class MoneroSendAll(
+    val amount: BigDecimal,
+    val fee: BigDecimal,
+    private val broadcast: suspend (memo: String?) -> String,
+) {
+    suspend fun send(memo: String?): String = broadcast(memo)
 }
 
 data class MoneroUnspentOutput(

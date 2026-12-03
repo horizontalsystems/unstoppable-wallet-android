@@ -583,6 +583,7 @@
     <string name="Send_Error_MemoTooLong">Memo is too long</string>
     <string name="Send_NodeSwitched_Title">Node switched</string>
     <string name="Send_NodeSwitched_Description">The node stopped responding, so the wallet moved to %s. Check the details and send again.</string>
+    <string name="Send_TransactionRebuilt_Description">The wallet had to prepare the transaction again, so the amount or fee may have changed. Check the details and send again.</string>
     <string name="Send_MaybeSent_Title">Transaction may have been sent</string>
     <string name="Send_MaybeSent_Description">The node did not confirm the transaction, so it may have been sent. Check the transaction history before sending again.</string>
     <string name="Send_Error_SendToSelf">Sending %s to your own address is not allowed. Please enter a different recipient address.</string>
