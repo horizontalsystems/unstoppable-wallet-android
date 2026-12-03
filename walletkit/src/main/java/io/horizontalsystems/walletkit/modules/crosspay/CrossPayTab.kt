@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.crosspay
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -57,6 +58,7 @@ import java.math.BigDecimal
 fun CrossPayTabBody(
     navigation: HSNavigation,
     viewModel: CrossPayTabViewModel,
+    keyboardInsets: WindowInsets,
 ) {
     val uiState = viewModel.uiState
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -176,7 +178,7 @@ fun CrossPayTabBody(
                 .align(Alignment.BottomCenter)
                 .onSizeChanged { actionButtonHeight = it.height }
         ) {
-            HiddenWithKeyboard {
+            HiddenWithKeyboard(keyboardInsets) {
                 InfoCard(
                     modifier = Modifier
                         .fillMaxWidth()

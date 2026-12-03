@@ -11,6 +11,7 @@ import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.components.HSFolderTab
 import io.horizontalsystems.designkit.components.HSIconButton
 import io.horizontalsystems.designkit.components.HSTabsFolder
+import io.horizontalsystems.designkit.components.HSTabsFolderContent
 import io.horizontalsystems.designkit.theme.ColoredTextStyle
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -21,9 +22,9 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import io.horizontalsystems.walletkit.modules.multiswap.ui.riskLevelColor
@@ -54,6 +55,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -109,6 +111,7 @@ import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
+import io.horizontalsystems.walletkit.uiv3.components.rememberTabContentImeInsets
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellSecondary
@@ -192,26 +195,23 @@ fun SwapScreen(
                 },
             )
             // Each tab keeps its own view model in the screen's store, so switching back finds
-            // its tokens, amount and quote. Only the shown tab is composed, so only it requotes.
-            when (selectedTab) {
-                SwapTab.Standard -> SwapTabScreen(
+            // its tokens, amount and quote. A tab is composed only while it shows, the one being
+            // left until it has faded out, so only the shown tab requotes.
+            HSTabsFolderContent(
+                selectedTab = selectedTab,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+            ) { tab ->
+                SwapTabScreen(
                     navigation = navigation,
                     parentScreenContentKey = parentScreenContentKey,
                     tokenIn = tokenIn,
                     tokenOut = tokenOut,
-                    split = false,
+                    split = tab == SwapTab.Split,
                     closeAfterSwap = closeAfterSwap,
-                    autofocus = autofocus,
-                )
-
-                SwapTab.Split -> SwapTabScreen(
-                    navigation = navigation,
-                    parentScreenContentKey = parentScreenContentKey,
-                    tokenIn = tokenIn,
-                    tokenOut = tokenOut,
-                    split = true,
-                    closeAfterSwap = closeAfterSwap,
-                    autofocus = false,
+                    autofocus = autofocus && tab == SwapTab.Standard,
+                    leaving = tab != selectedTab,
                 )
             }
         }
@@ -229,6 +229,7 @@ private fun SwapTabScreen(
     split: Boolean,
     closeAfterSwap: Boolean,
     autofocus: Boolean,
+    leaving: Boolean,
 ) {
     val swapViewModelKey = if (split) SwapViewModel.PRIVATE_VIEW_MODEL_KEY else null
     val viewModel = viewModel<SwapViewModel>(
@@ -345,9 +346,13 @@ private fun SwapTabScreen(
         }
     }
 
+    // A tab that is being left stays composed until it has faded out; a result that
+    // arrives then must not open its confirmation or sheets over the other tab.
+    val isLeaving by rememberUpdatedState(leaving)
     LaunchedEffect(Unit) {
         viewModel.amlCheckEventFlow.collect { event ->
             proceeding = false
+            if (isLeaving) return@collect
 
             // A throw here would end the collect and take the whole flow down with it: no later
             // AML result would be handled, and since the latch is only released here, the next tap
@@ -464,7 +469,8 @@ private fun SwapTabScreen(
         navigation = navigation,
         onResume = viewModel::onResume,
         onPause = viewModel::onPause,
-        autofocus = autofocus
+        autofocus = autofocus,
+        leaving = leaving,
     )
 }
 
@@ -488,7 +494,10 @@ private fun SwapScreenInner(
     onResume: () -> Unit,
     onPause: () -> Unit,
     autofocus: Boolean,
+    leaving: Boolean,
 ) {
+    val keyboardInsets = rememberTabContentImeInsets(leaving)
+
     LifecycleResumeEffect(Unit) {
         onResume.invoke()
         onPauseOrDispose {
@@ -575,7 +584,7 @@ private fun SwapScreenInner(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
-                        .imePadding()
+                        .windowInsetsPadding(keyboardInsets)
                 ) {
                     Column(
                         modifier = Modifier
@@ -620,7 +629,7 @@ private fun SwapScreenInner(
                             .align(Alignment.BottomCenter)
                             .onSizeChanged { actionButtonHeight = it.height }
                     ) {
-                        HiddenWithKeyboard {
+                        HiddenWithKeyboard(keyboardInsets) {
                             SwapNotices(split = uiState.split, currentStep = uiState.currentStep)
                         }
                         SwapActionButton(

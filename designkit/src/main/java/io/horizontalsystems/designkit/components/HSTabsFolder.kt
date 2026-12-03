@@ -1,8 +1,16 @@
 package io.horizontalsystems.designkit.components
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.updateTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -39,9 +47,14 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.R
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
@@ -90,6 +103,57 @@ fun HSTabsFolder(
                 icon = tab.icon,
                 indicator = tab.indicator,
             )
+        }
+    }
+}
+
+/**
+ * The content under [HSTabsFolder], on the surface the active flap joins. On a
+ * switch the old content fades out and the new one fades in, both moving
+ * [ContentShift] away from the side the new tab is on. [content] is also called
+ * for the tab being left, until it has faded out.
+ */
+@Composable
+fun <T : Comparable<T>> HSTabsFolderContent(
+    selectedTab: T,
+    modifier: Modifier = Modifier,
+    content: @Composable (tab: T) -> Unit,
+) {
+    val shift = with(LocalDensity.current) { ContentShift.toPx() }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+
+    val transition = updateTransition(selectedTab, label = "folder tabs content")
+    Box(
+        modifier = modifier
+            .background(ComposeAppTheme.colors.lawrence)
+            // The new content lies over the old one while it is still transparent, so
+            // a touch during the switch would act on content the user cannot see yet.
+            .pointerInput(transition) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        if (transition.isRunning) event.changes.forEach { it.consume() }
+                    }
+                }
+            },
+        propagateMinConstraints = true,
+    ) {
+        transition.AnimatedContent(
+            transitionSpec = {
+                // +1 when the new tab is to the right of the old one.
+                val side = if ((targetState > initialState) != rtl) 1 else -1
+                val enter = fadeIn(
+                    tween(CONTENT_IN_FADE_MILLIS, delayMillis = CONTENT_OUT_FADE_MILLIS, easing = ContentInFadeEasing)
+                ) + slideInHorizontally(tween(SHIFT_MILLIS, easing = FadeEasing)) { (side * shift).toInt() }
+                val exit = fadeOut(tween(CONTENT_OUT_FADE_MILLIS, easing = ContentOutFadeEasing)) +
+                    slideOutHorizontally(tween(CONTENT_OUT_FADE_MILLIS, easing = ContentOutShiftEasing)) {
+                        (-side * shift * ContentOutShiftShare).toInt()
+                    }
+                // No size animation: the content fills what the screen gives it.
+                (enter togetherWith exit).using(null)
+            },
+        ) {
+            content(it)
         }
     }
 }
@@ -189,6 +253,22 @@ private const val SHIFT_MILLIS = 300
 private val FadeEasing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f)
 private val ShiftEasing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 private val InactiveDrop = 1.dp
+
+private const val CONTENT_OUT_FADE_MILLIS = 90
+private const val CONTENT_IN_FADE_MILLIS = 210
+private val ContentOutFadeEasing = CubicBezierEasing(0.4f, 0f, 1f, 1f)
+private val ContentInFadeEasing = CubicBezierEasing(0f, 0f, 0.2f, 1f)
+private val ContentShift = 30.dp
+
+// The old content moves along the same SHIFT_MILLIS curve as the new one, but it
+// is invisible once its fade ends. Its move is cut there, so that it leaves the
+// composition then and takes no taps while hidden: this is the part of the curve
+// it covers until that moment, stretched over the fade's duration.
+private const val CONTENT_OUT_TIME_SHARE = CONTENT_OUT_FADE_MILLIS.toFloat() / SHIFT_MILLIS
+private val ContentOutShiftShare = FadeEasing.transform(CONTENT_OUT_TIME_SHARE)
+private val ContentOutShiftEasing = Easing { fraction ->
+    FadeEasing.transform(fraction * CONTENT_OUT_TIME_SHARE) / ContentOutShiftShare
+}
 private val TabOverlap = 4.dp
 
 /**
@@ -279,12 +359,19 @@ private fun Preview_HSTabsFolder() {
                 selectedIndex = selected,
                 onSelect = { selected = it },
             )
-            Box(
+            HSTabsFolderContent(
+                selectedTab = selected,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(80.dp)
-                    .background(ComposeAppTheme.colors.lawrence)
-            )
+                    .height(80.dp),
+            ) {
+                Text(
+                    text = "Content $it",
+                    modifier = Modifier.padding(16.dp),
+                    color = ComposeAppTheme.colors.leah,
+                    style = ComposeAppTheme.typography.subheadSB,
+                )
+            }
         }
     }
 }

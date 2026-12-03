@@ -10,12 +10,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -53,6 +54,7 @@ import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.components.HSFolderTab
 import io.horizontalsystems.designkit.components.HSTabsFolder
+import io.horizontalsystems.designkit.components.HSTabsFolderContent
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
@@ -80,6 +82,7 @@ import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
+import io.horizontalsystems.walletkit.uiv3.components.rememberTabContentImeInsets
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
@@ -154,30 +157,44 @@ fun SendV2Screen(
                     viewModel.onSelectTab(tabs[it])
                 },
             )
-            Column(
+            HSTabsFolderContent(
+                selectedTab = uiState.tab,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f)
-                    .background(ComposeAppTheme.colors.lawrence)
-                    .imePadding()
-            ) {
-                if (formViewModel == null) {
-                    val crossPayViewModel = viewModel<CrossPayTabViewModel>(
-                        factory = CrossPayTabViewModel.Factory(wallet, viewModel.chainSettingsFlow)
-                    )
-                    CrossPayTabBody(
-                        navigation = navigation,
-                        viewModel = crossPayViewModel,
-                    )
-                } else {
-                    SendFormTab(
-                        navigation = navigation,
-                        viewModel = formViewModel,
-                        isPrivateSend = uiState.isPrivateSend,
-                        sendEntryPointDestId = sendEntryPointDestId,
-                        focusAmount = !amountFocusRequested,
-                        onAmountFocused = { amountFocusRequested = true },
-                    )
+                    .weight(1f),
+            ) { tab ->
+                val keyboardInsets = rememberTabContentImeInsets(leaving = tab != uiState.tab)
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .windowInsetsPadding(keyboardInsets)
+                ) {
+                    if (tab == SendTab.CrossPay) {
+                        val crossPayViewModel = viewModel<CrossPayTabViewModel>(
+                            factory = CrossPayTabViewModel.Factory(wallet, viewModel.chainSettingsFlow)
+                        )
+                        CrossPayTabBody(
+                            navigation = navigation,
+                            viewModel = crossPayViewModel,
+                            keyboardInsets = keyboardInsets,
+                        )
+                    } else {
+                        // The tab being left is still shown while it fades out, so each form
+                        // is found by its own tab, not by the selected one.
+                        SendFormTab(
+                            navigation = navigation,
+                            viewModel = viewModel<SendFormViewModel>(
+                                key = "SendForm.$tab",
+                                factory = SendFormViewModel.Factory(wallet, tab, purpose, viewModel.chainSettingsFlow),
+                            ),
+                            isPrivateSend = tab == SendTab.Private,
+                            keyboardInsets = keyboardInsets,
+                            sendEntryPointDestId = sendEntryPointDestId,
+                            focusAmount = !amountFocusRequested,
+                            onAmountFocused = { amountFocusRequested = true },
+                        )
+                    }
                 }
             }
         }
@@ -190,6 +207,7 @@ private fun ColumnScope.SendFormTab(
     navigation: HSNavigation,
     viewModel: SendFormViewModel,
     isPrivateSend: Boolean,
+    keyboardInsets: WindowInsets,
     sendEntryPointDestId: KClass<out HSPage>,
     focusAmount: Boolean,
     onAmountFocused: () -> Unit,
@@ -384,7 +402,7 @@ private fun ColumnScope.SendFormTab(
                     .onSizeChanged { actionButtonHeight = it.height }
             ) {
                 if (isPrivateSend) {
-                    HiddenWithKeyboard {
+                    HiddenWithKeyboard(keyboardInsets) {
                         InfoCard(
                             modifier = Modifier
                                 .fillMaxWidth()

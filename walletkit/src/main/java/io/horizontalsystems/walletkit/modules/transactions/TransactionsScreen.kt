@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.node.Ref
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.HSFolderTab
 import io.horizontalsystems.designkit.components.HSTabsFolder
+import io.horizontalsystems.designkit.components.HSTabsFolderContent
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.imageUrl
@@ -90,8 +92,6 @@ fun TransactionsScreen(
     val showFilterAlertDot by viewModel.filterResetEnabled.observeAsState(false)
 
     val uiState = viewModel.uiState
-    val syncing = uiState.syncing
-    val transactions = uiState.transactions
 
     var listVisible by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
@@ -134,75 +134,93 @@ fun TransactionsScreen(
                 }
             )
 
-            Crossfade(
-                // The list waits for the view model to follow a tab switch. The outgoing content
-                // reads the current state too, so it draws nothing while the tabs differ: the old
-                // tab's rows never show, not even fading out, under the new tab.
-                uiState.viewState.takeIf { uiState.tab == selectedTab },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(ComposeAppTheme.colors.lawrence),
-                label = ""
-            ) { viewState ->
-                if (listVisible && viewState == ViewState.Success && uiState.tab == selectedTab) {
-                    val pagedList = uiState.tab == ActivityTab.Transfers
-                    transactions?.let { transactionItems ->
-                        if (transactionItems.isEmpty()) {
-                            if (syncing) {
-                                ListEmptyView(
-                                    modifier = Modifier
-                                        .background(ComposeAppTheme.colors.lawrence)
-                                        .testTag(TestTags.TX_WAITING_SYNC),
-                                    text = stringResource(R.string.Transactions_WaitForSync),
-                                    icon = R.drawable.clock_24
-                                )
-                            } else {
-                                ListEmptyView(
-                                    modifier = Modifier
-                                        .background(ComposeAppTheme.colors.lawrence)
-                                        .testTag(if (pagedList) TestTags.TX_EMPTY else TestTags.ACTIVITY_EMPTY),
-                                    text = stringResource(uiState.tab.emptyText),
-                                    icon = R.drawable.outgoingraw_24
-                                )
-                            }
-                        } else {
-                            val listState = rememberSaveable(
-                                uiState.transactionListId,
-                                (accountsViewModel.balanceScreenState as? BalanceScreenState.HasAccount)?.accountViewItem?.id,
-                                saver = LazyListState.Saver
-                            ) {
-                                LazyListState(0, 0)
-                            }
+            HSTabsFolderContent(
+                selectedTab = selectedTab,
+                modifier = Modifier.fillMaxSize(),
+            ) { tab ->
+                // The view model follows a tab switch a moment later, and the tab being left
+                // stays on screen until it has faded out. So each tab shows the last state the
+                // view model had for it, and nothing before the first one: no tab ever draws
+                // another tab's rows.
+                val ownState = remember { Ref<TransactionsUiState>() }
+                if (uiState.tab == tab) {
+                    ownState.value = uiState
+                }
+                val tabState = ownState.value
 
-                            val onClick: (TransactionViewItem) -> Unit = remember {
-                                {
-                                    onTransactionClick(
-                                        it,
-                                        viewModel,
-                                        navigation
-                                    )
-                                }
-                            }
+                Crossfade(
+                    targetState = tabState?.viewState,
+                    modifier = Modifier.fillMaxSize(),
+                    label = ""
+                ) { viewState ->
+                    if (listVisible && viewState == ViewState.Success && tabState != null) {
+                        // Only Transfers pages its on-chain transactions in and fetches their
+                        // rates; swap record rows have no on-chain transaction. A list that is
+                        // fading out after a switch must not ask either of the view model,
+                        // which is already on another tab.
+                        val reportsRows = { tab == ActivityTab.Transfers && viewModel.uiState.tab == tab }
 
-                            LazyColumn(
-                                state = listState,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(ComposeAppTheme.colors.lawrence)
-                            ) {
-                                transactionList(
-                                    transactionsMap = transactionItems,
-                                    // Swap record rows have no on-chain transaction to fetch a rate for.
-                                    willShow = { if (pagedList) viewModel.willShow(it) },
-                                    onClick = onClick,
-                                    // Only Transfers pages its on-chain transactions in.
-                                    onBottomReached = { if (pagedList) viewModel.onBottomReached() }
-                                )
-                            }
-                        }
+                        ActivityTabContent(
+                            uiState = tabState,
+                            accountId = (accountsViewModel.balanceScreenState as? BalanceScreenState.HasAccount)
+                                ?.accountViewItem?.id,
+                            willShow = { if (reportsRows()) viewModel.willShow(it) },
+                            onClick = { onTransactionClick(it, viewModel, navigation) },
+                            onReachBottom = { if (reportsRows()) viewModel.onBottomReached() },
+                        )
                     }
                 }
             }
+        }
+    }
+}
+
+/** One tab's list, or what stands in for an empty one. */
+@Composable
+private fun ActivityTabContent(
+    uiState: TransactionsUiState,
+    accountId: String?,
+    willShow: (TransactionViewItem) -> Unit,
+    onClick: (TransactionViewItem) -> Unit,
+    onReachBottom: () -> Unit,
+) {
+    val transactionItems = uiState.transactions ?: return
+    val tab = uiState.tab
+    val pagedList = tab == ActivityTab.Transfers
+
+    if (transactionItems.isEmpty()) {
+        if (uiState.syncing) {
+            ListEmptyView(
+                modifier = Modifier.testTag(TestTags.TX_WAITING_SYNC),
+                text = stringResource(R.string.Transactions_WaitForSync),
+                icon = R.drawable.clock_24
+            )
+        } else {
+            ListEmptyView(
+                modifier = Modifier.testTag(if (pagedList) TestTags.TX_EMPTY else TestTags.ACTIVITY_EMPTY),
+                text = stringResource(tab.emptyText),
+                icon = R.drawable.outgoingraw_24
+            )
+        }
+    } else {
+        val listState = rememberSaveable(
+            uiState.transactionListId,
+            accountId,
+            saver = LazyListState.Saver
+        ) {
+            LazyListState(0, 0)
+        }
+
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize()
+        ) {
+            transactionList(
+                transactionsMap = transactionItems,
+                willShow = willShow,
+                onClick = onClick,
+                onBottomReached = onReachBottom,
+            )
         }
     }
 }
