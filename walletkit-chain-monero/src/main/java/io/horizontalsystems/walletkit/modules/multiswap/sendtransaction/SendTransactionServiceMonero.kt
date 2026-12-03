@@ -35,6 +35,11 @@ class SendTransactionServiceMonero(
     // fee the user saw are the ones broadcast.
     private var sendAll: MoneroSendAll? = null
 
+    // What sendAll was built for. The sweep pays that address from those outputs, so it stands
+    // only for a transfer with the same ones: a swap quote that names a new deposit address
+    // with the same amount must not reach the old address.
+    private var sendAllRequest: SweepRequest? = null
+
     // Set while the transfer is the one sendAll describes: it goes out as a sweep
     private var sweep = false
 
@@ -53,12 +58,14 @@ class SendTransactionServiceMonero(
         // With coin control only the chosen outputs can fund the transaction.
         val available = data.selectedOutputs?.sumOf { it.amount } ?: adapter.balanceData.available
         val selectedKeyImages = data.selectedOutputs?.map { it.keyImage }
-        val previousSendAll = sendAll
+        val request = SweepRequest(data.address, data.memo, selectedKeyImages)
+        val previousSendAll = sendAll?.takeIf { sendAllRequest == request }
 
         when {
             data.amount.compareTo(available) == 0 -> {
                 val estimate = adapter.estimateSendAll(data.address, data.memo, selectedKeyImages)
                 sendAll = estimate
+                sendAllRequest = request
                 fee = estimate.fee
             }
 
@@ -69,6 +76,7 @@ class SendTransactionServiceMonero(
 
             else -> {
                 sendAll = null
+                sendAllRequest = null
                 fee = adapter.estimateFee(data.amount, data.address, data.memo)
             }
         }
@@ -132,5 +140,11 @@ class SendTransactionServiceMonero(
         sendable = sendData != null && fee != null && cautions.none { it.type == CautionViewItem.Type.Error },
         loading = sendData == null || fee == null,
         fields = listOf(),
+    )
+
+    private data class SweepRequest(
+        val address: String,
+        val memo: String?,
+        val selectedKeyImages: List<String>?,
     )
 }
