@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -471,8 +472,10 @@ internal fun InfoCard(
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
-            // Opaque: the card can lie over scrolled content
+            // Opaque and deaf to touches: the card can lie over scrolled content, which must
+            // neither show through nor receive a tap aimed at the card
             .background(ComposeAppTheme.colors.lawrence)
+            .pointerInput(Unit) {}
             .border(1.dp, ComposeAppTheme.colors.blade, RoundedCornerShape(16.dp))
             .padding(horizontal = 24.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
