@@ -38,6 +38,8 @@ class MainActivity : BaseActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        // A recreation reads getIntent() in onCreate, so it must be the latest launch's
+        setIntent(intent)
         readBroadcastPermission(intent)
     }
 
