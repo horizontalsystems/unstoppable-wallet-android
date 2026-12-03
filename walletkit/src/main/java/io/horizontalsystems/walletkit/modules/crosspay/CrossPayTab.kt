@@ -36,6 +36,7 @@ import io.horizontalsystems.walletkit.modules.multiswap.SwapSelectCoinPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.send.AddressRiskySheet
 import io.horizontalsystems.walletkit.modules.send.v2.AddressRow
+import io.horizontalsystems.walletkit.modules.send.v2.BringIntoViewAboveBottomOverlay
 import io.horizontalsystems.walletkit.modules.send.v2.InfoCard
 import io.horizontalsystems.walletkit.modules.send.v2.SectionArrow
 import io.horizontalsystems.walletkit.modules.send.v2.SendAddressPage
@@ -122,50 +123,52 @@ fun CrossPayTabBody(
     var actionButtonHeight by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     Box(modifier = Modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-        ) {
-            // The balance shown is the SOURCE token's — what funds the payment. No percent
-            // shortcuts: the amount is entered in the destination token, so a share of this
-            // balance has no direct value to fill in.
-            AvailableBalanceRow(
-                balanceToken = uiState.tokenIn,
-                availableBalance = uiState.availableBalance,
-                onClearClick = {
-                    viewModel.onEnterAmount(null)
-                },
-                showClear = uiState.amountOut != null
-            )
+        BringIntoViewAboveBottomOverlay(coveredHeight = { actionButtonHeight }) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+            ) {
+                // The balance shown is the SOURCE token's — what funds the payment. No percent
+                // shortcuts: the amount is entered in the destination token, so a share of this
+                // balance has no direct value to fill in.
+                AvailableBalanceRow(
+                    balanceToken = uiState.tokenIn,
+                    availableBalance = uiState.availableBalance,
+                    onClearClick = {
+                        viewModel.onEnterAmount(null)
+                    },
+                    showClear = uiState.amountOut != null
+                )
 
-            Box {
-                Column {
-                    TokenAmountInput(
-                        token = uiState.tokenOut,
-                        amount = uiState.amountOut,
-                        fiatAmount = uiState.fiatAmountOut,
-                        fiatAmountInputEnabled = uiState.fiatAmountInputEnabled,
-                        currency = uiState.currency,
-                        focusRequester = focusRequester,
-                        onValueChange = viewModel::onEnterAmount,
-                        onFiatValueChange = viewModel::onEnterFiatAmount,
-                        amountExceedsBalance = uiState.step is CrossPayStep.InsufficientBalance,
-                        onTokenClick = openCoinSelect
-                    )
-                    AddressRow(
-                        address = uiState.address,
-                        onClick = { if (uiState.tokenOut != null) openAddress() },
-                        contactName = uiState.contactName,
-                        risky = uiState.riskyAddress
-                    )
+                Box {
+                    Column {
+                        TokenAmountInput(
+                            token = uiState.tokenOut,
+                            amount = uiState.amountOut,
+                            fiatAmount = uiState.fiatAmountOut,
+                            fiatAmountInputEnabled = uiState.fiatAmountInputEnabled,
+                            currency = uiState.currency,
+                            focusRequester = focusRequester,
+                            onValueChange = viewModel::onEnterAmount,
+                            onFiatValueChange = viewModel::onEnterFiatAmount,
+                            amountExceedsBalance = uiState.step is CrossPayStep.InsufficientBalance,
+                            onTokenClick = openCoinSelect
+                        )
+                        AddressRow(
+                            address = uiState.address,
+                            onClick = { if (uiState.tokenOut != null) openAddress() },
+                            contactName = uiState.contactName,
+                            risky = uiState.riskyAddress
+                        )
+                    }
+                    SectionArrow()
                 }
-                SectionArrow()
-            }
 
-            YouWillPayRow(uiState)
-            // Lets the last of the content scroll clear of the button
-            VSpacer(height = with(density) { actionButtonHeight.toDp() })
+                YouWillPayRow(uiState)
+                // Lets the last of the content scroll clear of the button
+                VSpacer(height = with(density) { actionButtonHeight.toDp() })
+            }
         }
 
         Column(
