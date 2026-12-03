@@ -12,10 +12,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -35,6 +40,7 @@ import io.horizontalsystems.walletkit.modules.send.v2.InfoCard
 import io.horizontalsystems.walletkit.modules.send.v2.SectionArrow
 import io.horizontalsystems.walletkit.modules.send.v2.SendAddressPage
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
+import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_grey
 import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
@@ -111,15 +117,14 @@ fun CrossPayTabBody(
         viewModel.onSelectAddress(it.address, it.risky, it.contactName)
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .fillMaxSize()
-    ) {
+    // The action button lies over the end of the scrolled content and its container
+    // has no background, so the content shows through around the button.
+    var actionButtonHeight by remember { mutableIntStateOf(0) }
+    val density = LocalDensity.current
+    Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
+                .fillMaxSize()
                 .verticalScroll(rememberScrollState())
         ) {
             // The balance shown is the SOURCE token's — what funds the payment. No percent
@@ -159,61 +164,88 @@ fun CrossPayTabBody(
             }
 
             YouWillPayRow(uiState)
+            // Lets the last of the content scroll clear of the button
+            VSpacer(height = with(density) { actionButtonHeight.toDp() })
         }
 
-        HiddenWithKeyboard {
-            InfoCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                title = stringResource(R.string.CrossPay_Info_Title),
-                text = stringResource(R.string.CrossPay_Info_Description, uiState.tokenIn.coin.code)
-            )
-        }
-
-        val buttonTitle = when (val step = uiState.step) {
-            CrossPayStep.EnterAmount -> stringResource(R.string.Send_EnterAmount)
-            CrossPayStep.EnterAddress -> stringResource(R.string.Send_EnterAddress)
-            CrossPayStep.InsufficientBalance -> stringResource(R.string.CrossPay_InsufficientBalance)
-            is CrossPayStep.QuoteError -> quoteErrorText(step.error, uiState.tokenOut)
-            is CrossPayStep.ActionRequired -> if (step.action.inProgress) {
-                step.action.getTitleInProgress()
-            } else {
-                step.action.getTitle()
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .onSizeChanged { actionButtonHeight = it.height }
+        ) {
+            HiddenWithKeyboard {
+                InfoCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    title = stringResource(R.string.CrossPay_Info_Title),
+                    text = stringResource(R.string.CrossPay_Info_Description, uiState.tokenIn.coin.code)
+                )
             }
 
-            CrossPayStep.Quoting,
-            CrossPayStep.Proceed -> stringResource(R.string.Button_Next)
-        }
-        ButtonsGroupVertical {
-            val step = uiState.step
-            if (step is CrossPayStep.ActionRequired) {
-                val action = step.action
-                val executor = action.executor(navigation, viewModel::onActionCompleted)
-
-                HSButton(
-                    modifier = Modifier.fillMaxWidth(),
-                    variant = ButtonVariant.Secondary,
-                    title = buttonTitle,
-                    loadingIndicator = action.inProgress,
-                    enabled = !action.inProgress,
-                ) {
-                    keyboardController?.hide()
-                    executor()
-                }
-            } else {
-                HSButton(
-                    modifier = Modifier.fillMaxWidth(),
-                    title = buttonTitle,
-                    enabled = step is CrossPayStep.Proceed,
-                ) {
+            CrossPayActionButton(
+                navigation = navigation,
+                uiState = uiState,
+                onActionComplete = viewModel::onActionCompleted,
+                onProceed = {
                     if (uiState.riskyAddress) {
                         keyboardController?.hide()
                         confirmRiskyAddress()
                     } else {
                         proceed()
                     }
-                }
+                },
+            )
+        }
+    }
+}
+
+@Composable
+private fun CrossPayActionButton(
+    navigation: HSNavigation,
+    uiState: CrossPayTabUiState,
+    onActionComplete: () -> Unit,
+    onProceed: () -> Unit,
+) {
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    val buttonTitle = when (val step = uiState.step) {
+        CrossPayStep.EnterAmount -> stringResource(R.string.Send_EnterAmount)
+        CrossPayStep.EnterAddress -> stringResource(R.string.Send_EnterAddress)
+        CrossPayStep.InsufficientBalance -> stringResource(R.string.CrossPay_InsufficientBalance)
+        is CrossPayStep.QuoteError -> quoteErrorText(step.error, uiState.tokenOut)
+        is CrossPayStep.ActionRequired -> if (step.action.inProgress) {
+            step.action.getTitleInProgress()
+        } else {
+            step.action.getTitle()
+        }
+
+        CrossPayStep.Quoting,
+        CrossPayStep.Proceed -> stringResource(R.string.Button_Next)
+    }
+    ButtonsGroupVertical {
+        val step = uiState.step
+        if (step is CrossPayStep.ActionRequired) {
+            val action = step.action
+            val executor = action.executor(navigation, onActionComplete)
+
+            HSButton(
+                modifier = Modifier.fillMaxWidth(),
+                variant = ButtonVariant.Secondary,
+                title = buttonTitle,
+                loadingIndicator = action.inProgress,
+                enabled = !action.inProgress,
+            ) {
+                keyboardController?.hide()
+                executor()
+            }
+        } else {
+            HSButton(
+                modifier = Modifier.fillMaxWidth(),
+                title = buttonTitle,
+                enabled = step is CrossPayStep.Proceed,
+            ) {
+                onProceed()
             }
         }
     }
