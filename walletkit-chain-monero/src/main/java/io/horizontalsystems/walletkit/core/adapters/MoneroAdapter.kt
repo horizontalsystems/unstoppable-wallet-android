@@ -28,6 +28,7 @@ import io.horizontalsystems.monerokit.Balance
 import io.horizontalsystems.monerokit.DaemonNode
 import io.horizontalsystems.monerokit.MoneroKit
 import io.horizontalsystems.monerokit.Seed
+import io.horizontalsystems.monerokit.SendAllEstimate
 import io.horizontalsystems.monerokit.SendResult
 import io.horizontalsystems.monerokit.SyncState
 import io.horizontalsystems.monerokit.data.MoneroAccount
@@ -226,21 +227,22 @@ class MoneroAdapter(
         address: String,
         memo: String?,
         selectedOutputs: List<String>?
-    ): String = send(amount.movePointRight(DECIMALS).toLong(), address, memo, selectedOutputs)
-
-    override suspend fun sendAll(
-        address: String,
-        memo: String?,
-        selectedOutputs: List<String>?
-    ): String = send(MoneroKit.SEND_ALL, address, memo, selectedOutputs)
-
-    private suspend fun send(
-        amountInPiconero: Long,
-        address: String,
-        memo: String?,
-        selectedOutputs: List<String>?
     ): String = withContext(Dispatchers.IO) {
-        val result = withOpenWallet { kit.send(amountInPiconero, address, memo, selectedOutputs, activeAccount) }
+        val amountInPiconero = amount.movePointRight(DECIMALS).toLong()
+        transactionHash(withOpenWallet { kit.send(amountInPiconero, address, memo, selectedOutputs, activeAccount) })
+    }
+
+    // JNI: broadcasts the transfer estimateSendAll built and kept
+    override suspend fun sendAll(estimate: MoneroSendAll, memo: String?): String = withContext(Dispatchers.IO) {
+        val kept = SendAllEstimate(
+            amount = estimate.amount.movePointRight(DECIMALS).toLong(),
+            fee = estimate.fee.movePointRight(DECIMALS).toLong(),
+            transactionIds = estimate.transactionIds,
+        )
+        transactionHash(withOpenWallet { kit.sendAll(kept, memo) })
+    }
+
+    private fun transactionHash(result: SendResult): String =
         when (result) {
             is SendResult.Sent -> result.transactionHash
             is SendResult.Unknown -> throw MoneroSendUnknownException(result.transactionHash, result.message)
@@ -250,7 +252,6 @@ class MoneroAdapter(
                 else -> MoneroNotSentException(result.reason, result.message)
             }
         }
-    }
 
     // JNI: blocks on daemon RPC
     override suspend fun estimateFee(
@@ -269,7 +270,11 @@ class MoneroAdapter(
         selectedOutputs: List<String>?
     ): MoneroSendAll = withContext(Dispatchers.IO) {
         val estimate = withOpenWallet { kit.estimateSendAll(address, memo, selectedOutputs, activeAccount) }
-        MoneroSendAll(amount = estimate.amount.scaledDown(DECIMALS), fee = estimate.fee.scaledDown(DECIMALS))
+        MoneroSendAll(
+            amount = estimate.amount.scaledDown(DECIMALS),
+            fee = estimate.fee.scaledDown(DECIMALS),
+            transactionIds = estimate.transactionIds,
+        )
     }
 
     // Set by stop(): the kit keeps its last sync state after it stops, so a replaced adapter

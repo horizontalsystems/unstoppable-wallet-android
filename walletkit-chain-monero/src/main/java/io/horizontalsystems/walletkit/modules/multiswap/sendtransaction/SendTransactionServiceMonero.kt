@@ -2,14 +2,17 @@ package io.horizontalsystems.walletkit.modules.multiswap.sendtransaction
 
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.LocalizedException
 import io.horizontalsystems.walletkit.core.MoneroSendAll
 import io.horizontalsystems.walletkit.core.adapters.MoneroAdapter
+import io.horizontalsystems.walletkit.core.adapters.MoneroNotSentException
 import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.entities.CoinValue
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.monerokit.SendResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import java.math.BigDecimal
@@ -26,10 +29,10 @@ class SendTransactionServiceMonero(
     private var fee: BigDecimal? = null
     private var cautions: List<CautionViewItem> = emptyList()
 
-    // The whole balance as the wallet would send it. wallet2 prices a fee estimate as a
-    // one-input transfer, so "balance minus estimated fee" does not fit once the balance
-    // is spread over several outputs; the transfer of everything is built instead, and sent
-    // as a sweep, which works out its own fee.
+    // The whole balance as the wallet built and signed it. wallet2 prices a fee estimate as a
+    // one-input transfer, so "balance minus estimated fee" does not fit once the balance is
+    // spread over several outputs; the sweep is built instead, and the bytes whose amount and
+    // fee the user saw are the ones broadcast.
     private var sendAll: MoneroSendAll? = null
 
     // Set while the transfer is the one sendAll describes: it goes out as a sweep
@@ -90,12 +93,34 @@ class SendTransactionServiceMonero(
         checkBroadcastAllowed()
         val data = sendData!!
         val selectedKeyImages = data.selectedOutputs?.map { it.keyImage }
-        val txHash = if (sweep) {
-            adapter.sendAll(data.address, data.memo, selectedKeyImages)
+        val estimate = sendAll
+        val txHash = if (sweep && estimate != null) {
+            sendSweep(data, estimate, selectedKeyImages)
         } else {
             adapter.send(data.amount, data.address, data.memo, selectedKeyImages)
         }
         return SendTransactionResult.Monero(txHash = txHash)
+    }
+
+    // The wallet drops the sweep it kept once it builds another transfer, or is opened again.
+    // Then nothing is sent: a new sweep is built and shown, and the user sends again after a
+    // look at it, since its amount and fee may differ.
+    private suspend fun sendSweep(
+        data: SendTransactionData.Monero,
+        estimate: MoneroSendAll,
+        selectedKeyImages: List<String>?
+    ): String = try {
+        adapter.sendAll(estimate, data.memo)
+    } catch (e: MoneroNotSentException) {
+        if (e.reason != SendResult.Reason.EstimateExpired) throw e
+
+        val renewed = adapter.estimateSendAll(data.address, data.memo, selectedKeyImages)
+        sendAll = renewed
+        fee = renewed.fee
+        // A different amount is submitted again by the confirmation, which sweeps it then
+        sweep = data.amount.compareTo(renewed.amount) == 0
+        emitState()
+        throw LocalizedException(R.string.Send_TransactionRebuilt_Description)
     }
 
     override fun createState() = SendTransactionServiceState(
