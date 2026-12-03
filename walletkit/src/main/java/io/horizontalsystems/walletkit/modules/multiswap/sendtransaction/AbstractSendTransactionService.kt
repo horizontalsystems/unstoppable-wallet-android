@@ -115,9 +115,30 @@ data class SendTransactionServiceState(
  * stop at the confirmation screen; this makes a flow that taps the final button anyway fail
  * before anything is signed. Overrides keep their narrower result types, which is why this is a
  * call in each one rather than a wrapper around them.
+ *
+ * A UI test that is meant to send real tokens launches the app with [BroadcastPermission.LAUNCH_ARGUMENT]
+ * set to `true`; only that launch may broadcast.
  */
 fun checkBroadcastAllowed() {
-    if (App.appConfigProvider.e2eBuild) throw BroadcastDisabledException()
+    if (App.appConfigProvider.e2eBuild && !BroadcastPermission.allowedByLaunch) throw BroadcastDisabledException()
+}
+
+/**
+ * The E2E build's one way past [checkBroadcastAllowed]: the launch argument a UI test passes when it
+ * sends real tokens from a funded wallet. Each launch sets it afresh, so a launch without the argument
+ * is blocked again. Release builds never read it.
+ */
+object BroadcastPermission {
+    const val LAUNCH_ARGUMENT = "allowBroadcast"
+
+    @Volatile
+    var allowedByLaunch = false
+        private set
+
+    fun readLaunchArgument(value: Any?) {
+        if (!App.appConfigProvider.e2eBuild) return
+        allowedByLaunch = value?.toString() == "true"
+    }
 }
 
 class BroadcastDisabledException : IllegalStateException("Broadcasting is disabled in E2E builds")
