@@ -29,9 +29,13 @@ class NodeAutoSelector<T>(
     /**
      * The startup pick. The chain's adapter has already started on the stored node and is not
      * waited on; a switch rebuilds it once. Any probe failure keeps the stored node.
+     *
+     * @param isInUse whether the chain has a wallet. A chain that has none is not probed: the
+     * probe would show the device's address to every node, for a chain the user does not hold.
      */
-    suspend fun pickOnStartup() {
+    suspend fun pickOnStartup(isInUse: suspend () -> Boolean = { true }) {
         if (!isEnabled()) return
+        if (!isInUse()) return
 
         try {
             // Capped so a probe that never returns cannot hold the startup hooks.

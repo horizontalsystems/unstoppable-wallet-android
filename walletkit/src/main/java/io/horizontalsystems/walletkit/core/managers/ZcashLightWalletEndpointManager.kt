@@ -138,8 +138,10 @@ class ZcashLightWalletEndpointManager(
      * the send/shield/migration screens. save() emits, so a change rebuilds the adapter once
      * onto the winner; when the stored endpoint is kept nothing is emitted and nothing
      * reconnects.
+     *
+     * @param isInUse whether there is a Zcash wallet; without one no endpoint is contacted.
      */
-    suspend fun repickEndpointOnStartup() = autoSelector.pickOnStartup()
+    suspend fun repickEndpointOnStartup(isInUse: suspend () -> Boolean) = autoSelector.pickOnStartup(isInUse)
 
     /**
      * Re-runs the probe and switches to the fastest reachable endpoint, for when the current one

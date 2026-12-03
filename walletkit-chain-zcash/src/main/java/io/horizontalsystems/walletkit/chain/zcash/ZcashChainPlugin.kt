@@ -139,7 +139,9 @@ class ZcashChainPlugin(
                 ZcashLightWalletEndpointManager.ZcashEndpoint(url, url).toLightWalletEndpoint()
             }
         }
-        manager.repickEndpointOnStartup()
+        // Auto-Select: probe only when Zcash is in use. The pinger is set either way: the
+        // server settings screen and a wallet added later need it.
+        manager.repickEndpointOnStartup(::isInUseAtStartup)
     }
 
     override fun classifyNodeError(error: Throwable): NodeError? = zcashNodeError(error)

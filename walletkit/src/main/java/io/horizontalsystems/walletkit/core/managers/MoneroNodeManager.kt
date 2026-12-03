@@ -118,8 +118,10 @@ class MoneroNodeManager(
      * finished left wallet rows interactive with no adapter behind them, which crashed the send
      * screen. save() emits, so a change moves the open wallet onto the winner; when the stored
      * node is kept nothing is emitted and nothing reconnects.
+     *
+     * @param isInUse whether there is a Monero wallet; without one no node is contacted.
      */
-    suspend fun repickNodeOnStartup() = autoSelector.pickOnStartup()
+    suspend fun repickNodeOnStartup(isInUse: suspend () -> Boolean) = autoSelector.pickOnStartup(isInUse)
 
     /**
      * Re-runs the ping and switches to the fastest reachable node, for when the current one has

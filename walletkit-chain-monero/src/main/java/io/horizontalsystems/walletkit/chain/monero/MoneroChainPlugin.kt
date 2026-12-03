@@ -116,7 +116,9 @@ class MoneroChainPlugin(
                 MoneroNodeManager.NodePingResult(it.serialized, it.isValid, it.responseTime, it.height)
             }
         }
-        nodeManager.repickNodeOnStartup()
+        // Auto-Select: probe only when Monero is in use. The pinger is set either way: the
+        // node settings screen and a wallet added later need it.
+        nodeManager.repickNodeOnStartup(::isInUseAtStartup)
     }
 
     override suspend fun onEnterForeground() = reselectFastestIfUnsynced(retryIfNoSwitch = false)

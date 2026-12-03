@@ -54,6 +54,37 @@ class NodeAutoSelectorTest {
     }
 
     @Test
+    fun startupDoesNotProbeAChainWithoutAWallet() = runBlocking {
+        probes = { listOf(down("a"), up("b", 100.0)) }
+
+        selector.pickOnStartup(isInUse = { false })
+
+        assertEquals(0, probeCount)
+        assertTrue(switches.isEmpty())
+    }
+
+    @Test
+    fun startupProbesAChainWithAWallet() = runBlocking {
+        probes = { listOf(down("a"), up("b", 100.0)) }
+
+        selector.pickOnStartup(isInUse = { true })
+
+        assertEquals(1, probeCount)
+        assertEquals(listOf("b"), switches)
+    }
+
+    @Test
+    fun startupDoesNotAskForAWalletWhenOff() = runBlocking {
+        enabled = false
+        var asked = false
+
+        selector.pickOnStartup(isInUse = { asked = true; true })
+
+        assertFalse(asked)
+        assertEquals(0, probeCount)
+    }
+
+    @Test
     fun startupLeavesADeadNode() = runBlocking {
         probes = { listOf(down("a"), up("b", 100.0)) }
 
