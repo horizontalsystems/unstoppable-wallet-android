@@ -43,6 +43,12 @@ class SendTransactionServiceMonero(
     // Set while the transfer is the one sendAll describes: it goes out as a sweep
     private var sweep = false
 
+    // Set when a sweep was built again after the wallet dropped the one shown, for another
+    // amount, until the confirmation submits that amount. Until then the transfer is not the
+    // one shown and nothing is sent: an ordinary transfer would pay a fee other than the one
+    // shown.
+    private var renewedSweepPending = false
+
     // Sending everything, the confirmation lowers the amount to this and submits it again
     override fun maxSendableAmount(): BigDecimal? = sendAll?.amount
 
@@ -54,6 +60,7 @@ class SendTransactionServiceMonero(
         sendData = data
         fee = null
         sweep = false
+        renewedSweepPending = false
 
         // With coin control only the chosen outputs can fund the transaction.
         val available = data.selectedOutputs?.sumOf { it.amount } ?: adapter.balanceData.available
@@ -101,6 +108,8 @@ class SendTransactionServiceMonero(
         checkBroadcastAllowed()
         val data = sendData!!
         val selectedKeyImages = data.selectedOutputs?.map { it.keyImage }
+        // The confirmation has not caught up with a sweep built again: the user has not seen it
+        if (renewedSweepPending) throw LocalizedException(R.string.Send_TransactionRebuilt_Description)
         val estimate = sendAll
         val txHash = if (sweep && estimate != null) {
             sendSweep(data, estimate, selectedKeyImages)
@@ -127,6 +136,7 @@ class SendTransactionServiceMonero(
         fee = renewed.fee
         // A different amount is submitted again by the confirmation, which sweeps it then
         sweep = data.amount.compareTo(renewed.amount) == 0
+        renewedSweepPending = !sweep
         emitState()
         throw LocalizedException(R.string.Send_TransactionRebuilt_Description)
     }
@@ -137,7 +147,8 @@ class SendTransactionServiceMonero(
             getAmountData(CoinValue(feeToken, it))
         },
         cautions = cautions,
-        sendable = sendData != null && fee != null && cautions.none { it.type == CautionViewItem.Type.Error },
+        sendable = sendData != null && fee != null && cautions.none { it.type == CautionViewItem.Type.Error } &&
+            !renewedSweepPending,
         loading = sendData == null || fee == null,
         fields = listOf(),
     )
