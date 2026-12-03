@@ -110,7 +110,7 @@ class SendTransactionServiceMonero(
         estimate: MoneroSendAll,
         selectedKeyImages: List<String>?
     ): String = try {
-        adapter.sendAll(estimate, data.memo)
+        estimate.send(data.memo)
     } catch (e: MoneroNotSentException) {
         if (e.reason != SendResult.Reason.EstimateExpired) throw e
 

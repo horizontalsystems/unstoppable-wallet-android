@@ -28,7 +28,6 @@ import io.horizontalsystems.monerokit.Balance
 import io.horizontalsystems.monerokit.DaemonNode
 import io.horizontalsystems.monerokit.MoneroKit
 import io.horizontalsystems.monerokit.Seed
-import io.horizontalsystems.monerokit.SendAllEstimate
 import io.horizontalsystems.monerokit.SendResult
 import io.horizontalsystems.monerokit.SyncState
 import io.horizontalsystems.monerokit.data.MoneroAccount
@@ -229,29 +228,8 @@ class MoneroAdapter(
         selectedOutputs: List<String>?
     ): String = withContext(Dispatchers.IO) {
         val amountInPiconero = amount.movePointRight(DECIMALS).toLong()
-        transactionHash(withOpenWallet { kit.send(amountInPiconero, address, memo, selectedOutputs, activeAccount) })
+        withOpenWallet { kit.send(amountInPiconero, address, memo, selectedOutputs, activeAccount) }.transactionHash()
     }
-
-    // JNI: broadcasts the transfer estimateSendAll built and kept
-    override suspend fun sendAll(estimate: MoneroSendAll, memo: String?): String = withContext(Dispatchers.IO) {
-        val kept = SendAllEstimate(
-            amount = estimate.amount.movePointRight(DECIMALS).toLong(),
-            fee = estimate.fee.movePointRight(DECIMALS).toLong(),
-            transactionIds = estimate.transactionIds,
-        )
-        transactionHash(withOpenWallet { kit.sendAll(kept, memo) })
-    }
-
-    private fun transactionHash(result: SendResult): String =
-        when (result) {
-            is SendResult.Sent -> result.transactionHash
-            is SendResult.Unknown -> throw MoneroSendUnknownException(result.transactionHash, result.message)
-            is SendResult.NotSent -> throw when (result.reason) {
-                // The wallet closed between the check and the send
-                SendResult.Reason.WalletClosed -> LocalizedException(R.string.Swap_ErrorWalletNotSynced)
-                else -> MoneroNotSentException(result.reason, result.message)
-            }
-        }
 
     // JNI: blocks on daemon RPC
     override suspend fun estimateFee(
@@ -273,8 +251,12 @@ class MoneroAdapter(
         MoneroSendAll(
             amount = estimate.amount.scaledDown(DECIMALS),
             fee = estimate.fee.scaledDown(DECIMALS),
-            transactionIds = estimate.transactionIds,
-        )
+        ) { sendMemo ->
+            // JNI: broadcasts the transfer the wallet kept
+            withContext(Dispatchers.IO) {
+                withOpenWallet { kit.sendAll(estimate, sendMemo) }.transactionHash()
+            }
+        }
     }
 
     // Set by stop(): the kit keeps its last sync state after it stops, so a replaced adapter
@@ -410,6 +392,16 @@ class MoneroAdapter(
         fun clear(walletId: String) {
             MoneroKit.deleteWallet(App.instance, walletId)
         }
+    }
+}
+
+private fun SendResult.transactionHash(): String = when (this) {
+    is SendResult.Sent -> transactionHash
+    is SendResult.Unknown -> throw MoneroSendUnknownException(transactionHash, message)
+    is SendResult.NotSent -> throw when (reason) {
+        // The wallet closed between the check and the send
+        SendResult.Reason.WalletClosed -> LocalizedException(R.string.Swap_ErrorWalletNotSynced)
+        else -> MoneroNotSentException(reason, message)
     }
 }
 
