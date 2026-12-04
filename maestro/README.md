@@ -56,8 +56,6 @@ are built for 4 KB pages.
    the dev builds, and shows as "UW E2E" in the launcher. Behind
    `IAppConfigProvider.e2eBuild` it differs from the dev build in a few ways:
 
-   - Nothing can be broadcast: every send path throws
-     `BroadcastDisabledException` (`BroadcastGuardTest` covers it).
    - Test tags are exposed as resource ids, which is how Maestro finds them.
    - No rate-app dialog, donation sheet or rooted-device warning.
    - Screenshots are allowed on pages that block them otherwise, so failure
