@@ -294,6 +294,7 @@ class TokenBalanceViewModel(
         super.onCleared()
 
         balanceService.clear()
+        transactionsService.clear()
     }
 
 }
