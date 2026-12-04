@@ -49,13 +49,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
-import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSErrorMessage
+import io.horizontalsystems.designkit.components.HSErrorMessageButton
 import io.horizontalsystems.designkit.components.HSCellButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
@@ -286,10 +286,7 @@ fun ListErrorView(
         text = errorText,
         icon = icon,
     ) {
-        HSButton(
-            modifier = Modifier
-                .padding(horizontal = 48.dp)
-                .fillMaxWidth(),
+        HSErrorMessageButton(
             title = stringResource(R.string.Button_Retry),
             onClick = onClick
         )
@@ -328,28 +325,12 @@ fun ScreenMessageWithAction(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Box(
-            modifier = Modifier.size(104.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                modifier = Modifier.size(72.dp),
-                painter = painterResource(icon),
-                contentDescription = text,
-                tint = ComposeAppTheme.colors.grey
-            )
-        }
-        VSpacer(16.dp)
-        subhead2_grey(
-            modifier = Modifier.padding(horizontal = 48.dp),
-            text = text,
-            textAlign = TextAlign.Center,
-            overflow = TextOverflow.Ellipsis,
+        HSErrorMessage(
+            icon = painterResource(icon),
+            subtitle = text,
+            iconContentDescription = text,
+            buttons = actionsComposable?.let { actions -> { actions() } },
         )
-        actionsComposable?.let { composable ->
-            VSpacer(32.dp)
-            composable.invoke()
-        }
         VSpacer(62.dp)
     }
 }

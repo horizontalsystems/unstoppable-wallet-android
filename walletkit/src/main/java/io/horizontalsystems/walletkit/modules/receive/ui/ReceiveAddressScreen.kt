@@ -74,7 +74,7 @@ import io.horizontalsystems.walletkit.helpers.HudHelper
 import io.horizontalsystems.walletkit.modules.coin.overview.ui.Loading
 import io.horizontalsystems.walletkit.modules.receive.ReceiveModule
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.walletkit.ui.compose.components.ErrorScreenWithAction
+import io.horizontalsystems.walletkit.ui.compose.components.ListErrorView
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.HsIconButton
@@ -86,7 +86,6 @@ import io.horizontalsystems.walletkit.ui.compose.components.TextImportantWarning
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.body_grey50
 import io.horizontalsystems.walletkit.ui.compose.components.body_orange
-import io.horizontalsystems.walletkit.ui.compose.components.captionSB_orange
 import io.horizontalsystems.walletkit.ui.compose.components.caption_grey
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
@@ -129,18 +128,10 @@ fun ReceiveAddressScreen(
             Column {
                 when (viewState) {
                     is ViewState.Error -> {
-                        ErrorScreenWithAction(
-                            text = stringResource(R.string.SyncError),
-                            icon = R.drawable.warning_filled_24,
-                        ) {
-                            HsTextButton(
-                                onClick = onErrorClick,
-                            ) {
-                                captionSB_orange(
-                                    text = stringResource(R.string.Button_Retry),
-                                )
-                            }
-                        }
+                        ListErrorView(
+                            errorText = stringResource(R.string.SyncError),
+                            onClick = onErrorClick,
+                        )
                     }
 
                     ViewState.Loading -> {

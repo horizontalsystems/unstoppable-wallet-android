@@ -35,7 +35,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSErrorMessageButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.SnackbarDuration
@@ -228,10 +228,7 @@ fun ContactsScreen(
                         text = stringResource(R.string.Contacts_NoContacts),
                         icon = R.drawable.user_add_24
                     ) {
-                        HSButton(
-                            modifier = Modifier
-                                .padding(horizontal = 48.dp)
-                                .fillMaxWidth(),
+                        HSErrorMessageButton(
                             title = stringResource(R.string.Contacts_AddNewContact),
                             onClick = onNavigateToCreateContact
                         )

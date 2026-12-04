@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSAmountText
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSErrorMessage
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.Caution
@@ -77,7 +78,6 @@ import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupHorizontal
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetHeaderV3
-import io.horizontalsystems.walletkit.uiv3.components.cards.CardsErrorMessageDefault
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfoTextIcon
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellPrimary
@@ -259,14 +259,13 @@ fun TokenBalanceScreen(
                 item {
                     uiState.error?.let {
                         VSpacer(82.dp)
-                        CardsErrorMessageDefault(
+                        HSErrorMessage(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 64.dp),
                             icon = painterResource(it.icon),
-                            iconTint = ComposeAppTheme.colors.grey,
                             title = it.errorTitle,
-                            text = it.message,
+                            subtitle = it.message,
                         )
                     }
                 }

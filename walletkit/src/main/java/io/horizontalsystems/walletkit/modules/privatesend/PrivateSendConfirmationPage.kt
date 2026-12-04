@@ -14,11 +14,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import io.horizontalsystems.designkit.components.ButtonConfig
-import io.horizontalsystems.designkit.components.ButtonSize
-import io.horizontalsystems.designkit.components.ButtonStyle
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSErrorMessage
+import io.horizontalsystems.designkit.components.HSErrorMessageButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.WatchAccountException
@@ -46,7 +45,6 @@ import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.rememberAsyncAction
 import io.horizontalsystems.walletkit.ui.helpers.TextHelper
-import io.horizontalsystems.walletkit.uiv3.components.cards.CardsErrorMessageDefault
 import io.horizontalsystems.walletkit.uiv3.components.cell.hs
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.serializers.BigDecimalSerializer
@@ -285,23 +283,20 @@ private fun PrivateSendConfirmationError(navigation: HSNavigation, error: Throwa
             )
         }
     ) {
-        CardsErrorMessageDefault(
+        HSErrorMessage(
             modifier = Modifier
                 .align(Alignment.CenterHorizontally)
                 .padding(horizontal = 64.dp, vertical = 32.dp),
             icon = painterResource(R.drawable.warning_filled_24),
-            iconTint = ComposeAppTheme.colors.grey,
-            text = message,
-            button4config = ButtonConfig(
-                variant = ButtonVariant.Primary,
-                style = ButtonStyle.Transparent,
-                size = ButtonSize.Small,
+            subtitle = message,
+        ) {
+            HSErrorMessageButton(
                 title = stringResource(R.string.Button_CopyError),
                 onClick = {
                     TextHelper.copyText(message)
-                }
+                },
             )
-        )
+        }
     }
 }
 

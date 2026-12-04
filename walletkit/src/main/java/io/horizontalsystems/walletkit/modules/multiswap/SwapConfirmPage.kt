@@ -26,11 +26,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import io.horizontalsystems.designkit.components.ButtonConfig
-import io.horizontalsystems.designkit.components.ButtonSize
-import io.horizontalsystems.designkit.components.ButtonStyle
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSErrorMessage
+import io.horizontalsystems.designkit.components.HSErrorMessageButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.WatchAccountException
@@ -69,7 +68,6 @@ import io.horizontalsystems.walletkit.uiv3.components.AlertCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
-import io.horizontalsystems.walletkit.uiv3.components.cards.CardsErrorMessageDefault
 import io.horizontalsystems.walletkit.modules.multiswap.history.DividerWithArrow
 import io.horizontalsystems.walletkit.modules.multiswap.history.shortenAddress
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
@@ -167,26 +165,23 @@ private fun SwapConfirmError(
             }
         }
     ) {
-        CardsErrorMessageDefault(
+        HSErrorMessage(
             modifier = Modifier
                 .align(Alignment.Center)
                 .padding(horizontal = 64.dp),
             icon = painterResource(R.drawable.warning_filled_24),
-            iconTint = ComposeAppTheme.colors.grey,
             // A refused quote is not a failure to reach the provider: say which wallet to
             // change, or repeat the server's reason for an address it does not take, and let
             // Copy Error carry the same thing rather than a class name.
-            text = when (error) {
+            subtitle = when (error) {
                 is WatchAccountException -> stringResource(R.string.Hud_Text_ChangeWallet)
                 is UnstoppableAPI.PreviewAddressException,
                 is UnstoppableAPI.AddressBlacklistedException,
                     -> error.message?.takeIf { it.isNotBlank() } ?: stringResource(R.string.SwapError_FailedToFetchQuote)
                 else -> stringResource(R.string.SwapError_FailedToFetchQuote)
             },
-            button4config = ButtonConfig(
-                variant = ButtonVariant.Primary,
-                style = ButtonStyle.Transparent,
-                size = ButtonSize.Small,
+        ) {
+            HSErrorMessageButton(
                 title = stringResource(R.string.Button_CopyError),
                 onClick = {
                     TextHelper.copyText(
@@ -197,9 +192,9 @@ private fun SwapConfirmError(
                             else -> error.message ?: error.javaClass.simpleName
                         }
                     )
-                }
+                },
             )
-        )
+        }
     }
 }
 
