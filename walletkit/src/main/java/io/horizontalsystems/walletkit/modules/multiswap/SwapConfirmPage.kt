@@ -16,6 +16,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -165,35 +168,41 @@ private fun SwapConfirmError(
             }
         }
     ) {
-        HSErrorMessage(
+        Column(
             modifier = Modifier
-                .align(Alignment.Center)
-                .padding(horizontal = 64.dp),
-            icon = painterResource(R.drawable.warning_filled_24),
-            // A refused quote is not a failure to reach the provider: say which wallet to
-            // change, or repeat the server's reason for an address it does not take, and let
-            // Copy Error carry the same thing rather than a class name.
-            subtitle = when (error) {
-                is WatchAccountException -> stringResource(R.string.Hud_Text_ChangeWallet)
-                is UnstoppableAPI.PreviewAddressException,
-                is UnstoppableAPI.AddressBlacklistedException,
-                    -> error.message?.takeIf { it.isNotBlank() } ?: stringResource(R.string.SwapError_FailedToFetchQuote)
-                else -> stringResource(R.string.SwapError_FailedToFetchQuote)
-            },
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
-            HSErrorMessageButton(
-                title = stringResource(R.string.Button_CopyError),
-                onClick = {
-                    TextHelper.copyText(
-                        when (error) {
-                            is WatchAccountException ->
-                                Translator.getString(R.string.Hud_Text_ChangeWallet)
-
-                            else -> error.message ?: error.javaClass.simpleName
-                        }
-                    )
+            HSErrorMessage(
+                modifier = Modifier.padding(horizontal = 64.dp),
+                icon = painterResource(R.drawable.warning_filled_24),
+                // A refused quote is not a failure to reach the provider: say which wallet to
+                // change, or repeat the server's reason for an address it does not take, and let
+                // Copy Error carry the same thing rather than a class name.
+                subtitle = when (error) {
+                    is WatchAccountException -> stringResource(R.string.Hud_Text_ChangeWallet)
+                    is UnstoppableAPI.PreviewAddressException,
+                    is UnstoppableAPI.AddressBlacklistedException,
+                        -> error.message?.takeIf { it.isNotBlank() } ?: stringResource(R.string.SwapError_FailedToFetchQuote)
+                    else -> stringResource(R.string.SwapError_FailedToFetchQuote)
                 },
-            )
+            ) {
+                HSErrorMessageButton(
+                    title = stringResource(R.string.Button_CopyError),
+                    onClick = {
+                        TextHelper.copyText(
+                            when (error) {
+                                is WatchAccountException ->
+                                    Translator.getString(R.string.Hud_Text_ChangeWallet)
+
+                                else -> error.message ?: error.javaClass.simpleName
+                            }
+                        )
+                    },
+                )
+            }
         }
     }
 }

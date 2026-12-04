@@ -5,6 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -283,19 +287,25 @@ private fun CrossPayConfirmationError(navigation: HSNavigation, error: Throwable
             }
         }
     ) {
-        HSErrorMessage(
+        Column(
             modifier = Modifier
-                .align(Alignment.Center)
-                .padding(horizontal = 64.dp),
-            icon = painterResource(R.drawable.warning_filled_24),
-            subtitle = message,
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
         ) {
-            HSErrorMessageButton(
-                title = stringResource(R.string.Button_CopyError),
-                onClick = {
-                    TextHelper.copyText(message)
-                },
-            )
+            HSErrorMessage(
+                modifier = Modifier.padding(horizontal = 64.dp),
+                icon = painterResource(R.drawable.warning_filled_24),
+                subtitle = message,
+            ) {
+                HSErrorMessageButton(
+                    title = stringResource(R.string.Button_CopyError),
+                    onClick = {
+                        TextHelper.copyText(message)
+                    },
+                )
+            }
         }
     }
 }
