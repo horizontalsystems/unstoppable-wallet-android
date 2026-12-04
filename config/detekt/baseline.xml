@@ -441,7 +441,6 @@
     <ID>LongMethod:BackupRequiredSheet.kt:@Composable fun BackupRequiredScreen</ID>
     <ID>LongMethod:BalanceCard.kt:@Composable fun BalanceCard</ID>
     <ID>LongMethod:BalanceCard2.kt:@Composable fun BalanceCardInner2</ID>
-    <ID>LongMethod:BalanceCard2.kt:@Composable private fun WalletIcon2</ID>
     <ID>LongMethod:BalanceForAccount.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun BalanceForAccount</ID>
     <ID>LongMethod:BalanceItems.kt:@Composable fun BalanceItems</ID>
     <ID>LongMethod:BalanceViewItemFactory.kt:BalanceViewItemFactory$fun viewItem: BalanceViewItem</ID>

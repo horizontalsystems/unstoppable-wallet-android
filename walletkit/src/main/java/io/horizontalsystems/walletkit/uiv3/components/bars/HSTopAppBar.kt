@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.components.HSMenuItem
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import androidx.compose.ui.res.painterResource
@@ -190,13 +191,9 @@ fun HSTopAppBar(
                             Box(
                                 modifier = Modifier.size(40.dp),
                             ) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier
-                                        .align(Alignment.Center)
-                                        .size(20.dp),
-                                    color = ComposeAppTheme.colors.leah,
-                                    backgroundColor = ComposeAppTheme.colors.andy,
-                                    strokeWidth = 2.dp
+                                HSLoader(
+                                    modifier = Modifier.align(Alignment.Center),
+                                    size = 20.dp,
                                 )
                             }
                         }

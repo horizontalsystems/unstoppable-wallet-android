@@ -34,6 +34,7 @@ import io.horizontalsystems.designkit.components.ButtonSize
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.components.HSIconButton
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.shorten
@@ -443,12 +444,8 @@ fun TransactionInfoStatusCell(
                 )
             }
 
-            TransactionStatus.Pending -> {
-                HSCircularProgressIndicator(progress = 0.15f, size = 20.dp)
-            }
-
-            is TransactionStatus.Processing -> {
-                HSCircularProgressIndicator(progress = status.progress, size = 20.dp)
+            TransactionStatus.Pending, is TransactionStatus.Processing -> {
+                HSLoader(size = 20.dp)
             }
         }
     }

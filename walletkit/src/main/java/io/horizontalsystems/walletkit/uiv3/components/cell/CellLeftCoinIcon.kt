@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
+import androidx.compose.material.Text
 import androidx.compose.material.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -17,10 +18,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.horizontalsystems.designkit.components.drawLoaderRing
+import io.horizontalsystems.designkit.components.rememberLoaderRotation
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
@@ -30,6 +34,10 @@ import io.horizontalsystems.walletkit.ui.compose.components.CoinImage
 import io.horizontalsystems.walletkit.ui.compose.components.HsImage
 
 private val badgeBorder = 1.dp
+
+private const val UNSYNCED_ICON_ALPHA = 0.3f
+private val syncingRingWidth = 2.dp
+private const val SYNCING_TRACK_ALPHA = 0.06f
 
 // warning_filled_24 insets its octagon by 2 of the 24 viewport units on every side, so a layer has
 // to be scaled by this much for the octagon itself — rather than its bounding box — to come out at
@@ -59,13 +67,16 @@ data class CoinIconSize(
  * Coin icon with the blockchain it lives on marked in the bottom-right corner.
  *
  * A failed sync takes over that corner: the chain is implied by the coin the row already names,
- * while the failure is the thing the user has to act on.
+ * while the failure is the thing the user has to act on. While [syncing], the loader's ring turns
+ * around the icon's edge, with [syncingPercent] over the dimmed icon when the chain reports one;
+ * the chain badge stays at full strength in front of both.
  */
 @Composable
 fun CellLeftCoinIcon(
     token: Token?,
+    syncing: Boolean = false,
+    syncingPercent: Int? = null,
     syncFailed: Boolean = false,
-    iconAlpha: Float = 1f,
     onClickSyncError: (() -> Unit)? = null,
     size: CoinIconSize = CoinIconSize.Cell,
 ) {
@@ -74,6 +85,7 @@ fun CellLeftCoinIcon(
     val badgeSize = badgeIconSize + badgeBorder * 2
     val syncFailedIconSize = badgeIconSize * syncFailedGlyphScale
     val syncFailedBorderSize = badgeSize * syncFailedGlyphScale
+    val iconAlpha = if (syncing || syncFailed) UNSYNCED_ICON_ALPHA else 1f
 
     val clickable = if (syncFailed && onClickSyncError != null) {
         Modifier.clickable(
@@ -92,6 +104,10 @@ fun CellLeftCoinIcon(
                 .size(iconSize)
                 .alpha(iconAlpha),
         )
+
+        if (syncing) {
+            SyncingRing(syncingPercent)
+        }
 
         when {
             // The border traces the octagon instead of sitting behind it as a plate: it is the same
@@ -123,11 +139,40 @@ fun CellLeftCoinIcon(
                     placeholder = R.drawable.ic_platform_placeholder_24,
                     modifier = Modifier
                         .size(badgeIconSize)
-                        .clip(badgeIconShape)
-                        .alpha(iconAlpha),
+                        .clip(badgeIconShape),
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun BoxScope.SyncingRing(percent: Int?) {
+    val rotation = rememberLoaderRotation()
+    val color = ComposeAppTheme.colors.orange
+    val trackColor = ComposeAppTheme.colors.leah.copy(alpha = SYNCING_TRACK_ALPHA)
+
+    Box(
+        modifier = Modifier
+            .matchParentSize()
+            .drawBehind {
+                drawLoaderRing(
+                    rotation = rotation.value,
+                    strokeWidth = syncingRingWidth.toPx(),
+                    color = color,
+                    trackColor = trackColor,
+                )
+            }
+    )
+
+    if (percent != null) {
+        Text(
+            modifier = Modifier.align(Alignment.Center),
+            text = "$percent%",
+            style = ComposeAppTheme.typography.captionSB,
+            color = ComposeAppTheme.colors.leah,
+            maxLines = 1,
+        )
     }
 }
 

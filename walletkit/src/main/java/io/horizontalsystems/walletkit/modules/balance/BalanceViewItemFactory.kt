@@ -24,7 +24,7 @@ data class BalanceViewItem(
     val exchangeValue: DeemedValue<String>?,
     val secondaryValue: DeemedValue<String>?,
     val lockedValues: List<LockedValue>,
-    val syncingProgress: SyncingProgress,
+    val syncing: Boolean,
     val syncingTextValue: String?,
     val syncedUntilTextValue: String?,
     val coinIconVisible: Boolean,
@@ -87,7 +87,8 @@ data class BalanceViewItem2(
     val exchangeValue: DeemedValue<String>?,
     val diff: DeemedValue<BigDecimal>?,
     val secondaryValue: DeemedValue<String>?,
-    val syncingProgress: SyncingProgress,
+    val syncing: Boolean,
+    val syncingPercent: Int?,
     val syncingTextValue: String?,
     val syncedUntilTextValue: String?,
     val failedIconVisible: Boolean,
@@ -99,83 +100,41 @@ data class BalanceViewItem2(
 )
 
 data class DeemedValue<T>(val value: T, val dimmed: Boolean = false)
-enum class SyncingProgressType {
-    Spinner, ProgressWithRing
+
+/** Whether the adapter is still working towards a synced state, whatever the stage. */
+internal fun isSyncing(state: AdapterState?) = when (state) {
+    is AdapterState.Syncing,
+    is AdapterState.Downloading,
+    is AdapterState.Connecting,
+    is AdapterState.SearchingTxs -> true
+
+    else -> false
 }
 
-data class SyncingProgress(val type: SyncingProgressType?, val progress: Int?)
+/**
+ * The share of the sync that is done, for the chains that report one worth showing: those that
+ * scan blocks, where a sync takes long enough to be followed. Null when there is no figure.
+ */
+internal fun syncingPercent(state: AdapterState?, blockchainType: BlockchainType): Int? = when (state) {
+    is AdapterState.Syncing -> state.progress.takeIf { blockchainType.reportsSyncProgress() }
+    is AdapterState.Downloading -> state.progress
+    else -> null
+}
+
+private fun BlockchainType.reportsSyncProgress() = when (this) {
+    BlockchainType.Bitcoin,
+    BlockchainType.BitcoinCash,
+    BlockchainType.ECash,
+    BlockchainType.Litecoin,
+    BlockchainType.Dash,
+    BlockchainType.Zcash,
+    BlockchainType.Monero,
+    BlockchainType.Zano -> true
+
+    else -> false
+}
 
 class BalanceViewItemFactory {
-
-    private fun getSyncingProgress(state: AdapterState?, blockchainType: BlockchainType): SyncingProgress {
-        return when (state) {
-            is AdapterState.Syncing -> {
-                val progressValue = state.progress ?: getDefaultSyncingProgress(blockchainType)
-                if (state.progress != null && (blockchainType.isSyncWithProgress())) {
-                    SyncingProgress(SyncingProgressType.ProgressWithRing, progressValue)
-                } else {
-                    SyncingProgress(SyncingProgressType.Spinner, progressValue)
-                }
-            }
-
-            is AdapterState.Downloading -> {
-                val progressValue = state.progress ?: getDefaultSyncingProgress(blockchainType)
-                SyncingProgress(SyncingProgressType.ProgressWithRing, progressValue)
-            }
-
-            is AdapterState.Connecting -> SyncingProgress(SyncingProgressType.Spinner, 10)
-            is AdapterState.SearchingTxs -> SyncingProgress(SyncingProgressType.Spinner, 10)
-            else -> SyncingProgress(null, null)
-        }
-    }
-
-    private fun BlockchainType.isSyncWithProgress() = when (this) {
-        BlockchainType.Bitcoin,
-        BlockchainType.BitcoinCash,
-        BlockchainType.ECash,
-        BlockchainType.Litecoin,
-        BlockchainType.Dash,
-        BlockchainType.Zcash,
-        BlockchainType.Monero,
-        BlockchainType.Zano -> true
-
-        else -> false
-    }
-
-    private fun getDefaultSyncingProgress(blockchainType: BlockchainType) = when (blockchainType) {
-        BlockchainType.Bitcoin,
-        BlockchainType.BitcoinCash,
-        BlockchainType.ECash,
-        BlockchainType.Litecoin,
-        BlockchainType.Dash,
-        BlockchainType.Zcash,
-        BlockchainType.Monero,
-        BlockchainType.Zano -> 10
-
-        BlockchainType.Ethereum,
-        BlockchainType.BinanceSmartChain,
-        BlockchainType.Polygon,
-        BlockchainType.Avalanche,
-        BlockchainType.Optimism,
-        BlockchainType.Base,
-        BlockchainType.ZkSync,
-        BlockchainType.RobinhoodChain,
-        BlockchainType.Arc,
-        BlockchainType.Solana,
-        BlockchainType.Gnosis,
-        BlockchainType.Fantom,
-        BlockchainType.ArbitrumOne,
-        BlockchainType.Solana,
-        BlockchainType.Tron,
-        BlockchainType.Stellar,
-        BlockchainType.Xrp,
-        BlockchainType.Near,
-        BlockchainType.Thorchain,
-        BlockchainType.Mayachain,
-        BlockchainType.Ton -> 50
-
-        is BlockchainType.Unsupported -> 0
-    }
 
     private fun getSyncingText(state: AdapterState?, syncedUntil: String?, withDetails: Boolean = false): String? {
         if (state == null) {
@@ -391,7 +350,7 @@ class BalanceViewItemFactory {
             secondaryValue = secondaryValue,
             lockedValues = lockedValues,
             exchangeValue = latestRate?.let { BalanceViewHelper.rateValue(it, currency) },
-            syncingProgress = getSyncingProgress(state, wallet.token.blockchainType),
+            syncing = isSyncing(state),
             syncingTextValue = getSyncingText(state, syncedUntil, true),
             syncedUntilTextValue = syncedUntil,
             coinIconVisible = state !is AdapterState.NotSynced,
@@ -442,7 +401,8 @@ class BalanceViewItemFactory {
             secondaryValue = secondaryValue,
             exchangeValue = latestRate?.let { BalanceViewHelper.rateValue(it, currency) },
             diff = latestRate?.diff?.let { DeemedValue(it, latestRate.expired) },
-            syncingProgress = getSyncingProgress(state, wallet.token.blockchainType),
+            syncing = isSyncing(state),
+            syncingPercent = syncingPercent(state, wallet.token.blockchainType),
             syncingTextValue = getSyncingText(state, syncedUntil),
             syncedUntilTextValue = null,
             failedIconVisible = networkAvailable && state is AdapterState.NotSynced,

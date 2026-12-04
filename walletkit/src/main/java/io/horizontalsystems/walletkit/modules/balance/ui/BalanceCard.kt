@@ -41,9 +41,7 @@ import io.horizontalsystems.walletkit.modules.balance.BalanceViewModel
 import io.horizontalsystems.walletkit.modules.balance.contextMenuItems
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.syncerror.SyncErrorSheet
-import io.horizontalsystems.walletkit.uiv3.components.cell.CellLeftCoinIcon
 import io.horizontalsystems.walletkit.uiv3.components.HSSwipeToReveal
-import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuGroupPopup
 import kotlinx.coroutines.launch
 
@@ -199,21 +197,6 @@ fun BalanceCard(
 
 enum class BalanceCardSubtitleType {
     Rate, CoinName
-}
-
-@Composable
-fun IconCell(
-    failedIconVisible: Boolean,
-    token: Token,
-    iconAlpha: Float,
-    onClickSyncError: (() -> Unit)?
-) {
-    CellLeftCoinIcon(
-        token = token,
-        syncFailed = failedIconVisible,
-        iconAlpha = iconAlpha,
-        onClickSyncError = onClickSyncError,
-    )
 }
 
 fun onSyncErrorClicked(viewItem: BalanceViewItem2, viewModel: BalanceViewModel, navigation: HSNavigation, view: View) {

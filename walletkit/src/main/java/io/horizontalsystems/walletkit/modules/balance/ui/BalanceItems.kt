@@ -22,7 +22,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -52,6 +51,7 @@ import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSAmountText
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.components.HSIconButton
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.managers.FaqManager
@@ -618,13 +618,9 @@ fun TotalBalanceRow(
             }
         } else if (loading) {
             {
-                CircularProgressIndicator(
-                    modifier = Modifier
-                        .size(20.dp)
-                        .testTag(TestTags.BALANCE_SYNC_INDICATOR),
-                    color = ComposeAppTheme.colors.leah,
-                    backgroundColor = ComposeAppTheme.colors.andy,
-                    strokeWidth = 2.dp
+                HSLoader(
+                    modifier = Modifier.testTag(TestTags.BALANCE_SYNC_INDICATOR),
+                    size = 20.dp,
                 )
             }
         } else {

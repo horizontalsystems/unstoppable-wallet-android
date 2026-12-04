@@ -223,7 +223,7 @@ class TokenBalanceViewModel(
 
     private fun updateErrorState() {
         if (!loadingTransactions && transactions.isNullOrEmpty()) {
-            error = if (balanceViewItem?.syncingProgress?.progress != null) {
+            error = if (balanceViewItem?.syncing == true) {
                 TokenBalanceModule.TokenBalanceError(
                     message = Translator.getString(R.string.Transactions_WaitForSync),
                 )

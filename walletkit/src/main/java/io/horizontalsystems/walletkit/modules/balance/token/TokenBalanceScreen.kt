@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SheetState
@@ -37,6 +36,7 @@ import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSAmountText
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.components.HSErrorMessage
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.Caution
@@ -109,7 +109,7 @@ fun TokenBalanceScreen(
     val migrationSheetState =
         rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    val loading = uiState.balanceViewItem?.syncingProgress?.progress != null
+    val loading = uiState.balanceViewItem?.syncing == true
 
     LaunchedEffect(uiState.showSyncErrorAlert) {
         if (uiState.showSyncErrorAlert) {
@@ -189,7 +189,7 @@ fun TokenBalanceScreen(
                 uiState.balanceViewItem?.let { balanceViewItem ->
                     val attentionIcon = uiState.attentionIcon
                     val trailingContent: (@Composable () -> Unit)? = if (loading) {
-                        { SyncingSpinner() }
+                        { HSLoader(size = 20.dp) }
                     } else if (attentionIcon != null) {
                         {
                             AttentionIconButton(
@@ -387,16 +387,6 @@ fun TokenBalanceScreen(
         )
     }
 
-}
-
-@Composable
-private fun SyncingSpinner() {
-    CircularProgressIndicator(
-        modifier = Modifier.size(20.dp),
-        color = ComposeAppTheme.colors.leah,
-        backgroundColor = ComposeAppTheme.colors.andy,
-        strokeWidth = 2.dp
-    )
 }
 
 @Composable
