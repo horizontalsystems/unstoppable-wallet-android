@@ -105,7 +105,6 @@ class SendTransactionServiceMonero(
     }
 
     override suspend fun sendTransaction(mevProtectionEnabled: Boolean): SendTransactionResult {
-        checkBroadcastAllowed()
         val data = sendData!!
         val selectedKeyImages = data.selectedOutputs?.map { it.keyImage }
         // The confirmation has not caught up with a sweep built again: the user has not seen it
