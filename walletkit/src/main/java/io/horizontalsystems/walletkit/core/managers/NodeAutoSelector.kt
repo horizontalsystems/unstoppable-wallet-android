@@ -34,8 +34,7 @@ class NodeAutoSelector<T>(
      * probe would show the device's address to every node, for a chain the user does not hold.
      */
     suspend fun pickOnStartup(isInUse: suspend () -> Boolean = { true }) {
-        if (!isEnabled()) return
-        if (!isInUse()) return
+        if (!isEnabled() || !isInUse()) return
         // Asking may wait for the wallets to load; the switch may have been turned off since
         if (!isEnabled()) return
 
