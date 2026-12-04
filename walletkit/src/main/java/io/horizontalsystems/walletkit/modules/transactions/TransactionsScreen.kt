@@ -248,13 +248,15 @@ fun LazyListScope.transactionList(
     transactionsMap: Map<String, List<TransactionViewItem>>,
     willShow: (TransactionViewItem) -> Unit,
     onClick: (TransactionViewItem) -> Unit,
-    onBottomReached: () -> Unit
+    onBottomReached: () -> Unit,
+    itemModifier: Modifier = Modifier,
 ) {
     val bottomReachedUid = getBottomReachedUid(transactionsMap)
 
     transactionsMap.forEach { (dateHeader, transactions) ->
         stickyHeader {
             HeaderStick(
+                modifier = itemModifier,
                 borderBottom = true,
                 text = dateHeader,
                 color = ComposeAppTheme.colors.lawrence,
@@ -262,7 +264,7 @@ fun LazyListScope.transactionList(
         }
 
         items(transactions, key = { it.uid }) { item ->
-            TransactionCell(item) { onClick.invoke(item) }
+            TransactionCell(item, onClick = { onClick.invoke(item) }, modifier = itemModifier)
 
             willShow.invoke(item)
 
@@ -287,7 +289,7 @@ fun getBottomReachedUid(transactionsMap: Map<String, List<TransactionViewItem>>)
 }
 
 @Composable
-fun TransactionCell(item: TransactionViewItem, onClick: () -> Unit) {
+fun TransactionCell(item: TransactionViewItem, onClick: () -> Unit, modifier: Modifier = Modifier) {
     // A transaction that did not complete shows no amount colour; its status line tells why.
     val ended = item.state == TransactionIconState.Failed ||
         item.state == TransactionIconState.Muted ||
@@ -301,7 +303,7 @@ fun TransactionCell(item: TransactionViewItem, onClick: () -> Unit) {
 
     val contentAlpha = if (item.spam) 0.5f else 1f
 
-    Column {
+    Column(modifier = modifier) {
         CellPrimary(
             modifier = Modifier.testTag(TestTags.txItem(item.uid)),
             backgroundColor = ComposeAppTheme.colors.lawrence,

@@ -30,7 +30,6 @@ import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
@@ -90,7 +89,8 @@ class TokenBalanceViewModel(
             }
         }
 
-        viewModelScope.launch {
+        // Off the main thread: making the rows of a page takes long enough to drop frames
+        viewModelScope.launch(Dispatchers.Default) {
             transactionsService.itemsFlow.collect {
                 updateTransactions(it)
             }
@@ -98,7 +98,6 @@ class TokenBalanceViewModel(
 
         viewModelScope.launch(Dispatchers.IO) {
             balanceService.start()
-            delay(300)
             transactionsService.start()
         }
 

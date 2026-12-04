@@ -1,6 +1,8 @@
 package io.horizontalsystems.walletkit.modules.balance.token
 
 import android.widget.Toast
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -22,9 +24,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -90,6 +95,10 @@ import io.horizontalsystems.walletkit.uiv3.components.info.TextBlock
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+
+// The length of the slide a page comes in with, see HSPage
+private const val SLIDE_DURATION_MILLIS = 300L
+private const val HISTORY_FADE_MILLIS = 200
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -179,7 +188,28 @@ fun TokenBalanceScreen(
             stat(page = StatPage.TokenPage, event = StatEvent.OpenReceive(wallet.token))
         }
 
-        val transactionItems = uiState.transactions
+        // The history is shown once the page has slid in. Its rows are composed in one frame
+        // that takes long enough to make the slide stutter when it falls into it. Saved, so
+        // that coming back to the page does not wait again.
+        var slidIn by rememberSaveable { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            if (!slidIn) {
+                // The slide starts with the frame after the one that composes the page
+                withFrameNanos { }
+                delay(SLIDE_DURATION_MILLIS)
+                slidIn = true
+            }
+        }
+        val historyAlpha = remember { Animatable(if (slidIn) 1f else 0f) }
+        val historyShown = slidIn && uiState.transactions != null
+        LaunchedEffect(historyShown) {
+            if (historyShown) {
+                historyAlpha.animateTo(1f, tween(HISTORY_FADE_MILLIS))
+            }
+        }
+        val historyModifier = Modifier.graphicsLayer { alpha = historyAlpha.value }
+
+        val transactionItems = uiState.transactions.takeIf { slidIn }
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -257,10 +287,10 @@ fun TokenBalanceScreen(
 
             if (transactionItems.isNullOrEmpty()) {
                 item {
-                    uiState.error?.let {
+                    uiState.error?.takeIf { slidIn }?.let {
                         VSpacer(82.dp)
                         HSErrorMessage(
-                            modifier = Modifier
+                            modifier = historyModifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 64.dp),
                             icon = painterResource(it.icon),
@@ -272,6 +302,7 @@ fun TokenBalanceScreen(
             } else {
                 transactionList(
                     transactionsMap = transactionItems,
+                    itemModifier = historyModifier,
                     willShow = { viewModel.willShow(it) },
                     onClick = {
                         onTransactionClick(

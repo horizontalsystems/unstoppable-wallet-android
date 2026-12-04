@@ -34,9 +34,10 @@ fun HeaderStick(
     borderBottom: Boolean = false,
     text: String,
     color: Color = ComposeAppTheme.colors.tyler,
+    modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(55.dp)
             .background(color)
