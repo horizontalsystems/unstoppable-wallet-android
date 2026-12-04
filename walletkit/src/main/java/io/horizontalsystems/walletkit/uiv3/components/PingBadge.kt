@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.uiv3.components
 
+import io.horizontalsystems.designkit.components.HSLoader
 import java.io.IOException
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -47,11 +47,7 @@ sealed interface PingState {
 fun PingBadge(ping: PingState) {
     when (ping) {
         PingState.Loading -> {
-            CircularProgressIndicator(
-                modifier = Modifier.size(16.dp),
-                color = ComposeAppTheme.colors.grey,
-                strokeWidth = 2.dp
-            )
+            HSLoader(size = 16.dp)
         }
 
         PingState.Unreachable -> {

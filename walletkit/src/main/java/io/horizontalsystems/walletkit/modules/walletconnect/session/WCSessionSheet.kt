@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,6 +35,7 @@ import coil.compose.rememberAsyncImagePainter
 import io.horizontalsystems.designkit.components.ButtonSize
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.modules.walletconnect.VerificationAlert
@@ -188,11 +188,7 @@ fun WCSessionScreen(
                         WCWhiteListState.Error ->
                             subheadSB_grey(text = stringResource(R.string.NotAvailable))
                         WCWhiteListState.InProgress ->
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(20.dp),
-                                color = ComposeAppTheme.colors.grey,
-                                strokeWidth = 2.dp
-                            )
+                            HSLoader(size = 20.dp)
                         null -> {}
                     }
                 }

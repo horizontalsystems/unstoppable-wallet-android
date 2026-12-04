@@ -21,6 +21,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.ButtonStyle
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.AccountType
@@ -29,7 +30,6 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.nav3.LocalResultEventBus
 import io.horizontalsystems.walletkit.modules.nav3.observeResult
-import io.horizontalsystems.walletkit.ui.compose.components.HSCircularProgressIndicator
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.subhead_grey
 import io.horizontalsystems.walletkit.uiv3.components.AlertCard
@@ -127,7 +127,7 @@ private fun Searching() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        HSCircularProgressIndicator()
+        HSLoader()
         VSpacer(16.dp)
         subhead_grey(
             text = stringResource(R.string.NearAccount_Searching),

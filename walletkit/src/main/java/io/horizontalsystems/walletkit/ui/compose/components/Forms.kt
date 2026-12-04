@@ -4,6 +4,7 @@ import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.Icon
@@ -32,6 +33,7 @@ import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.components.HSIconButton
 import io.horizontalsystems.designkit.components.HSInput
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.components.InputState
 import io.horizontalsystems.designkit.components.InputType
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
@@ -174,7 +176,8 @@ internal fun DataState<*>?.toInputState() = when {
 internal fun InputStatusIcon(state: DataState<*>?) {
     when (state) {
         is DataState.Loading -> {
-            HSCircularProgressIndicator()
+            // Sits 2 dp below the row's centre line, with an 8 dp gap to the buttons after it
+            HSLoader(modifier = Modifier.padding(top = 4.dp, end = 8.dp), size = 20.dp)
         }
 
         is DataState.Success -> {

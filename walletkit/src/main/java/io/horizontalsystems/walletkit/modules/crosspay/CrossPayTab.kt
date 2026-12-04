@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
@@ -268,11 +268,7 @@ private fun YouWillPayRow(uiState: CrossPayTabUiState) {
         HSpacer(8.dp)
         Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
             when (val quote = uiState.quote) {
-                CrossPayQuoteState.Loading -> CircularProgressIndicator(
-                    modifier = Modifier.size(20.dp),
-                    color = ComposeAppTheme.colors.grey,
-                    strokeWidth = 2.dp,
-                )
+                CrossPayQuoteState.Loading -> HSLoader(size = 20.dp)
 
                 is CrossPayQuoteState.Success -> Text(
                     text = CoinValue(uiState.tokenIn, quote.sellAmount).getFormattedFull(),

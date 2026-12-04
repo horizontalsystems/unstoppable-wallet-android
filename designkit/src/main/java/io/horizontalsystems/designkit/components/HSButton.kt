@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -112,11 +111,7 @@ fun HSButton(
             Spacer(Modifier.width(metrics.iconGap))
         }
         if (loadingIndicator) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(16.dp),
-                color = ComposeAppTheme.colors.grey,
-                strokeWidth = 2.dp
-            )
+            HSLoader(size = 16.dp)
             Spacer(Modifier.width(metrics.iconGap))
         }
         Text(

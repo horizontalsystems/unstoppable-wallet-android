@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -23,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.adapters.NoTrustlineError
@@ -355,11 +355,7 @@ fun CheckValue(
     checkResult: AddressCheckResult,
 ) {
     if (inProgress) {
-        CircularProgressIndicator(
-            modifier = Modifier.size(20.dp),
-            color = ComposeAppTheme.colors.grey,
-            strokeWidth = 2.dp
-        )
+        HSLoader(size = 20.dp)
     } else {
         val color = when (checkResult) {
             AddressCheckResult.Clear -> ComposeAppTheme.colors.remus

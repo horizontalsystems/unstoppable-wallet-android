@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
 import androidx.compose.material.Tab
 import androidx.compose.material.Text
@@ -58,6 +57,7 @@ import io.horizontalsystems.designkit.components.ButtonSize
 import io.horizontalsystems.designkit.components.ButtonStyle
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.marketkit.models.HsTimePeriod
 import io.horizontalsystems.walletkit.R
@@ -360,13 +360,10 @@ fun Chart(
                             }
 
                             if (dim > 0f) {
-                                CircularProgressIndicator(
+                                HSLoader(
                                     modifier = Modifier
-                                        .size(24.dp)
                                         .align(Alignment.Center)
                                         .graphicsLayer { alpha = dim },
-                                    color = ComposeAppTheme.colors.grey,
-                                    strokeWidth = 2.dp
                                 )
                             }
                         }

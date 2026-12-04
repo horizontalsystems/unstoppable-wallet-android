@@ -831,7 +831,6 @@
     <ID>ModifierMissing:GraphicLine.kt:@Composable fun GraphicLineWithGradient</ID>
     <ID>ModifierMissing:HSBottomSheet.kt:@Composable fun BottomSheetHeader</ID>
     <ID>ModifierMissing:HSBottomSheet.kt:@Composable fun BottomSheetHeaderMultiline</ID>
-    <ID>ModifierMissing:HSCircularProgressIndicator.kt:@Composable fun HSCircularProgressIndicator</ID>
     <ID>ModifierMissing:HSFeeInput.kt:@Composable fun HSFee</ID>
     <ID>ModifierMissing:HSHodlerInput.kt:@Composable fun HSHodler</ID>
     <ID>ModifierMissing:HSHodlerInput.kt:@Composable fun HSHodlerInput</ID>

@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,6 +38,7 @@ import androidx.compose.ui.zIndex
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.helpers.HudHelper
@@ -751,23 +751,7 @@ internal fun StatusStepRows(steps: List<StatusStepItem>) {
 @Composable
 private fun StepIndicator(isActive: Boolean, isDone: Boolean, isFailed: Boolean = false) {
     when {
-        isActive -> Box(
-            modifier = Modifier.size(20.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                modifier = Modifier.size(20.dp),
-                painter = painterResource(R.drawable.ic_circle_placeholder_20),
-                tint = ComposeAppTheme.colors.blade,
-                contentDescription = null,
-            )
-            CircularProgressIndicator(
-                modifier = Modifier.size(16.dp),
-                color = ComposeAppTheme.colors.leah,
-                backgroundColor = Color.Transparent,
-                strokeWidth = 2.dp,
-            )
-        }
+        isActive -> HSLoader(size = 20.dp)
 
         isFailed -> Box(
             modifier = Modifier.size(20.dp),
