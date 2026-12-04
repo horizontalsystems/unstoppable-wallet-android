@@ -85,6 +85,16 @@ class NodeAutoSelectorTest {
     }
 
     @Test
+    fun startupDoesNotProbeWhenTurnedOffWhileWaitingForWallets() = runBlocking {
+        probes = { listOf(down("a"), up("b", 100.0)) }
+
+        selector.pickOnStartup(isInUse = { enabled = false; true })
+
+        assertEquals(0, probeCount)
+        assertTrue(switches.isEmpty())
+    }
+
+    @Test
     fun startupLeavesADeadNode() = runBlocking {
         probes = { listOf(down("a"), up("b", 100.0)) }
 

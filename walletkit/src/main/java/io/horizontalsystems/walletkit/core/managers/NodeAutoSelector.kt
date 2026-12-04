@@ -36,6 +36,8 @@ class NodeAutoSelector<T>(
     suspend fun pickOnStartup(isInUse: suspend () -> Boolean = { true }) {
         if (!isEnabled()) return
         if (!isInUse()) return
+        // Asking may wait for the wallets to load; the switch may have been turned off since
+        if (!isEnabled()) return
 
         try {
             // Capped so a probe that never returns cannot hold the startup hooks.
