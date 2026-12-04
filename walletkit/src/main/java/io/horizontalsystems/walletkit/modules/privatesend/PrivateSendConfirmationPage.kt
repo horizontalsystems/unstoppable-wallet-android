@@ -52,6 +52,8 @@ import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 import java.math.BigDecimal
 import kotlin.reflect.KClass
+import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 
 @Serializable
 data class PrivateSendConfirmationPage(val input: Input) : HSPage() {
@@ -270,23 +272,26 @@ private fun PrivateSendConfirmationError(navigation: HSNavigation, error: Throwa
     // host/route detail, and the clipboard is readable beyond this app.
     val message = errorText(context, error)
 
-    ConfirmTransactionScreen(
+    HSScaffold(
         title = stringResource(R.string.PrivateSend_Toggle_Title),
-        onClickBack = navigation::removeLastOrNull,
-        onClickFeeSettings = null,
-        buttonsSlot = {
-            HSButton(
-                variant = ButtonVariant.Secondary,
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.Button_Back),
-                onClick = navigation::removeLastOrNull,
-            )
+        onBack = navigation::removeLastOrNull,
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    variant = ButtonVariant.Secondary,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    title = stringResource(R.string.Button_Back),
+                    onClick = navigation::removeLastOrNull,
+                )
+            }
         }
     ) {
         HSErrorMessage(
             modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(horizontal = 64.dp, vertical = 32.dp),
+                .align(Alignment.Center)
+                .padding(horizontal = 64.dp),
             icon = painterResource(R.drawable.warning_filled_24),
             subtitle = message,
         ) {
