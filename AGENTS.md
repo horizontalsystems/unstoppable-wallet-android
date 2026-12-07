@@ -33,15 +33,16 @@ Unstoppable Wallet - A multi-currency crypto wallet Android app supporting Bitco
 
 ## Static Analysis
 
-Both checks must pass before a pull request is opened, and again after every
-later push to it. Run them yourself: no CI job does it yet. When one fails,
-fix the code; do not open the pull request with a failure and a note about
-it. Neither check compiles the app, so they take seconds.
+Both checks run on every pull request (`.github/workflows/check_code.yml`).
+Run them yourself before opening one, and again before every later push to
+it, so the run on GitHub confirms a result and does not discover it. When
+one fails, fix the code; do not open the pull request with a failure and a
+note about it. Neither check compiles the app, so they take seconds.
 
     ./gradlew detekt :architecture-tests:test
 
-The steps still to come (a CI check, a weekly review of the whole project)
-are in `docs/code-quality-plan.md`.
+The step still to come (a weekly review of the whole project) is in
+`docs/code-quality-plan.md`.
 
 **Detekt** reports code smells: complexity, long methods, swallowed
 exceptions, and Compose mistakes through the Compose Rules plugin. The
@@ -380,6 +381,9 @@ string:
   `walletkit-chain-<chain>`, `app`)
 - Instrumentation tests in `app/src/androidTest/`
 - UI tests select controls by test tag, see [UI test tags](#ui-test-tags)
+- Every pull request runs the unit tests of all modules
+  (`.github/workflows/check_code.yml`). To run the same set yourself:
+  `./gradlew testDebugUnitTest :app:testBaseDebugUnitTest`
 
 ### Tests a change needs
 

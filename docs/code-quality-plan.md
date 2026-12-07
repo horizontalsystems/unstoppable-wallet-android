@@ -26,20 +26,22 @@ them before opening a pull request and fixes what they report.
 - Konsist has no baseline. Its rules in `architecture-tests` hold for the
   whole project.
 
-Nothing enforces this step yet; it relies on the author running the checks.
+## Step 2: checks on every pull request (done)
 
-## Step 2: checks on every pull request
+The `Check Code` workflow (`.github/workflows/check_code.yml`) runs
+`./gradlew detekt :architecture-tests:test` on each pull request, beside the
+translation check. A new smell or a broken rule then no longer depends on
+the author remembering or a reviewer noticing.
 
-A CI workflow runs `./gradlew detekt :architecture-tests:test` on each pull
-request, beside the translation check, and blocks the merge when either
-fails. A new smell or a broken rule then no longer depends on the author
-remembering or a reviewer noticing.
+The same workflow runs the unit tests of every module in a second job, so a
+test broken by a change, or by a dependency update, shows on the pull request
+that breaks it.
 
-Open points:
+Open point:
 
-- The job has to configure the Android modules, so it needs the Android SDK
-  on the runner even though nothing is compiled.
-- Whether the job is a required status check on `develop`.
+- The run reports a failure but does not block the merge until its jobs are
+  required status checks on `develop`, which is set in the repository
+  settings.
 
 ## Step 3: weekly review of the whole project
 

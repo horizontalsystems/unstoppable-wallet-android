@@ -1,0 +1,58 @@
+name: Check Code
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to a pull request replaces the run of the previous one.
+concurrency:
+  group: check-code-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  static-analysis:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      # Neither task compiles the app. --continue reports both in one run.
+      - name: Run Detekt and the architecture tests
+        run: ./gradlew detekt :architecture-tests:test --continue --stacktrace --no-daemon
+
+  unit-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      # One variant of each module: the library modules have only build
+      # types, the app also has flavors.
+      - name: Run the unit tests
+        run: ./gradlew testDebugUnitTest :app:testBaseDebugUnitTest --continue --stacktrace --no-daemon
+
+      - name: Upload the test reports
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unit-test-reports
+          path: '**/build/reports/tests/'
+          retention-days: 7
