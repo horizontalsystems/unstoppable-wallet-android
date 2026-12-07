@@ -64,7 +64,7 @@ class NearAddressAndTokenTest {
     @Test
     fun rpcSourcesFollowTheKitFailoverOrder() {
         val sources = NearRpcSourceManager.sources
-        assertEquals(listOf("FastNEAR", "dRPC", "Shitzu", "NEAR.org"), sources.map { it.name })
+        assertEquals(listOf("FastNEAR", "dRPC", "NEAR.org", "Shitzu"), sources.map { it.name })
         assertEquals(Network.MainNet.rpcUrls.map { it.toString() }, sources.map { it.url })
     }
 }
