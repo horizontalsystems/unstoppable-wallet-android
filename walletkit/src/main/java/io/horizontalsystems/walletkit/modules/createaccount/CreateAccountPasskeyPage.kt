@@ -55,11 +55,11 @@ import kotlinx.serialization.Serializable
 import kotlin.reflect.KClass
 
 @Serializable
-data class CreateAccountPasskeyPage(val input: ManageAccountsModule.Input?) : HSPage() {
+data class CreateAccountPasskeyPage(val input: ManageAccountsModule.Input) : HSPage() {
     @Composable
     override fun GetContent(navigation: HSNavigation) {
-        val popUpToInclusiveId = input?.popOffOnSuccess ?: CreateAccountPage::class
-        val inclusive = input?.popOffInclusive ?: true
+        val popUpToInclusiveId = input.popOffOnSuccess
+        val inclusive = input.popOffInclusive
         CreateAccountPasskeyScreen(navigation, popUpToInclusiveId, inclusive)
     }
 }

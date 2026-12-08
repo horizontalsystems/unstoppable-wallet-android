@@ -155,7 +155,7 @@
     <ID>ComposableParamOrder:Composables.kt:@Composable private fun FeeField</ID>
     <ID>ComposableParamOrder:ComposeUtils.kt:@Composable fun HsImage</ID>
     <ID>ComposableParamOrder:ConfirmTransactionScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ConfirmTransactionScreen</ID>
-    <ID>ComposableParamOrder:CreateAccountPage.kt:@Composable internal fun WalletTypes</ID>
+    <ID>ComposableParamOrder:WalletTypes.kt:@Composable internal fun WalletTypes</ID>
     <ID>ComposableParamOrder:EarnScreen.kt:@Composable private fun VaultItem</ID>
     <ID>ComposableParamOrder:EtfPage.kt:@Composable private fun GraphicPointer</ID>
     <ID>ComposableParamOrder:EvmNetworkPage.kt:@Composable fun RpcCell</ID>
@@ -225,7 +225,7 @@
     <ID>ConstructorParameterNaming:Typography.kt:Typography$val title2М: TextStyle</ID>
     <ID>ContentSlotReused:Cell.kt:itemContent: @Composable (T) -&gt; Unit</ID>
     <ID>ContentSlotReused:CrossSlide.kt:content: @Composable (T) -&gt; Unit</ID>
-    <ID>ContentSlotReused:ImportWalletPage.kt:group: @Composable (rows: @Composable () -&gt; Unit) -&gt; Unit</ID>
+    <ID>ContentSlotReused:ImportWalletActions.kt:group: @Composable (rows: @Composable () -&gt; Unit) -&gt; Unit</ID>
     <ID>ContentSlotReused:TokenSelectScreen.kt:header: @Composable (() -&gt; Unit)? = null</ID>
     <ID>CyclomaticComplexMethod:AccountsStorage.kt:AccountsStorage$override fun allAccounts: List&lt;Account&gt;</ID>
     <ID>CyclomaticComplexMethod:AccountsStorage.kt:AccountsStorage$private fun getAccountRecord: AccountRecord</ID>
@@ -335,7 +335,7 @@
     <ID>CyclomaticComplexMethod:XrpTransactionsAdapter.kt:XrpTransactionsAdapter$private fun filter: ((Transaction) -&gt; Boolean)?</ID>
     <ID>EmptyCatchBlock:CreateAccountPasskeyPage.kt:{ }</ID>
     <ID>EmptyCatchBlock:EvmAccountManager.kt:EvmAccountManager${ }</ID>
-    <ID>EmptyCatchBlock:ImportWalletPage.kt:{ }</ID>
+    <ID>EmptyCatchBlock:ImportWalletActions.kt:{ }</ID>
     <ID>EmptyCatchBlock:TransactionRecordRepository.kt:TransactionRecordRepository${ }</ID>
     <ID>EmptyCatchBlock:TronAccountManager.kt:TronAccountManager${ }</ID>
     <ID>EmptyCatchBlock:WatchAddressService.kt:WatchAddressService${ }</ID>
@@ -390,7 +390,7 @@
     <ID>LambdaParameterEventTrailing:CellRightControlsSwitcher.kt:onCheckedChange: (Boolean) -&gt; Unit</ID>
     <ID>LambdaParameterEventTrailing:CoinMarketsScreen.kt:onToggle: (Boolean) -&gt; Unit</ID>
     <ID>LambdaParameterEventTrailing:Components.kt:onActionClick: (CoinAnalyticsModule.ActionType) -&gt; Unit</ID>
-    <ID>LambdaParameterEventTrailing:CreateAccountPage.kt:onClick: () -&gt; Unit</ID>
+    <ID>LambdaParameterEventTrailing:WalletTypes.kt:onClick: () -&gt; Unit</ID>
     <ID>LambdaParameterEventTrailing:DonateBanner.kt:onClick: () -&gt; Unit</ID>
     <ID>LambdaParameterEventTrailing:EtfPage.kt:onSelect: (Long?) -&gt; Unit</ID>
     <ID>LambdaParameterEventTrailing:Forms.kt:onToggleHide: () -&gt; Unit</ID>
@@ -501,7 +501,7 @@
     <ID>LongMethod:HSSwipeToReveal.kt:@Composable fun HSSwipeToReveal</ID>
     <ID>LongMethod:HSTopAppBar.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun HSTopAppBar</ID>
     <ID>LongMethod:HsNavigationBar.kt:@Composable fun RowScope.HsNavigationBarItem</ID>
-    <ID>LongMethod:ImportWalletPage.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun ImportWalletHost</ID>
+    <ID>LongMethod:ImportWalletActions.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun ImportWalletHost</ID>
     <ID>LongMethod:IndicatorsPage.kt:@Composable fun IndicatorsScreen</ID>
     <ID>LongMethod:MacdSettingsScreen.kt:@Composable fun MacdSettingsScreen</ID>
     <ID>LongMethod:MainPage.kt:@Composable private fun MainScreen</ID>
@@ -798,7 +798,6 @@
     <ID>ModifierMissing:ContactsScreen.kt:@Composable fun Contact</ID>
     <ID>ModifierMissing:ContactsScreen.kt:@OptIn( ExperimentalMaterialApi::class, ExperimentalAnimationApi::class, ExperimentalMaterial3Api::class ) @Composable fun ContactsScreen</ID>
     <ID>ModifierMissing:Containers.kt:@Composable fun Box44</ID>
-    <ID>ModifierMissing:CreateAccountPage.kt:@Composable fun CreateAccountScreen</ID>
     <ID>ModifierMissing:CreateAccountPasskeyPage.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun CreateAccountPasskeyScreen</ID>
     <ID>ModifierMissing:CreatePasskeyNotSupportedSheet.kt:@Composable fun CreatePasskeyNotSupportedScreen</ID>
     <ID>ModifierMissing:CrossPayTab.kt:@Composable fun CrossPayTabBody</ID>
@@ -1080,7 +1079,7 @@
     <ID>MultipleEmitters:Components.kt:@Composable private fun RatingCell</ID>
     <ID>MultipleEmitters:ConfidentialOperationInfo.kt:@Composable internal fun CrossPayInfoContent</ID>
     <ID>MultipleEmitters:ConfidentialOperationInfo.kt:@Composable internal fun PrivateSendInfoContent</ID>
-    <ID>MultipleEmitters:CreateAccountPage.kt:@Composable internal fun WalletTypes</ID>
+    <ID>MultipleEmitters:WalletTypes.kt:@Composable internal fun WalletTypes</ID>
     <ID>MultipleEmitters:EnterAddressScreen.kt:@Composable fun AddressCheck</ID>
     <ID>MultipleEmitters:NearAccountPickerPage.kt:@Composable private fun SelectedAccountWarnings</ID>
     <ID>MultipleEmitters:SharedComponents.kt:@Composable fun PassphraseCell</ID>
@@ -1145,7 +1144,6 @@
     <ID>PreviewPublic:CoinScreenTitle.kt:@Preview @Composable fun CoinScreenTitlePreviewLongTitle</ID>
     <ID>PreviewPublic:CoinScreenTitle.kt:@Preview @Composable fun CoinScreenTitlePreviewNoRank</ID>
     <ID>PreviewPublic:CoinScreenTitle.kt:@Preview @Composable fun CoinScreenTitlePreviewShortTitle</ID>
-    <ID>PreviewPublic:CreateAccountPage.kt:@Composable @Preview fun Preview_CreateAccountScreen</ID>
     <ID>PreviewPublic:CreateAccountPasskeyPage.kt:@Composable @Preview fun Preview_CreateAccountPasskeyScreen</ID>
     <ID>PreviewPublic:DonateAddressesPage.kt:@Preview @Composable fun DonateScreenPreview</ID>
     <ID>PreviewPublic:DonateBanner.kt:@Preview @Composable fun Preview_DonateBanner</ID>
@@ -1402,8 +1400,8 @@
     <ID>SwallowedException:IAddressHandler.kt:AddressHandlerEns$e: Exception</ID>
     <ID>SwallowedException:IAddressHandler.kt:AddressHandlerEvm$e: EvmAddressValidator.AddressValidationException</ID>
     <ID>SwallowedException:IAddressHandler.kt:AddressHandlerUdn$e: Exception</ID>
-    <ID>SwallowedException:ImportWalletPage.kt:e: GetCredentialCancellationException</ID>
-    <ID>SwallowedException:ImportWalletPage.kt:e: NoCredentialException</ID>
+    <ID>SwallowedException:ImportWalletActions.kt:e: GetCredentialCancellationException</ID>
+    <ID>SwallowedException:ImportWalletActions.kt:e: NoCredentialException</ID>
     <ID>SwallowedException:KeyStoreManager.kt:KeyStoreManager$ex: UnrecoverableKeyException</ID>
     <ID>SwallowedException:LinkHelper.kt:LinkHelper$e: Exception</ID>
     <ID>SwallowedException:LocalStorageManager.kt:LocalStorageManager$e: IllegalArgumentException</ID>
@@ -1650,7 +1648,7 @@
     <ID>TooGenericExceptionCaught:IAddressHandler.kt:AddressHandlerEns$e: Exception</ID>
     <ID>TooGenericExceptionCaught:IAddressHandler.kt:AddressHandlerUdn$e: Exception</ID>
     <ID>TooGenericExceptionCaught:IAddressHandler.kt:AddressHandlerUdn$t: Throwable</ID>
-    <ID>TooGenericExceptionCaught:ImportWalletPage.kt:e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ImportWalletActions.kt:e: Throwable</ID>
     <ID>TooGenericExceptionCaught:LegacyGasPriceService.kt:LegacyGasPriceService$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:LinkHelper.kt:LinkHelper$e: Exception</ID>
     <ID>TooGenericExceptionCaught:LockGate.kt:LockGate$e: Exception</ID>

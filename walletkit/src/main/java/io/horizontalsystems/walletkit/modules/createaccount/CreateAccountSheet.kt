@@ -23,9 +23,8 @@ import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetHea
 import kotlinx.serialization.Serializable
 
 /**
- * The wallet type choice as a sheet, for the welcome screen and the Balance
- * tab without a wallet. Manage Wallets shows the same choice as a page,
- * [CreateAccountPage].
+ * The wallet type choice, wherever a wallet can be created: the welcome
+ * screen, the Balance tab without a wallet and Manage Wallets.
  *
  * @param input where to return once the wallet is created. The sheet closes
  * as soon as a type is chosen, so it cannot be the place to return to.

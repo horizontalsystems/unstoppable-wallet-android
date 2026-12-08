@@ -56,12 +56,12 @@ import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class CreateAccountStandardPage(val input: ManageAccountsModule.Input?) : HSPage() {
+data class CreateAccountStandardPage(val input: ManageAccountsModule.Input) : HSPage() {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {
-        val popUpToInclusiveId = input?.popOffOnSuccess ?: CreateAccountPage::class
-        val inclusive = input?.popOffInclusive ?: true
+        val popUpToInclusiveId = input.popOffOnSuccess
+        val inclusive = input.popOffInclusive
         CreateAccountIntroScreen(
             onBackClick = { navigation.removeLastOrNull() },
             onFinish = { navigation.removeLastUntil(popUpToInclusiveId, inclusive) },

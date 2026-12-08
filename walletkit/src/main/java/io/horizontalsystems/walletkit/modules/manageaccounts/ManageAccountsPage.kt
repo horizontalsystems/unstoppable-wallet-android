@@ -25,8 +25,8 @@ import io.horizontalsystems.walletkit.core.stats.StatEntity
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.core.stats.stat
-import io.horizontalsystems.walletkit.modules.createaccount.CreateAccountPage
-import io.horizontalsystems.walletkit.modules.importwallet.ImportWalletPage
+import io.horizontalsystems.walletkit.modules.createaccount.CreateAccountSheet
+import io.horizontalsystems.walletkit.modules.importwallet.ImportWalletSheet
 import io.horizontalsystems.walletkit.modules.manageaccount.ManageAccountPage
 import io.horizontalsystems.walletkit.modules.manageaccounts.ManageAccountsModule.AccountViewItem
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
@@ -96,14 +96,14 @@ fun ManageAccountsScreen(navigation: HSNavigation, mode: ManageAccountsModule.Mo
                     MenuItem(
                         title = TranslatableString.ResString(R.string.ManageAccounts_CreateNewWallet),
                         onClick = {
-                            navigation.slideFromRight(CreateAccountPage(args))
+                            navigation.slideFromBottom(CreateAccountSheet(args))
                             stat(page = StatPage.ManageWallets, event = StatEvent.Open(StatPage.NewWallet))
                         }
                     ),
                     MenuItem(
                         title = TranslatableString.ResString(R.string.ManageAccounts_ExistingWallet),
                         onClick = {
-                            navigation.slideFromRight(ImportWalletPage(args))
+                            navigation.slideFromBottom(ImportWalletSheet(args))
                             stat(page = StatPage.ManageWallets, event = StatEvent.Open(StatPage.ImportWallet))
                         }
                     ),

@@ -9,8 +9,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -54,34 +52,17 @@ import io.horizontalsystems.walletkit.modules.restoreaccount.RestoreFromPasskeyP
 import io.horizontalsystems.walletkit.modules.restoreaccount.RestoreFromPrivateKeyPage
 import io.horizontalsystems.walletkit.modules.restorelocal.RestoreLocalPage
 import io.horizontalsystems.walletkit.modules.watchaddress.WatchAddressPage
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.TestTags
-import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
-import io.horizontalsystems.walletkit.uiv3.components.Section
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
 import io.horizontalsystems.walletkit.uiv3.components.cell.ImageSize
 import io.horizontalsystems.walletkit.uiv3.components.cell.hs
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.serialization.Serializable
 import java.io.File
 import kotlin.reflect.KClass
 
 
-@Serializable
-data class ImportWalletPage(val input: ManageAccountsModule.Input? = null) : HSPage() {
-
-    @Composable
-    override fun GetContent(navigation: HSNavigation) {
-        val popUpToInclusiveId = input?.popOffOnSuccess ?: ImportWalletPage::class
-        val inclusive = input?.popOffInclusive ?: true
-
-        ImportWalletScreen(navigation, popUpToInclusiveId, inclusive)
-    }
-
-}
-
-/** What each row of the import list does, for the page and the sheet alike. */
+/** What each row of the import list does. */
 internal class ImportWalletActions(
     val recoveryPhrase: () -> Unit,
     val privateKey: () -> Unit,
@@ -92,11 +73,10 @@ internal class ImportWalletActions(
 
 /**
  * Holds what the import list needs around its rows: the file picker, the
- * passkey request and their error messages. [content] lays the rows out, as
- * a page or as a sheet.
+ * passkey request and their error messages. [content] lays the rows out.
  *
- * @param beforeLeaving called right before anything else is opened. A sheet
- * closes itself here; a page stays under what it opens.
+ * @param beforeLeaving called right before anything else is opened, for a
+ * sheet to close itself.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -141,7 +121,7 @@ internal fun ImportWalletHost(
                     }
                 }
             } catch (e: Throwable) {
-                Log.e("TAG", "ImportWalletScreen: ", e)
+                Log.e("TAG", "ImportWalletHost: ", e)
                 //show json parsing error
                 scope.launch {
                     delay(300)
@@ -259,35 +239,9 @@ internal fun ImportWalletHost(
     }
 }
 
-@Composable
-private fun ImportWalletScreen(
-    navigation: HSNavigation,
-    popUpToInclusiveId: KClass<out HSPage>,
-    inclusive: Boolean
-) {
-    ImportWalletHost(navigation, popUpToInclusiveId, inclusive) { actions ->
-        HSScaffold(
-            title = stringResource(R.string.ManageAccounts_ImportWallet),
-            onBack = navigation::removeLastOrNull,
-        ) {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState())
-            ) {
-                VSpacer(16.dp)
-
-                ImportWalletWays(actions) { rows ->
-                    Section { rows() }
-                }
-                VSpacer(32.dp)
-            }
-        }
-    }
-}
-
 /**
- * The ways to add a wallet that already exists, in the order the page and the
- * sheet both list them. The two differ only in the icons and in the [group]
- * that frames each set of rows.
+ * The ways to add a wallet that already exists. [group] frames each set of
+ * rows.
  */
 @Composable
 internal fun ImportWalletWays(

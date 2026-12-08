@@ -19,10 +19,9 @@ import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetHea
 import kotlinx.serialization.Serializable
 
 /**
- * The ways to add an existing wallet as a sheet, for the welcome screen and
- * the Balance tab without a wallet. It also offers a view-only wallet, which
- * those two have no other way to. Manage Wallets shows the list as a page,
- * [ImportWalletPage].
+ * The ways to add an existing wallet, a view-only one included, wherever a
+ * wallet can be added: the welcome screen, the Balance tab without a wallet
+ * and Manage Wallets.
  *
  * @param input where to return once the wallet is added. The sheet closes as
  * soon as it opens something else, so it cannot be the place to return to.

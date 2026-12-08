@@ -20,7 +20,7 @@ import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.ButtonsStack
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class CreatePasskeyNotSupportedSheet(val input: ManageAccountsModule.Input?) : HSBottomSheet(expanded = true) {
+data class CreatePasskeyNotSupportedSheet(val input: ManageAccountsModule.Input) : HSBottomSheet(expanded = true) {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {
@@ -29,7 +29,7 @@ data class CreatePasskeyNotSupportedSheet(val input: ManageAccountsModule.Input?
 }
 
 @Composable
-fun CreatePasskeyNotSupportedScreen(navigation: HSNavigation, input: ManageAccountsModule.Input?) {
+fun CreatePasskeyNotSupportedScreen(navigation: HSNavigation, input: ManageAccountsModule.Input) {
     BottomSheetBody {
         BottomSheetHeaderV3(
             image72 = painterResource(R.drawable.warning_filled_24),
@@ -47,7 +47,6 @@ fun CreatePasskeyNotSupportedScreen(navigation: HSNavigation, input: ManageAccou
                 variant = ButtonVariant.Secondary,
                 title = stringResource(R.string.CreateNewWallet_Button_CreateStandardWallet)
             ) {
-                // Back to the wallet type choice, whether it is the page or the sheet
                 navigation.removeLastUntil(CreateAccountPasskeyPage::class, true)
                 navigation.slideFromRight(CreateAccountStandardPage(input))
             }
