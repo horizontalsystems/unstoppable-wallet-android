@@ -58,6 +58,7 @@ enum class InputState {
  * [state], so it carries the error or warning message as well as a hint.
  * @param textFieldModifier applied to the text field itself, for focus
  * requesters and focus callbacks.
+ * @param descriptionModifier applied to the description line, for a test tag.
  * @param leading shown before the text in a [InputType.Field].
  * @param trailing the controls of the input, laid out 12 dp apart: status
  * icons first, then buttons.
@@ -82,6 +83,7 @@ fun HSInput(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     textFieldModifier: Modifier = Modifier,
+    descriptionModifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
@@ -170,7 +172,7 @@ fun HSInput(
 
         description?.let {
             Text(
-                modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp),
+                modifier = descriptionModifier.padding(start = 16.dp, top = 8.dp, end = 16.dp),
                 text = it,
                 color = stateColor ?: colors.grey,
                 style = ComposeAppTheme.typography.caption
@@ -204,6 +206,7 @@ fun HSInput(
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     textFieldModifier: Modifier = Modifier,
+    descriptionModifier: Modifier = Modifier,
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
@@ -248,6 +251,7 @@ fun HSInput(
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         textFieldModifier = textFieldModifier,
+        descriptionModifier = descriptionModifier,
         leading = leading,
         trailing = trailing,
     )

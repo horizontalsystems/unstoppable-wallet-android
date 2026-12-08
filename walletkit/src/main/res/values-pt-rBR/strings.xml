@@ -382,9 +382,7 @@
     <string name="Send_Confirmation_Method">Método</string>
     <string name="Send_Confirmation_Send_Button">Enviar</string>
     <string name="Send_Confirmation_Action">Ação</string>
-    <string name="Send_Address_Recent">Recente</string>
     <string name="Send_Address_Error_InvalidAddress">Endereço Inválido</string>
-    <string name="Send_Address_Error_InvalidAddress_Description">Parece que esse endereço não se encaixa na rede selecionada. Por favor, verifique novamente.</string>
     <string name="Send_Address_Error_Detected">Detectado</string>
     <string name="Send_Address_Error_Clear">Limpar</string>
     <string name="Send_Address_PhishingCheck">Verificação de Phishing</string>
@@ -2003,4 +2001,5 @@
     <string name="Send_MaybeSent_NotFound">A carteira mudou para %s e não encontrou a transação lá. Confira o histórico de transações antes de enviar novamente.</string>
     <string name="Send_Max">MÁX</string>
     <string name="Swap_RateUnavailable">cotação indisponível</string>
+    <string name="Send_Address_NoSavedAddresses">Nenhum endereço salvo</string>
 </resources>

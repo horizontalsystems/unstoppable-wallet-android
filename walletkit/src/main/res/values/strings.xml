@@ -539,9 +539,8 @@
     <string name="Send_Confirmation_Send_Button">Send</string>
     <string name="Send_Confirmation_Action">Action</string>
 
-    <string name="Send_Address_Recent">Recent</string>
+    <string name="Send_Address_NoSavedAddresses">No saved addresses</string>
     <string name="Send_Address_Error_InvalidAddress">Invalid Address</string>
-    <string name="Send_Address_Error_InvalidAddress_Description">Looks like this address doesn’t fit the selected network. Please double-check it.</string>
     <string name="Send_Address_Error_Detected">Detected</string>
     <string name="Send_Address_Error_Clear">Clear</string>
     <string name="Send_Address_PhishingCheck">Phishing Check</string>

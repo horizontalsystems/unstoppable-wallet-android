@@ -382,9 +382,7 @@
     <string name="Send_Confirmation_Method">Méthode</string>
     <string name="Send_Confirmation_Send_Button">Envoyer</string>
     <string name="Send_Confirmation_Action">Action</string>
-    <string name="Send_Address_Recent">Récentes</string>
     <string name="Send_Address_Error_InvalidAddress">Adresse invalide</string>
-    <string name="Send_Address_Error_InvalidAddress_Description">Il semble que cette adresse ne correspond pas au réseau sélectionné. Veuillez la vérifier.</string>
     <string name="Send_Address_Error_Detected">Détecté</string>
     <string name="Send_Address_Error_Clear">Nettoyer</string>
     <string name="Send_Address_PhishingCheck">Contrôle de l\'hameçonnage</string>
@@ -2000,4 +1998,5 @@
     <string name="Send_MaybeSent_NotFound">Le portefeuille est passé à %s et n\'y a pas trouvé la transaction. Vérifiez l\'historique des transactions avant d\'envoyer à nouveau.</string>
     <string name="Send_Max">MAX</string>
     <string name="Swap_RateUnavailable">taux indisponible</string>
+    <string name="Send_Address_NoSavedAddresses">Aucune adresse enregistrée</string>
 </resources>

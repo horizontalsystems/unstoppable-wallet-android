@@ -383,9 +383,7 @@
     <string name="Send_Confirmation_Method">Метод </string>
     <string name="Send_Confirmation_Send_Button">Отправить</string>
     <string name="Send_Confirmation_Action">Действие</string>
-    <string name="Send_Address_Recent">Недавние</string>
     <string name="Send_Address_Error_InvalidAddress">Неверный адрес</string>
-    <string name="Send_Address_Error_InvalidAddress_Description">Похоже, этот адрес не соответствует выбранной сети. Пожалуйста, проверьте его.</string>
     <string name="Send_Address_Error_Detected">Обнаружено</string>
     <string name="Send_Address_Error_Clear">Чисто</string>
     <string name="Send_Address_PhishingCheck">Phishing Check</string>
@@ -2007,4 +2005,5 @@
     <string name="Send_MaybeSent_NotFound">Кошелёк переключился на %s и не нашёл там транзакцию. Проверьте историю транзакций, прежде чем отправлять снова.</string>
     <string name="Send_Max">МАКС</string>
     <string name="Swap_RateUnavailable">курс недоступен</string>
+    <string name="Send_Address_NoSavedAddresses">Нет сохранённых адресов</string>
 </resources>

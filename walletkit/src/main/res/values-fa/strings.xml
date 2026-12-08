@@ -1124,9 +1124,7 @@
     <string name="Send_Confirmation_Burn">سوزاندن</string>
     <string name="Send_Confirmation_Own">متعلق به شما</string>
     <string name="Send_Confirmation_Action">عملیات</string>
-    <string name="Send_Address_Recent">اخیر</string>
     <string name="Send_Address_Error_InvalidAddress">آدرس نامعتبر</string>
-    <string name="Send_Address_Error_InvalidAddress_Description">به نظر می‌رسد این آدرس با شبکه انتخاب‌شده مطابقت ندارد. لطفاً آن را دوباره بررسی کنید.</string>
     <string name="Send_Address_Error_Detected">شناسایی شد</string>
     <string name="Send_Address_Error_Clear">پاک کردن</string>
     <string name="Send_Address_PhishingCheck">بررسی فیشینگ</string>
@@ -1986,4 +1984,5 @@
     <string name="Send_MaybeSent_NotFound">کیف پول به %s منتقل شد و تراکنش را در آنجا پیدا نکرد. پیش از ارسال دوباره، تاریخچه تراکنش‌ها را بررسی کنید.</string>
     <string name="Send_Max">حداکثر</string>
     <string name="Swap_RateUnavailable">نرخ در دسترس نیست</string>
+    <string name="Send_Address_NoSavedAddresses">هیچ آدرس ذخیره‌شده‌ای وجود ندارد</string>
 </resources>

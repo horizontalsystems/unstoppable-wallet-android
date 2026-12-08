@@ -11,9 +11,8 @@ import io.horizontalsystems.walletkit.core.address.AddressCheckResult
 import io.horizontalsystems.walletkit.core.address.AddressCheckType
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.factories.AddressValidatorFactory
-import io.horizontalsystems.walletkit.core.managers.ActionCompletedDelegate
-import io.horizontalsystems.walletkit.core.managers.RecentAddressManager
 import io.horizontalsystems.walletkit.core.utils.AddressUriParser
+import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.DataState
 import io.horizontalsystems.walletkit.modules.address.AddressHandlerEns
@@ -39,22 +38,19 @@ class EnterAddressViewModel(
     private val token: Token,
     addressUriParser: AddressUriParser,
     initialAddress: String?,
-    contactsRepository: ContactsRepository,
-    recentAddressManager: RecentAddressManager,
+    private val contactsRepository: ContactsRepository,
+    walletAddresses: suspend () -> List<SContact>,
     private val domainParser: AddressParserChain,
     private val addressValidator: EnterAddressValidator,
     private val addressCheckManager: AddressCheckManager,
     private val allowNull: Boolean,
     private val localStorage: ILocalStorage
 ) : ViewModelUiState<EnterAddressUiState>() {
-    private val recentEnabled = localStorage.recentlySentEnabled
     private var address: Address? = null
     private val canBeSendToAddress: Boolean
         get() = (allowNull || address != null) && !addressValidationInProgress && addressValidationError == null
-    private val recentAddress: String? = recentAddressManager.getRecentAddress(token.blockchainType)
-    private val contactNameAddresses =
-        contactsRepository.getContactAddressesByBlockchain(token.blockchainType)
-            .sortedByDescending { it.contactAddress.address == recentAddress }
+    private var contactNameAddresses = contactsRepository.getContactAddressesByBlockchain(token.blockchainType)
+    private var wallets: List<SContact> = listOf()
     private var addressValidationInProgress: Boolean = false
     private var addressValidationError: Throwable? = null
     private val availableCheckTypes = addressCheckManager.availableCheckTypes(token)
@@ -68,20 +64,25 @@ class EnterAddressViewModel(
     private val addressCheckEnabled: Boolean
         get() = AddressCheckType.entries.any { it.name in localStorage.enabledPaidActions }
 
-    private val recentlySentAddress = if (recentEnabled) recentAddress else null
-
-    private val recentlySentContact: SContact? = if (recentEnabled) {
-        recentAddress?.let { recent ->
-            contactNameAddresses.find { it.contactAddress.address == recentAddress }
-                ?.let { SContact(it.name, recent) }
-        }
-    } else {
-        null
-    }
-
     init {
         initialAddress?.let { onEnterAddress(it) }
         observeCheckSettings()
+        observeContacts()
+        // Deriving an address can compute a seed from the wallet's recovery phrase
+        viewModelScope.launch(Dispatchers.IO) {
+            wallets = walletAddresses()
+            emitState()
+        }
+    }
+
+    // A contact added from this screen's empty state has to show up on return
+    private fun observeContacts() {
+        viewModelScope.launch {
+            contactsRepository.contactsFlow.drop(1).collect {
+                contactNameAddresses = contactsRepository.getContactAddressesByBlockchain(token.blockchainType)
+                emitState()
+            }
+        }
     }
 
     private fun cancelAllJobs() {
@@ -164,8 +165,7 @@ class EnterAddressViewModel(
 
     override fun createState() = EnterAddressUiState(
         canBeSendToAddress = canBeSendToAddress,
-        recentAddress = recentlySentAddress,
-        recentContact = recentlySentContact,
+        wallets = wallets,
         contacts = contactNameAddresses.map { SContact(it.name, it.contactAddress.address) },
         value = value,
         inputState = inputState,
@@ -282,12 +282,6 @@ class EnterAddressViewModel(
             domainHandlers.add(udnHandler)
             val addressParserChain = AddressParserChain(domainHandlers = domainHandlers)
             val addressUriParser = AddressUriParser(token.blockchainType, token.type)
-            val recentAddressManager =
-                RecentAddressManager(
-                    App.accountManager,
-                    App.appDatabase.recentAddressDao(),
-                    ActionCompletedDelegate
-                )
             val addressValidator = AddressValidatorFactory.get(token, allowOwnAddress, zcashTransparentOnly)
             val addressCheckManager = AddressCheckManager(
                 App.spamManager,
@@ -300,7 +294,12 @@ class EnterAddressViewModel(
                 addressUriParser,
                 address,
                 App.contactsRepository,
-                recentAddressManager,
+                {
+                    val plugin = ChainRegistry[blockchainType]
+                    otherWalletAddresses(App.accountManager.accounts, App.accountManager.activeAccount?.id) {
+                        plugin?.swapDestinationAddress(it, token)
+                    }
+                },
                 addressParserChain,
                 addressValidator,
                 addressCheckManager,
@@ -313,8 +312,8 @@ class EnterAddressViewModel(
 
 data class EnterAddressUiState(
     val canBeSendToAddress: Boolean,
-    val recentAddress: String?,
-    val recentContact: SContact?,
+    /** The user's other wallets with their address on the token's blockchain. */
+    val wallets: List<SContact>,
     val contacts: List<SContact>,
     val value: String,
     val inputState: DataState<Address>?,
@@ -333,3 +332,25 @@ data class AddressCheckData(
     val disabled: Boolean,
     val checkResult: AddressCheckResult = AddressCheckResult.NotAvailable
 )
+
+/**
+ * The address of every account but the active one, for the Wallets tab. An account
+ * whose address [addressOf] cannot derive (a type the blockchain does not support) is
+ * left out.
+ */
+internal suspend fun otherWalletAddresses(
+    accounts: List<Account>,
+    activeAccountId: String?,
+    addressOf: suspend (Account) -> String?,
+): List<SContact> = accounts
+    .filter { it.id != activeAccountId }
+    .mapNotNull { account ->
+        val address = try {
+            addressOf(account)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+        address?.let { SContact(account.name, it) }
+    }

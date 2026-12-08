@@ -382,9 +382,7 @@
     <string name="Send_Confirmation_Method">Método</string>
     <string name="Send_Confirmation_Send_Button">Enviar</string>
     <string name="Send_Confirmation_Action">Acción</string>
-    <string name="Send_Address_Recent">Recientes</string>
     <string name="Send_Address_Error_InvalidAddress">Dirección inválida</string>
-    <string name="Send_Address_Error_InvalidAddress_Description">Parece que esta dirección no se ajusta a la red seleccionada. Por favor, compruébela.</string>
     <string name="Send_Address_Error_Detected">Detectado</string>
     <string name="Send_Address_Error_Clear">Limpiar</string>
     <string name="Send_Address_PhishingCheck">Comprobación de phishing</string>
@@ -1998,4 +1996,5 @@
     <string name="Send_MaybeSent_NotFound">La billetera cambió a %s y no encontró allí la transacción. Revise el historial de transacciones antes de enviar de nuevo.</string>
     <string name="Send_Max">MÁX</string>
     <string name="Swap_RateUnavailable">tipo de cambio no disponible</string>
+    <string name="Send_Address_NoSavedAddresses">No hay direcciones guardadas</string>
 </resources>

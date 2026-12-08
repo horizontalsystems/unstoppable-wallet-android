@@ -1550,7 +1550,6 @@
     <string name="SendEvmSettings_SlippageTolerance_Info">스왑에 대해 허용되는 최대 가격 편차입니다. 이 한도를 초과하면 트랜잭션이 되돌려집니다.</string>
     <string name="Send_Address_BlacklistCheck">블랙리스트 확인</string>
     <string name="Send_Address_PhishingCheck">피싱 검사</string>
-    <string name="Send_Address_Recent">최근</string>
     <string name="Send_Address_SanctionCheck">제재 목록 확인</string>
     <string name="Send_UnexpectedError">예기치 못한 오류</string>
     <string name="Send_UnexpectedError_Description">트랜잭션 전송 중 문제가 발생했습니다. 다시 시도하거나 오류 코드를 복사하여 지원팀에 문의하세요.</string>
@@ -1643,7 +1642,6 @@
     <string name="ScanQr_NoQrFound">QR 코드를 찾을 수 없습니다</string>
     <string name="ScanQr_Photos">사진</string>
     <string name="ScanQr_QrDetected">QR 코드가 감지됨</string>
-    <string name="Send_Address_Error_InvalidAddress_Description">이 주소는 선택한 네트워크에 맞지 않는 것 같습니다. 다시 확인해 주세요.</string>
     <string name="SettingsBanner_BePartOfTheFuture">프라이빗 금융의 미래에 동참하세요</string>
     <string name="SettingsBanner_DonateByJoiningMovement">Unstoppable 운동에 동참함으로써 여러분은 개방적이고 사적인 금융을 지지하게 됩니다:</string>
     <string name="SettingsBanner_DonateBySupportingUnstoppableWalletYouHelpGrow">Unstoppable Wallet을 지원함으로써 저희가 성장하고, 개선하며, 독립성을 유지하는 데 도움을 주실 수 있습니다.</string>
@@ -1993,4 +1991,5 @@
     <string name="Send_MaybeSent_NotFound">지갑이 %s(으)로 전환했지만 그곳에서 거래를 찾지 못했습니다. 다시 보내기 전에 거래 내역을 확인하세요.</string>
     <string name="Send_Max">최대</string>
     <string name="Swap_RateUnavailable">환율 정보 없음</string>
+    <string name="Send_Address_NoSavedAddresses">저장된 주소가 없습니다</string>
 </resources>

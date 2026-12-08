@@ -381,9 +381,7 @@
     <string name="Send_Confirmation_Method">方法</string>
     <string name="Send_Confirmation_Send_Button">发送​​</string>
     <string name="Send_Confirmation_Action">操作</string>
-    <string name="Send_Address_Recent">最近的</string>
     <string name="Send_Address_Error_InvalidAddress">无效地址</string>
-    <string name="Send_Address_Error_InvalidAddress_Description">看起来这个地址不适合选定的网络。请重新检查。</string>
     <string name="Send_Address_Error_Detected">已檢測</string>
     <string name="Send_Address_Error_Clear">清除</string>
     <string name="Send_Address_PhishingCheck">钓鱼检查</string>
@@ -1997,4 +1995,5 @@
     <string name="Send_MaybeSent_NotFound">钱包已切换到 %s，但未在那里找到该交易。重新发送前请先查看交易记录。</string>
     <string name="Send_Max">最大</string>
     <string name="Swap_RateUnavailable">汇率不可用</string>
+    <string name="Send_Address_NoSavedAddresses">没有已保存的地址</string>
 </resources>

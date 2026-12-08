@@ -1481,7 +1481,6 @@
     <string name="SendEvmSettings_SlippageTolerance_Info">Swap işleminiz için kabul edilebilir maksimum fiyat sapması. Bu sınırın aşılması durumunda işlem geri alınır (reverted).</string>
     <string name="Send_Address_BlacklistCheck">Kara Liste Kontrolü</string>
     <string name="Send_Address_PhishingCheck">Phishing Check</string>
-    <string name="Send_Address_Recent">Son İşlemler</string>
     <string name="Send_Address_SanctionCheck">Yaptırım Kontrolü</string>
     <string name="Send_UnexpectedError">Beklenmeyen hata</string>
     <string name="Send_UnexpectedError_Description">İşleminiz gönderilirken bir hata oluştu. Lütfen tekrar deneyin veya hata kodunu kopyalayıp destek ekibiyle iletişime geçin.</string>
@@ -1638,7 +1637,6 @@
     <string name="ScanQr_Photos">Fotoğraflar</string>
     <string name="ScanQr_QrDetected">QR kodu algılandı</string>
     <string name="Search_NotFounded">Bulunamadı</string>
-    <string name="Send_Address_Error_InvalidAddress_Description">Bu adres seçilen ağa uymuyor gibi görünüyor. Lütfen tekrar kontrol edin.</string>
     <string name="Send_Confirmation_Burn">Yakma</string>
     <string name="Send_Confirmation_Mint">Basım</string>
     <string name="Send_Fee_Info">Bu işlemin blok zincirinde işlenmesinin tahmini maliyeti.</string>
@@ -1999,4 +1997,5 @@
     <string name="Send_MaybeSent_NotFound">Cüzdan %s düğümüne geçti ve işlemi orada bulamadı. Yeniden göndermeden önce işlem geçmişini kontrol edin.</string>
     <string name="Send_Max">MAKS</string>
     <string name="Swap_RateUnavailable">kur mevcut değil</string>
+    <string name="Send_Address_NoSavedAddresses">Kayıtlı adres yok</string>
 </resources>
