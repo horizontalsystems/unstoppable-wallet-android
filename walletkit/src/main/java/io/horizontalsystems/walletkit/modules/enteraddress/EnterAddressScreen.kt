@@ -158,7 +158,9 @@ fun EnterAddressScreen(
                         AddressSuggestions(
                             wallets = uiState.wallets,
                             contacts = uiState.contacts,
-                            onAddContact = { navigation.slideFromRight(ContactPage(null, null)) },
+                            onAddContact = {
+                                navigation.slideFromRight(ContactPage(null, null, token.blockchainType))
+                            },
                             onClick = viewModel::onEnterAddress,
                         )
                     } else {

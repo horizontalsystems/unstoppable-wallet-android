@@ -29,7 +29,8 @@ class AddressViewModel(
     private val addressHandlerFactory: AddressHandlerFactory,
     marketKit: MarketKitWrapper,
     contactAddress: ContactAddress?,
-    definedAddresses: List<ContactAddress>?
+    definedAddresses: List<ContactAddress>?,
+    preferredBlockchainType: BlockchainType? = null,
 ) : ViewModelUiState<AddressViewModel.UiState>() {
 
     private val title = if (contactAddress == null)
@@ -68,7 +69,8 @@ class AddressViewModel(
         }
     }
 
-    private var blockchain = contactAddress?.blockchain ?: availableBlockchains.first()
+    private var blockchain = contactAddress?.blockchain
+        ?: defaultBlockchain(availableBlockchains, preferredBlockchainType)
     private var addressParser: AddressParserChain =
         addressHandlerFactory.parserChain(blockchain.type, true)
 
@@ -166,3 +168,10 @@ class AddressViewModel(
         val doneEnabled: Boolean
     )
 }
+
+/**
+ * The blockchain a new contact address starts on: [preferred] when the contact can
+ * still get an address there, the first available one otherwise.
+ */
+internal fun defaultBlockchain(available: List<Blockchain>, preferred: BlockchainType?): Blockchain =
+    available.firstOrNull { it.type == preferred } ?: available.first()

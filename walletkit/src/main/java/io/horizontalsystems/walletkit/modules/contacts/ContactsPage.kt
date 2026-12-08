@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.contacts
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -76,7 +77,9 @@ data class ContactsPage(val mode: Mode, val addAddress: ContactAddress?) : HSPag
 @Serializable
 data class ContactPage(
     val contact: Contact?,
-    val newAddress: ContactAddress?
+    val newAddress: ContactAddress?,
+    // The blockchain a new address starts on, when the contact has none there yet
+    val preferredBlockchainType: BlockchainType? = null,
 ) : HSPage() {
     @Composable
     override fun GetContent(navigation: HSNavigation) {
@@ -103,6 +106,7 @@ data class ContactPage(
                     contactUid = viewModel.contact.uid,
                     address = address,
                     definedAddresses = viewModel.uiState.addressViewItems.map { it.contactAddress },
+                    preferredBlockchainType = preferredBlockchainType,
                 )
 
                 screen.resultKey = uuid
@@ -116,7 +120,8 @@ data class ContactPage(
 data class AddressPage(
     val contactUid: String,
     val address: ContactAddress?,
-    val definedAddresses: List<ContactAddress>
+    val definedAddresses: List<ContactAddress>,
+    val preferredBlockchainType: BlockchainType? = null,
 ) : HSPage() {
     @Composable
     override fun GetContent(navigation: HSNavigation) {
@@ -124,7 +129,8 @@ data class AddressPage(
             factory = ContactsModule.AddressViewModelFactory(
                 contactUid = contactUid,
                 contactAddress = address,
-                definedAddresses = definedAddresses
+                definedAddresses = definedAddresses,
+                preferredBlockchainType = preferredBlockchainType,
             )
         )
 

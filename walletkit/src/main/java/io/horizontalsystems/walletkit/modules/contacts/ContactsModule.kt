@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.contacts
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -35,7 +36,8 @@ object ContactsModule {
     class AddressViewModelFactory(
         private val contactUid: String?,
         private val contactAddress: ContactAddress?,
-        private val definedAddresses: List<ContactAddress>?
+        private val definedAddresses: List<ContactAddress>?,
+        private val preferredBlockchainType: BlockchainType? = null,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -45,7 +47,8 @@ object ContactsModule {
                 AddressHandlerFactory(App.appConfigProvider.udnApiKey),
                 App.marketKit,
                 contactAddress,
-                definedAddresses
+                definedAddresses,
+                preferredBlockchainType,
             ) as T
         }
     }
