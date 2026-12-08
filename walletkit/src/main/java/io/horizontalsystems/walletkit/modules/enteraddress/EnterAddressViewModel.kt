@@ -297,7 +297,13 @@ class EnterAddressViewModel(
                 {
                     val plugin = ChainRegistry[blockchainType]
                     otherWalletAddresses(App.accountManager.accounts, App.accountManager.activeAccount?.id) {
-                        plugin?.swapDestinationAddress(it, token)
+                        // A recipient limited to transparent Zcash addresses cannot take the
+                        // unified one a plain send is offered.
+                        if (zcashTransparentOnly) {
+                            plugin?.swapDestinationAddress(it, token)
+                        } else {
+                            plugin?.ownWalletAddress(it, token)
+                        }
                     }
                 },
                 addressParserChain,

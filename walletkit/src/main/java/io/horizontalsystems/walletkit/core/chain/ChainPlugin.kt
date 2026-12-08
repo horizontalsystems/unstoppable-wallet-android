@@ -6,6 +6,7 @@ import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.supports
 import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
 import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule
@@ -234,6 +235,21 @@ interface ChainPlugin {
 
     /** Token-aware variant for chains whose first address depends on the token's derivation. */
     suspend fun swapDestinationAddress(account: Account, token: Token): String? = swapDestinationAddress(account)
+
+    /**
+     * The address to offer when the user sends [token] to another of their wallets, derived
+     * without requiring an enabled wallet. Null means it cannot be derived for this account
+     * type. Separate from [swapDestinationAddress] for chains where a swap must name a
+     * different kind of address than a plain send should use. A watch-only account has no
+     * key to derive from; its address is the one it watches.
+     */
+    suspend fun ownWalletAddress(account: Account, token: Token): String? = when {
+        // A chain's derivation may hand back a watched address as it is, whatever
+        // blockchain it belongs to, so an account of another blockchain stops here.
+        !token.blockchainType.supports(account.type) -> null
+        else -> account.type.watchedAddress(token)
+            ?: if (token.supports(account.type)) swapDestinationAddress(account, token) else null
+    }
 
     /** Startup work after core managers are ready (e.g. Monero fastest-node auto-select). */
     suspend fun onAppStart() = Unit
@@ -581,3 +597,13 @@ enum class SpendPurpose { Send, Swap }
 /** The balance of [token] a form or token picker offers; see [ChainPlugin.spendBalance]. */
 fun IBalanceAdapter.spendBalance(token: Token): BigDecimal? =
     ChainRegistry[token.blockchainType]?.spendBalance(token) ?: balanceData?.available
+
+/**
+ * The address a watch-only account follows on [token]'s blockchain. Null for an account
+ * of another blockchain, and for one that watches a key rather than an address. The
+ * token's derivation does not matter: an address of any kind can be sent to.
+ */
+internal fun AccountType.watchedAddress(token: Token): String? = when (this) {
+    is AccountType.HdExtendedKey, is AccountType.ZcashViewingKey -> null
+    else -> watchAccountAddress?.takeIf { token.blockchainType.supports(this) }
+}

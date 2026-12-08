@@ -331,10 +331,22 @@ class ZcashChainPlugin(
 
         val account = App.accountManager.activeAccount ?: throw NoActiveAccount()
 
-        return cachedAddress(account.id, unifiedAddressCache, unifiedAddressMutex) {
+        return unifiedAddress(account)
+    }
+
+    // The unified address lets a send between the user's own wallets stay shielded.
+    override suspend fun ownWalletAddress(account: Account, token: Token): String =
+        when (val type = account.type) {
+            is AccountType.ZcashViewingKey ->
+                DerivationTool.getInstance().deriveUnifiedAddress(type.ufvk, ZcashNetwork.Mainnet)
+
+            else -> unifiedAddress(account)
+        }
+
+    private suspend fun unifiedAddress(account: Account): String =
+        cachedAddress(account.id, unifiedAddressCache, unifiedAddressMutex) {
             ZcashAdapter.getUnifiedAddress(account, endpointManager().currentEndpoint.toLightWalletEndpoint())
         }
-    }
 
     // No fallback: without an adapter or while the wallet syncs there is nothing shielded-only
     // to name, and the default unified address would carry a transparent receiver. Under a
