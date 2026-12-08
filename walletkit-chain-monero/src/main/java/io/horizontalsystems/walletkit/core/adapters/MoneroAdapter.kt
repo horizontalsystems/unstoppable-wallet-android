@@ -395,12 +395,14 @@ class MoneroAdapter(
     }
 }
 
-private fun SendResult.transactionHash(): String = when (this) {
+internal fun SendResult.transactionHash(): String = when (this) {
     is SendResult.Sent -> transactionHash
     is SendResult.Unknown -> throw MoneroSendUnknownException(transactionHash, message)
     is SendResult.NotSent -> throw when (reason) {
         // The wallet closed between the check and the send
         SendResult.Reason.WalletClosed -> LocalizedException(R.string.Swap_ErrorWalletNotSynced)
+        // The wallet's own words name piconero sums the user cannot act on
+        SendResult.Reason.InsufficientFunds -> LocalizedException(R.string.Swap_ErrorInsufficientBalance)
         else -> MoneroNotSentException(reason, message)
     }
 }
