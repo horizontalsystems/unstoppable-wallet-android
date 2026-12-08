@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.IAdapterManager
-import io.horizontalsystems.walletkit.core.IBalanceAdapter
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.chain.SendChainSettings
@@ -178,17 +177,10 @@ class SendFormViewModel(
         }
     }
 
-    // The balance service reads the adapter on demand; follow the adapter's own updates so
-    // the balance and its validation stay current while the wallet syncs.
     private fun observeBalanceUpdates() {
         balanceJob?.cancel()
-        balanceService.refresh()
-
-        val adapter = adapterManager.getAdapterForWallet<IBalanceAdapter>(wallet) ?: return
         balanceJob = viewModelScope.launch {
-            adapter.balanceUpdatedFlow.collectSafely {
-                balanceService.refresh()
-            }
+            balanceService.followAdapter()
         }
     }
 

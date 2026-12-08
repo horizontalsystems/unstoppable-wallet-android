@@ -42,7 +42,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.math.BigDecimal
@@ -228,10 +227,8 @@ class SwapViewModel(
 
         viewModelScope.launch {
             adapterManager.adaptersReadyFlow.collectSafely {
-                balanceService.refresh()
-                emitState()
                 // Adapters are recreated on account or network changes; follow the new one.
-                observeBalanceUpdates(quoteState.tokenIn)
+                observeBalanceUpdates()
             }
         }
 
@@ -446,16 +443,15 @@ class SwapViewModel(
         }
     }
 
-    // The balance service reads the adapter on demand; follow the adapter's own updates so
-    // a step waiting on the balance, such as shielding or syncing, ends once the funds are
-    // spendable.
-    private fun observeBalanceUpdates(tokenIn: Token?) {
+    // Follow the adapter's own updates so a step waiting on the balance, such as shielding or
+    // syncing, ends once the funds are spendable. The balance service must already have the
+    // token whose adapter is to be followed.
+    private fun observeBalanceUpdates() {
         balanceJob?.cancel()
-        val adapter = tokenIn?.let { adapterManager.getAdapterForToken<IBalanceAdapter>(it) }
         balanceJob = viewModelScope.launch {
-            adapter?.let { merge(it.balanceUpdatedFlow, it.balanceStateUpdatedFlow) }?.collectSafely {
-                balanceService.refresh()
-                // The wallet state is read from the adapter, not from the balance service
+            balanceService.followAdapter {
+                // The wallet state is read from the adapter, not from the balance service,
+                // whose state stays the same when only the sync state changes
                 emitState()
             }
         }
@@ -474,15 +470,15 @@ class SwapViewModel(
             clearSplitRecipients()
         }
         this.quoteState = quoteState
-        if (tokenInChanged) {
-            observeBalanceUpdates(quoteState.tokenIn)
-        }
         (quoteState.quote?.swapQuote?.extraData as? SplitSwapQuoteExtraData)?.let {
             lastSplitOutputAmounts = it.outputAmounts
         }
 
         balanceService.setToken(quoteState.tokenIn)
         balanceService.setAmount(quoteState.amountIn)
+        if (tokenInChanged) {
+            observeBalanceUpdates()
+        }
 
         priceImpactService.setProviderTitle(quoteState.quote?.venue?.name)
 

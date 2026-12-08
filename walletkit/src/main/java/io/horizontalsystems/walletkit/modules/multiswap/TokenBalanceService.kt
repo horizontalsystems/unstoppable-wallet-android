@@ -7,8 +7,14 @@ import io.horizontalsystems.walletkit.core.ServiceState
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.chain.SpendPurpose
 import io.horizontalsystems.walletkit.core.chain.spendBalance
+import io.horizontalsystems.walletkit.core.collectSafely
 import io.horizontalsystems.walletkit.modules.multiswap.action.ISwapProviderAction
 import io.horizontalsystems.marketkit.models.Token
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.consumeAsFlow
+import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
 class TokenBalanceService(
@@ -75,6 +81,40 @@ class TokenBalanceService(
         refreshAvailableBalance()
         validate()
         emitState()
+    }
+
+    /**
+     * Keeps the state current with the token's adapter until cancelled. The state is otherwise
+     * read from the adapter only on demand. The sync state has its own flow: a sync that ends
+     * without a balance change is reported only there. A replaced adapter is not picked up;
+     * the caller starts this again then.
+     *
+     * [onRefresh] runs after every read of the adapter, for a caller that shows more of the
+     * adapter than the state holds.
+     */
+    suspend fun followAdapter(onRefresh: () -> Unit = {}): Unit = coroutineScope {
+        // Resolves the adapter that is current now
+        refresh()
+
+        val adapter = adapter
+        val updates = Channel<Unit>(Channel.CONFLATED)
+        if (adapter != null) {
+            // The adapter's flows replay nothing, so both are subscribed before the read
+            // below: a change between a read and the subscription would otherwise be lost.
+            // Undispatched, each collector has subscribed by the time launch returns.
+            launch(start = CoroutineStart.UNDISPATCHED) {
+                adapter.balanceUpdatedFlow.collectSafely { updates.send(Unit) }
+            }
+            launch(start = CoroutineStart.UNDISPATCHED) {
+                adapter.balanceStateUpdatedFlow.collectSafely { updates.send(Unit) }
+            }
+        }
+        updates.send(Unit)
+
+        updates.consumeAsFlow().collectSafely {
+            refresh()
+            onRefresh()
+        }
     }
 
     private fun refreshAvailableBalance() {
