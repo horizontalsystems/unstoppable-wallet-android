@@ -30,10 +30,14 @@ import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -49,6 +53,8 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -82,12 +88,35 @@ fun HSTabsFolder(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val scrollState = rememberScrollState()
+    // Each tab's left edge and width inside the scrolled row, in pixels.
+    val tabBounds = remember { mutableStateMapOf<Int, IntRange>() }
+
+    // A selected tab that is cut off by the screen edge moves to the middle of the row,
+    // or as near to it as the row can scroll. The first selection is placed without animation.
+    var placed by remember { mutableStateOf(false) }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    LaunchedEffect(selectedIndex, rtl) {
+        // The tabs are measured in the frame after the one that composed them.
+        if (!placed) withFrameNanos { }
+        val bounds = tabBounds[selectedIndex]
+        if (bounds != null) {
+            val centre = (bounds.first + bounds.last) / 2
+            val fromLeft = (centre - scrollState.viewportSize / 2).coerceIn(0, scrollState.maxValue)
+            // The bounds are measured from the left edge; a right-to-left row scrolls from the right.
+            val target = if (rtl) scrollState.maxValue - fromLeft else fromLeft
+            if (placed) scrollState.animateScrollTo(target, tween(SHIFT_MILLIS, easing = FadeEasing))
+            else scrollState.scrollTo(target)
+        }
+        placed = true
+    }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(52.dp)
             .background(ComposeAppTheme.colors.tyler)
-            .horizontalScroll(rememberScrollState())
+            .horizontalScroll(scrollState)
             .padding(horizontal = 16.dp),
         // Each tab reaches over the slanted edge of the one before, so that two
         // flaps crossing over during a switch leave no gap between them.
@@ -99,7 +128,10 @@ fun HSTabsFolder(
                 title = tab.title,
                 active = index == selectedIndex,
                 onClick = { onSelect(index) },
-                modifier = tab.modifier,
+                modifier = tab.modifier.onPlaced {
+                    val left = it.positionInParent().x.toInt()
+                    tabBounds[index] = left..left + it.size.width
+                },
                 icon = tab.icon,
                 indicator = tab.indicator,
             )
