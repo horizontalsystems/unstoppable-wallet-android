@@ -173,7 +173,7 @@ fun AvailableBalanceRow(
                 text = availableBalance?.let {
                     App.numberFormatter.formatCoinFull(it, balanceToken.coin.code, balanceToken.decimals)
                 } ?: "---",
-                style = ComposeAppTheme.typography.caption,
+                style = ComposeAppTheme.typography.captionSB,
                 color = ComposeAppTheme.colors.grey,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
