@@ -117,7 +117,7 @@ fun CrossPayTabBody(
     val openAddress = navigation.slideFromBottomForResult<SendAddressPage.Result>(
         { SendAddressPage(uiState.tokenOut!!, uiState.address?.hex) }
     ) {
-        viewModel.onSelectAddress(it.address, it.risky, it.contactName)
+        viewModel.onSelectAddress(it.address, it.risky, it.owner)
     }
 
     // The action button lies over the end of the scrolled content and its container
@@ -160,7 +160,7 @@ fun CrossPayTabBody(
                         AddressRow(
                             address = uiState.address,
                             onClick = { if (uiState.tokenOut != null) openAddress() },
-                            contactName = uiState.contactName,
+                            owner = uiState.addressOwner,
                             risky = uiState.riskyAddress
                         )
                     }

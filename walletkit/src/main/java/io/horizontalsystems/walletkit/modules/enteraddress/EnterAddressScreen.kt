@@ -87,7 +87,7 @@ fun EnterAddressScreen(
     allowOwnAddress: Boolean = false,
     zcashTransparentOnly: Boolean = false,
     backIcon: Int? = null,
-    onResult: (address: Address?, risky: Boolean, contactName: String?) -> Unit
+    onResult: (address: Address?, risky: Boolean, owner: AddressOwner?) -> Unit
 ) {
     val viewModel = viewModel<EnterAddressViewModel>(
         factory = EnterAddressViewModel.Factory(
@@ -190,7 +190,7 @@ fun EnterAddressScreen(
                             else -> buttonTitle
                         },
                         onClick = {
-                            onResult.invoke(uiState.address, uiState.risky, uiState.contactName)
+                            onResult.invoke(uiState.address, uiState.risky, uiState.owner)
                         },
                         enabled = uiState.canBeSendToAddress
                     )

@@ -63,6 +63,7 @@ import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.modules.crosspay.CrossPayTabBody
 import io.horizontalsystems.walletkit.modules.crosspay.CrossPayTabViewModel
+import io.horizontalsystems.walletkit.modules.enteraddress.AddressOwner
 import io.horizontalsystems.walletkit.modules.memo.HSMemoInput
 import io.horizontalsystems.walletkit.modules.multiswap.SwapError
 import io.horizontalsystems.walletkit.modules.multiswap.TokenNotEnabled
@@ -271,7 +272,7 @@ private fun ColumnScope.SendFormTab(
     val openAddress = navigation.slideFromBottomForResult<SendAddressPage.Result>(
         { SendAddressPage(wallet.token, uiState.address?.hex) }
     ) {
-        viewModel.onSelectAddress(it.address, it.risky, it.contactName)
+        viewModel.onSelectAddress(it.address, it.risky, it.owner)
     }
 
         val buttonTitle = when (val step = uiState.step) {
@@ -347,7 +348,7 @@ private fun ColumnScope.SendFormTab(
                             if (!uiState.hideAddress) {
                                 AddressRow(
                                     address = uiState.address,
-                                    contactName = uiState.contactName,
+                                    owner = uiState.addressOwner,
                                     onClick = openAddress,
                                     risky = uiState.riskyAddress
                                 )
@@ -524,16 +525,16 @@ internal fun InfoCard(
 
 /**
  * The recipient row: a placeholder until an address is chosen, then the address in full, or
- * the contact or domain name over the shortened address when the recipient has one.
+ * the name of its contact, wallet or domain over the shortened address when it has one.
  */
 @Composable
 internal fun AddressRow(
     address: Address?,
     onClick: () -> Unit,
-    contactName: String?,
+    owner: AddressOwner?,
     risky: Boolean
 ) {
-    val name = contactName ?: address?.domain
+    val name = owner?.name ?: address?.domain
     BoxBordered(bottom = true) {
         Row(
             modifier = Modifier
@@ -551,7 +552,7 @@ internal fun AddressRow(
             Box(modifier = Modifier.size(40.dp), contentAlignment = Alignment.Center) {
                 Icon(
                     modifier = Modifier.size(32.dp),
-                    painter = painterResource(if (contactName != null) R.drawable.user_filled_24 else R.drawable.wallet_filled_24),
+                    painter = painterResource(if (owner?.type == AddressOwner.Type.Contact) R.drawable.user_filled_24 else R.drawable.wallet_filled_24),
                     contentDescription = null,
                     tint = ComposeAppTheme.colors.grey,
                 )

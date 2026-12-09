@@ -11,6 +11,7 @@ import io.horizontalsystems.walletkit.core.address.AddressCheckResult
 import io.horizontalsystems.walletkit.core.address.AddressCheckType
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.factories.AddressValidatorFactory
+import io.horizontalsystems.walletkit.core.isEvm
 import io.horizontalsystems.walletkit.core.utils.AddressUriParser
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.Address
@@ -48,9 +49,14 @@ class EnterAddressViewModel(
 ) : ViewModelUiState<EnterAddressUiState>() {
     private var address: Address? = null
     private val canBeSendToAddress: Boolean
-        get() = (allowNull || address != null) && !addressValidationInProgress && addressValidationError == null
+        get() = (allowNull || address != null) && !addressValidationInProgress &&
+            addressValidationError == null && walletsLoaded
     private var contactNameAddresses = contactsRepository.getContactAddressesByBlockchain(token.blockchainType)
     private var wallets: List<SContact> = listOf()
+
+    // The recipient is handed over with its owner, so it waits for the wallets to be known:
+    // an address sent off earlier would lose its wallet's name for good.
+    private var walletsLoaded = false
     private var addressValidationInProgress: Boolean = false
     private var addressValidationError: Throwable? = null
     private val availableCheckTypes = addressCheckManager.availableCheckTypes(token)
@@ -70,8 +76,12 @@ class EnterAddressViewModel(
         observeContacts()
         // Deriving an address can compute a seed from the wallet's recovery phrase
         viewModelScope.launch(Dispatchers.IO) {
-            wallets = walletAddresses()
-            emitState()
+            try {
+                wallets = walletAddresses()
+            } finally {
+                walletsLoaded = true
+                emitState()
+            }
         }
     }
 
@@ -157,24 +167,23 @@ class EnterAddressViewModel(
         emitState()
     }
 
-    // The same match the contact suggestions above the field are built from, so a picked
-    // suggestion and a typed address resolve to the same name.
-    private fun contactName(address: Address?): String? = address?.let { a ->
-        contactNameAddresses.firstOrNull { it.contactAddress.address.equals(a.hex, ignoreCase = true) }?.name
+    override fun createState(): EnterAddressUiState {
+        val contacts = contactNameAddresses.map { SContact(it.name, it.contactAddress.address) }
+        return EnterAddressUiState(
+            canBeSendToAddress = canBeSendToAddress,
+            wallets = wallets,
+            contacts = contacts,
+            value = value,
+            inputState = inputState,
+            address = address,
+            // Matched against the lists the suggestions are built from, so a picked suggestion and
+            // a typed address resolve to the same owner.
+            owner = address?.let { addressOwner(it.hex, contacts, wallets, token.blockchainType.isEvm) },
+            addressValidationInProgress = addressValidationInProgress,
+            addressValidationError = addressValidationError,
+            checkResults = checkResults,
+        )
     }
-
-    override fun createState() = EnterAddressUiState(
-        canBeSendToAddress = canBeSendToAddress,
-        wallets = wallets,
-        contacts = contactNameAddresses.map { SContact(it.name, it.contactAddress.address) },
-        value = value,
-        inputState = inputState,
-        address = address,
-        contactName = contactName(address),
-        addressValidationInProgress = addressValidationInProgress,
-        addressValidationError = addressValidationError,
-        checkResults = checkResults,
-    )
 
     fun onEnterAddress(value: String) {
         cancelAllJobs()
@@ -324,8 +333,8 @@ data class EnterAddressUiState(
     val value: String,
     val inputState: DataState<Address>?,
     val address: Address?,
-    /** Name of the contact [address] belongs to, if any. */
-    val contactName: String?,
+    /** The contact or other wallet [address] belongs to, if any. */
+    val owner: AddressOwner?,
     val addressValidationInProgress: Boolean,
     val addressValidationError: Throwable?,
     val checkResults: Map<AddressCheckType, AddressCheckData>,

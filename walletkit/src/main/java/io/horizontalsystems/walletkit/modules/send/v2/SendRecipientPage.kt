@@ -38,14 +38,14 @@ data class SendRecipientPage(
             buttonTitle = stringResource(R.string.Button_Next),
             allowNull = false,
             initialAddress = address,
-        ) { result, risky, contactName ->
+        ) { result, risky, owner ->
             result?.let {
                 navigation.slideFromRight(
                     SendV2Page(
                         wallet = wallet,
                         sendEntryPointDestId = sendEntryPointDestId,
                         purpose = SendV2Page.Purpose.Transfer(
-                            SendV2Page.Prefill(address = it, riskyAddress = risky, contactName = contactName, amount = amount, memo = memo)
+                            SendV2Page.Prefill(address = it, riskyAddress = risky, owner = owner, amount = amount, memo = memo)
                         ),
                     )
                 )

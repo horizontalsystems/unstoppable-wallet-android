@@ -11,6 +11,7 @@ import io.horizontalsystems.walletkit.core.collectSafely
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.modules.enteraddress.AddressOwner
 import io.horizontalsystems.walletkit.modules.multiswap.FiatService
 import io.horizontalsystems.walletkit.modules.multiswap.SwapPopularTokens
 import io.horizontalsystems.walletkit.modules.multiswap.providers.IMultiSwapProvider
@@ -56,7 +57,7 @@ class CrossPayTabViewModel(
     private var fiatAmountOut: BigDecimal? = null
     private var fiatAmountInputEnabled = false
     private var address: Address? = null
-    private var contactName: String? = null
+    private var addressOwner: AddressOwner? = null
     private var riskyAddress = false
     private var quote: CrossPayQuoteState? = null
     private var quoteJob: Job? = null
@@ -150,7 +151,7 @@ class CrossPayTabViewModel(
         currency = currency,
         availableBalance = availableBalance,
         address = address,
-        contactName = contactName,
+        addressOwner = addressOwner,
         riskyAddress = riskyAddress,
         quote = quote,
         step = step(),
@@ -204,7 +205,7 @@ class CrossPayTabViewModel(
         // against the previous chain — neither may survive the switch.
         fiatService.setAmount(null)
         address = null
-        contactName = null
+        addressOwner = null
         riskyAddress = false
         quote = null
     }
@@ -219,10 +220,10 @@ class CrossPayTabViewModel(
 
     fun onEnterFiatAmount(amount: BigDecimal?) = fiatService.setFiatAmount(amount)
 
-    fun onSelectAddress(address: Address, risky: Boolean, contactName: String?) {
+    fun onSelectAddress(address: Address, risky: Boolean, owner: AddressOwner?) {
         this.address = address
         this.riskyAddress = risky
-        this.contactName = contactName
+        this.addressOwner = owner
         emitState()
     }
 
@@ -375,8 +376,8 @@ data class CrossPayTabUiState(
     val currency: Currency,
     val availableBalance: BigDecimal?,
     val address: Address?,
-    /** Name of the contact the recipient belongs to, if any. */
-    val contactName: String?,
+    /** The contact or other wallet the recipient address belongs to, if any. */
+    val addressOwner: AddressOwner?,
     val riskyAddress: Boolean,
     val quote: CrossPayQuoteState?,
     val step: CrossPayStep,

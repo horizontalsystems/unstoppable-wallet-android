@@ -15,6 +15,7 @@ import io.horizontalsystems.walletkit.core.managers.CurrencyManager
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.modules.enteraddress.AddressOwner
 import io.horizontalsystems.walletkit.modules.multiswap.FiatService
 import io.horizontalsystems.walletkit.modules.multiswap.NetworkAvailabilityService
 import io.horizontalsystems.walletkit.modules.multiswap.SwapError
@@ -47,8 +48,8 @@ data class SendFormUiState(
     val currency: Currency,
     val availableBalance: BigDecimal?,
     val address: Address?,
-    /** Name of the contact the recipient belongs to, if any. */
-    val contactName: String?,
+    /** The contact or other wallet the recipient address belongs to, if any. */
+    val addressOwner: AddressOwner?,
     val riskyAddress: Boolean,
     val memo: String?,
     val memoSupport: SendMemoSupport?,
@@ -90,7 +91,7 @@ class SendFormViewModel(
     private var fiatAmount: BigDecimal? = null
     private var fiatAmountInputEnabled = false
     private var address: Address? = null
-    private var contactName: String? = null
+    private var addressOwner: AddressOwner? = null
     private var riskyAddress = false
     private var memo: String? = null
     // A donation's recipient is fixed by the app and not shown.
@@ -117,7 +118,7 @@ class SendFormViewModel(
         if (purpose is SendV2Page.Purpose.Donation) {
             address = Address(purpose.address)
         }
-        prefill?.address?.let { setAddress(it, prefill.riskyAddress, prefill.contactName) }
+        prefill?.address?.let { setAddress(it, prefill.riskyAddress, prefill.owner) }
         memo = prefill?.memo?.ifBlank { null }
 
         fiatService.setCurrency(currency)
@@ -245,7 +246,7 @@ class SendFormViewModel(
         currency = currency,
         availableBalance = availableBalance(),
         address = address,
-        contactName = contactName,
+        addressOwner = addressOwner,
         riskyAddress = riskyAddress,
         memo = memo,
         memoSupport = memoSupport,
@@ -319,17 +320,17 @@ class SendFormViewModel(
         fiatService.setAmount(amount)
     }
 
-    // The address screen resolves the contact along with the address, so both arrive together.
-    fun onSelectAddress(address: Address, risky: Boolean, contactName: String?) {
-        setAddress(address, risky, contactName)
+    // The address screen resolves the owner along with the address, so both arrive together.
+    fun onSelectAddress(address: Address, risky: Boolean, owner: AddressOwner?) {
+        setAddress(address, risky, owner)
         emitState()
         refreshMemoSupport()
     }
 
-    private fun setAddress(address: Address, risky: Boolean, contactName: String?) {
+    private fun setAddress(address: Address, risky: Boolean, owner: AddressOwner?) {
         this.address = address
         this.riskyAddress = risky
-        this.contactName = contactName
+        this.addressOwner = owner
     }
 
     fun onEnterMemo(memo: String) {

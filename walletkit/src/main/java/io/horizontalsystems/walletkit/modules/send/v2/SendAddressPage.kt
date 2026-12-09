@@ -5,6 +5,7 @@ import androidx.compose.ui.res.stringResource
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.entities.Address
+import io.horizontalsystems.walletkit.modules.enteraddress.AddressOwner
 import io.horizontalsystems.walletkit.modules.enteraddress.EnterAddressScreen
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
@@ -27,13 +28,13 @@ data class SendAddressPage(val token: Token, val address: String? = null) : HSPa
             allowNull = false,
             initialAddress = address,
             backIcon = R.drawable.close_24
-        ) { result, risky, contactName ->
+        ) { result, risky, owner ->
             result?.let {
-                resultEventBus.sendResult(Result(it, risky, contactName))
+                resultEventBus.sendResult(Result(it, risky, owner))
                 navigation.removeLastOrNull()
             }
         }
     }
 
-    data class Result(val address: Address, val risky: Boolean, val contactName: String?)
+    data class Result(val address: Address, val risky: Boolean, val owner: AddressOwner?)
 }

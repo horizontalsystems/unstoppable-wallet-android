@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.modules.enteraddress.AddressOwner
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.serializers.BigDecimalSerializer
@@ -58,13 +59,13 @@ data class SendV2Page(
 
     /**
      * Values a payment link supplies for a [Purpose.Transfer]; [address] has passed the
-     * address checks, and [contactName] names the contact it belongs to, if any.
+     * address checks, and [owner] is the contact or wallet it belongs to, if any.
      */
     @Serializable
     data class Prefill(
         val address: Address? = null,
         val riskyAddress: Boolean = false,
-        val contactName: String? = null,
+        val owner: AddressOwner? = null,
         @Serializable(with = BigDecimalSerializer::class) val amount: BigDecimal? = null,
         val memo: String? = null,
     )
