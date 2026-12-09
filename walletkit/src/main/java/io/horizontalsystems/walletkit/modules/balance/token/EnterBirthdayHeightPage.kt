@@ -253,7 +253,7 @@ internal fun BirthdayHeightInputField(
                 onClick = onCalendarClick
             )
             HSButton(
-                variant = ButtonVariant.Secondary,
+                variant = ButtonVariant.Primary,
                 style = ButtonStyle.Solid,
                 size = ButtonSize.Small,
                 title = stringResource(R.string.Send_Button_Paste),

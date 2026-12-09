@@ -149,7 +149,7 @@ fun FormsInput(
 
             if (pasteEnabled) {
                 HSButton(
-                    variant = ButtonVariant.Secondary,
+                    variant = ButtonVariant.Primary,
                     size = ButtonSize.Small,
                     title = stringResource(id = R.string.Send_Button_Paste),
                     onClick = {
@@ -350,7 +350,7 @@ fun FormsInputMultiline(
 
             if (pasteEnabled) {
                 HSButton(
-                    variant = ButtonVariant.Secondary,
+                    variant = ButtonVariant.Primary,
                     size = ButtonSize.Small,
                     title = stringResource(id = R.string.Send_Button_Paste),
                     onClick = {

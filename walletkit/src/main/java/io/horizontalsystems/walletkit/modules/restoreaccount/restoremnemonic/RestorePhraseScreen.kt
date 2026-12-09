@@ -263,7 +263,7 @@ fun RestorePhrase(
                         )
 
                         HSButton(
-                            variant = ButtonVariant.Secondary,
+                            variant = ButtonVariant.Primary,
                             size = ButtonSize.Small,
                             title = stringResource(id = R.string.Send_Button_Paste),
                             onClick = {
