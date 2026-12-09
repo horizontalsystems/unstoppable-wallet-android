@@ -65,7 +65,7 @@ import io.horizontalsystems.walletkit.modules.coin.CoinPage
 import io.horizontalsystems.walletkit.modules.multiswap.SwapPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.receive.ReceivePage
-import io.horizontalsystems.walletkit.modules.send.v2.SendV2Page
+import io.horizontalsystems.walletkit.modules.send.v2.SendRecipientPage
 import io.horizontalsystems.walletkit.modules.syncerror.SyncErrorSheet
 import io.horizontalsystems.walletkit.modules.transactionInfo.TransactionInfoPage
 import io.horizontalsystems.walletkit.modules.transactionInfo.TransactionInfoPayload
@@ -897,7 +897,7 @@ private fun ButtonsRow(
             title = stringResource(R.string.Balance_Send),
             modifier = Modifier.testTag(TestTags.TOKEN_SEND),
             onClick = {
-                navigation.slideFromRight(SendV2Page(viewItem.wallet))
+                navigation.slideFromRight(SendRecipientPage(viewItem.wallet))
 
                 stat(
                     page = StatPage.TokenPage,

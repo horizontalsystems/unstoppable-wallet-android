@@ -179,6 +179,7 @@ fun SendV2Screen(
                             navigation = navigation,
                             viewModel = crossPayViewModel,
                             keyboardInsets = keyboardInsets,
+                            sendEntryPointDestId = sendEntryPointDestId,
                         )
                     } else {
                         // The tab being left is still shown while it fades out, so each form

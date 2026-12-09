@@ -49,6 +49,8 @@ import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVer
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
 import java.math.BigDecimal
+import kotlin.reflect.KClass
+import io.horizontalsystems.walletkit.modules.nav3.HSPage
 
 /**
  * Body of the CrossPay tab on the unified send screen: destination token + exact amount the
@@ -59,6 +61,7 @@ fun CrossPayTabBody(
     navigation: HSNavigation,
     viewModel: CrossPayTabViewModel,
     keyboardInsets: WindowInsets,
+    sendEntryPointDestId: KClass<out HSPage>,
 ) {
     val uiState = viewModel.uiState
     val keyboardController = LocalSoftwareKeyboardController.current
@@ -77,6 +80,7 @@ fun CrossPayTabBody(
                         tokenOut = tokenOut,
                         recipient = address.hex,
                         amount = amountOut,
+                        sendEntryPointDestId = sendEntryPointDestId,
                     )
                 )
             )

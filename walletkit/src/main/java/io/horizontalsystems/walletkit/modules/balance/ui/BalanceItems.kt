@@ -75,7 +75,7 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.rateapp.RateAppModule
 import io.horizontalsystems.walletkit.modules.rateapp.RateAppViewModel
 import io.horizontalsystems.walletkit.modules.receive.ReceiveChooseCoinPage
-import io.horizontalsystems.walletkit.modules.send.v2.SendV2Page
+import io.horizontalsystems.walletkit.modules.send.v2.SendRecipientPage
 import io.horizontalsystems.walletkit.modules.sendtokenselect.SendTokenSelectPage
 import io.horizontalsystems.walletkit.ui.compose.HSSwipeRefresh
 import io.horizontalsystems.walletkit.ui.compose.components.HsIconButton
@@ -462,7 +462,7 @@ private fun handleContextMenuClick(
 ) {
     when (menuItem) {
         BalanceContextMenuItem.Send -> {
-            navigation.slideFromRight(SendV2Page(balanceViewItem.wallet))
+            navigation.slideFromRight(SendRecipientPage(balanceViewItem.wallet))
 
             stat(
                 page = StatPage.Balance,

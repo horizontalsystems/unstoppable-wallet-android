@@ -59,6 +59,8 @@ import java.math.BigDecimal
 import io.horizontalsystems.walletkit.modules.send.v2.SendViewModel
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
+import io.horizontalsystems.walletkit.serializers.HSScreenKClassSerializer
+import kotlin.reflect.KClass
 
 @Serializable
 data class CrossPayConfirmationPage(val input: Input) : HSPage() {
@@ -85,7 +87,7 @@ data class CrossPayConfirmationPage(val input: Input) : HSPage() {
             )
         )
 
-        CrossPayConfirmationScreen(navigation, viewModel, contentKey())
+        CrossPayConfirmationScreen(navigation, viewModel, contentKey(), input.sendEntryPointDestId)
     }
 
     @Serializable
@@ -94,6 +96,8 @@ data class CrossPayConfirmationPage(val input: Input) : HSPage() {
         val tokenOut: Token,
         val recipient: String,
         @Serializable(with = BigDecimalSerializer::class) val amount: BigDecimal,
+        /** The page the flow pops back to, and removes, after a successful send. */
+        @Serializable(with = HSScreenKClassSerializer::class) val sendEntryPointDestId: KClass<out HSPage>,
     )
 }
 
@@ -102,6 +106,7 @@ private fun CrossPayConfirmationScreen(
     navigation: HSNavigation,
     viewModel: CrossPayConfirmViewModel,
     screenContentKey: String,
+    sendEntryPointDestId: KClass<out HSPage>,
 ) {
     val uiState = viewModel.uiState
     val view = LocalView.current
@@ -140,7 +145,7 @@ private fun CrossPayConfirmationScreen(
 
                             HudHelper.showSuccessMessage(view, R.string.Hud_Text_Done)
                             delay(1200)
-                            navigation.removeLastUntil(SendV2Page::class, true)
+                            navigation.removeLastUntil(sendEntryPointDestId, true)
                         } catch (t: kotlinx.coroutines.CancellationException) {
                             // A back press during the success delay cancels this scope;
                             // showing the failure sheet then would invite a second send

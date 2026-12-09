@@ -14,16 +14,17 @@ import java.math.BigDecimal
 import kotlin.reflect.KClass
 
 /**
- * The step between choosing a token for a payment link and the send screen: the link's
- * address is shown for the same validation and checks a typed one gets, and Next opens
- * [SendV2Page] with it set, together with the link's amount and memo. Unlike
+ * The first step of a send, once its token is known: the recipient is entered, or a payment
+ * link's [address] is shown for the same validation and checks a typed one gets, and Next
+ * opens [SendV2Page] with it set, together with the link's amount and memo. Unlike
  * [SendAddressPage] it is a step in a flow, not an editor over the send screen, so it has a
- * back arrow and stays on the stack under the send screen.
+ * back arrow and stays on the stack under the send screen. After a successful send the flow
+ * pops back to and including [sendEntryPointDestId], or this page when none is given.
  */
 @Serializable
 data class SendRecipientPage(
     val wallet: Wallet,
-    val address: String,
+    val address: String? = null,
     @Serializable(with = BigDecimalSerializer::class) val amount: BigDecimal? = null,
     val memo: String? = null,
     @Serializable(with = HSScreenKClassSerializer::class) val sendEntryPointDestId: KClass<out HSPage>? = null,
@@ -43,7 +44,7 @@ data class SendRecipientPage(
                 navigation.slideFromRight(
                     SendV2Page(
                         wallet = wallet,
-                        sendEntryPointDestId = sendEntryPointDestId,
+                        sendEntryPointDestId = sendEntryPointDestId ?: SendRecipientPage::class,
                         purpose = SendV2Page.Purpose.Transfer(
                             SendV2Page.Prefill(address = it, riskyAddress = risky, owner = owner, amount = amount, memo = memo)
                         ),
