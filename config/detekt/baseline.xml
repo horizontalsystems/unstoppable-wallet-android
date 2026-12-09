@@ -1192,7 +1192,6 @@
     <ID>ReturnCount:CrossPayManager.kt:CrossPayManager$private fun reason: CrossPayError?</ID>
     <ID>ReturnCount:CrossPayTabViewModel.kt:CrossPayTabViewModel$private fun errorState: CrossPayQuoteState.Error</ID>
     <ID>ReturnCount:CrossPayTabViewModel.kt:CrossPayTabViewModel$private fun scheduleQuote</ID>
-    <ID>ReturnCount:CrossPayTabViewModel.kt:CrossPayTabViewModel$private fun step: CrossPayStep</ID>
     <ID>ReturnCount:CurveAnimator.kt:CurveAnimator.Companion$private fun valueForTimestamp: Float?</ID>
     <ID>ReturnCount:CustomSnackbar.kt:internal fun View?.findSuitableParent: ViewGroup?</ID>
     <ID>ReturnCount:DashAdapter.kt:DashAdapter.Companion$fun firstAddress: String</ID>
@@ -2087,7 +2086,6 @@
     <ID>ViewModelInjection:SelectBackupItemsScreen.kt:val viewModel = viewModel&lt;SelectBackupItemsViewModel&gt;(factory = SelectBackupItemsViewModel.Factory())</ID>
     <ID>ViewModelInjection:SelectBlockchainsPage.kt:val viewModel = viewModel&lt;SelectBlockchainsViewModel&gt;( factory = SelectBlockchainsModule.Factory( accountType, accountName ) )</ID>
     <ID>ViewModelInjection:SelectContactPage.kt:val viewModel = viewModel&lt;SelectContactViewModel&gt;( initializer = SelectContactViewModel.init( input?.selected, input?.blockchainType ) )</ID>
-    <ID>ViewModelInjection:SendV2Screen.kt:val crossPayViewModel = viewModel&lt;CrossPayTabViewModel&gt;( factory = CrossPayTabViewModel.Factory(wallet, viewModel.chainSettingsFlow) )</ID>
     <ID>ViewModelInjection:SetDuressPinIntroPage.kt:val viewModel = viewModel&lt;SetDuressPinIntroViewModel&gt;(factory = SetDuressPinIntroViewModel.Factory())</ID>
     <ID>ViewModelInjection:SetDuressPinSelectAccountsPage.kt:val viewModel = viewModel&lt;SetDuressPinSelectAccountsViewModel&gt;(factory = SetDuressPinSelectAccountsViewModel.Factory())</ID>
     <ID>ViewModelInjection:ShowExtendedKeyPage.kt:val viewModel = viewModel&lt;ShowExtendedKeyViewModel&gt;( factory = ShowExtendedKeyModule.Factory( extendedKey, displayKeyType ) )</ID>

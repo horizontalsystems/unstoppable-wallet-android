@@ -1857,10 +1857,10 @@
     <string name="Send_Tab_Private">Приватный</string>
     <string name="CrossPay_YouWillPay">Вы заплатите</string>
     <string name="CrossPay_ChooseCoin">Выберите монету</string>
-    <string name="CrossPay_Info_Description">CrossPay позволяет отправить один актив, оплатив другим. Ваш %s автоматически конвертируется в актив, который получит получатель.</string>
+    <string name="CrossPay_Info_Description">Отправьте один токен, оплатив другим. CrossPay автоматически конвертирует токен оплаты в тот, который получит получатель.</string>
     <string name="CrossPay_InsufficientBalance">Недостаточно средств</string>
     <string name="CrossPay_TokenNotSupported">Токен не поддерживается</string>
-    <string name="CrossPay_NoRoute">Маршрут недоступен</string>
+    <string name="CrossPay_NoRoute">Нет предложений</string>
     <string name="CrossPay_BelowMinimum">Минимальная сумма составляет %s</string>
     <string name="CrossPay_AboveMaximum">Максимальная сумма составляет %s</string>
     <string name="CrossPay_NetworkError">Ошибка запроса котировки. Проверьте подключение.</string>
@@ -2006,4 +2006,9 @@
     <string name="Send_Max">МАКС</string>
     <string name="Swap_RateUnavailable">курс недоступен</string>
     <string name="Send_Address_NoSavedAddresses">Нет сохранённых адресов</string>
+    <string name="CrossPay_PayWith">Оплатить с помощью</string>
+    <string name="CrossPay_BuyToSend">Купить для отправки</string>
+    <string name="CrossPay_SelectToken">Выберите токен</string>
+    <string name="CrossPay_Button_SelectToken">Выберите токен</string>
+    <string name="CrossPay_Quoting">Получение котировки...</string>
 </resources>

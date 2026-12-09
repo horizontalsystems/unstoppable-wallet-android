@@ -834,10 +834,10 @@
     <string name="Send_Tab_Private">خصوصی</string>
     <string name="CrossPay_YouWillPay">شما پرداخت خواهید کرد</string>
     <string name="CrossPay_ChooseCoin">انتخاب سکه</string>
-    <string name="CrossPay_Info_Description">CrossPay به شما امکان می‌دهد یک دارایی را ارسال کنید در حالی که با دارایی دیگری پرداخت می‌کنید. %s شما به طور خودکار به دارایی تبدیل می‌شود که گیرنده دریافت می‌کند.</string>
+    <string name="CrossPay_Info_Description">یک توکن ارسال کنید و با توکن دیگری بپردازید. CrossPay توکن پرداختی شما را به طور خودکار به توکنی که گیرنده دریافت می‌کند تبدیل می‌کند.</string>
     <string name="CrossPay_InsufficientBalance">موجودی ناکافی</string>
     <string name="CrossPay_TokenNotSupported">توکن پشتیبانی نشده</string>
-    <string name="CrossPay_NoRoute">هیچ مسیری در دسترس نیست</string>
+    <string name="CrossPay_NoRoute">قیمتی یافت نشد</string>
     <string name="CrossPay_BelowMinimum">حداقل مبلغ %s است</string>
     <string name="CrossPay_AboveMaximum">حداکثر مبلغ %s است</string>
     <string name="CrossPay_NetworkError">نقل قول ناموفق. اتصال را بررسی کنید.</string>
@@ -1985,4 +1985,9 @@
     <string name="Send_Max">حداکثر</string>
     <string name="Swap_RateUnavailable">نرخ در دسترس نیست</string>
     <string name="Send_Address_NoSavedAddresses">هیچ آدرس ذخیره‌شده‌ای وجود ندارد</string>
+    <string name="CrossPay_PayWith">پرداخت با</string>
+    <string name="CrossPay_BuyToSend">خرید برای ارسال</string>
+    <string name="CrossPay_SelectToken">انتخاب توکن</string>
+    <string name="CrossPay_Button_SelectToken">انتخاب توکن</string>
+    <string name="CrossPay_Quoting">در حال دریافت قیمت...</string>
 </resources>

@@ -13,7 +13,6 @@ import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.enteraddress.AddressOwner
 import io.horizontalsystems.walletkit.modules.multiswap.FiatService
-import io.horizontalsystems.walletkit.modules.multiswap.SwapPopularTokens
 import io.horizontalsystems.walletkit.modules.multiswap.providers.IMultiSwapProvider
 import io.horizontalsystems.walletkit.modules.multiswap.providers.MultiSwapProviderRegistry
 import io.horizontalsystems.walletkit.modules.multiswap.providers.UnstoppableAPI
@@ -24,54 +23,54 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import retrofit2.HttpException
 import java.math.BigDecimal
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
-import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 import io.horizontalsystems.walletkit.core.chain.SpendPurpose
 import io.horizontalsystems.walletkit.core.chain.spendBalance
 import io.horizontalsystems.walletkit.modules.multiswap.action.ISwapProviderAction
-import kotlinx.coroutines.flow.StateFlow
+import io.horizontalsystems.walletkit.modules.send.v2.SendRecipient
+import io.horizontalsystems.walletkit.modules.send.v2.SendSharedInput
+import io.horizontalsystems.walletkit.modules.send.v2.sameAmount
 
 /**
- * The CrossPay tab of the unified send screen: pay an EXACT amount of any provider-supported
- * token to an external address, funded from the wallet's token. The quote here is
- * display-only — the confirmation step commits its own order, so a stale figure can never
- * be funded.
+ * The CrossPay tab of the send screen: the recipient gets an EXACT amount of the token the
+ * send was started for, and the user pays for it with another token of their choice. The
+ * recipient and the amount are the send screen's own, shared with its other tabs. The quote
+ * here is display-only — the confirmation step commits its own order, so a stale figure can
+ * never be funded.
  */
 class CrossPayTabViewModel(
+    /** The wallet the send was started from; its token is what the recipient receives. */
     val wallet: Wallet,
-    /** The send screen's chain settings (coin control), shared with the other tabs. */
-    private val chainSettingsFlow: StateFlow<SendChainSettings?>,
+    private val sharedInput: SendSharedInput,
 ) : ViewModelUiState<CrossPayTabUiState>() {
 
-    val tokenIn = wallet.token
+    val tokenOut = wallet.token
     private val currency = App.currencyManager.baseCurrency
     private val fiatService = FiatService(App.marketKit)
     private val provider = MultiSwapProviderRegistry.uswap
     private val gson = Gson()
 
     private var providerReady = false
-    private var tokenOut: Token? = null
+    // The token that pays, and the wallet holding it. A token picked from outside the user's
+    // wallets has none and cannot fund anything.
+    private var tokenIn: Token? = null
+    private var payWallet: Wallet? = null
     private var amountOut: BigDecimal? = null
     private var fiatAmountOut: BigDecimal? = null
     private var fiatAmountInputEnabled = false
-    private var address: Address? = null
-    private var addressOwner: AddressOwner? = null
-    private var riskyAddress = false
+    private var recipient: SendRecipient? = sharedInput.recipient.value
     private var quote: CrossPayQuoteState? = null
     private var quoteJob: Job? = null
-    private val chainPlugin = ChainRegistry[tokenIn.blockchainType]
-    private var chainSettings: SendChainSettings? = chainSettingsFlow.value
-    private var availableBalance: BigDecimal? = readBalance()
+    private var availableBalance: BigDecimal? = null
+    private var balanceJob: Job? = null
 
     init {
         fiatService.setCurrency(currency)
-
-        // Picked synchronously, exactly like the swap screen's auto-pick: `uiState` is lazy,
-        // so the selector is already filled on the first composed frame instead of flickering
-        // in from a coroutine.
-        defaultTokenOut()?.let { selectTokenOut(it) }
+        fiatService.setToken(tokenOut)
+        fiatService.setAmount(sharedInput.amount.value)
 
         viewModelScope.launch {
             fiatService.stateFlow.collect {
@@ -79,10 +78,35 @@ class CrossPayTabViewModel(
                 amountOut = it.amount
                 fiatAmountOut = it.fiatAmount
                 fiatAmountInputEnabled = it.coinPrice != null && !it.coinPrice.expired
+                sharedInput.amount.value = amountOut
                 emitState()
                 if (amountChanged) {
                     scheduleQuote()
                 }
+            }
+        }
+        viewModelScope.launch {
+            sharedInput.amount.collect {
+                if (!sameAmount(it, amountOut)) {
+                    fiatService.setAmount(it)
+                }
+            }
+        }
+        viewModelScope.launch {
+            sharedInput.recipient.collect {
+                recipient = it
+                emitState()
+            }
+        }
+
+        // Adapters are rebuilt when the active wallets change (the paying token's wallet may
+        // be enabled while the form is open) and on account or network changes; the wallet
+        // is looked up again and its balance followed on whichever adapter is current.
+        viewModelScope.launch {
+            App.adapterManager.adaptersReadyFlow.collectSafely {
+                payWallet = walletOf(tokenIn)
+                observeBalance()
+                emitState()
             }
         }
 
@@ -96,123 +120,80 @@ class CrossPayTabViewModel(
             } catch (e: Throwable) {
                 // Quoting reports the failure per attempt; the tab itself stays usable.
             }
-            providerReady = true
-            emitState()
-            scheduleQuote()
+            // The form's state changes on the main thread only, so a quote is never
+            // scheduled here while a token is being picked there.
+            withContext(Dispatchers.Main) {
+                providerReady = true
+                emitState()
+                scheduleQuote()
+            }
         }
+    }
 
-        // The source balance backs the insufficient-balance step; follow the adapter so it
-        // stays current while the wallet syncs, and the settings so a narrowed selection of
-        // outputs narrows it too.
-        viewModelScope.launch {
-            App.adapterManager.getAdapterForWallet<IBalanceAdapter>(wallet)
+    // The paying token's balance backs the insufficient-balance step; follow the adapter so
+    // it stays current while the wallet syncs.
+    private fun observeBalance() {
+        balanceJob?.cancel()
+        availableBalance = readBalance()
+        val payWallet = payWallet ?: return
+        balanceJob = viewModelScope.launch {
+            App.adapterManager.getAdapterForWallet<IBalanceAdapter>(payWallet)
                 ?.balanceUpdatedFlow
                 ?.collectSafely {
                     availableBalance = readBalance()
                     emitState()
                 }
         }
-        viewModelScope.launch {
-            chainSettingsFlow.collect {
-                chainSettings = it
-                availableBalance = readBalance()
-                emitState()
-            }
-        }
     }
 
-    // The chain narrows the balance to the outputs chosen in the settings, if any; otherwise
-    // it is the balance the send form offers, which may need a step before it is spent.
-    private fun readBalance() = chainPlugin?.sendAvailableBalance(tokenIn, chainSettings)
-        ?: App.adapterManager.getAdapterForToken<IBalanceAdapter>(tokenIn)?.spendBalance(tokenIn)
+    // The balance the send form offers for the token: the chain's own limit where it has one
+    // (XRP, Stellar and Solana keep back the fee or the reserve), else the adapter's, which
+    // may need a step before it is spent. The send screen's settings (coin control) are
+    // about the token being sent, not the one that pays, so none are passed.
+    private fun readBalance(): BigDecimal? {
+        val payWallet = payWallet ?: return null
+        val token = payWallet.token
+        return ChainRegistry[token.blockchainType]?.sendAvailableBalance(token, null)
+            ?: App.adapterManager.getAdapterForWallet<IBalanceAdapter>(payWallet)?.spendBalance(token)
+    }
 
-    // Outputs narrowed by the settings are spent as chosen; no step applies to them.
     private fun spendStep(amount: BigDecimal): ISwapProviderAction? {
-        if (chainPlugin?.sendAvailableBalance(tokenIn, chainSettings) != null) return null
-        return chainPlugin?.spendStep(tokenIn, amount, SpendPurpose.Send)
+        val tokenIn = tokenIn ?: return null
+        return ChainRegistry[tokenIn.blockchainType]?.spendStep(tokenIn, amount, SpendPurpose.Send)
     }
-
-    // The swap screen's auto-pick, verbatim: the top entry of the context-aware Popular
-    // Tokens list (native source → its chain's USDT, else USDT-ETH; token source → its
-    // chain's native coin). Keeps CrossPay and swap presenting one behavior; a popular
-    // token the provider cannot route just shows "not supported" on the quote row. The one
-    // exception is a destination chain CrossPay never pays out on (a USDC-on-Stellar or
-    // RLUSD-on-XRP wallet would otherwise open the tab on its own chain's native coin and an
-    // error), so the pick skips those.
-    private fun defaultTokenOut(): Token? =
-        SwapPopularTokens.build(App.marketKit, tokenIn).firstOrNull { CrossPayManager.supportsDestination(it) }
 
     override fun createState() = CrossPayTabUiState(
         tokenIn = tokenIn,
+        payWallet = payWallet,
         tokenOut = tokenOut,
         amountOut = amountOut,
         fiatAmountOut = fiatAmountOut,
         fiatAmountInputEnabled = fiatAmountInputEnabled,
         currency = currency,
-        availableBalance = availableBalance,
-        address = address,
-        addressOwner = addressOwner,
-        riskyAddress = riskyAddress,
+        address = recipient?.address,
+        addressOwner = recipient?.owner,
+        riskyAddress = recipient?.risky ?: false,
         quote = quote,
-        step = step(),
+        step = crossPayStep(
+            amountOut = amountOut,
+            tokenSelected = tokenIn != null,
+            quote = quote,
+            hasPayWallet = payWallet != null,
+            availableBalance = availableBalance,
+            spendStep = ::spendStep,
+            hasAddress = recipient != null,
+        ),
     )
 
-    private fun step(): CrossPayStep {
-        val amountOut = amountOut
-        if (tokenOut == null) {
-            return CrossPayStep.EnterAmount
-        }
+    private fun walletOf(token: Token?) =
+        token?.let { App.walletManager.activeWallets.firstOrNull { wallet -> wallet.token == it } }
 
-        // No amount can make an unsupported pair payable, so asking for one would mislead.
-        (quote as? CrossPayQuoteState.Error)
-            ?.takeIf { it.kind == CrossPayQuoteState.ErrorKind.NotSupported }
-            ?.let { return CrossPayStep.QuoteError(it) }
-
-        if (amountOut == null || amountOut <= BigDecimal.ZERO) {
-            return CrossPayStep.EnterAmount
-        }
-
-        // The shortfall is against the DEPOSIT the quote asks for, not the entered amount —
-        // those are different tokens.
-        (quote as? CrossPayQuoteState.Success)?.let { quote ->
-            spendStep(quote.sellAmount)?.let { return CrossPayStep.ActionRequired(it) }
-            val balance = availableBalance
-            if (balance != null && quote.sellAmount > balance) {
-                return CrossPayStep.InsufficientBalance
-            }
-        }
-
-        (quote as? CrossPayQuoteState.Error)?.let {
-            return CrossPayStep.QuoteError(it)
-        }
-
-        if (address == null) {
-            return CrossPayStep.EnterAddress
-        }
-
-        return if (quote is CrossPayQuoteState.Success) {
-            CrossPayStep.Proceed
-        } else {
-            // Loading or not yet requested — everything else is filled, wait for the price.
-            CrossPayStep.Quoting
-        }
-    }
-
-    private fun selectTokenOut(token: Token) {
-        tokenOut = token
-        fiatService.setToken(token)
-        // The entered amount means "of the previous token", and the address is validated
-        // against the previous chain — neither may survive the switch.
-        fiatService.setAmount(null)
-        address = null
-        addressOwner = null
-        riskyAddress = false
+    fun onSelectTokenIn(token: Token) {
+        if (tokenIn == token) return
+        tokenIn = token
+        payWallet = walletOf(token)
         quote = null
-    }
-
-    fun onSelectTokenOut(token: Token) {
-        if (tokenOut == token) return
-        selectTokenOut(token)
+        observeBalance()
         scheduleQuote()
     }
 
@@ -220,11 +201,8 @@ class CrossPayTabViewModel(
 
     fun onEnterFiatAmount(amount: BigDecimal?) = fiatService.setFiatAmount(amount)
 
-    fun onSelectAddress(address: Address, risky: Boolean, owner: AddressOwner?) {
-        this.address = address
-        this.riskyAddress = risky
-        this.addressOwner = owner
-        emitState()
+    fun onSelectRecipient(recipient: SendRecipient) {
+        sharedInput.recipient.value = recipient
     }
 
     /** The step offered by [CrossPayStep.ActionRequired] is done; its funds may have moved. */
@@ -236,16 +214,16 @@ class CrossPayTabViewModel(
     private fun scheduleQuote() {
         quoteJob?.cancel()
 
-        val tokenOut = tokenOut
+        val tokenIn = tokenIn
         val amountOut = amountOut
 
-        if (tokenOut == null) {
+        if (tokenIn == null) {
             quote = null
             emitState()
             return
         }
 
-        pairError(tokenOut)?.let {
+        pairError(tokenIn)?.let {
             quote = it
             emitState()
             return
@@ -293,22 +271,22 @@ class CrossPayTabViewModel(
                 refusalOrNetworkError(e)
             }
 
-            ensureActive()
-            quote = newQuote
-            emitState()
+            // Published on the thread that picks the paying token, so a quote for the
+            // previous token cannot land after the pick has cancelled this job.
+            withContext(Dispatchers.Main) {
+                ensureActive()
+                quote = newQuote
+                emitState()
+            }
         }
     }
 
     // Whether the pair is payable is known without an amount, so an unsupported one is
     // reported as soon as the token is picked rather than after the user types a figure.
-    // Before the token catalog lands only the destination chain is judged: the sync
-    // re-schedules on completion, and judging the pair earlier could flash a false refusal.
-    private fun pairError(tokenOut: Token): CrossPayQuoteState.Error? {
-        val supported = when {
-            !CrossPayManager.supportsDestination(tokenOut) -> false
-            !providerReady -> true
-            else -> CrossPayManager.supportsPair(tokenIn, tokenOut, provider)
-        }
+    // Before the token catalog lands nothing is judged: the sync re-schedules on completion,
+    // and judging the pair earlier could flash a false refusal.
+    private fun pairError(tokenIn: Token): CrossPayQuoteState.Error? {
+        val supported = !providerReady || CrossPayManager.supportsPair(tokenIn, tokenOut, provider)
         return if (supported) null else CrossPayQuoteState.Error(CrossPayQuoteState.ErrorKind.NotSupported)
     }
 
@@ -354,11 +332,11 @@ class CrossPayTabViewModel(
 
     class Factory(
         private val wallet: Wallet,
-        private val chainSettingsFlow: StateFlow<SendChainSettings?>,
+        private val sharedInput: SendSharedInput,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return CrossPayTabViewModel(wallet, chainSettingsFlow) as T
+            return CrossPayTabViewModel(wallet, sharedInput) as T
         }
     }
 
@@ -368,13 +346,15 @@ class CrossPayTabViewModel(
 }
 
 data class CrossPayTabUiState(
-    val tokenIn: Token,
-    val tokenOut: Token?,
+    /** The token the user pays with, once picked. */
+    val tokenIn: Token?,
+    /** The wallet that holds [tokenIn]; null for a token the user has no wallet for. */
+    val payWallet: Wallet?,
+    val tokenOut: Token,
     val amountOut: BigDecimal?,
     val fiatAmountOut: BigDecimal?,
     val fiatAmountInputEnabled: Boolean,
     val currency: Currency,
-    val availableBalance: BigDecimal?,
     val address: Address?,
     /** The contact or other wallet the recipient address belongs to, if any. */
     val addressOwner: AddressOwner?,
@@ -385,6 +365,7 @@ data class CrossPayTabUiState(
 
 sealed class CrossPayStep {
     data object EnterAmount : CrossPayStep()
+    data object SelectToken : CrossPayStep()
     data object EnterAddress : CrossPayStep()
     data object InsufficientBalance : CrossPayStep()
     data class QuoteError(val error: CrossPayQuoteState.Error) : CrossPayStep()
@@ -394,10 +375,59 @@ sealed class CrossPayStep {
     data object Proceed : CrossPayStep()
 }
 
+/**
+ * What the form waits for next, in the order the user is asked for it: the amount, the token
+ * to pay with, then whatever the quote says about paying [amountOut] with that token.
+ * [availableBalance] and [spendStep] are the paying token's.
+ */
+internal fun crossPayStep(
+    amountOut: BigDecimal?,
+    tokenSelected: Boolean,
+    quote: CrossPayQuoteState?,
+    hasPayWallet: Boolean,
+    availableBalance: BigDecimal?,
+    spendStep: (BigDecimal) -> ISwapProviderAction?,
+    hasAddress: Boolean,
+): CrossPayStep {
+    val error = quote as? CrossPayQuoteState.Error
+    val success = quote as? CrossPayQuoteState.Success
+    return when {
+        // No amount can make an unsupported pair payable, so asking for one would mislead.
+        error?.kind == CrossPayQuoteState.ErrorKind.NotSupported -> CrossPayStep.QuoteError(error)
+        amountOut == null || amountOut <= BigDecimal.ZERO -> CrossPayStep.EnterAmount
+        !tokenSelected -> CrossPayStep.SelectToken
+        success != null -> fundingStep(success.sellAmount, hasPayWallet, availableBalance, spendStep)
+            ?: if (hasAddress) CrossPayStep.Proceed else CrossPayStep.EnterAddress
+
+        error != null -> CrossPayStep.QuoteError(error)
+        !hasAddress -> CrossPayStep.EnterAddress
+        // Loading or not yet requested — everything else is filled, wait for the price.
+        else -> CrossPayStep.Quoting
+    }
+}
+
+// What stands between the paying token and the quoted deposit, if anything. The shortfall is
+// against the DEPOSIT the quote asks for, not the entered amount — those are different
+// tokens. A token the user has no wallet for has nothing to pay with.
+private fun fundingStep(
+    sellAmount: BigDecimal,
+    hasPayWallet: Boolean,
+    availableBalance: BigDecimal?,
+    spendStep: (BigDecimal) -> ISwapProviderAction?,
+): CrossPayStep? {
+    if (!hasPayWallet) return CrossPayStep.InsufficientBalance
+    val action = spendStep(sellAmount)
+    return when {
+        action != null -> CrossPayStep.ActionRequired(action)
+        availableBalance != null && sellAmount > availableBalance -> CrossPayStep.InsufficientBalance
+        else -> null
+    }
+}
+
 sealed interface CrossPayQuoteState {
     data object Loading : CrossPayQuoteState
 
-    // What the sender pays in the wallet's token for the entered exact output.
+    // What the sender pays in the token they picked for the entered exact output.
     data class Success(val sellAmount: BigDecimal) : CrossPayQuoteState
 
     // The min/max figures are in the DESTINATION token — that is the amount field the user

@@ -1850,10 +1850,10 @@
     <string name="Send_Tab_Private">隐私</string>
     <string name="CrossPay_YouWillPay">您将支付</string>
     <string name="CrossPay_ChooseCoin">选择币种</string>
-    <string name="CrossPay_Info_Description">CrossPay 让您能够发送一种资产，同时用另一种资产支付。您的 %s 将自动转换为收款人接收的资产。</string>
+    <string name="CrossPay_Info_Description">发送一种代币，用另一种代币支付。CrossPay 会自动将您的支付代币转换为收款人接收的代币。</string>
     <string name="CrossPay_InsufficientBalance">余额不足</string>
     <string name="CrossPay_TokenNotSupported">不支持的代币</string>
-    <string name="CrossPay_NoRoute">无可用路由</string>
+    <string name="CrossPay_NoRoute">没有报价</string>
     <string name="CrossPay_BelowMinimum">最小金额为 %s</string>
     <string name="CrossPay_AboveMaximum">最大金额为 %s</string>
     <string name="CrossPay_NetworkError">报价失败。请检查连接。</string>
@@ -1996,4 +1996,9 @@
     <string name="Send_Max">最大</string>
     <string name="Swap_RateUnavailable">汇率不可用</string>
     <string name="Send_Address_NoSavedAddresses">没有已保存的地址</string>
+    <string name="CrossPay_PayWith">支付方式</string>
+    <string name="CrossPay_BuyToSend">购买并发送</string>
+    <string name="CrossPay_SelectToken">选择代币</string>
+    <string name="CrossPay_Button_SelectToken">选择代币</string>
+    <string name="CrossPay_Quoting">正在获取报价...</string>
 </resources>

@@ -1851,10 +1851,10 @@
     <string name="Send_Tab_Private">Özel</string>
     <string name="CrossPay_YouWillPay">Ödeyeceksiniz</string>
     <string name="CrossPay_ChooseCoin">Coin seçin</string>
-    <string name="CrossPay_Info_Description">CrossPay, bir varlık gönderirken başka bir varlıkla ödeme yapmanızı sağlar. %s değeriniz, alıcının aldığı varlığa otomatik olarak dönüştürülür.</string>
+    <string name="CrossPay_Info_Description">Bir token gönderin ve başka bir tokenle ödeyin. CrossPay, ödeme tokeninizi alıcının aldığı tokene otomatik olarak dönüştürür.</string>
     <string name="CrossPay_InsufficientBalance">Yetersiz Bakiye</string>
     <string name="CrossPay_TokenNotSupported">Token desteklenmiyor</string>
-    <string name="CrossPay_NoRoute">Kullanılabilir rota yok</string>
+    <string name="CrossPay_NoRoute">Teklif Yok</string>
     <string name="CrossPay_BelowMinimum">Minimum tutar %s</string>
     <string name="CrossPay_AboveMaximum">Maksimum tutar %s</string>
     <string name="CrossPay_NetworkError">Teklifin alınması başarısız oldu. Bağlantıyı kontrol edin.</string>
@@ -1998,4 +1998,9 @@
     <string name="Send_Max">MAKS</string>
     <string name="Swap_RateUnavailable">kur mevcut değil</string>
     <string name="Send_Address_NoSavedAddresses">Kayıtlı adres yok</string>
+    <string name="CrossPay_PayWith">Şununla Öde</string>
+    <string name="CrossPay_BuyToSend">Göndermek için satın al</string>
+    <string name="CrossPay_SelectToken">Token seç</string>
+    <string name="CrossPay_Button_SelectToken">Token Seç</string>
+    <string name="CrossPay_Quoting">Teklif alınıyor...</string>
 </resources>

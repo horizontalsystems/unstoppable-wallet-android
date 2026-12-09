@@ -43,7 +43,6 @@ import io.horizontalsystems.walletkit.modules.multiswap.ui.DataFieldFeeTemplate
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.send.ConfirmationTopSection
-import io.horizontalsystems.walletkit.modules.send.v2.SendV2Page
 import io.horizontalsystems.walletkit.serializers.BigDecimalSerializer
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.rememberAsyncAction
@@ -56,7 +55,6 @@ import io.horizontalsystems.marketkit.models.Token
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 import java.math.BigDecimal
-import io.horizontalsystems.walletkit.modules.send.v2.SendViewModel
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.serializers.HSScreenKClassSerializer
@@ -67,13 +65,6 @@ data class CrossPayConfirmationPage(val input: Input) : HSPage() {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {
-        // The deposit spends the outputs chosen in the send screen's settings. After process
-        // death that is a fresh instance carrying none, and the build degrades to the
-        // wallet's own selection — safe.
-        val sendViewModel = navigation.viewModelForScreen<SendViewModel>(
-            SendV2Page::class,
-            SendViewModel.Factory(input.wallet),
-        )
         val viewModel = viewModel<CrossPayConfirmViewModel>(
             initializer = CrossPayConfirmViewModel.init(
                 CrossPayRequest(
@@ -83,7 +74,9 @@ data class CrossPayConfirmationPage(val input: Input) : HSPage() {
                     recipient = input.recipient,
                     amountOut = input.amount,
                 ),
-                sendViewModel.uiState.chainSettings,
+                // The send screen's settings (coin control) are about the token being sent; the
+                // deposit is paid from another token's wallet, which they say nothing about.
+                chainSettings = null,
             )
         )
 

@@ -1,5 +1,8 @@
 package io.horizontalsystems.walletkit.modules.send.v2
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import io.horizontalsystems.walletkit.modules.crosspay.CrossPayManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,12 +27,10 @@ import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -62,7 +63,6 @@ import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.modules.crosspay.CrossPayTabBody
-import io.horizontalsystems.walletkit.modules.crosspay.CrossPayTabViewModel
 import io.horizontalsystems.walletkit.modules.enteraddress.AddressOwner
 import io.horizontalsystems.walletkit.modules.memo.HSMemoInput
 import io.horizontalsystems.walletkit.modules.multiswap.SwapError
@@ -109,7 +109,7 @@ fun SendV2Screen(
     var amountFocusRequested by rememberSaveable { mutableStateOf(false) }
 
     // The Standard and Private tabs each keep their own form and share the recipient and the
-    // amount through the screen's view model. CrossPay has its own below.
+    // amount with each other and with CrossPay through the screen's view model.
     val formViewModel = if (uiState.tab != SendTab.CrossPay) {
         viewModel<SendFormViewModel>(
             key = "SendForm.${uiState.tab}",
@@ -141,7 +141,9 @@ fun SendV2Screen(
             when (it) {
                 SendTab.Standard -> true
                 SendTab.Private -> uiState.privateSendSupported
-                SendTab.CrossPay -> purpose is SendV2Page.Purpose.Transfer
+                // Not for a token CrossPay cannot pay out: the recipient gets the wallet's token.
+                SendTab.CrossPay -> purpose is SendV2Page.Purpose.Transfer &&
+                    CrossPayManager.supportsDestination(wallet.token)
             }
         }
 
@@ -172,12 +174,10 @@ fun SendV2Screen(
                         .windowInsetsPadding(keyboardInsets)
                 ) {
                     if (tab == SendTab.CrossPay) {
-                        val crossPayViewModel = viewModel<CrossPayTabViewModel>(
-                            factory = CrossPayTabViewModel.Factory(wallet, viewModel.chainSettingsFlow)
-                        )
                         CrossPayTabBody(
                             navigation = navigation,
-                            viewModel = crossPayViewModel,
+                            wallet = wallet,
+                            sharedInput = viewModel.sharedInput,
                             keyboardInsets = keyboardInsets,
                             sendEntryPointDestId = sendEntryPointDestId,
                         )

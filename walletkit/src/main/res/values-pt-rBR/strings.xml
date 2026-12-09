@@ -1855,10 +1855,10 @@
     <string name="Send_Tab_Private">Privado</string>
     <string name="CrossPay_YouWillPay">Você pagará</string>
     <string name="CrossPay_ChooseCoin">Escolher moeda</string>
-    <string name="CrossPay_Info_Description">CrossPay permite que você envie um ativo enquanto paga com outro. Seu %s é automaticamente convertido no ativo que o destinatário recebe.</string>
+    <string name="CrossPay_Info_Description">Envie um token e pague com outro. O CrossPay converte automaticamente seu token de pagamento no token que o destinatário recebe.</string>
     <string name="CrossPay_InsufficientBalance">Saldo insuficiente</string>
     <string name="CrossPay_TokenNotSupported">Token não suportado</string>
-    <string name="CrossPay_NoRoute">Nenhuma rota disponível</string>
+    <string name="CrossPay_NoRoute">Sem cotações</string>
     <string name="CrossPay_BelowMinimum">O valor mínimo é %s</string>
     <string name="CrossPay_AboveMaximum">O valor máximo é %s</string>
     <string name="CrossPay_NetworkError">Falha na cotação. Verifique a conexão.</string>
@@ -2002,4 +2002,9 @@
     <string name="Send_Max">MÁX</string>
     <string name="Swap_RateUnavailable">cotação indisponível</string>
     <string name="Send_Address_NoSavedAddresses">Nenhum endereço salvo</string>
+    <string name="CrossPay_PayWith">Pagar com</string>
+    <string name="CrossPay_BuyToSend">Comprar para enviar</string>
+    <string name="CrossPay_SelectToken">Selecionar token</string>
+    <string name="CrossPay_Button_SelectToken">Selecionar token</string>
+    <string name="CrossPay_Quoting">Cotando...</string>
 </resources>

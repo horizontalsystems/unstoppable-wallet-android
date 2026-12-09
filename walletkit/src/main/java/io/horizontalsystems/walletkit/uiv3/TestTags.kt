@@ -135,6 +135,9 @@ object TestTags {
     const val SEND_RECIPIENT_ROW = "send_recipient_row"
     const val SEND_NEXT = "send_next"
     const val SEND_ACTION = "send_action"
+    // The CrossPay tab's "You will pay" row, which opens the token list, and the value it shows
+    const val CROSSPAY_PAY_WITH = "crosspay_pay_with"
+    const val CROSSPAY_PAY_AMOUNT = "crosspay_pay_amount"
 
     // The address entry page is shared by send, swap recipient and other flows
     const val ENTER_ADDRESS_INPUT = "enter_address_input"

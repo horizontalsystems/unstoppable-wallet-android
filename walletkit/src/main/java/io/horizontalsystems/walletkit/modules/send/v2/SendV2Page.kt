@@ -52,8 +52,7 @@ data class SendV2Page(
 
         /**
          * A destination the app itself chose. [address] is taken as is and not shown, the
-         * header reads [title], and CrossPay, with its own token and recipient choice, is
-         * left out.
+         * header reads [title], and CrossPay is left out.
          */
         @Serializable
         data class Donation(val address: String, val title: String) : Purpose()

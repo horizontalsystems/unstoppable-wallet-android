@@ -1852,10 +1852,10 @@
     <string name="Send_Tab_Private">Privé</string>
     <string name="CrossPay_YouWillPay">Vous paierez</string>
     <string name="CrossPay_ChooseCoin">Choisir une pièce</string>
-    <string name="CrossPay_Info_Description">CrossPay vous permet d\'envoyer un actif tout en payant avec un autre. Votre %s est automatiquement converti en actif reçu par le destinataire.</string>
+    <string name="CrossPay_Info_Description">Envoyez un jeton et payez avec un autre. CrossPay convertit automatiquement votre jeton de paiement en celui que reçoit le destinataire.</string>
     <string name="CrossPay_InsufficientBalance">Solde insuffisant</string>
     <string name="CrossPay_TokenNotSupported">Token non supporté</string>
-    <string name="CrossPay_NoRoute">Aucune route disponible</string>
+    <string name="CrossPay_NoRoute">Aucun devis</string>
     <string name="CrossPay_BelowMinimum">Le montant minimum est %s</string>
     <string name="CrossPay_AboveMaximum">Le montant maximum est %s</string>
     <string name="CrossPay_NetworkError">Devis échoué. Vérifiez la connexion.</string>
@@ -1999,4 +1999,9 @@
     <string name="Send_Max">MAX</string>
     <string name="Swap_RateUnavailable">taux indisponible</string>
     <string name="Send_Address_NoSavedAddresses">Aucune adresse enregistrée</string>
+    <string name="CrossPay_PayWith">Payer avec</string>
+    <string name="CrossPay_BuyToSend">Acheter pour envoyer</string>
+    <string name="CrossPay_SelectToken">Sélectionner un jeton</string>
+    <string name="CrossPay_Button_SelectToken">Sélectionner un jeton</string>
+    <string name="CrossPay_Quoting">Cotation en cours...</string>
 </resources>

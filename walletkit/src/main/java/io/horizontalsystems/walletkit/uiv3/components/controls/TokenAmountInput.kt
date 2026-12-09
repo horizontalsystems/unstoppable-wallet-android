@@ -1,5 +1,7 @@
 package io.horizontalsystems.walletkit.uiv3.components.controls
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -8,6 +10,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -15,10 +20,8 @@ import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -139,7 +142,8 @@ fun TokenAmountInput(
 /**
  * The line above the amount: the balance that can be spent and the shortcuts that fill a share
  * of it, or Clear once an amount is entered. A shortcut is shown disabled while there is nothing
- * to take a share of, and for the shares listed in [disabledPercents].
+ * to take a share of, and for the shares listed in [disabledPercents]. With a [label] the row
+ * names what the amount is instead of showing a balance, for an amount no balance limits.
  */
 @Composable
 fun AvailableBalanceRow(
@@ -153,31 +157,21 @@ fun AvailableBalanceRow(
     onClearClick: (() -> Unit)? = null,
     showClear: Boolean = false,
     clearTestTag: String? = null,
+    label: String? = null,
 ) {
-    if (balanceToken != null && (availableBalance != null || showPlaceholder)) {
+    val showBalance = balanceToken != null && (availableBalance != null || showPlaceholder)
+    if (label != null || showBalance) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(top = 16.dp, start = 16.dp, end = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                modifier = Modifier.size(20.dp),
-                painter = painterResource(R.drawable.wallet_24),
-                contentDescription = null,
-                tint = ComposeAppTheme.colors.grey,
-            )
-            HSpacer(6.dp)
-            Text(
-                modifier = Modifier.weight(1f),
-                text = availableBalance?.let {
-                    App.numberFormatter.formatCoinFull(it, balanceToken.coin.code, balanceToken.decimals)
-                } ?: "---",
-                style = ComposeAppTheme.typography.captionSB,
-                color = ComposeAppTheme.colors.grey,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            if (label != null) {
+                BalanceRowLabel(label)
+            } else if (balanceToken != null) {
+                BalanceRowBalance(balanceToken, availableBalance)
+            }
             HSpacer(16.dp)
 
             if (showClear) {
@@ -204,6 +198,42 @@ fun AvailableBalanceRow(
             }
         }
     }
+}
+
+@Composable
+private fun RowScope.BalanceRowLabel(label: String) {
+    Text(
+        modifier = Modifier
+            .weight(1f)
+            .heightIn(min = 20.dp)
+            .wrapContentHeight(),
+        text = label,
+        style = ComposeAppTheme.typography.subhead,
+        color = ComposeAppTheme.colors.grey,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+@Composable
+private fun RowScope.BalanceRowBalance(token: Token, balance: BigDecimal?) {
+    Icon(
+        modifier = Modifier.size(20.dp),
+        painter = painterResource(R.drawable.wallet_24),
+        contentDescription = null,
+        tint = ComposeAppTheme.colors.grey,
+    )
+    HSpacer(6.dp)
+    Text(
+        modifier = Modifier.weight(1f),
+        text = balance?.let {
+            App.numberFormatter.formatCoinFull(it, token.coin.code, token.decimals)
+        } ?: "---",
+        style = ComposeAppTheme.typography.captionSB,
+        color = ComposeAppTheme.colors.grey,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
 }
 
 @Composable

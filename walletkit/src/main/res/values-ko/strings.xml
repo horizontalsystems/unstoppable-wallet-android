@@ -1846,10 +1846,10 @@
     <string name="Send_Tab_Private">비공개</string>
     <string name="CrossPay_YouWillPay">지불할 금액</string>
     <string name="CrossPay_ChooseCoin">코인 선택</string>
-    <string name="CrossPay_Info_Description">CrossPay를 사용하면 한 자산을 보내면서 다른 자산으로 지불할 수 있습니다. 귀하의 %s는 수신자가 받는 자산으로 자동 변환됩니다.</string>
+    <string name="CrossPay_Info_Description">한 토큰을 보내고 다른 토큰으로 결제하세요. CrossPay가 결제 토큰을 수신자가 받는 토큰으로 자동 변환합니다.</string>
     <string name="CrossPay_InsufficientBalance">잔액 부족</string>
     <string name="CrossPay_TokenNotSupported">지원되지 않는 토큰</string>
-    <string name="CrossPay_NoRoute">사용 가능한 경로 없음</string>
+    <string name="CrossPay_NoRoute">견적 없음</string>
     <string name="CrossPay_BelowMinimum">최소 금액은 %s입니다</string>
     <string name="CrossPay_AboveMaximum">최대 금액은 %s입니다</string>
     <string name="CrossPay_NetworkError">견적 실패. 연결을 확인하세요.</string>
@@ -1992,4 +1992,9 @@
     <string name="Send_Max">최대</string>
     <string name="Swap_RateUnavailable">환율 정보 없음</string>
     <string name="Send_Address_NoSavedAddresses">저장된 주소가 없습니다</string>
+    <string name="CrossPay_PayWith">결제 수단</string>
+    <string name="CrossPay_BuyToSend">구매하여 보내기</string>
+    <string name="CrossPay_SelectToken">토큰 선택</string>
+    <string name="CrossPay_Button_SelectToken">토큰 선택</string>
+    <string name="CrossPay_Quoting">견적 조회 중...</string>
 </resources>
