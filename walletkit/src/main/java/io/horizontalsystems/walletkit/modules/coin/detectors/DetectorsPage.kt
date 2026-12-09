@@ -15,11 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,10 +41,13 @@ import io.horizontalsystems.walletkit.ui.compose.components.subhead1_grey
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_leah
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabItem
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTop
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTopType
 import kotlinx.serialization.Serializable
+import io.horizontalsystems.designkit.components.HSFolderTab
+import io.horizontalsystems.designkit.components.HSTabsFolder
+import io.horizontalsystems.designkit.components.HSTabsFolderContent
+import io.horizontalsystems.walletkit.uiv3.TestTags
+import androidx.compose.ui.platform.testTag
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 
 @Serializable
 data class DetectorsPage(val input: Input) : HSPage(accessibleWhileLocked = true) {
@@ -85,34 +85,41 @@ private fun DetectorsScreen(
         Column(Modifier.fillMaxSize()) {
             val tabs = DetectorsTab.values()
             var selectedTab by remember { mutableStateOf(DetectorsTab.Token) }
-            val pagerState = rememberPagerState(initialPage = selectedTab.ordinal) { tabs.size }
-            LaunchedEffect(key1 = selectedTab, block = {
-                pagerState.scrollToPage(selectedTab.ordinal)
-            })
-            val tabItems = tabs.map {
-                TabItem(stringResource(id = it.titleResId), it == selectedTab, it)
-            }
-            TabsTop(TabsTopType.Fitted, tabItems) {
-                selectedTab = it
-            }
+            HSTabsFolder(
+                tabs = tabs.map {
+                    HSFolderTab(stringResource(id = it.titleResId), Modifier.testTag(it.testTag))
+                },
+                selectedIndex = selectedTab.ordinal,
+                onSelect = { selectedTab = tabs[it] },
+            )
 
-            HorizontalPager(
-                state = pagerState,
-                userScrollEnabled = false
-            ) { page ->
-                when (tabs[page]) {
-                    DetectorsTab.Token -> IssueList(uiState.coreIssues) { id ->
-                        viewModel.toggleExpandCore(id)
-                    }
+            // Each list finds its scroll position again when its tab comes back.
+            val tabStates = rememberSaveableStateHolder()
+            HSTabsFolderContent(
+                selectedTab = selectedTab,
+                modifier = Modifier.fillMaxSize(),
+            ) { tab ->
+                tabStates.SaveableStateProvider(tab) {
+                    when (tab) {
+                        DetectorsTab.Token -> IssueList(uiState.coreIssues) { id ->
+                            viewModel.toggleExpandCore(id)
+                        }
 
-                    DetectorsTab.General -> IssueList(uiState.generalIssues) { id ->
-                        viewModel.toggleExpandGeneral(id)
+                        DetectorsTab.General -> IssueList(uiState.generalIssues) { id ->
+                            viewModel.toggleExpandGeneral(id)
+                        }
                     }
                 }
             }
         }
     }
 }
+
+private val DetectorsTab.testTag: String
+    get() = when (this) {
+        DetectorsTab.Token -> TestTags.DETECTORS_TAB_TOKEN
+        DetectorsTab.General -> TestTags.DETECTORS_TAB_GENERAL
+    }
 
 @Composable
 fun IssueList(

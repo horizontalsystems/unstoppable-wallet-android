@@ -43,10 +43,10 @@ object MarketModule {
         val currency: Currency
     )
 
-    enum class Tab(@StringRes val titleResId: Int, val premium: Boolean = false)  {
+    enum class Tab(@StringRes val titleResId: Int) {
         Coins(R.string.Market_Tab_Coins),
         Watchlist(R.string.Market_Tab_Watchlist),
-        Earn(R.string.Market_Tab_Earn, true),
+        Earn(R.string.Market_Tab_Earn),
         Sectors(R.string.Market_Tab_Sectors),
         Posts(R.string.Market_Tab_Posts),
         Platform(R.string.Market_Tab_Platform),

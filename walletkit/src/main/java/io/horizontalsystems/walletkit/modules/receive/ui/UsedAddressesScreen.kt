@@ -6,12 +6,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,10 +38,13 @@ import io.horizontalsystems.walletkit.ui.compose.components.subhead_leah
 import io.horizontalsystems.walletkit.ui.helpers.LinkHelper
 import io.horizontalsystems.walletkit.ui.helpers.TextHelper
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabItem
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTop
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTopType
 import kotlinx.serialization.Serializable
+import io.horizontalsystems.designkit.components.HSFolderTab
+import io.horizontalsystems.designkit.components.HSTabsFolder
+import io.horizontalsystems.designkit.components.HSTabsFolderContent
+import io.horizontalsystems.walletkit.uiv3.TestTags
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.fillMaxWidth
 
 @Serializable
 data class UsedAddressesParams(
@@ -58,6 +58,12 @@ enum class UsedAddressTab(@StringRes val titleResId: Int) {
     ChangeAddress(R.string.Balance_Receive_ChangeAddresses);
 }
 
+private val UsedAddressTab.testTag: String
+    get() = when (this) {
+        UsedAddressTab.ReceiveAddress -> TestTags.USED_ADDRESSES_TAB_RECEIVE
+        UsedAddressTab.ChangeAddress -> TestTags.USED_ADDRESSES_TAB_CHANGE
+    }
+
 @Composable
 fun UsedAddressScreen(
     params: UsedAddressesParams,
@@ -65,7 +71,6 @@ fun UsedAddressScreen(
 ) {
     val tabs = UsedAddressTab.entries
     var selectedTab by remember { mutableStateOf(UsedAddressTab.ReceiveAddress) }
-    val pagerState = rememberPagerState(initialPage = selectedTab.ordinal) { tabs.size }
 
     HSScaffold(
         title = stringResource(R.string.Balance_Receive_UsedAddresses),
@@ -87,21 +92,19 @@ fun UsedAddressScreen(
                 paddingBottom = 24.dp
             )
 
-            LaunchedEffect(key1 = selectedTab, block = {
-                pagerState.scrollToPage(selectedTab.ordinal)
-            })
-            val tabItems = tabs.map {
-                TabItem(stringResource(id = it.titleResId), it == selectedTab, it)
-            }
-            TabsTop(TabsTopType.Fitted, tabItems) {
-                selectedTab = it
-            }
+            HSTabsFolder(
+                tabs = tabs.map {
+                    HSFolderTab(stringResource(id = it.titleResId), Modifier.testTag(it.testTag))
+                },
+                selectedIndex = selectedTab.ordinal,
+                onSelect = { selectedTab = tabs[it] },
+            )
 
-            HorizontalPager(
-                state = pagerState,
-                userScrollEnabled = false
-            ) { page ->
-                when (tabs[page]) {
+            HSTabsFolderContent(
+                selectedTab = selectedTab,
+                modifier = Modifier.fillMaxWidth(),
+            ) { tab ->
+                when (tab) {
                     UsedAddressTab.ReceiveAddress -> AddressList(params.usedAddresses)
 
                     UsedAddressTab.ChangeAddress -> AddressList(params.usedChangeAddresses)

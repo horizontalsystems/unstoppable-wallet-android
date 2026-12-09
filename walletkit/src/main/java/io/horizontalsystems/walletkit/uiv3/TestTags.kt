@@ -111,6 +111,17 @@ object TestTags {
     const val SEARCH_BAR = "search_bar"
 
     fun manageCoin(coinCode: String, blockchainUid: String) = "manage_coin_${coinCode}_$blockchainUid"
+    // A blockchain's tab, by its uid; `all` for the tab that shows every blockchain
+    fun manageTab(blockchainUid: String) = "manage_tab_$blockchainUid"
+    fun tokenSelectTab(blockchainUid: String) = "token_select_tab_$blockchainUid"
+
+    fun marketTab(name: String) = "market_tab_${name.lowercase()}"
+    fun etfTab(key: String) = "etf_tab_$key"
+    fun faqTab(index: Int) = "faq_tab_$index"
+    const val USED_ADDRESSES_TAB_RECEIVE = "used_addresses_tab_receive"
+    const val USED_ADDRESSES_TAB_CHANGE = "used_addresses_tab_change"
+    const val DETECTORS_TAB_TOKEN = "detectors_tab_token"
+    const val DETECTORS_TAB_GENERAL = "detectors_tab_general"
 
     const val SEND_AMOUNT_INPUT = "send_amount_input"
     // percent: 25, 50, 75 or 100 (the MAX button)

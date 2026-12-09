@@ -195,4 +195,8 @@ data class TokenSelectUiState(
 data class SelectChainTab(
     val title: String,
     val blockchainType: BlockchainType?,
-)
+) {
+    /** The blockchain's uid, or `all` for the tab that shows every blockchain. */
+    val testTagSuffix: String
+        get() = blockchainType?.uid ?: "all"
+}

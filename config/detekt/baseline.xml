@@ -595,7 +595,6 @@
     <ID>LongMethod:SwapSelectProviderPage.kt:@Composable private fun SwapSelectProviderScreenInner</ID>
     <ID>LongMethod:SwapSettingsSlippagePage.kt:@Composable fun SwapSlippageSettingsScreen</ID>
     <ID>LongMethod:TabButton.kt:@Composable @UiComposable fun HsPeriodsScrollableTabRow</ID>
-    <ID>LongMethod:TabsTop.kt:@Composable fun TabsTop</ID>
     <ID>LongMethod:TechnicalAdvice.kt:@Composable private fun AdviceMeter</ID>
     <ID>LongMethod:TechnicalAdviceViewItemFactory.kt:TechnicalAdviceViewItemFactory$private fun mainAdvice: String</ID>
     <ID>LongMethod:TokenBalanceScreen.kt:@Composable private fun TokenBalanceHeader</ID>
@@ -861,7 +860,6 @@
     <ID>ModifierMissing:MarketPostsScreen.kt:@Composable fun MarketPostsScreen</ID>
     <ID>ModifierMissing:MarketScreen.kt:@Composable fun MarketScreen</ID>
     <ID>ModifierMissing:MarketScreen.kt:@Composable fun MetricsBoard</ID>
-    <ID>ModifierMissing:MarketScreen.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun TabsSection</ID>
     <ID>ModifierMissing:MarketSearchPage.kt:@OptIn(ExperimentalAnimationApi::class) @Composable fun MarketSearchScreen</ID>
     <ID>ModifierMissing:MarketSectorPage.kt:@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class) @Composable fun SectorScreen</ID>
     <ID>ModifierMissing:MarketSignalsPage.kt:@Composable fun MarketSignalsScreen</ID>
@@ -960,7 +958,6 @@
     <ID>ModifierMissing:SwapPage.kt:@Composable fun SwapScreen</ID>
     <ID>ModifierMissing:SwapSettingsSlippagePage.kt:@Composable fun SwapSlippageSettingsScreen</ID>
     <ID>ModifierMissing:TabsSectionButtons.kt:@Composable fun TabsSectionButtons</ID>
-    <ID>ModifierMissing:TabsTop.kt:@Composable fun TabsTop</ID>
     <ID>ModifierMissing:TechnicalAdvice.kt:@Composable fun TechnicalAdviceBlock</ID>
     <ID>ModifierMissing:TextBlock.kt:@Composable fun TextBlock</ID>
     <ID>ModifierMissing:Title.kt:@Composable fun Title</ID>
@@ -1157,8 +1154,6 @@
     <ID>PreviewPublic:RadialGradientBackground.kt:@Preview @Composable fun RadialBackgroundPreview</ID>
     <ID>PreviewPublic:RootedDeviceScreen.kt:@Preview @Composable fun Preview_RootedDeviceScreen</ID>
     <ID>PreviewPublic:SemiCircleChart.kt:@Preview @Composable fun SemiCircleChartPreview</ID>
-    <ID>PreviewPublic:TabsTop.kt:@Preview @Composable fun Preview_TabsTopFitted</ID>
-    <ID>PreviewPublic:TabsTop.kt:@Preview @Composable fun Preview_TabsTopScrolled</ID>
     <ID>PreviewPublic:TransactionIcon.kt:@Preview @Composable fun Preview_TransactionIcon</ID>
     <ID>PrintStackTrace:BalanceAdapterRepository.kt:BalanceAdapterRepository$e</ID>
     <ID>PrintStackTrace:EncryptDecryptManager.kt:EncryptDecryptManager.Companion$e</ID>

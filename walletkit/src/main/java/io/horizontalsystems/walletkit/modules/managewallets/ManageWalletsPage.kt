@@ -1,10 +1,12 @@
 package io.horizontalsystems.walletkit.modules.managewallets
 
-import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.designkit.components.HSFolderTab
+import io.horizontalsystems.designkit.components.HSTabsFolder
+import io.horizontalsystems.designkit.components.HSTabsFolderContent
 import io.horizontalsystems.walletkit.uiv3.TestTags
+import androidx.compose.ui.node.Ref
 import androidx.compose.ui.platform.testTag
 import androidx.compose.animation.ExperimentalAnimationApi
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -35,7 +38,6 @@ import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.nav3.observeResult
 import io.horizontalsystems.walletkit.modules.restoreaccount.restoreblockchains.CoinViewItem
 import io.horizontalsystems.walletkit.modules.restoreconfig.BirthdayHeightConfigPage
-import io.horizontalsystems.walletkit.modules.tokenselect.SelectChainTab
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.ListEmptyView
@@ -49,9 +51,6 @@ import io.horizontalsystems.walletkit.uiv3.components.cell.CellPrimary
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightControlsSwitcher
 import io.horizontalsystems.walletkit.uiv3.components.cell.ImageType
 import io.horizontalsystems.walletkit.uiv3.components.cell.hs
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabItem
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTop
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTopType
 import io.horizontalsystems.marketkit.models.Token
 import kotlinx.serialization.Serializable
 
@@ -84,20 +83,8 @@ private fun ManageWalletsScreen(
     var searchQuery by remember { mutableStateOf(uiState.searchQuery) }
     var isSearchActive by remember { mutableStateOf(false) }
 
-    val lazyListState = rememberSaveable(
-        uiState.items.size,
-        saver = LazyListState.Saver
-    ) {
-        LazyListState()
-    }
-
-    LaunchedEffect(lazyListState.isScrollInProgress) {
-        if (lazyListState.isScrollInProgress) {
-            if (isSearchActive) {
-                isSearchActive = false
-            }
-        }
-    }
+    val tabs = uiState.tabs
+    val selectedIndex = tabs.indexOf(uiState.selectedTab)
 
     val resultKey = observeResult<BirthdayHeightConfigPage.Result> {
         if (it.config != null) {
@@ -146,67 +133,99 @@ private fun ManageWalletsScreen(
         },
     ) {
         Column {
-            val tabItems: List<TabItem<SelectChainTab>> = uiState.tabs.map { chainTab ->
-                TabItem(
-                    title = chainTab.title,
-                    selected = chainTab == uiState.selectedTab,
-                    item = chainTab,
-                )
-            }
-            if (tabItems.isNotEmpty()) {
-                TabsTop(TabsTopType.Scrolled, tabItems) {
-                    viewModel.onTabSelected(it)
+            // The tabs follow the wallet's blockchains. Keyed by them, the folder starts on
+            // the selected tab when they change; only a tab the user picks animates.
+            key(tabs) {
+                if (tabs.isNotEmpty()) {
+                    HSTabsFolder(
+                        tabs = tabs.map {
+                            HSFolderTab(
+                                title = it.title,
+                                modifier = Modifier.testTag(TestTags.manageTab(it.testTagSuffix)),
+                            )
+                        },
+                        selectedIndex = selectedIndex,
+                        onSelect = { viewModel.onTabSelected(tabs[it]) },
+                    )
                 }
             }
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(ComposeAppTheme.colors.lawrence)
+                modifier = Modifier.fillMaxSize()
             ) {
-                if (uiState.items.isEmpty()) {
-                    ListEmptyView(
-                        text = stringResource(R.string.Search_NotFounded),
-                        icon = R.drawable.warning_filled_24
-                    )
-                } else {
-                    LazyColumn(
-                        state = lazyListState
-                    ) {
-                        items(uiState.items) { viewItem ->
-                            CoinCell(
-                                viewItem = viewItem,
-                                onItemClick = {
-                                    if (viewItem.enabled) {
-                                        viewModel.disable(viewItem.item)
-
-                                        stat(
-                                            page = StatPage.CoinManager,
-                                            event = StatEvent.DisableToken(viewItem.item)
-                                        )
-                                    } else {
-                                        viewModel.enable(viewItem.item)
-
-                                        stat(
-                                            page = StatPage.CoinManager,
-                                            event = StatEvent.EnableToken(viewItem.item)
-                                        )
-                                    }
-                                },
-                                onInfoClick = {
-                                    navigation.slideFromBottom(
-                                        ConfiguredTokenInfoSheet(viewItem.item)
-                                    )
-
-                                    stat(
-                                        page = StatPage.CoinManager,
-                                        event = StatEvent.OpenTokenInfo(viewItem.item)
-                                    )
-                                }
-                            )
-                            HsDivider()
+                key(tabs) {
+                    HSTabsFolderContent(
+                        selectedTab = selectedIndex,
+                        modifier = Modifier.fillMaxSize(),
+                    ) { tabIndex ->
+                        // The tab being left stays on screen until it has faded out. Each tab keeps
+                        // the last tokens the view model had for it, so it never draws the next tab's.
+                        val ownItems = remember { Ref<List<CoinViewItem<Token>>>() }
+                        if (tabIndex == selectedIndex) {
+                            ownItems.value = uiState.items
                         }
-                        item {
-                            VSpacer(88.dp)
+                        val tabItems = ownItems.value ?: return@HSTabsFolderContent
+
+                        if (tabItems.isEmpty()) {
+                            ListEmptyView(
+                                text = stringResource(R.string.Search_NotFounded),
+                                icon = R.drawable.warning_filled_24
+                            )
+                        } else {
+                            val lazyListState = rememberSaveable(
+                                tabItems.size,
+                                saver = LazyListState.Saver
+                            ) {
+                                LazyListState()
+                            }
+
+                            LaunchedEffect(lazyListState.isScrollInProgress) {
+                                if (lazyListState.isScrollInProgress) {
+                                    if (isSearchActive) {
+                                        isSearchActive = false
+                                    }
+                                }
+                            }
+
+                            LazyColumn(
+                                state = lazyListState
+                            ) {
+                                items(tabItems) { viewItem ->
+                                    CoinCell(
+                                        viewItem = viewItem,
+                                        onItemClick = {
+                                            if (viewItem.enabled) {
+                                                viewModel.disable(viewItem.item)
+
+                                                stat(
+                                                    page = StatPage.CoinManager,
+                                                    event = StatEvent.DisableToken(viewItem.item)
+                                                )
+                                            } else {
+                                                viewModel.enable(viewItem.item)
+
+                                                stat(
+                                                    page = StatPage.CoinManager,
+                                                    event = StatEvent.EnableToken(viewItem.item)
+                                                )
+                                            }
+                                        },
+                                        onInfoClick = {
+                                            navigation.slideFromBottom(
+                                                ConfiguredTokenInfoSheet(viewItem.item)
+                                            )
+
+                                            stat(
+                                                page = StatPage.CoinManager,
+                                                event = StatEvent.OpenTokenInfo(viewItem.item)
+                                            )
+                                        }
+                                    )
+                                    HsDivider()
+                                }
+                                item {
+                                    VSpacer(88.dp)
+                                }
+                            }
                         }
                     }
                 }

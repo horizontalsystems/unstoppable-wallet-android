@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.market
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -14,8 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -59,11 +56,14 @@ import io.horizontalsystems.walletkit.ui.compose.components.caption_lucian
 import io.horizontalsystems.walletkit.ui.compose.components.caption_remus
 import io.horizontalsystems.walletkit.ui.compose.components.micro_grey
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabItem
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTop
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTopType
 import io.horizontalsystems.marketkit.models.MarketGlobal
 import java.math.BigDecimal
+import io.horizontalsystems.designkit.components.HSFolderTab
+import io.horizontalsystems.designkit.components.HSTabsFolder
+import io.horizontalsystems.designkit.components.HSTabsFolderContent
+import io.horizontalsystems.walletkit.uiv3.TestTags
+import androidx.compose.ui.platform.testTag
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 
 @Composable
 fun MarketScreen(
@@ -95,57 +95,58 @@ fun MarketScreen(
 //                Crossfade(uiState.marketGlobal, label = "") {
 //                    MetricsBoard(navigation, it, uiState.currency)
 //                }
-                TabsSection(navigation, tabs, uiState.selectedTab) { tab ->
-                    viewModel.onSelect(tab)
-                }
+                TabsSection(
+                    navigation = navigation,
+                    tabs = tabs,
+                    selectedTab = uiState.selectedTab,
+                    onTabClick = { tab -> viewModel.onSelect(tab) },
+                )
             }
         }
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TabsSection(
     navigation: HSNavigation,
     tabs: Array<Tab>,
     selectedTab: Tab,
-    onTabClick: (Tab) -> Unit
+    onTabClick: (Tab) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    val pagerState = rememberPagerState(initialPage = selectedTab.ordinal) { tabs.size }
+    Column(modifier = modifier) {
+        LaunchedEffect(key1 = selectedTab, block = {
+            stat(page = StatPage.Markets, event = StatEvent.SwitchTab(selectedTab.statTab))
+        })
 
-    LaunchedEffect(key1 = selectedTab, block = {
-        pagerState.scrollToPage(selectedTab.ordinal)
-
-        stat(page = StatPage.Markets, event = StatEvent.SwitchTab(selectedTab.statTab))
-    })
-    val tabItems = tabs.map {
-        TabItem(
-            title = stringResource(id = it.titleResId),
-            selected = it == selectedTab,
-            item = it,
-            premium = it.premium
+        HSTabsFolder(
+            tabs = tabs.map {
+                HSFolderTab(
+                    title = stringResource(id = it.titleResId),
+                    modifier = Modifier.testTag(TestTags.marketTab(it.name)),
+                )
+            },
+            selectedIndex = tabs.indexOf(selectedTab),
+            onSelect = { onTabClick(tabs[it]) },
         )
-    }
 
-    TabsTop(TabsTopType.Scrolled, tabItems) {
-        onTabClick(it)
-    }
-
-    HorizontalPager(
-        state = pagerState,
-        userScrollEnabled = false,
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ComposeAppTheme.colors.lawrence)
-    ) { page ->
-        when (tabs[page]) {
-            Tab.Coins -> TopCoins(onCoinClick = { onCoinClick(it, navigation) })
-            Tab.Watchlist -> MarketFavoritesScreen(navigation)
-            Tab.Earn -> MarketEarnScreen(navigation)
-            Tab.Posts -> MarketPostsScreen()
-            Tab.Platform -> TopPlatforms(navigation)
-            Tab.Pairs -> TopPairsScreen()
-            Tab.Sectors -> TopSectorsScreen(navigation)
+        // Each list finds its scroll position again when its tab comes back.
+        val tabStates = rememberSaveableStateHolder()
+        HSTabsFolderContent(
+            selectedTab = selectedTab,
+            modifier = Modifier.fillMaxSize(),
+        ) { tab ->
+            tabStates.SaveableStateProvider(tab) {
+                when (tab) {
+                    Tab.Coins -> TopCoins(onCoinClick = { onCoinClick(it, navigation) })
+                    Tab.Watchlist -> MarketFavoritesScreen(navigation)
+                    Tab.Earn -> MarketEarnScreen(navigation)
+                    Tab.Posts -> MarketPostsScreen()
+                    Tab.Platform -> TopPlatforms(navigation)
+                    Tab.Pairs -> TopPairsScreen()
+                    Tab.Sectors -> TopSectorsScreen(navigation)
+                }
+            }
         }
     }
 }

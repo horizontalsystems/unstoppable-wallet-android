@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.tokenselect
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,15 +10,20 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.node.Ref
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.designkit.components.HSFolderTab
+import io.horizontalsystems.designkit.components.HSTabsFolder
+import io.horizontalsystems.designkit.components.HSTabsFolderContent
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.modules.balance.BalanceViewItem2
 import io.horizontalsystems.walletkit.modules.balance.ui.BalanceCardInner2
@@ -28,11 +32,9 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.ListEmptyView
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabItem
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTop
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTopType
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -49,20 +51,8 @@ fun TokenSelectScreen(
     val coroutineScope = rememberCoroutineScope()
     val uiState = viewModel.uiState
 
-    val lazyListState = rememberSaveable(
-        uiState.items.size,
-        saver = LazyListState.Saver
-    ) {
-        LazyListState()
-    }
-
-    LaunchedEffect(lazyListState.isScrollInProgress) {
-        if (lazyListState.isScrollInProgress) {
-            if (isSearchActive) {
-                isSearchActive = false
-            }
-        }
-    }
+    val tabs = uiState.tabs
+    val selectedIndex = tabs.indexOf(uiState.selectedTab)
 
     HSScaffold(
         title = title,
@@ -70,16 +60,20 @@ fun TokenSelectScreen(
     ) {
 
         Column {
-            val tabItems: List<TabItem<SelectChainTab>> = uiState.tabs.map { chainTab ->
-                TabItem(
-                    title = chainTab.title,
-                    selected = chainTab == uiState.selectedTab,
-                    item = chainTab,
-                )
-            }
-            if (tabItems.isNotEmpty()) {
-                TabsTop(TabsTopType.Scrolled, tabItems) {
-                    viewModel.onTabSelected(it)
+            // The tabs follow the wallet's blockchains. Keyed by them, the folder starts on
+            // the selected tab when they change; only a tab the user picks animates.
+            key(tabs) {
+                if (tabs.isNotEmpty()) {
+                    HSTabsFolder(
+                        tabs = tabs.map {
+                            HSFolderTab(
+                                title = it.title,
+                                modifier = Modifier.testTag(TestTags.tokenSelectTab(it.testTagSuffix)),
+                            )
+                        },
+                        selectedIndex = selectedIndex,
+                        onSelect = { viewModel.onTabSelected(tabs[it]) },
+                    )
                 }
             }
 
@@ -87,47 +81,75 @@ fun TokenSelectScreen(
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                if (uiState.noItems) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(ComposeAppTheme.colors.lawrence),
-                    ) {
-                        header?.invoke()
-                        ListEmptyView(
-                            text = stringResource(if (uiState.hasAssets) R.string.Search_NotFounded else R.string.Balance_NoAssetsToSend),
-                            icon = R.drawable.wallet_in_24
-                        )
-                    }
-                } else {
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .imePadding()
-                            .background(ComposeAppTheme.colors.lawrence),
-                        state = lazyListState
-                    ) {
-                        item {
-                            header?.invoke()
+                key(tabs) {
+                    HSTabsFolderContent(
+                        selectedTab = selectedIndex,
+                        modifier = Modifier.fillMaxSize(),
+                    ) { tabIndex ->
+                        // The tab being left stays on screen until it has faded out. Each tab
+                        // keeps the last state the view model had for it, so it never draws
+                        // the next tab's tokens.
+                        val ownState = remember { Ref<TokenSelectUiState>() }
+                        if (tabIndex == selectedIndex) {
+                            ownState.value = uiState
                         }
-                        val balanceViewItems = uiState.items
-                        items(balanceViewItems) { item ->
-                            BalanceCardInner2(
-                                viewItem = item,
-                                balanceHidden = uiState.balanceHidden,
-                                type = BalanceCardSubtitleType.CoinName,
-                                onClick = {
-                                    isSearchActive = false
-                                    coroutineScope.launch {
-                                        delay(200)
-                                        onClickItem.invoke(item)
+                        val tabState = ownState.value ?: return@HSTabsFolderContent
+
+                        if (tabState.noItems) {
+                            Column(modifier = Modifier.fillMaxSize()) {
+                                header?.invoke()
+                                ListEmptyView(
+                                    text = stringResource(if (tabState.hasAssets) R.string.Search_NotFounded else R.string.Balance_NoAssetsToSend),
+                                    icon = R.drawable.wallet_in_24
+                                )
+                            }
+                        } else {
+                            val lazyListState = rememberSaveable(
+                                tabState.items.size,
+                                saver = LazyListState.Saver
+                            ) {
+                                LazyListState()
+                            }
+
+                            LaunchedEffect(lazyListState.isScrollInProgress) {
+                                if (lazyListState.isScrollInProgress) {
+                                    if (isSearchActive) {
+                                        isSearchActive = false
                                     }
                                 }
-                            )
-                            HsDivider()
-                        }
-                        item {
-                            VSpacer(88.dp)
+                            }
+
+                            LazyColumn(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .imePadding(),
+                                state = lazyListState
+                            ) {
+                                item {
+                                    header?.invoke()
+                                }
+                                val balanceViewItems = tabState.items
+                                items(balanceViewItems) { item ->
+                                    BalanceCardInner2(
+                                        viewItem = item,
+                                        // Read live, so that a tab fading out hides its amounts
+                                        // as soon as the balance is hidden.
+                                        balanceHidden = uiState.balanceHidden,
+                                        type = BalanceCardSubtitleType.CoinName,
+                                        onClick = {
+                                            isSearchActive = false
+                                            coroutineScope.launch {
+                                                delay(200)
+                                                onClickItem.invoke(item)
+                                            }
+                                        }
+                                    )
+                                    HsDivider()
+                                }
+                                item {
+                                    VSpacer(88.dp)
+                                }
+                            }
                         }
                     }
                 }

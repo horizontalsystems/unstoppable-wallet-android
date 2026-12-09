@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -83,12 +81,16 @@ import io.horizontalsystems.walletkit.ui.compose.hsRememberLazyListState
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuGroup
 import io.horizontalsystems.walletkit.uiv3.components.tabs.TabItem
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTop
-import io.horizontalsystems.walletkit.uiv3.components.tabs.TabsTopType
 import io.horizontalsystems.marketkit.models.EtfPoint
 import kotlinx.serialization.Serializable
 import java.math.BigDecimal
 import kotlin.math.abs
+import io.horizontalsystems.designkit.components.HSFolderTab
+import io.horizontalsystems.designkit.components.HSTabsFolder
+import io.horizontalsystems.designkit.components.HSTabsFolderContent
+import io.horizontalsystems.walletkit.uiv3.TestTags
+import androidx.compose.ui.platform.testTag
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 
 @Serializable
 data object EtfPage : HSPage(accessibleWhileLocked = true) {
@@ -108,13 +110,12 @@ fun EtfPage(
 ) {
     val tabs = EtfModule.EtfTab.entries
     var selectedTab by remember { mutableStateOf(EtfModule.EtfTab.BtcTab) }
-    val pagerState = rememberPagerState(initialPage = selectedTab.ordinal) { tabs.size }
+    val tabStates = rememberSaveableStateHolder()
 
-    LaunchedEffect(key1 = selectedTab, block = {
-        pagerState.scrollToPage(selectedTab.ordinal)
-    })
-    val tabItems = tabs.map {
-        TabItem(stringResource(id = it.titleResId), it == selectedTab, it)
+    // The view model holds one tab's data. It loads for the selected tab, not from each
+    // tab's content: a tab picked again while it fades out is reused and would not reload.
+    LaunchedEffect(selectedTab) {
+        viewModel.loadData(selectedTab.key)
     }
 
     HSScaffold(
@@ -132,14 +133,23 @@ fun EtfPage(
         Column(
             modifier = Modifier.fillMaxSize(),
         ) {
-            TabsTop(TabsTopType.Fitted, tabItems) {
-                selectedTab = it
-            }
-            HorizontalPager(
-                state = pagerState,
-                userScrollEnabled = false
+            HSTabsFolder(
+                tabs = tabs.map {
+                    HSFolderTab(
+                        title = stringResource(id = it.titleResId),
+                        modifier = Modifier.testTag(TestTags.etfTab(it.key)),
+                    )
+                },
+                selectedIndex = selectedTab.ordinal,
+                onSelect = { selectedTab = tabs[it] },
+            )
+            HSTabsFolderContent(
+                selectedTab = selectedTab.ordinal,
+                modifier = Modifier.fillMaxSize(),
             ) { page ->
-                EtfByChain(tabs[page], viewModel)
+                tabStates.SaveableStateProvider(page) {
+                    EtfByChain(tabs[page], viewModel)
+                }
             }
         }
     }
@@ -154,10 +164,6 @@ fun EtfByChain(
     val description = stringResource(id = R.string.MarketEtf_EtfDescription, tab.chainName)
     var openPeriodSelector by rememberSaveable { mutableStateOf(false) }
     var openSortingSelector by rememberSaveable { mutableStateOf(false) }
-
-    LaunchedEffect(tab.key) {
-        viewModel.loadData(tab.key)
-    }
 
     HSSwipeRefresh(
         refreshing = uiState.isRefreshing,
