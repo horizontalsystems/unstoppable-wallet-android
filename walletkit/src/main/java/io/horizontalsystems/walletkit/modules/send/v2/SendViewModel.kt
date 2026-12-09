@@ -7,12 +7,15 @@ import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 import io.horizontalsystems.walletkit.core.collectSafely
+import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.modules.enteraddress.AddressOwner
 import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendManager
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.math.BigDecimal
 
 enum class SendTab { Standard, Private, CrossPay }
 
@@ -27,15 +30,38 @@ data class SendUiState(
 }
 
 /**
- * What the send screen's tabs share: the selected tab and the chain's own settings (coin
- * control), which apply to whichever tab sends. Scoped to [SendV2Page], so the settings and
- * confirmation pages opened over the screen reach the same instance. What is typed on a tab
- * lives in that tab's own [SendFormViewModel].
+ * The recipient of a send. [risky] is the verdict of the address checks, and [owner] the
+ * contact or wallet the address belongs to, both resolved by the Enter Address screen.
+ */
+data class SendRecipient(val address: Address, val risky: Boolean, val owner: AddressOwner?)
+
+/**
+ * The recipient and the amount, which the send tabs have in common: set on one tab, they show
+ * on the others. Each tab's view model writes what the user enters and follows what another
+ * tab wrote.
+ */
+class SendSharedInput(recipient: SendRecipient?, amount: BigDecimal?) {
+    val recipient = MutableStateFlow(recipient)
+    val amount = MutableStateFlow(amount)
+}
+
+/**
+ * What the send screen's tabs share: the selected tab, the recipient and amount
+ * ([sharedInput]) and the chain's own settings (coin control), which apply to whichever tab
+ * sends. Scoped to [SendV2Page], so the settings and confirmation pages opened over the screen
+ * reach the same instance. The rest of what is typed on a tab lives in that tab's own
+ * [SendFormViewModel].
  */
 class SendViewModel(
     val wallet: Wallet,
     private val privateSendManager: PrivateSendManager,
+    prefill: SendV2Page.Prefill?,
 ) : ViewModelUiState<SendUiState>() {
+
+    val sharedInput = SendSharedInput(
+        recipient = prefill?.address?.let { SendRecipient(it, prefill.riskyAddress, prefill.owner) },
+        amount = prefill?.amount,
+    )
 
     private var tab = SendTab.Standard
     private var privateSendSupported = privateSendManager.isSupported(wallet.token)
@@ -90,10 +116,14 @@ class SendViewModel(
         emitState()
     }
 
-    class Factory(private val wallet: Wallet) : ViewModelProvider.Factory {
+    /** [prefill] matters only to the send page itself; pages over it find its instance. */
+    class Factory(
+        private val wallet: Wallet,
+        private val prefill: SendV2Page.Prefill? = null,
+    ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return SendViewModel(wallet, App.privateSendManager) as T
+            return SendViewModel(wallet, App.privateSendManager, prefill) as T
         }
     }
 }

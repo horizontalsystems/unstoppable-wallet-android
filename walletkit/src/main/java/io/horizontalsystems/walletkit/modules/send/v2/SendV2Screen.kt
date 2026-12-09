@@ -108,12 +108,12 @@ fun SendV2Screen(
     // not again on the way back from confirmation, nor on a tab switch, which closes it.
     var amountFocusRequested by rememberSaveable { mutableStateOf(false) }
 
-    // The Standard and Private tabs each keep their own form, so switching tabs switches
-    // forms rather than reusing what was typed on the other. CrossPay has its own below.
+    // The Standard and Private tabs each keep their own form and share the recipient and the
+    // amount through the screen's view model. CrossPay has its own below.
     val formViewModel = if (uiState.tab != SendTab.CrossPay) {
         viewModel<SendFormViewModel>(
             key = "SendForm.${uiState.tab}",
-            factory = SendFormViewModel.Factory(wallet, uiState.tab, purpose, viewModel.chainSettingsFlow),
+            factory = SendFormViewModel.Factory(wallet, uiState.tab, purpose, viewModel.chainSettingsFlow, viewModel.sharedInput),
         )
     } else {
         null
@@ -188,7 +188,7 @@ fun SendV2Screen(
                             navigation = navigation,
                             viewModel = viewModel<SendFormViewModel>(
                                 key = "SendForm.$tab",
-                                factory = SendFormViewModel.Factory(wallet, tab, purpose, viewModel.chainSettingsFlow),
+                                factory = SendFormViewModel.Factory(wallet, tab, purpose, viewModel.chainSettingsFlow, viewModel.sharedInput),
                             ),
                             isPrivateSend = tab == SendTab.Private,
                             keyboardInsets = keyboardInsets,
@@ -273,7 +273,7 @@ private fun ColumnScope.SendFormTab(
     val openAddress = navigation.slideFromBottomForResult<SendAddressPage.Result>(
         { SendAddressPage(wallet.token, uiState.address?.hex) }
     ) {
-        viewModel.onSelectAddress(it.address, it.risky, it.owner)
+        viewModel.onSelectRecipient(SendRecipient(it.address, it.risky, it.owner))
     }
 
         val buttonTitle = when (val step = uiState.step) {
@@ -474,13 +474,21 @@ fun BoxScope.SectionArrow() {
 
 @Composable
 private fun SendTab.tabItem() = when (this) {
-    SendTab.Standard -> HSFolderTab(stringResource(R.string.Send_Tab_Standard))
+    SendTab.Standard -> HSFolderTab(
+        title = stringResource(R.string.Send_Tab_Standard),
+        modifier = Modifier.testTag(TestTags.sendTab("standard")),
+    )
+
     SendTab.Private -> HSFolderTab(
         title = stringResource(R.string.Send_Tab_Private),
+        modifier = Modifier.testTag(TestTags.sendTab("private")),
         icon = painterResource(R.drawable.fraud_24),
     )
 
-    SendTab.CrossPay -> HSFolderTab(stringResource(R.string.Send_Tab_CrossPay))
+    SendTab.CrossPay -> HSFolderTab(
+        title = stringResource(R.string.Send_Tab_CrossPay),
+        modifier = Modifier.testTag(TestTags.sendTab("crosspay")),
+    )
 }
 
 @Composable

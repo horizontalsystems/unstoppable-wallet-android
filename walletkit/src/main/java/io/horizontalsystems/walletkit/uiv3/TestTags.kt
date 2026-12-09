@@ -124,6 +124,8 @@ object TestTags {
     const val DETECTORS_TAB_GENERAL = "detectors_tab_general"
 
     const val SEND_AMOUNT_INPUT = "send_amount_input"
+    // tab: standard, private, crosspay
+    fun sendTab(tab: String) = "send_tab_$tab"
     // percent: 25, 50, 75 or 100 (the MAX button)
     fun sendPercent(percent: Int) = "send_percent_$percent"
     const val SEND_CLEAR = "send_clear"

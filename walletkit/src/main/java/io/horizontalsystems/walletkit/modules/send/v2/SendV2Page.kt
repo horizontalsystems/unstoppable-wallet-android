@@ -29,7 +29,8 @@ data class SendV2Page(
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {
-        val viewModel = viewModel<SendViewModel>(factory = SendViewModel.Factory(wallet))
+        val prefill = (purpose as? Purpose.Transfer)?.prefill
+        val viewModel = viewModel<SendViewModel>(factory = SendViewModel.Factory(wallet, prefill))
         SendV2Screen(
             navigation = navigation,
             viewModel = viewModel,
@@ -43,7 +44,8 @@ data class SendV2Page(
     sealed class Purpose {
         /**
          * The user picks the recipient and every tab is offered. [prefill] seeds the form
-         * from a payment link, its address already confirmed on [SendRecipientPage].
+         * with the address confirmed on [SendRecipientPage] and, for a payment link, the
+         * link's amount and memo.
          */
         @Serializable
         data class Transfer(val prefill: Prefill? = null) : Purpose()
@@ -58,8 +60,8 @@ data class SendV2Page(
     }
 
     /**
-     * Values a payment link supplies for a [Purpose.Transfer]; [address] has passed the
-     * address checks, and [owner] is the contact or wallet it belongs to, if any.
+     * Values a [Purpose.Transfer] starts with; [address] has passed the address checks, and
+     * [owner] is the contact or wallet it belongs to, if any.
      */
     @Serializable
     data class Prefill(

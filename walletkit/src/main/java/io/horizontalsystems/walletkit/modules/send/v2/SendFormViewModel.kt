@@ -33,6 +33,10 @@ import io.horizontalsystems.walletkit.R
 
 enum class SendInputType { Amount, Address, Extra }
 
+/** Whether two amounts are the same number: 1 and 1.0 are, though they are not equal. */
+internal fun sameAmount(a: BigDecimal?, b: BigDecimal?) =
+    if (a == null || b == null) a == b else a.compareTo(b) == 0
+
 sealed class SendStep {
     data class InputRequired(val inputType: SendInputType) : SendStep()
     data class Error(val error: Throwable) : SendStep()
@@ -66,9 +70,10 @@ data class SendFormUiState(
 /**
  * Input state of one send tab for any blockchain: amount, recipient and memo, plus the
  * available balance, the amount's fiat equivalent and whether the chain accepts a memo for
- * the chosen recipient. The Standard and Private tabs each own an instance, so what is typed
- * on one does not show on the other; the chain's own settings (coin control) are shared by
- * every tab and arrive through [chainSettingsFlow] from [SendViewModel]. The amount is
+ * the chosen recipient. The Standard and Private tabs each own an instance. The recipient and
+ * the amount are common to the tabs and kept in step through [sharedInput]; the memo and the
+ * chain's own field stay with the tab they were typed on. The chain's own settings (coin
+ * control) are shared by every tab and arrive through [chainSettingsFlow]. The amount is
  * checked against the balance the same way swap does it, unless the chain narrows the
  * balance through its settings; fee-dependent checks belong to the confirmation step, which
  * owns the transaction itself.
@@ -78,6 +83,7 @@ class SendFormViewModel(
     /** Which tab this form is: a private send skips the memo and the chain's own field. */
     private val mode: SendTab,
     private val chainSettingsFlow: StateFlow<SendChainSettings?>,
+    private val sharedInput: SendSharedInput,
     private val currencyManager: CurrencyManager,
     private val adapterManager: IAdapterManager,
     private val fiatService: FiatService,
@@ -113,17 +119,26 @@ class SendFormViewModel(
     private val chainPlugin = ChainRegistry[wallet.token.blockchainType]
 
     init {
-        // A hidden destination is the app's own choice and needs no confirmation; a
-        // prefilled one was confirmed on the recipient page before this screen opened.
+        // A hidden destination is the app's own choice and needs no confirmation.
         if (purpose is SendV2Page.Purpose.Donation) {
             address = Address(purpose.address)
+            refreshMemoSupport()
+        } else {
+            viewModelScope.launch {
+                sharedInput.recipient.collect {
+                    address = it?.address
+                    riskyAddress = it?.risky ?: false
+                    addressOwner = it?.owner
+                    emitState()
+                    refreshMemoSupport()
+                }
+            }
         }
-        prefill?.address?.let { setAddress(it, prefill.riskyAddress, prefill.owner) }
         memo = prefill?.memo?.ifBlank { null }
 
         fiatService.setCurrency(currency)
         fiatService.setToken(wallet.token)
-        fiatService.setAmount(prefill?.amount)
+        fiatService.setAmount(sharedInput.amount.value)
         // The service converts in both directions, so the coin amount is taken from it too:
         // typing a fiat value updates the coin amount and vice versa.
         viewModelScope.launch {
@@ -132,7 +147,17 @@ class SendFormViewModel(
                 fiatAmount = it.fiatAmount
                 fiatAmountInputEnabled = it.coinPrice != null && !it.coinPrice.expired
                 balanceService.setAmount(amount)
+                sharedInput.amount.value = amount
                 emitState()
+            }
+        }
+        viewModelScope.launch {
+            sharedInput.amount.collect {
+                if (!sameAmount(it, amount)) {
+                    // Entered on another tab, so it no longer follows this tab's balance.
+                    amountIsMax = false
+                    fiatService.setAmount(it)
+                }
             }
         }
         balanceService.setToken(wallet.token)
@@ -152,7 +177,6 @@ class SendFormViewModel(
             }
         }
         observeBalanceUpdates()
-        refreshMemoSupport()
         viewModelScope.launch {
             chainSettingsFlow.collect {
                 chainSettings = it
@@ -320,17 +344,8 @@ class SendFormViewModel(
         fiatService.setAmount(amount)
     }
 
-    // The address screen resolves the owner along with the address, so both arrive together.
-    fun onSelectAddress(address: Address, risky: Boolean, owner: AddressOwner?) {
-        setAddress(address, risky, owner)
-        emitState()
-        refreshMemoSupport()
-    }
-
-    private fun setAddress(address: Address, risky: Boolean, owner: AddressOwner?) {
-        this.address = address
-        this.riskyAddress = risky
-        this.addressOwner = owner
+    fun onSelectRecipient(recipient: SendRecipient) {
+        sharedInput.recipient.value = recipient
     }
 
     fun onEnterMemo(memo: String) {
@@ -357,6 +372,7 @@ class SendFormViewModel(
         private val mode: SendTab,
         private val purpose: SendV2Page.Purpose,
         private val chainSettingsFlow: StateFlow<SendChainSettings?>,
+        private val sharedInput: SendSharedInput,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -364,6 +380,7 @@ class SendFormViewModel(
                 wallet,
                 mode,
                 chainSettingsFlow,
+                sharedInput,
                 App.currencyManager,
                 App.adapterManager,
                 FiatService(App.marketKit),
