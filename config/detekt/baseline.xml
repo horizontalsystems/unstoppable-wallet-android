@@ -2094,7 +2094,6 @@
     <ID>ViewModelInjection:SwapInfoPage.kt:val viewModel = viewModel&lt;SwapInfoViewModel&gt;( key = recordId.toString(), factory = SwapInfoViewModel.Factory(recordId), )</ID>
     <ID>ViewModelInjection:SwapPage.kt:val restoreSettingsViewModel = viewModel&lt;RestoreSettingsViewModel&gt;( key = swapViewModelKey?.let { "restore_$it" } ) { RestoreSettingsViewModel(viewModel.restoreSettingsService, emptyList()) }</ID>
     <ID>ViewModelInjection:SwapPage.kt:val viewModel = viewModel&lt;SwapViewModel&gt;( key = swapViewModelKey, factory = SwapViewModel.Factory(tokenIn, tokenOut, split = split) )</ID>
-    <ID>ViewModelInjection:SwapSelectCoinPage.kt:val viewModel = viewModel&lt;SwapSelectCoinViewModel&gt;( factory = SwapSelectCoinViewModel.Factory(token, allowExternalReceive, excludeToken) )</ID>
     <ID>ViewModelInjection:SwapSelectProviderPage.kt:val viewModel = viewModel&lt;SwapSelectProviderViewModel&gt;( factory = SwapSelectProviderViewModel.Factory( swapViewModel.uiState.quotes, swapViewModel.uiState.quote ) )</ID>
     <ID>ViewModelInjection:SwapSettingsSlippagePage.kt:val viewModel = viewModel&lt;SwapTransactionSlippageViewModel&gt;( initializer = SwapTransactionSlippageViewModel.init(initialSlippage) )</ID>
     <ID>ViewModelInjection:SyncErrorSheet.kt:val viewModel = viewModel&lt;SyncErrorViewModel&gt;(factory = SyncErrorModule.Factory(wallet))</ID>

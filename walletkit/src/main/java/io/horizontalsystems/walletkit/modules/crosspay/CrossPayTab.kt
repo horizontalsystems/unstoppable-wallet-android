@@ -110,7 +110,8 @@ fun CrossPayTabBody(
         proceed()
     }
 
-    // The picker the swap screen opens for its "You Pay" side, minus the token being sent. A
+    // The picker the swap screen opens for its "You Pay" side, minus the token being sent
+    // and the Popular Tokens, which suggest what to swap that token for. A
     // pick the provider cannot route, or one the user holds none of, surfaces on the quote
     // row instead of being filtered out up front.
     val selectTokenTitle = stringResource(R.string.CrossPay_PayWith)
@@ -121,6 +122,8 @@ fun CrossPayTabBody(
                     uiState.tokenOut,
                     selectTokenTitle,
                     excludeToken = true,
+                    showPopular = false,
+                    closeIcon = true,
                 )
             )
         }

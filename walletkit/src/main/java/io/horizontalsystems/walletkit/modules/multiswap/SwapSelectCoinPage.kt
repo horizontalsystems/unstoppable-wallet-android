@@ -2,6 +2,7 @@ package io.horizontalsystems.walletkit.modules.multiswap
 
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.nav3.LocalResultEventBus
@@ -12,13 +13,7 @@ import kotlinx.serialization.Serializable
 data class SwapSelectCoinPage(val input: Input) : HSPage() {
     @Composable
     override fun GetContent(navigation: HSNavigation) {
-        SwapSelectCoinScreen(
-            navigation,
-            input.token,
-            input.title,
-            input.allowExternalReceive,
-            input.excludeToken
-        )
+        SwapSelectCoinScreen(navigation, input)
     }
 
     @Serializable
@@ -27,6 +22,10 @@ data class SwapSelectCoinPage(val input: Input) : HSPage() {
         val title: String,
         val allowExternalReceive: Boolean = false,
         val excludeToken: Boolean = false,
+        /** Whether the list starts with the Popular Tokens suggested for [token]. */
+        val showPopular: Boolean = true,
+        /** Closes with a cross instead of the back arrow. */
+        val closeIcon: Boolean = false,
     )
 
 }
@@ -34,22 +33,25 @@ data class SwapSelectCoinPage(val input: Input) : HSPage() {
 @Composable
 private fun SwapSelectCoinScreen(
     navigation: HSNavigation,
-    token: Token?,
-    title: String?,
-    allowExternalReceive: Boolean,
-    excludeToken: Boolean,
+    input: SwapSelectCoinPage.Input,
+    viewModel: SwapSelectCoinViewModel = viewModel(
+        factory = SwapSelectCoinViewModel.Factory(
+            input.token,
+            input.allowExternalReceive,
+            input.excludeToken,
+            input.showPopular,
+        )
+    ),
 ) {
     val resultEventBus = LocalResultEventBus.current
-    val viewModel = viewModel<SwapSelectCoinViewModel>(
-        factory = SwapSelectCoinViewModel.Factory(token, allowExternalReceive, excludeToken)
-    )
     val uiState = viewModel.uiState
 
     SelectSwapCoinDialogScreen(
-        title = title ?: "",
+        title = input.title,
         uiState = uiState,
         onSearchTextChanged = viewModel::setQuery,
         onClose = navigation::removeLastOrNull,
+        backIcon = if (input.closeIcon) R.drawable.close_24 else null,
         onRecordRecent = { viewModel.onRecentTokenSelected(it.token) }
     ) {
         resultEventBus.sendResult(it.token)

@@ -38,6 +38,7 @@ class SwapSelectCoinViewModel(
     // CrossPay: paying out in the very asset that funds the payment is a plain send, so
     // the source asset is hidden — in every derivation/address-format variant
     private val excludeOtherSelectedToken: Boolean,
+    private val showPopular: Boolean,
 ) : ViewModel() {
     // Account-scoped state is resolved per call, not snapshotted at construction:
     // the picker can outlive an account switch, and a long-lived snapshot would mix
@@ -150,9 +151,13 @@ class SwapSelectCoinViewModel(
 
         // Popular Tokens — context-aware list (built from the opposite token), minus
         // tokens the active account can't hold (they'd be dead bubbles)
-        popular = SwapPopularTokens.build(marketKit, otherSelectedToken)
-            .filter { supportedByAccount(it) && !isExcluded(it) }
-            .map { CoinBalanceItem(it, null, null) }
+        popular = if (showPopular) {
+            SwapPopularTokens.build(marketKit, otherSelectedToken)
+                .filter { supportedByAccount(it) && !isExcluded(it) }
+                .map { CoinBalanceItem(it, null, null) }
+        } else {
+            listOf()
+        }
 
         // Top Tokens — top 25 by market cap, excluding everything in Popular and Your Tokens
         val excludedIds = (popular + yourTokens).map { it.token.tokenQuery.id }.toMutableSet()
@@ -289,10 +294,11 @@ class SwapSelectCoinViewModel(
         private val otherSelectedToken: Token?,
         private val allowExternalReceive: Boolean,
         private val excludeOtherSelectedToken: Boolean,
+        private val showPopular: Boolean,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return SwapSelectCoinViewModel(otherSelectedToken, allowExternalReceive, excludeOtherSelectedToken) as T
+            return SwapSelectCoinViewModel(otherSelectedToken, allowExternalReceive, excludeOtherSelectedToken, showPopular) as T
         }
     }
 

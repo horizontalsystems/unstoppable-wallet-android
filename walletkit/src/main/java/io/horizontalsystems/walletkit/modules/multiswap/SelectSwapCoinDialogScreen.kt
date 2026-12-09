@@ -59,6 +59,7 @@ fun SelectSwapCoinDialogScreen(
     onSearchTextChanged: (String) -> Unit,
     onClose: () -> Unit,
     onRecordRecent: (CoinBalanceItem) -> Unit,
+    backIcon: Int? = null,
     onClickItem: (CoinBalanceItem) -> Unit
 ) {
     var searchQuery by remember { mutableStateOf("") }
@@ -67,6 +68,7 @@ fun SelectSwapCoinDialogScreen(
     HSScaffold(
         title = title,
         onBack = onClose,
+        backIcon = backIcon,
     ) {
         val isSearching = searchQuery.isNotBlank()
 
