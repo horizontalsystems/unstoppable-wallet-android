@@ -2,19 +2,16 @@
 <resources>
     <color name="launcher_background">#FFFFFF</color>
 
-    <!-- The main, orange and mono icons follow the system's light or dark
-         mode: these are the light values, values-night holds the dark ones. -->
-    <color name="launcher_main_background">#EDEDED</color>
+    <!-- Every icon looks the same in the system's light and dark mode, so
+         none of these colours has a values-night counterpart. -->
+    <color name="launcher_main_background">#000000</color>
     <color name="launcher_dark_background">#FE4A11</color>
-    <color name="launcher_dark_mark">#EDEDED</color>
-    <!-- The mono icon contrasts with the mode: dark in light mode, light in
-         dark mode -->
-    <color name="launcher_mono_background">#151515</color>
-    <color name="launcher_mono_mark">#EDEDED</color>
-
-    <!-- The 8ball icon is the same in both modes -->
+    <color name="launcher_dark_mark">#000000</color>
+    <color name="launcher_light_background">#EDEDED</color>
+    <color name="launcher_mono_background">#EDEDED</color>
+    <color name="launcher_mono_mark">#000000</color>
     <color name="launcher_8ball_background">#FE4A11</color>
 
     <!-- A debug build is told apart by its green mark -->
-    <color name="launcher_debug_mark">#0AA177</color>
+    <color name="launcher_debug_mark">#0AC18E</color>
 </resources>

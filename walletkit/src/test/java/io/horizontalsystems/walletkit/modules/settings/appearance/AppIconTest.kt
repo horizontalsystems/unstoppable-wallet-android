@@ -9,20 +9,20 @@ import org.junit.Test
 class AppIconTest {
 
     private val retiredIcons = listOf(
-        AppIcon.Monero, AppIcon.ZCash, AppIcon.Pepe, AppIcon.Doge, AppIcon.Punk,
+        AppIcon.Mono, AppIcon.Monero, AppIcon.ZCash, AppIcon.Pepe, AppIcon.Doge, AppIcon.Punk,
         AppIcon.Ape, AppIcon.Plflag, AppIcon.Sinwar, AppIcon.Yeschad, AppIcon.Gigachad,
     )
 
     private fun shownTitle(icon: AppIcon) = (icon.title as TranslatableString.PlainString).text
 
     @Test
-    fun picker_offersMainOrangeMono8BallInThatOrder() {
+    fun picker_offersMainOrangeLight8BallInThatOrder() {
         assertEquals(
-            listOf(AppIcon.Main, AppIcon.Dark, AppIcon.Mono, AppIcon.Ball8),
+            listOf(AppIcon.Main, AppIcon.Dark, AppIcon.Light, AppIcon.Ball8),
             AppIcon.getActiveIcons()
         )
         assertEquals(
-            listOf("Main", "Orange", "Mono", "8Ball"),
+            listOf("Main", "Orange", "Light", "8Ball"),
             AppIcon.getActiveIcons().map(::shownTitle)
         )
     }

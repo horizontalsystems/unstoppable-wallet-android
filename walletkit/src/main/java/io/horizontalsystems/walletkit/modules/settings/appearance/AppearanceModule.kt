@@ -65,7 +65,7 @@ enum class AppIcon(
 ) : WithTranslatableTitle {
     Main(R.drawable.launcher_main_preview, "Main"),
     Dark(R.drawable.launcher_dark_preview, "Dark", displayName = "Orange"),
-    Mono(R.drawable.launcher_mono_preview, "Mono"),
+    Light(R.drawable.launcher_light_preview, "Light"),
     Ball8(R.drawable.launcher_8ball_preview, "8ball", displayName = "8Ball"),
 
     // A retired icon leaves the picker, and a user who had it gets Main at
@@ -74,6 +74,7 @@ enum class AppIcon(
     // leaves the app without a launcher entry.
 
     // Retired in 0.54, remove with their aliases in 0.56
+    Mono(R.drawable.launcher_mono_preview, "Mono", true),
     Monero(R.drawable.launcher_monero_preview, "monero", true),
     ZCash(R.drawable.launcher_zcash_preview, "ZCash", true),
     Pepe(R.drawable.launcher_pepe_preview, "Pepe", true),

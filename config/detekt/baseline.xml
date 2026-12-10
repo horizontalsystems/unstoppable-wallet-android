@@ -1959,7 +1959,6 @@
     <ID>VariableNaming:LocalStorageManager.kt:LocalStorageManager$private val HIDE_SUSPICIOUS_TX = "hide_suspicious_tx"</ID>
     <ID>VariableNaming:LocalStorageManager.kt:LocalStorageManager$private val IGNORE_ROOTED_DEVICE_WARNING = "ignore_rooted_device_warning"</ID>
     <ID>VariableNaming:LocalStorageManager.kt:LocalStorageManager$private val LAST_MIGRATION_VERSION = "last_migration_version"</ID>
-    <ID>VariableNaming:LocalStorageManager.kt:LocalStorageManager$private val LAUNCHER_ICON_DRAWN_FOR = "launcher_icon_drawn_for"</ID>
     <ID>VariableNaming:LocalStorageManager.kt:LocalStorageManager$private val LAUNCH_PAGE = "launch_page"</ID>
     <ID>VariableNaming:LocalStorageManager.kt:LocalStorageManager$private val LOCKOUT_TIMESTAMP = "lockout_timestamp"</ID>
     <ID>VariableNaming:LocalStorageManager.kt:LocalStorageManager$private val MAIN_SHOWED_ONCE = "main_showed_once"</ID>
