@@ -38,8 +38,7 @@ it moves when Figma has it.
   `checkbox_inactive_24`, `radio_on_24`, `radio_off_24`,
   `selector_unchecked_20`. The selected selector is the `designkit` icon
   `done_e_filled_24`, drawn through `FilledCheckMark`.
-- Gradient fills, which a tint cannot draw: `defense_gradient_filled_24`,
-  `ic_defense_shield_20`, `premium_filled_24_gradient`.
+- Gradient fills, which a tint cannot draw: `premium_filled_24_gradient`.
 - Logos of other services: `ic_github_20`, `ic_reddit_20`,
   `ic_ton_connect_24`, `ic_wallet_connect_24`, `icon_nym_vpn_24`.
 - Placeholders and a helper: `ic_circle_placeholder_20`,

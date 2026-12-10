@@ -189,7 +189,8 @@ private fun SecurityCenterScreen(
             SectionHeader(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 title = stringResource(R.string.Premium_DefenseSystem),
-                icon = R.drawable.defense_gradient_filled_24
+                icon = R.drawable.defense_filled_24,
+                iconTint = ComposeAppTheme.colors.orange,
             )
 
             SectionUniversalLawrence {

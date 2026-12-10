@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
@@ -52,6 +53,7 @@ fun SectionHeader(
     modifier: Modifier = Modifier,
     title: String,
     icon: Int? = null,
+    iconTint: Color? = null,
 ) {
     Row(
         modifier = modifier
@@ -64,7 +66,8 @@ fun SectionHeader(
             Image(
                 painter = painterResource(icon),
                 modifier = Modifier.size(20.dp),
-                contentDescription = null
+                contentDescription = null,
+                colorFilter = iconTint?.let { ColorFilter.tint(it) },
             )
             HSpacer(8.dp)
         }

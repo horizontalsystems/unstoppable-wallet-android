@@ -434,7 +434,8 @@ private fun SwapConfirmInternal(
             SectionHeader(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 title = stringResource(R.string.SwapConfirm_SwapProtection),
-                icon = R.drawable.ic_defense_shield_20
+                icon = R.drawable.defense_filled_24,
+                iconTint = ComposeAppTheme.colors.orange,
             )
 
             Row(

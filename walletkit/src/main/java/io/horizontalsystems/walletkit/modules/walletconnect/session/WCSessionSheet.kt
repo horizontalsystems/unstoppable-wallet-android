@@ -160,7 +160,8 @@ fun WCSessionScreen(
             SectionHeader(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 title = stringResource(R.string.WalletConnect_ScamProtection),
-                icon = R.drawable.ic_defense_shield_20
+                icon = R.drawable.defense_filled_24,
+                iconTint = ComposeAppTheme.colors.orange,
             )
 
             Row(
