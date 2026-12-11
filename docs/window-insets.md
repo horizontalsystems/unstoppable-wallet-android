@@ -1,0 +1,496 @@
+# Window insets: inventory of solutions
+
+The app draws edge to edge: its window covers the area behind the status bar
+and the system navigation bar, and the keyboard opens over it. Each screen
+part that must stay clear of those areas needs padding from somewhere.
+
+That padding used to be added in about 50 places, by shared components and by
+single screens, each solving a local problem. This file lists every one of
+them: what it did, why it was added, and where it was used. They are removed
+from the code on this branch so that each can be judged again and added back
+in a small number of shared places.
+
+Paths are relative to
+`walletkit/src/main/java/io/horizontalsystems/walletkit/` unless a module is
+named.
+
+## What is still in place
+
+What the platform and the libraries do by themselves, and one app-wide rule
+that lives in a single place.
+
+| What | Where | Effect |
+|---|---|---|
+| `enableEdgeToEdge()` | `core/BaseActivity.kt` | The window covers both system bars. |
+| `isNavigationBarContrastEnforced = false` | `core/BaseActivity.kt` | Android draws no scrim behind the three-button bar. |
+| Material 3 `Scaffold` defaults | `modules/main/MainPage.kt` | The main tabs' content is padded for the status bar and the tab bar. `consumeWindowInsets(barPadding)` there adds nothing by itself. |
+| `activity.currentFocus?.hideKeyboard(activity)` | `modules/nav3/Nav3.kt` | The keyboard closes whenever the top page or the lock state changes. One place for the whole app. |
+
+## Solutions that were removed
+
+### 1. The scaffold keeps all content above the navigation bar
+
+- **Code:** `.windowInsetsPadding(WindowInsets.navigationBars)` on the content
+  box of `HSScaffold` (`uiv3/components/HSScaffold.kt`).
+- **Why:** commit `cc8d8a3a5` (2026-01-27, "Fix bottom padding"). One line
+  protects every screen: nothing can end up under the handle or the buttons.
+- **Where:** every screen built on `HSScaffold`, about 150 call sites.
+- **Side effect:** the page background (`tyler`) shows in the bar area. On a
+  screen whose content is a `lawrence` list or cards, that is a visible strip
+  of another colour, short with gesture navigation and tall with three
+  buttons. Lists cannot scroll behind the bar.
+- **Note:** `windowInsetsPadding` consumes the inset, so every
+  `navigationBarsPadding()` further down (solutions 2 and 3) added nothing
+  while this line was present.
+
+### 2. The pinned button container pads itself
+
+- **Code:** `.navigationBarsPadding()` on `ButtonsGroupWithShade`
+  (`modules/evmfee/SharedComposables.kt`).
+- **Why:** commit `d4749bb42` (2025-03-12, "Add navigation bar padding to
+  multiple screens"), before the scaffold padded anything.
+- **Where:** 46 usages of the container: confirm screens, send confirmation,
+  settings forms.
+- **Note:** buttons placed by hand, such as Next in `SendV2Screen`, do not use
+  the container and relied on solution 1 alone.
+
+### 3. A screen pads its own list or column
+
+- **Code:** `.navigationBarsPadding()` on the screen's `Column` or
+  `LazyColumn`, inside `HSScaffold`.
+- **Why:** added while the screens moved to `HSScaffold` (commits `7d9281073`
+  and `608413107`, October 2025), when the scaffold did not pad yet. Redundant
+  since solution 1.
+- **Where:**
+  - Settings: `basecurrency/BaseCurrencySettingsPage`,
+    `settings/appearance/AppearancePage`, `settings/appstatus/AppStatusScreen`,
+    `settings/donate/DonateAddressesPage`, `settings/donate/WhyDonatePage`,
+    `settings/faq/FaqPage`, `settings/language/LanguageSettingsPage`,
+    `settings/privacy/PrivacySettingsPage`
+  - Market: `market/earn/vault/VaultPage`,
+    `market/filtersresult/MarketFiltersResultsPage`,
+    `market/metricspage/MetricsPage`, `market/platform/MarketPlatformPage`,
+    `market/sector/MarketSectorPage`, `market/tvl/TvlPage`
+  - `manageaccounts/ManageAccountsPage`
+
+### 4. A bottom bar slot pads for all system bars
+
+- **Code:** `.height(62.dp).systemBarsPadding()` on the box passed to
+  `HSScaffold`'s `bottomBar`.
+- **Why:** keeps the bar's row above the navigation bar. The fixed height is
+  set before the padding, so the row shrinks by the bar's height.
+- **Where:** `walletkit-chain-bitcoin`
+  `modules/send/bitcoin/utxoexpert/UtxoExpertModeScreen`,
+  `walletkit-chain-monero`
+  `modules/send/monero/utxoexpert/MoneroUtxoExpertModeScreen`.
+
+### 5. The floating search bar pads for the keyboard and the system bars
+
+- **Code:** `.imePadding().systemBarsPadding()` on the row of
+  `BottomSearchBar` (`uiv3/components/bottom/BottomSearchBar.kt`).
+- **Why:** the bar floats at the bottom edge and rises with the keyboard
+  (commits `996a63fa1`, `24ca39f37`, September 2025).
+- **Where:** every screen with the floating search bar.
+
+### 6. The bottom sheet pads its content
+
+- **Code:** `.navigationBarsPadding()` on the sheet content
+  (`uiv3/components/bottomsheet/BottomSheet.kt`).
+- **Why:** a sheet opens in its own window, outside any scaffold (commit
+  `67960cebe`, 2026-09-07).
+- **Where:** all bottom sheets shown through the shared sheet.
+
+### 7. The main tab bar extends its colour under the navigation bar
+
+- **Code:** `.background(blade).windowInsetsPadding(WindowInsets.navigationBars)`
+  on the tab bar column (`modules/main/MainPage.kt`). The background comes
+  first, so the colour fills the bar area and the tabs stay above it.
+- **Why:** commit `430c90817` (2026-01-23, "Fix bottom navigation layout when
+  system buttons navigation is used").
+- **Where:** the main tabs.
+- **Note:** this is the pattern to copy for any bottom-anchored surface: paint
+  first, pad second.
+
+### 8. A full-screen page without the scaffold pads both bars
+
+- **Code:** `.windowInsetsPadding(WindowInsets.statusBars)` and
+  `.windowInsetsPadding(WindowInsets.navigationBars)`, or `statusBarsPadding()`
+  and `navigationBarsPadding()`, on the content while the background fills the
+  screen.
+- **Why:** these pages draw a glow or their own top area and so do not use
+  `HSScaffold`.
+- **Where:** `pin/ui/PinScreen`, `usersubscription/ui/UiElements` (Premium),
+  `markdown/MarkdownPage`, `releasenotes/ReleaseNotesPage`.
+
+### 9. The welcome screen keeps a minimum space at the bottom
+
+- **Code:**
+  `.windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets(bottom = MinBottomSpace)))`
+  with `MinBottomSpace = 34.dp` (`modules/welcome/WelcomeScreen.kt`). `union`
+  takes the larger value: 34 dp with gesture navigation, the bar's height with
+  three buttons.
+- **Why:** commit `81cc5e967` (2026-11-27). The design leaves 34 dp under the
+  consent line; the gesture bar alone is shorter than that.
+- **Also removed there:** the status bar padding, and the status bar height in
+  the calculation that centres the title on the whole screen.
+- **Note:** "at least N dp, or the bar's height" suits every pinned button,
+  not only this screen.
+
+### 10. The top bar pads for the status bar
+
+- **Code:** `windowInsets: WindowInsets = TopAppBarDefaults.windowInsets`
+  applied with `.windowInsetsPadding(windowInsets)` in `AppBar`
+  (`ui/compose/components/AppBar.kt`).
+- **Why:** commit `3c2012c99` (2025-01-15, "Fix statusbar content overlap for
+  Android 15").
+- **Where:** every screen with the shared top bar, `HSScaffold` included.
+
+### 11. A screen shrinks above the keyboard
+
+- **Code:** a `Column` wrapping the screen content with
+  `Modifier.windowInsetsPadding(WindowInsets.ime)`, so the pinned button stays
+  above the keyboard.
+- **Where:** `createaccount/CreateAccountPasskeyPage`,
+  `createaccount/CreateAccountStandardPage`,
+  `enteraddress/EnterAddressScreen`,
+  `restoreaccount/restoremnemonic/RestorePhraseScreen`,
+  `restoreaccount/restoreprivatekey/RestorePrivateKeyScreen`,
+  `restorelocal/RestoreLocalPage`.
+- **Same idea without a button:** `manageaccount/ManageAccountPage`
+  (`imePadding()` on the box around the scrolling form) and
+  `ScreenMessageWithAction` in `ui/compose/components/CoinListComponents`
+  (on its scrolling column, so the centred message stays in the visible
+  part).
+
+### 12. A searchable list ends above the keyboard
+
+- **Code:** `.imePadding()` on the `LazyColumn` or its container, so the last
+  results can be scrolled into view while the keyboard is open.
+- **Where:** `market/search/MarketSearchPage`,
+  `tokenselect/TokenSelectScreen`, `roi/RoiSelectCoinsPage`,
+  `multiswap/SelectSwapCoinDialogScreen`, `manageaccounts/ManageAccountsPage`,
+  `opencryptopay/OpenCryptoPayScreen`.
+
+### 13. A row with an input rises with the keyboard
+
+- **Code:** `.imePadding()` on a single row or sheet body.
+- **Where:** `contacts/screen/ContactsScreen`,
+  `multiswap/RiskLevelInfoSheet`.
+
+### 14. Folder tab content follows the keyboard up, but not down
+
+- **Code:** `rememberTabContentImeInsets(leaving)` in
+  `uiv3/components/HiddenWithKeyboard.kt` (file deleted), applied with
+  `.windowInsetsPadding(keyboardInsets)` on the tab's content. It is a custom
+  `WindowInsets` whose bottom is the smaller of `WindowInsets.ime` and
+  `WindowInsets.imeAnimationTarget`: it rises with an opening keyboard and
+  drops to zero the moment the keyboard starts to close. For the tab being
+  left (`leaving`), it keeps its last value.
+- **Why:** commit `32c8baa53` (2026-12-03, "Animate content between folder
+  tabs"). Switching tabs closes the keyboard while the content cross-fades;
+  content that followed the keyboard down would slide by itself during the
+  switch.
+- **Where:** `modules/multiswap/SwapPage.kt` (each swap tab),
+  `modules/send/v2/SendV2Screen.kt` (each send tab, CrossPay included).
+
+### 15. A notice above the action button gives its place to the keyboard
+
+- **Code:** `HiddenWithKeyboard(keyboardInsets) { … }` from the same file: the
+  content is composed only while the inset from solution 14 is zero. A second
+  overload without arguments used `WindowInsets.isImeVisible` and had no
+  callers.
+- **Why:** commit `7e02fd093` (2026-12-01, "Pin Swap and Send notices above
+  the action button"). With the keyboard open there is too little room for
+  the input, the notice and the button together.
+- **Where:** the Swap notices (`SwapNotices` in `SwapPage`), the Private Send
+  note in `SendV2Screen`, the CrossPay note in
+  `modules/crosspay/CrossPayTab.kt`.
+
+### 16. Swap waits for the keyboard to close before navigating
+
+- **Code:** `navigateAfterKeyboardClosed` in `SwapPage`: clears focus, then
+  waits up to 500 ms for `WindowInsets.ime` to reach zero before running the
+  navigation.
+- **Why:** commit `45d8ac123` (2026-06-04, "Fix hovered action button on
+  return back to swap"). Leaving while the keyboard was still open left the
+  action button at the keyboard's height when the user came back.
+- **Where:** opening the token selectors and the provider list from Swap. Now
+  `clearFocusAndNavigate`: focus is cleared and the navigation runs at once.
+
+### 17. Scrolled content ends with a spacer as tall as the floating action button
+
+- **Code:** the button column lies over the scrolled content
+  (`Box` + `Alignment.BottomCenter`), reports its height with
+  `.onSizeChanged { actionButtonHeight = it.height }`, and the content ends
+  with `VSpacer(height = with(density) { actionButtonHeight.toDp() })`.
+- **Why:** commits `e2eac6b05` (2026-11-30, "Explain "$ n/a" on tap and float
+  the swap button") and `93a3a926c` (2026-12-03, "Keep Send form content clear
+  of the action button"). The button's container has no background, so the
+  content shows around it; without the spacer the last of the content cannot
+  be scrolled out from under the button.
+- **Where:** `SwapPage`, `SendV2Screen`, `CrossPayTab`. The button still
+  floats over the content; only the spacer and the measuring are gone.
+
+### 18. A focused field scrolls to above the floating action button
+
+- **Code:** `BringIntoViewAboveBottomOverlay(coveredHeight = { actionButtonHeight })`
+  around the scrolled column. It provided a `BringIntoViewSpec`
+  (`CoveredBottomBringIntoViewSpec`) that subtracts the covered height from
+  the container's size, so a focused field comes to rest above the button
+  instead of behind it.
+- **Why:** commit `93a3a926c` (2026-12-03). The scroll container reaches under
+  the button, so the default placement leaves the caret hidden.
+- **Where:** `SendV2Screen`, `CrossPayTab`. The file
+  `modules/send/v2/CoveredBottomBringIntoViewSpec.kt` and its unit test are
+  deleted.
+
+### 19. The keyboard is closed by hand before an action
+
+- **Code:** `LocalSoftwareKeyboardController.current?.hide()` before a
+  navigation or a state change, in two places followed by `delay(300)` to let
+  the keyboard leave first.
+- **Why:** the next screen, sheet or tab would otherwise open with the
+  keyboard still up, or the screen would be laid out at the keyboard's height
+  on return.
+- **Where:** `SendV2Screen` (tab switch, risky address confirmation, action
+  button), `CrossPayTab` (pay-with row, risky address confirmation, action
+  button), `RestoreLocalPage` (before opening coin selection and backup
+  items, with the delay), `RestoreBirthdayHeightScreen` (before closing with a
+  result), `BottomSearchBar` (search closed or cancelled).
+  `focusManager.clearFocus()` beside these calls is kept: it is not a layout
+  fix. The two calls that open the keyboard are kept too: `BottomSearchBar`
+  when search becomes active, `RestorePhraseScreen` after the language
+  selector closes.
+
+## What the removals have in common
+
+- Three problems are solved: keep clear of the status bar (8, 9, 10), keep
+  clear of the navigation bar (1 to 9), keep clear of the keyboard (5, 11 to
+  16, 19). A fourth appeared in the page-by-page pass: keep clear of a button
+  that floats over the content (17, 18, 20 to 22).
+- The keyboard's inset already contains the navigation bar's height. Two
+  places that each add one of them lift the content too far while the
+  keyboard is open; one place that knows both does not.
+- A list wants the opposite of a pinned button: the list should reach the
+  screen edge, the button should not. Padding the whole screen (1) cannot give
+  both.
+
+## To-do list: fixed numbers removed from the pages
+
+Found by reading every `HSPage` subclass and every file that calls
+`HSScaffold` (214 files in `walletkit` and the chain modules). None of these
+mentions an inset, so no search finds them. Each line is one removal; tick it
+when the screen has been checked and either left as it is or given a shared
+solution. The removed code is quoted so it can be put back as it was.
+
+### 20. A fixed spacer clears something that floats over the list
+
+The list reaches under a floating element, and its last item was a spacer of
+a guessed height.
+
+Under `BottomSearchBar` (aligns itself `BottomCenter`, 48 dp high, 16 dp
+vertical padding), removed `item { VSpacer(88.dp) }`:
+
+- [ ] `ManageAccountsPage`
+- [ ] `ManageWalletsPage`
+- [ ] `MarketSearchPage`
+- [ ] `SelectSwapCoinDialogScreen`
+- [ ] `OpenCryptoPayScreen`
+- [ ] `ReceiveTokenSelectScreen`
+- [ ] `RoiSelectCoinsPage`
+- [ ] `TokenSelectScreen`
+- [ ] `ContactsScreen`: has the bar and never had a clearance; nothing removed.
+
+Under hand-pinned buttons:
+
+- [ ] `ConfirmTransactionScreen`: `VSpacer(height = 362.dp)` under its buttons
+  (`Box` + `Alignment.BottomCenter` + `ButtonsGroupWithShade`). Every confirm
+  page is built on it: swap, CrossPay, approve, revoke, speed up and cancel,
+  Open CryptoPay, TON Connect, activate token.
+- [ ] `BalanceItems`: `contentPadding = PaddingValues(bottom = ListBottomPadding)`
+  with `private val ListBottomPadding = 80.dp`, under the floating Add button.
+  The button's own `padding(bottom = 24.dp)` and its show-or-hide from scroll
+  state (`showsAddButton`) are kept.
+- [ ] `RestoreBlockchains`: `item { VSpacer(height = 100.dp) }` under a button
+  column at `BottomCenter`.
+- [ ] `SelectBlockchainsPage`: `item { VSpacer(height = 100.dp) }`, the same.
+- [ ] `NearAccountPickerPage`: `VSpacer(120.dp)`, the same.
+  `NearAccountNamePage` has the button column and never had a spacer.
+- [ ] `WatchAddressPage`: `VSpacer(72.dp)` under `ButtonsGroupWithShade` in a
+  `Box` at `BottomCenter`.
+- [ ] `SwapPage`: `VSpacer(height = 32.dp)` under the notices and action
+  button (what was left of solution 17).
+
+### 21. A fixed padding clears a button that no longer floats
+
+The button is in the `bottomBar` slot or below the column, so these looked
+like leftovers of an overlay layout.
+
+- [ ] `SendConfirmationScreen`: `.padding(bottom = 106.dp)` on the scrolled column.
+- [ ] `ZcashMigrationScreen`: `.padding(bottom = 106.dp)`.
+- [ ] `ResendBitcoinPage`: `.padding(bottom = 106.dp)`.
+- [ ] `RestorePhraseScreen`: `VSpacer(72.dp)` ending the scrolled column.
+
+### 22. A trailing spacer clears the button shade
+
+`ButtonsGroupWithShade` draws itself with `.offset(y = -(24.dp))`, so its
+gradient covers the last 24 dp of whatever is above it, from the `bottomBar`
+slot too. Screens ended their content with a spacer of 24 dp or more to
+compensate. The offset itself is kept.
+
+Button below a `weight(1f)` scroll column, inside the content:
+
+- [ ] `AddRpcScreen`: `VSpacer(60.dp)`
+- [ ] `AddMoneroNodeScreen`: `Spacer(Modifier.height(60.dp))`
+- [ ] `AddZanoNodeScreen`: `Spacer(Modifier.height(60.dp))`
+- [ ] `AddZcashEndpointScreen`: `Spacer(Modifier.height(60.dp))`
+- [ ] `PassKeyTermsPage`: `VSpacer(56.dp)`
+- [ ] `MarketSignalsPage`: `VSpacer(height = 50.dp)`
+- [ ] `RsiSettingsScreen`: `VSpacer(32.dp)`
+- [ ] `MacdSettingsScreen`: `VSpacer(32.dp)`
+- [ ] `EmaSettingsScreen`: `VSpacer(32.dp)`
+- [ ] `BackupLocalPassword`: `VSpacer(32.dp)`
+- [ ] `CreateAccountPasskeyPage`: `VSpacer(32.dp)`
+- [ ] `BtcBlockchainSettingsPage`: `Spacer(Modifier.height(32.dp))`
+- [ ] `BlockchainsSelectorPage`: `VSpacer(height = 32.dp)`
+- [ ] `MarketFiltersPage`: `VSpacer(32.dp)` ending `AdvancedSearchContent`
+- [ ] `RestorePrivateKeyScreen`: `VSpacer(32.dp)`
+- [ ] `RestoreLocalPage`: `VSpacer(32.dp)`
+- [ ] `CreateAccountStandardPage`: `VSpacer(24.dp)`
+- [ ] `AddressPage`: `Spacer(Modifier.height(24.dp))`
+- [ ] `SectorsSelectorPage`: `VSpacer(24.dp)`
+- [ ] `TransactionsFilterPage`: `VSpacer(24.dp)`
+
+Button in the `bottomBar` slot:
+
+- [ ] `Eip20ApprovePage`: `VSpacer(height = 32.dp)`
+- [ ] `SelectBackupItemsScreen`: `VSpacer(height = 32.dp)`
+- [ ] `SplitSwapRecipientsPage`: `VSpacer(32.dp)`
+- [ ] `SwapSettingsSlippagePage`: `VSpacer(32.dp)`
+- [ ] `EnterBirthdayHeightPage`: `Spacer(Modifier.height(24.dp))`
+- [ ] `TonConnectNewScreen`: `VSpacer(24.dp)`
+
+Never had a spacer, so the shade already covered the end of the content;
+nothing removed:
+
+- [ ] `RecoveryPhrasePage`, `SecretKeyScreen` (private key pages),
+  `ShowExtendedKeyPage`, `ShowMoneroKeyPage`
+
+Not removed: `SetDuressPinSelectAccountsPage` ends with
+`VSpacer(height = 32.dp)` after each section, which reads as section spacing.
+
+### 23. A wait lets the keyboard leave before navigating
+
+Search is switched off, then the navigation waits. The wait is removed; the
+navigation runs at once.
+
+- [ ] `ContactsScreen`: `delay(200)` before opening a contact.
+- [ ] `MarketSearchPage`: `delay(200)` before opening a coin, `delay(500)`
+  before opening the filters page.
+- [ ] `OpenCryptoPayScreen`: `delay(200)` before paying with the chosen token.
+- [ ] `TokenSelectScreen`: `delay(200)` before returning the chosen token.
+
+## Left in place
+
+These are layouts and behaviours, not fixed numbers: taking one out needs
+something to put in its place. They stay as they are and are listed so each
+gets a decision. The bottom search bar, the Add button on Balance and the
+info card on Send and CrossPay float over the content by design and keep
+floating.
+
+### Bottom elements pinned by hand
+
+Besides the overlays of 20 and the `weight(1f)` columns of 22:
+
+- [ ] `EnterAddressScreen`: `BoxWithConstraints(weight(1f))` with
+  `heightIn(min = maxHeight)` and the custom `LastFillsColumn` layout, then a
+  `Box` with the button below it.
+- [ ] `ResendBitcoinPage`: `Spacer(weight(1f))`, then the button with
+  `padding(bottom = 32.dp)`.
+- [ ] `BackupKeyPage`: `Spacer(weight(1f))` and the button in a column that
+  does not scroll.
+- [ ] `SetDuressPinIntroPage`: `Spacer(weight(1f))` inside a scrolling column,
+  where the weight has no effect, so the button scrolls with the content.
+- [ ] `TonConnectMainScreen`: `ButtonsGroupWithShade` placed in the scaffold's
+  content box without an alignment.
+- [ ] `WCSessionScreen`, `ReleaseNotesPage`, `CoinAuditsPage`, Premium
+  `UiElements`: a footer or button below a `weight(1f)` block.
+- [ ] `UtxoExpertModeScreen`, `MoneroUtxoExpertModeScreen`: a `bottomBar` of a
+  fixed 62 dp height.
+- [ ] `SendV2Screen`: the Private Send card over the content is made opaque
+  and deaf to touches (`.background(lawrence).pointerInput(Unit) {}`).
+
+### Screen-size arithmetic
+
+- [ ] `PinScreen`: `BoxWithConstraints`, 72 dp under the keypad when the
+  height is below 700 dp, otherwise 104 dp. It is the only bottom clearance on
+  the passcode pages.
+
+### Pages outside the scaffold
+
+- [ ] `PinScreen` (set, confirm, duress passcode pages): a raw `Box` with its
+  own 64 dp top bar.
+- [ ] Premium pages (`UiElements`), `EntryPage`, the lock overlay in `Nav3`.
+- [ ] `MarketWidgetConfigurationActivity`: its own activity around
+  `HSScaffold`.
+- [ ] Own windows: `ReceiveAddressScreen`'s amount `Dialog`, the Monero
+  account name sheet, `MarketPlatformPage`'s info sheet (32 dp under its
+  button), `TonConnectMainScreen`'s `ModalBottomSheetLayout`.
+
+### The keyboard is steered by hand
+
+The same few behaviours are written out screen by screen. For each, find out
+whether one shared solution or one shared composable can replace the copies.
+Closing the keyboard on every page change is already done once, in `Nav3`,
+and is kept as it is (see "What is still in place").
+
+- [ ] **Closed when a list scrolls:**
+  `LaunchedEffect(lazyListState.isScrollInProgress) { isSearchActive = false }`
+  in `ContactsScreen`, `ManageWalletsPage`, `MarketSearchPage`,
+  `OpenCryptoPayScreen`, `ReceiveTokenSelectScreen`, `RoiSelectCoinsPage`,
+  `TokenSelectScreen`.
+- [ ] **Focus cleared before an action:** `focusManager.clearFocus()` in
+  `SwapPage` (tab switch, percent chips, selectors), `SendV2Screen` (tab
+  switch, percent chips), `CrossPayTab`, `ContactScreen` (save, back, discard
+  sheet).
+- [ ] **Opened on entry:** a `FocusRequester` in `SwapPage`, `SendV2Screen`,
+  `ContactScreen` (from `onGloballyPositioned`), `ReceiveAddressScreen`'s
+  dialog (from a `SideEffect`), `EnterBirthdayHeightPage` (after clearing);
+  `MarketSearchPage` opens with search active.
+- [ ] **Shown only with the keyboard:** the word suggestions bar of
+  `RestorePhraseScreen` (`observeKeyboardState()`).
+
+### End spacing with nothing to clear
+
+A spacer of 24 to 36 dp ends the content and nothing is pinned or floating.
+This is taken as design spacing and not listed per file; it is on most
+settings, info, market list and network pages. Worth a look because they are
+larger or doubled:
+
+- [ ] `MoneroNetworkPage`, `ZanoNetworkPage`, `ZcashNetworkPage` (60 dp)
+- [ ] `BlockchainSettingsPage`, `TransactionDoubleSpendInfoPage` (44 dp)
+- [ ] `CoinRankPage`, `CoinMajorHoldersPage`, `WCSessionList`, `AboutPage`
+  (two spacers, about 64 dp)
+- [ ] `TransactionsScreen` (`VSpacer(20.dp)` + `VSpacer(70.dp)`),
+  `MainSettingsScreen` (`padding(bottom = 36.dp)`)
+- [ ] `ContactsScreen`, `SwapSelectProviderPage`: the spacer follows the
+  scroll container instead of ending it.
+
+## What the page-by-page pass shows
+
+- Three shared pieces cause most of 20 and 22: `BottomSearchBar`,
+  `ConfirmTransactionScreen` and the shade offset of `ButtonsGroupWithShade`.
+  Each made its callers guess a height. A piece that reserves its own room
+  removes the guess in about fifty screens.
+- Buttons are pinned in four different ways: the `bottomBar` slot, below a
+  `weight(1f)` column, over the content at `BottomCenter`, and by a weighted
+  spacer. Only the first lets one shared place pad for the navigation bar.
+
+## Problems found without them
+
+To be filled in as screens are checked, per navigation mode and theme.
+
+| Screen | What is wrong | Solution to apply |
+|---|---|---|
+| Send | Next is behind the three-button bar | |
+| Main tabs | The tab bar is behind the three-button bar | |

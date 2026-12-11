@@ -1,12 +1,9 @@
 package io.horizontalsystems.walletkit.modules.createaccount
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -106,9 +103,7 @@ private fun CreateAccountIntroScreen(
         title = stringResource(R.string.ManageAccounts_CreateNewWallet),
         onBack = onBackClick,
     ) {
-        Column(
-            modifier = Modifier.windowInsetsPadding(WindowInsets.ime)
-        ) {
+        Column {
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -213,8 +208,6 @@ private fun CreateAccountIntroScreen(
                         text = stringResource(R.string.CreateWallet_PassphraseShortDescription)
                     )
                 }
-
-                VSpacer(24.dp)
             }
             ButtonsGroupWithShade {
                 HSButton(

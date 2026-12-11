@@ -162,8 +162,6 @@ fun WatchAddressScreen(navigation: HSNavigation, popUpToInclusiveId: KClass<out 
                     state = uiState.viewKeyState
                 )
             }
-
-            VSpacer(72.dp)
         }
 
         Box(modifier = Modifier.align(Alignment.BottomCenter)) {

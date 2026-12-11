@@ -502,8 +502,6 @@ fun AdvancedSearchContent(
             }
         )
     }
-
-    VSpacer(32.dp)
 }
 
 @Composable

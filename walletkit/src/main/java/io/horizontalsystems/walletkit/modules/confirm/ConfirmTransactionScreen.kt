@@ -103,8 +103,6 @@ fun ConfirmTransactionScreen(
                         VSpacer(height = 16.dp)
 
                         content.invoke(this)
-
-                        VSpacer(height = 362.dp)
                     }
                     Column(
                         modifier = Modifier.align(Alignment.BottomCenter)

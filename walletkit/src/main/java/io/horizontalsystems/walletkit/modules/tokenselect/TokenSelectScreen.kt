@@ -3,7 +3,6 @@ package io.horizontalsystems.walletkit.modules.tokenselect
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
@@ -20,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.node.Ref
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.components.HSFolderTab
 import io.horizontalsystems.designkit.components.HSTabsFolder
 import io.horizontalsystems.designkit.components.HSTabsFolderContent
@@ -31,11 +29,9 @@ import io.horizontalsystems.walletkit.modules.balance.ui.BalanceCardSubtitleType
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.ListEmptyView
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
@@ -121,8 +117,7 @@ fun TokenSelectScreen(
 
                             LazyColumn(
                                 modifier = Modifier
-                                    .fillMaxSize()
-                                    .imePadding(),
+                                    .fillMaxSize(),
                                 state = lazyListState
                             ) {
                                 item {
@@ -139,15 +134,11 @@ fun TokenSelectScreen(
                                         onClick = {
                                             isSearchActive = false
                                             coroutineScope.launch {
-                                                delay(200)
                                                 onClickItem.invoke(item)
                                             }
                                         }
                                     )
                                     HsDivider()
-                                }
-                                item {
-                                    VSpacer(88.dp)
                                 }
                             }
                         }

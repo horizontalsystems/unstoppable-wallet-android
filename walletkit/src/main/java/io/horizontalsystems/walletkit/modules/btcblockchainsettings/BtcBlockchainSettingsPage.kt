@@ -94,7 +94,6 @@ private fun BtcBlockchainSettingsScreen(
                     modifier = Modifier.padding(horizontal = 16.dp),
                     text = stringResource(R.string.BtcBlockchainSettings_RestoreSourceChangeWarning)
                 )
-                Spacer(Modifier.height(32.dp))
             }
 
             ButtonsGroupWithShade {

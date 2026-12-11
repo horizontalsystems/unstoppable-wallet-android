@@ -1,7 +1,5 @@
 package io.horizontalsystems.walletkit.modules.markdown
 
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -60,9 +58,7 @@ private fun MarkdownScreen(
         ) else listOf()
     ) {
         MarkdownContent(
-            modifier = Modifier
-                .statusBarsPadding()
-                .navigationBarsPadding(),
+            modifier = Modifier,
             viewState = viewModel.viewState,
             markdownBlocks = viewModel.markdownBlocks,
             handleRelativeUrl = handleRelativeUrl,

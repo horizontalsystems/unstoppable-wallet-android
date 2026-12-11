@@ -119,8 +119,6 @@ fun SwapSlippageSettingsScreen(
             uiState.caution?.let {
                 Cautions(listOf(it))
             }
-
-            VSpacer(32.dp)
         }
     }
 }

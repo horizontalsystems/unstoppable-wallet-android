@@ -422,14 +422,12 @@
     <ID>LargeClass:USwapProvider.kt:USwapProvider : ISplitSwapProvider</ID>
     <ID>LongMethod:AccountsStorage.kt:AccountsStorage$private fun getAccountRecord: AccountRecord</ID>
     <ID>LongMethod:ActivateTokenPage.kt:@Composable fun ActivateTokenScreen</ID>
-    <ID>LongMethod:AddMoneroNodeScreen.kt:@Composable fun AddMoneroNodeScreen</ID>
     <ID>LongMethod:AddTokenPage.kt:@Composable private fun AddTokenScreen</ID>
     <ID>LongMethod:AddressCell.kt:@Composable fun AddressCell</ID>
     <ID>LongMethod:AddressScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AddressScreen</ID>
     <ID>LongMethod:AddressUriParser.kt:AddressUriParser$override fun parse: AddressUriResult</ID>
     <ID>LongMethod:App.kt:App$override fun onCreate</ID>
     <ID>LongMethod:App.kt:App$private fun startTasks</ID>
-    <ID>LongMethod:AppBar.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppBar</ID>
     <ID>LongMethod:AppDatabase.kt:AppDatabase.Companion$private fun buildDatabase: AppDatabase</ID>
     <ID>LongMethod:AppStatusScreen.kt:@Composable fun AppStatusScreen</ID>
     <ID>LongMethod:AppearancePage.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AppearanceScreen</ID>

@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
@@ -91,7 +90,7 @@ data class MetricsPage(val metricsType: MetricsType) : HSPage(accessibleWhileLoc
                 )
             )
         ) {
-            Column(Modifier.navigationBarsPadding()) {
+            Column {
                 HSSwipeRefresh(
                     refreshing = uiState.isRefreshing,
                     onRefresh = {

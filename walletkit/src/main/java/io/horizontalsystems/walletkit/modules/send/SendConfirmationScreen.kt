@@ -137,7 +137,6 @@ fun SendConfirmationScreen(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(bottom = 106.dp)
         ) {
             VSpacer(16.dp)
             ConfirmationTopSection(

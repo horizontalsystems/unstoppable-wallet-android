@@ -169,7 +169,6 @@ fun LocalBackupPasswordScreen(
                         hidePassphrase = !hidePassphrase
                     }
                 )
-                VSpacer(32.dp)
             }
             ButtonsGroupWithShade {
                 HSButton(

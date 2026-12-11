@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -55,13 +54,11 @@ import io.horizontalsystems.walletkit.ui.compose.components.HsImage
 import io.horizontalsystems.walletkit.ui.compose.components.ListEmptyView
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.SectionItemBorderedRowUniversalClear
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.headline2_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
 import io.horizontalsystems.marketkit.models.Coin
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import java.util.Optional
@@ -129,7 +126,6 @@ fun MarketSearchScreen(
                     coroutineScope.launch {
                         if (isSearchActive) {
                             isSearchActive = false
-                            delay(500)
                         }
                         navigation.slideFromRight(MarketFiltersPage)
 
@@ -152,7 +148,6 @@ fun MarketSearchScreen(
                 } else {
                     LazyColumn(
                         modifier = Modifier
-                            .imePadding()
                             .fillMaxSize(),
                         state = lazyListState
                     ) {
@@ -189,7 +184,6 @@ fun MarketSearchScreen(
                                                 onClick = {
                                                     isSearchActive = false
                                                     coroutineScope.launch {
-                                                        delay(200)
 
                                                         viewModel.onCoinOpened(coin)
                                                         navigation.slideFromRight(
@@ -211,9 +205,6 @@ fun MarketSearchScreen(
 
                         item {
                             HsDivider()
-                        }
-                        item {
-                            VSpacer(88.dp)
                         }
                     }
                 }

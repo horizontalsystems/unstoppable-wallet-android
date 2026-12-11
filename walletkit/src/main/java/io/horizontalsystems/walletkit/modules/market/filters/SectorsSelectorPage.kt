@@ -134,7 +134,6 @@ fun SectorsSelectorScreen(
                         }
                     }
                 }
-                VSpacer(24.dp)
             }
             ButtonsGroupWithShade {
                 HSButton(

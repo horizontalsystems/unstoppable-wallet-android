@@ -37,7 +37,6 @@ import io.horizontalsystems.walletkit.ui.compose.components.cell.CellUniversal
 import io.horizontalsystems.walletkit.ui.compose.components.cell.SectionUniversalLawrence
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_grey
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuGroup
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.LaunchedEffect
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
@@ -127,7 +126,6 @@ fun RoiSelectCoinsScreen(navigation: HSNavigation) {
             }
 
             LazyColumn(
-                modifier = Modifier.imePadding(),
                 state = lazyListState,
             ) {
                 items(uiState.coinItems) { item ->
@@ -168,10 +166,6 @@ fun RoiSelectCoinsScreen(navigation: HSNavigation) {
                             onCheckedChange = { onClick.invoke() }
                         )
                     }
-                }
-                item {
-                    // room for the search bar, which floats over the end of the list
-                    VSpacer(88.dp)
                 }
             }
         }

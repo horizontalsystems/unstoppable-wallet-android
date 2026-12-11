@@ -34,7 +34,6 @@ import io.horizontalsystems.walletkit.modules.receive.viewmodels.ReceiveTokenSel
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.HsImageCircle
 import io.horizontalsystems.walletkit.ui.compose.components.ListEmptyView
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
@@ -122,9 +121,6 @@ fun ReceiveTokenSelectScreen(
                                 }
                             )
                             HsDivider()
-                        }
-                        item {
-                            VSpacer(88.dp)
                         }
                     }
                 }

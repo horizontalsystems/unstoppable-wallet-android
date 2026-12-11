@@ -220,7 +220,6 @@ private fun AccountList(
                     onClick = onEnterName,
                 )
             }
-            VSpacer(120.dp)
         }
         Column(modifier = Modifier.align(Alignment.BottomCenter)) {
             HSButton(

@@ -38,7 +38,6 @@ import io.horizontalsystems.walletkit.ui.compose.components.Badge
 import io.horizontalsystems.walletkit.ui.compose.components.CellMultilineClear
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.HsSwitch
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
@@ -162,9 +161,6 @@ private fun SelectBlockchainsScreen(
                         )
                     }
                 }
-            }
-            item {
-                VSpacer(height = 100.dp)
             }
         }
 

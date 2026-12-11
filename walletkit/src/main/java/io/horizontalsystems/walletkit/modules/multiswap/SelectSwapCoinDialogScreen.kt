@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -40,7 +39,6 @@ import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.HsImage
 import io.horizontalsystems.walletkit.ui.compose.components.ListEmptyView
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_leah
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
@@ -90,7 +88,6 @@ fun SelectSwapCoinDialogScreen(
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .imePadding()
                     .background(ComposeAppTheme.colors.lawrence)
             ) {
                 if (isSearching) {
@@ -134,9 +131,6 @@ fun SelectSwapCoinDialogScreen(
                             CoinCell(coinItem, onClick, top = index == 0)
                         }
                     }
-                }
-                item {
-                    VSpacer(height = 88.dp)
                 }
             }
         }

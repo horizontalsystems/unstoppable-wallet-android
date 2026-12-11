@@ -83,8 +83,6 @@ fun PasskeyTermsScreen(
                         )
                     }
                 }
-
-                VSpacer(56.dp)
             }
 
             ButtonsGroupWithShade {

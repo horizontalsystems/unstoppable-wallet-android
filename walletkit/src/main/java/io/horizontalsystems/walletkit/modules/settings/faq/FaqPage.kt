@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -69,7 +68,7 @@ private fun FaqScreen(
         title = stringResource(R.string.Settings_Faq),
         onBack = onCloseClick,
     ) {
-        Column(modifier = Modifier.navigationBarsPadding()) {
+        Column {
             Crossfade(viewState) { viewState ->
                 when (viewState) {
                     ViewState.Loading -> {

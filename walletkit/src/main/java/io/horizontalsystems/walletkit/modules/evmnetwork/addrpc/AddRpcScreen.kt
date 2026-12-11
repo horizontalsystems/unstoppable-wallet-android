@@ -74,7 +74,6 @@ fun AddRpcScreen(
                     onValueChange = viewModel::onEnterBasicAuth,
                     hint = ""
                 )
-                VSpacer(60.dp)
             }
 
             ButtonsGroupWithShade {

@@ -1,12 +1,9 @@
 package io.horizontalsystems.walletkit.modules.createaccount
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -44,7 +41,6 @@ import io.horizontalsystems.walletkit.modules.manageaccounts.ManageAccountsModul
 import io.horizontalsystems.walletkit.modules.nav3.EntryPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.controls.WalletNameInput
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
@@ -107,9 +103,7 @@ fun CreateAccountPasskeyScreen(
         title = stringResource(R.string.ManageAccounts_CreateNewWallet),
         onBack = navigation::removeLastOrNull,
     ) {
-        Column(
-            modifier = Modifier.windowInsetsPadding(WindowInsets.ime)
-        ) {
+        Column {
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -130,8 +124,6 @@ fun CreateAccountPasskeyScreen(
                     randomModifier = Modifier.testTag(TestTags.CREATE_NAME_RANDOM),
                     clearModifier = Modifier.testTag(TestTags.CREATE_NAME_CLEAR),
                 )
-
-                VSpacer(32.dp)
             }
             ButtonsGroupWithShade {
                 HSButton(

@@ -127,7 +127,6 @@ data class ResendBitcoinPage(val input: Input) : HSPage() {
                     modifier = Modifier
                         .verticalScroll(rememberScrollState())
                         .weight(1f)
-                        .padding(bottom = 106.dp)
                 ) {
                     VSpacer(height = 12.dp)
                     val topSectionItems = buildList<@Composable () -> Unit> {

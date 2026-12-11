@@ -82,7 +82,6 @@ fun AddMoneroNodeScreen(
                     onValueChange = viewModel::onEnterPassword,
                     hint = ""
                 )
-                Spacer(Modifier.height(60.dp))
             }
 
             ButtonsGroupWithShade {

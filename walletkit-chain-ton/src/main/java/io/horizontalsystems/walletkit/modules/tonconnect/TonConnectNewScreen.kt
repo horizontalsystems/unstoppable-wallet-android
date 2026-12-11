@@ -187,8 +187,6 @@ fun TonConnectNewScreen(
                     text = stringResource(R.string.WalletConnect_Approve_Hint)
                 )
             }
-
-            VSpacer(24.dp)
         }
     }
 }

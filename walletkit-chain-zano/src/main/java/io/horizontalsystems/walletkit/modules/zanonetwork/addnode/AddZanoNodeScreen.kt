@@ -59,7 +59,6 @@ fun AddZanoNodeScreen(navigation: HSNavigation) {
                     hint = "https://",
                     state = getState(viewModel.uiState.urlCaution)
                 )
-                Spacer(Modifier.height(60.dp))
             }
 
             ButtonsGroupWithShade {
