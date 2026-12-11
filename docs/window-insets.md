@@ -486,11 +486,41 @@ larger or doubled:
   `weight(1f)` column, over the content at `BottomCenter`, and by a weighted
   spacer. Only the first lets one shared place pad for the navigation bar.
 
+## Solutions put back
+
+### The two scaffolds
+
+`uiv3/components/HSScaffold.kt` holds the rule for every page:
+
+- `HSScaffold` ends above the three-button navigation bar. The whole
+  scaffold, content and bottom bar, is padded for `WindowInsets.tappableElement`,
+  which is the bar's height with three buttons and zero with gestures. The
+  page background (`tyler`) is painted first, so it reaches the screen edge
+  behind the buttons. In gesture mode the page reaches the screen edge and
+  the handle is drawn over it. A screen needs no inset handling of its own.
+  This replaces solutions 1, 2 and 4: the bottom bar is lifted with the
+  content, so a pinned button does not pad itself.
+- `HSScaffoldEdgeToEdge` lets the content reach the screen edge behind the
+  navigation bar. The content receives the height the bar covers as
+  `PaddingValues`, for a list to pass on as `contentPadding`, so that the last
+  row can be scrolled clear. Its bottom bar is kept above the three-button bar.
+  No screen uses it yet; the coin page and Transactions are the first
+  candidates.
+
+A page is on `HSScaffold` unless it is moved on purpose.
+
+Both scaffolds pad for the bottom side of `tappableElement` only. Its top
+side is the status bar, in both navigation modes, and the top bar handles
+that. `HSScaffoldEdgeToEdge` takes its bottom bar as an optional parameter:
+without one nothing is laid out in the slot, so the content keeps the full
+height.
+
 ## Problems found without them
 
 To be filled in as screens are checked, per navigation mode and theme.
 
 | Screen | What is wrong | Solution to apply |
 |---|---|---|
-| Send | Next is behind the three-button bar | |
+| Send | Next is behind the three-button bar. Same cause as Swap; not rechecked after the scaffold change. | 1 |
 | Main tabs | Done. The tab bar was behind the three-button bar. Without a fixed height Material's `NavigationBar` pads itself correctly but is at least 80 dp tall, so solution 7 is back unchanged: the bar keeps 56 dp and the column around it paints `blade` first and pads for the navigation bar second. Checked on the emulator in both navigation modes, light theme. | 7, restored in `MainPage` |
+| Swap opened as a page (from Balance) | Done for three buttons: the action button was behind the bar, because the scaffold did not pad and the button is pinned by hand over the content. In gesture mode the page reaches the edge and the button ends 16 dp above it, right over the handle. Checked on the emulator, light theme. | The two scaffolds |
