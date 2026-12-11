@@ -190,11 +190,17 @@ class EnterAddressViewModel(
     fun onEnterAddress(value: String) {
         cancelAllJobs()
 
+        // An invalid input stays marked invalid until the new text is validated. Cleared
+        // here, the error would drop out and come back on every character typed.
+        val keepError = value.isNotBlank() && isInvalid(inputState, checkResults)
+
         address = null
-        inputState = null
         addressValidationInProgress = true
-        addressValidationError = null
         checkResults = mapOf()
+        if (!keepError) {
+            inputState = null
+            addressValidationError = null
+        }
 
         if (value.isBlank()) {
             this.value = ""
@@ -209,6 +215,7 @@ class EnterAddressViewModel(
 
                 processAddress(addressString)
             } catch (e: Throwable) {
+                addressValidationError = null
                 inputState = DataState.Error(e)
                 emitState()
             }
@@ -222,8 +229,9 @@ class EnterAddressViewModel(
                 dispatchChecks(address)
             } catch (_: CancellationException) {
             } catch (e: Throwable) {
-                inputState = DataState.Error(e)
                 ensureActive()
+                addressValidationError = null
+                inputState = DataState.Error(e)
                 emitState()
             }
         }
@@ -237,6 +245,7 @@ class EnterAddressViewModel(
             currentCoroutineContext().ensureActive()
             this.address = address
             addressValidationError = null
+            inputState = null
             emitState()
             address
         } catch (_: CancellationException) {
@@ -352,6 +361,16 @@ data class EnterAddressUiState(
 ) {
     val risky = checkResults.any { result -> result.value.checkResult == AddressCheckResult.Detected }
 }
+
+/**
+ * Whether the input is marked invalid: an error that is not a check's finding. An address a
+ * check flagged is a valid one, and its error state says only that it is risky.
+ */
+internal fun isInvalid(
+    inputState: DataState<Address>?,
+    checkResults: Map<AddressCheckType, AddressCheckData>,
+): Boolean = inputState is DataState.Error &&
+    checkResults.none { it.value.checkResult == AddressCheckResult.Detected }
 
 data class AddressCheckData(
     val inProgress: Boolean,
