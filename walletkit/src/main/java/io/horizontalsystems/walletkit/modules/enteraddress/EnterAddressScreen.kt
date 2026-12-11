@@ -141,7 +141,9 @@ fun EnterAddressScreen(
                         }
                     }
 
-                    if (uiState.value.isBlank() || invalid) {
+                    // The checks take the place of the suggestions only once the address is
+                    // known to be valid; until then there is nothing to check.
+                    if (uiState.address == null) {
                         AddressSuggestions(
                             recents = uiState.recents,
                             wallets = uiState.wallets,
