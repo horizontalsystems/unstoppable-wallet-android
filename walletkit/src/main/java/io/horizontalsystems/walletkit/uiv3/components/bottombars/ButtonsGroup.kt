@@ -15,7 +15,9 @@ import io.horizontalsystems.designkit.theme.ComposeAppTheme
 @Composable
 fun ButtonsGroupVertical(content: @Composable (ColumnScope.() -> Unit)) {
     Column(
-        modifier = Modifier.padding(start = 24.dp, top = 24.dp, end = 24.dp, bottom = 16.dp),
+        modifier = Modifier
+            .bottomEdgeSpace()
+            .padding(start = 24.dp, top = 24.dp, end = 24.dp, bottom = 16.dp),
         content = content
     )
 }
@@ -23,7 +25,9 @@ fun ButtonsGroupVertical(content: @Composable (ColumnScope.() -> Unit)) {
 @Composable
 fun ButtonsGroupHorizontal(content: @Composable (RowScope.() -> Unit)) {
     Row(
-        modifier = Modifier.padding(start = 24.dp, top = 24.dp, end = 24.dp, bottom = 16.dp),
+        modifier = Modifier
+            .bottomEdgeSpace()
+            .padding(start = 24.dp, top = 24.dp, end = 24.dp, bottom = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         content = content
     )
