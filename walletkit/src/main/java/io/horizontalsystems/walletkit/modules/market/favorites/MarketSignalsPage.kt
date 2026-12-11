@@ -111,7 +111,6 @@ fun MarketSignalsScreen(navigation: HSNavigation) {
                 item {
                     VSpacer(height = 16.dp)
                     TextImportantWarning(text = stringResource(id = R.string.Market_Signal_Warning))
-                    VSpacer(height = 50.dp)
                 }
             }
 

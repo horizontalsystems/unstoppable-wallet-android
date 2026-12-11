@@ -126,7 +126,6 @@ fun Eip20ApproveScreen(navigation: HSNavigation, input: Eip20ApprovePage.Input) 
                 }
             }
             InfoText(text = stringResource(R.string.Swap_Approve_Info))
-            VSpacer(height = 32.dp)
         }
     }
 }

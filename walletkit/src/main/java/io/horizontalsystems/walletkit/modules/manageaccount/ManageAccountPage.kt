@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -108,7 +107,6 @@ fun ManageAccountScreen(navigation: HSNavigation, accountId: String) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .imePadding()
         ) {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState())

@@ -230,8 +230,6 @@ private fun SplitSwapRecipientsScreen(navigation: HSNavigation, input: SplitSwap
                     text = stringResource(R.string.SplitSwap_DuplicateAddresses_Text),
                 )
             }
-
-            VSpacer(32.dp)
         }
     }
 }

@@ -1,12 +1,9 @@
 package io.horizontalsystems.walletkit.modules.restoreaccount.restoreprivatekey
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -46,9 +43,7 @@ fun RestorePrivateKey(
         title = stringResource(R.string.ManageAccounts_ImportWallet),
         onBack = onBackClick,
     ) {
-        Column(
-            modifier = Modifier.windowInsetsPadding(WindowInsets.ime)
-        ) {
+        Column {
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -97,8 +92,6 @@ fun RestorePrivateKey(
                             event = StatEvent.ScanQr(StatEntity.Key)
                         )
                     })
-
-                VSpacer(32.dp)
             }
             ButtonsGroupWithShade {
                 HSButton(

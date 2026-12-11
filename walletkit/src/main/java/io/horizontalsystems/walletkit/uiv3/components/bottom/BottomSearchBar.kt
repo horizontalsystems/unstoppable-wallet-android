@@ -12,10 +12,8 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
@@ -60,7 +58,6 @@ fun BoxScope.BottomSearchBar(
 
     LaunchedEffect(isSearchActive) {
         if (!isSearchActive) {
-            keyboardController?.hide()
             focusManager.clearFocus()
         }
     }
@@ -68,8 +65,6 @@ fun BoxScope.BottomSearchBar(
     Row(
         modifier = modifier
             .align(Alignment.BottomCenter)
-            .imePadding()
-            .systemBarsPadding()
             .padding(horizontal = 24.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -85,7 +80,6 @@ fun BoxScope.BottomSearchBar(
                     focusManager.clearFocus(force = true)
                     keyboardController?.show()
                 } else {
-                    keyboardController?.hide()
                     focusManager.clearFocus(force = true)
                 }
             },
@@ -102,7 +96,6 @@ fun BoxScope.BottomSearchBar(
                 onCloseSearch.invoke()
                 onSearchQueryChange("")
                 onActiveChange(false)
-                keyboardController?.hide()
                 focusManager.clearFocus()
             }
         }

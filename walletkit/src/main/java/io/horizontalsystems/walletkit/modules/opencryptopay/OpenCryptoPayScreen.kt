@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -34,11 +33,9 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.tokenselect.TokenSelectViewModel
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.ListEmptyView
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_grey
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
@@ -136,7 +133,6 @@ fun OpenCryptoPayScreen(
                             LazyColumn(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .imePadding()
                                     .background(ComposeAppTheme.colors.lawrence),
                                 state = lazyListState
                             ) {
@@ -148,7 +144,6 @@ fun OpenCryptoPayScreen(
                                         onClick = {
                                             isSearchActive = false
                                             coroutineScope.launch {
-                                                delay(200)
                                                 val method = uiState.methods.find { it.wallet == item.wallet }
                                                 method?.let { viewModel.onPayClick(it) }
                                             }
@@ -156,7 +151,6 @@ fun OpenCryptoPayScreen(
                                     )
                                     HsDivider()
                                 }
-                                item { VSpacer(88.dp) }
                             }
                         }
 

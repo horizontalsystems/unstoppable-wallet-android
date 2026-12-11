@@ -164,7 +164,6 @@ fun FilterScreen(
                 InfoText(
                     text = stringResource(R.string.Transactions_Filter_StablecoinDustAmount_Description),
                 )
-                VSpacer(24.dp)
             }
 
             ButtonsGroupWithShade {

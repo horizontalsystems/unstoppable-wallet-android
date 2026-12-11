@@ -12,7 +12,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -229,7 +228,6 @@ fun BalanceItems(
                     .fillMaxSize()
                     .background(ComposeAppTheme.colors.lawrence),
                 state = listState,
-                contentPadding = PaddingValues(bottom = ListBottomPadding)
             ) {
                 item {
                     BalanceAmountGroup {
@@ -581,8 +579,6 @@ private fun NoCoinsBlock(onAddClick: () -> Unit) {
     }
 }
 
-// Lets the last row scroll clear of the floating Add button.
-private val ListBottomPadding = 80.dp
 
 // Shown once the list has left its top, and always when the list cannot
 // scroll at all. The bottom content padding counts as scrollable content on

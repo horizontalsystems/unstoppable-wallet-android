@@ -14,7 +14,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.platform.testTag
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.modules.send.v2.SendRecipient
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,15 +25,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.components.ButtonVariant
@@ -48,13 +43,11 @@ import io.horizontalsystems.walletkit.modules.multiswap.SwapSelectCoinPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.send.AddressRiskySheet
 import io.horizontalsystems.walletkit.modules.send.v2.AddressRow
-import io.horizontalsystems.walletkit.modules.send.v2.BringIntoViewAboveBottomOverlay
 import io.horizontalsystems.walletkit.modules.send.v2.InfoCard
 import io.horizontalsystems.walletkit.modules.send.v2.SectionArrow
 import io.horizontalsystems.walletkit.modules.send.v2.SendAddressPage
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
-import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
@@ -71,12 +64,10 @@ fun CrossPayTabBody(
     navigation: HSNavigation,
     wallet: Wallet,
     sharedInput: SendSharedInput,
-    keyboardInsets: WindowInsets,
     sendEntryPointDestId: KClass<out HSPage>,
     viewModel: CrossPayTabViewModel = viewModel(factory = CrossPayTabViewModel.Factory(wallet, sharedInput)),
 ) {
     val uiState = viewModel.uiState
-    val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
 
@@ -137,82 +128,70 @@ fun CrossPayTabBody(
         viewModel.onSelectRecipient(SendRecipient(it.address, it.risky, it.owner))
     }
 
-    // The action button lies over the end of the scrolled content and its container
-    // has no background, so the content shows through around the button.
-    var actionButtonHeight by remember { mutableIntStateOf(0) }
-    val density = LocalDensity.current
     Box(modifier = Modifier.fillMaxSize()) {
-        BringIntoViewAboveBottomOverlay(coveredHeight = { actionButtonHeight }) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-            ) {
-                // No balance and no percent shortcuts: the amount is what the recipient gets,
-                // which no balance of the user's limits.
-                AvailableBalanceRow(
-                    balanceToken = null,
-                    availableBalance = null,
-                    label = stringResource(R.string.CrossPay_BuyToSend),
-                    onClearClick = {
-                        viewModel.onEnterAmount(null)
-                    },
-                    showClear = uiState.amountOut != null,
-                    clearTestTag = TestTags.SEND_CLEAR,
-                )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+        ) {
+            // No balance and no percent shortcuts: the amount is what the recipient gets,
+            // which no balance of the user's limits.
+            AvailableBalanceRow(
+                balanceToken = null,
+                availableBalance = null,
+                label = stringResource(R.string.CrossPay_BuyToSend),
+                onClearClick = {
+                    viewModel.onEnterAmount(null)
+                },
+                showClear = uiState.amountOut != null,
+                clearTestTag = TestTags.SEND_CLEAR,
+            )
 
-                Box {
-                    Column {
-                        TokenAmountInput(
-                            token = uiState.tokenOut,
-                            amount = uiState.amountOut,
-                            fiatAmount = uiState.fiatAmountOut,
-                            fiatAmountInputEnabled = uiState.fiatAmountInputEnabled,
-                            currency = uiState.currency,
-                            focusRequester = focusRequester,
-                            onValueChange = viewModel::onEnterAmount,
-                            onFiatValueChange = viewModel::onEnterFiatAmount,
-                            amountExceedsBalance = false,
-                            onTokenClick = null,
-                            amountInputModifier = Modifier.testTag(TestTags.SEND_AMOUNT_INPUT),
-                        )
-                        AddressRow(
-                            address = uiState.address,
-                            onClick = openAddress,
-                            owner = uiState.addressOwner,
-                            risky = uiState.riskyAddress
-                        )
-                    }
-                    SectionArrow()
+            Box {
+                Column {
+                    TokenAmountInput(
+                        token = uiState.tokenOut,
+                        amount = uiState.amountOut,
+                        fiatAmount = uiState.fiatAmountOut,
+                        fiatAmountInputEnabled = uiState.fiatAmountInputEnabled,
+                        currency = uiState.currency,
+                        focusRequester = focusRequester,
+                        onValueChange = viewModel::onEnterAmount,
+                        onFiatValueChange = viewModel::onEnterFiatAmount,
+                        amountExceedsBalance = false,
+                        onTokenClick = null,
+                        amountInputModifier = Modifier.testTag(TestTags.SEND_AMOUNT_INPUT),
+                    )
+                    AddressRow(
+                        address = uiState.address,
+                        onClick = openAddress,
+                        owner = uiState.addressOwner,
+                        risky = uiState.riskyAddress
+                    )
                 }
-
-                YouWillPayRow(
-                    uiState = uiState,
-                    onClick = {
-                        focusManager.clearFocus()
-                        keyboardController?.hide()
-                        openCoinSelect()
-                    },
-                )
-                // Lets the last of the content scroll clear of the button
-                VSpacer(height = with(density) { actionButtonHeight.toDp() })
+                SectionArrow()
             }
+
+            YouWillPayRow(
+                uiState = uiState,
+                onClick = {
+                    focusManager.clearFocus()
+                    openCoinSelect()
+                },
+            )
         }
 
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .onSizeChanged { actionButtonHeight = it.height }
         ) {
-            HiddenWithKeyboard(keyboardInsets) {
-                InfoCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    title = stringResource(R.string.CrossPay_Info_Title),
-                    text = stringResource(R.string.CrossPay_Info_Description)
-                )
-            }
+            InfoCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                title = stringResource(R.string.CrossPay_Info_Title),
+                text = stringResource(R.string.CrossPay_Info_Description)
+            )
 
             CrossPayActionButton(
                 navigation = navigation,
@@ -220,7 +199,6 @@ fun CrossPayTabBody(
                 onActionComplete = viewModel::onActionCompleted,
                 onProceed = {
                     if (uiState.riskyAddress) {
-                        keyboardController?.hide()
                         confirmRiskyAddress()
                     } else {
                         proceed()
@@ -238,7 +216,6 @@ private fun CrossPayActionButton(
     onActionComplete: () -> Unit,
     onProceed: () -> Unit,
 ) {
-    val keyboardController = LocalSoftwareKeyboardController.current
 
     val buttonTitle = when (val step = uiState.step) {
         CrossPayStep.EnterAmount -> stringResource(R.string.Send_EnterAmount)
@@ -270,7 +247,6 @@ private fun CrossPayActionButton(
                 loadingIndicator = action.inProgress,
                 enabled = !action.inProgress,
             ) {
-                keyboardController?.hide()
                 executor()
             }
         } else {

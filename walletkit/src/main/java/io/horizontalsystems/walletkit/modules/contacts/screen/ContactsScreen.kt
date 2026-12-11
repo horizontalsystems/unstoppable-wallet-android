@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -61,7 +60,6 @@ import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuGroup
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuItemX
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 enum class ContactsScreenBottomSheetType {
@@ -191,7 +189,6 @@ fun ContactsScreen(
                     LazyColumn(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .imePadding()
                             .padding(horizontal = 16.dp)
                             .clip(RoundedCornerShape(16.dp))
                             .background(ComposeAppTheme.colors.lawrence),
@@ -205,7 +202,6 @@ fun ContactsScreen(
                                 } else {
                                     isSearchActive = false
                                     coroutineScope.launch {
-                                        delay(200)
                                         onNavigateToContact(contact)
                                     }
                                 }

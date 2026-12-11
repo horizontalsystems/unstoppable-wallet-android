@@ -115,7 +115,6 @@ fun MacdSettingsScreen(navigation: HSNavigation, indicatorSetting: ChartIndicato
                         viewModel.onEnterSignal(it)
                     }
                 )
-                VSpacer(32.dp)
             }
             ButtonsGroupWithShade {
                 HSButton(

@@ -230,10 +230,6 @@ fun ManageWalletsScreen(
                     }
                 }
             }
-
-            item {
-                VSpacer(height = 100.dp)
-            }
         }
         Column (
             modifier = Modifier.align(Alignment.BottomCenter)

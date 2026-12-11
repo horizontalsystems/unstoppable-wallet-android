@@ -95,7 +95,6 @@ private fun AddressScreen(
             ) {
                 Spacer(Modifier.height(12.dp))
                 HidableContent(address)
-                Spacer(Modifier.height(24.dp))
             }
             ActionButton(R.string.Alert_Copy) {
                 TextHelper.copyText(address)

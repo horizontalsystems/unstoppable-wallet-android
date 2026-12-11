@@ -93,8 +93,6 @@ private fun FilterByBlockchainsScreen(
                         }
                     }
                 }
-
-                VSpacer(height = 32.dp)
             }
             ButtonsGroupWithShade {
                 HSButton(

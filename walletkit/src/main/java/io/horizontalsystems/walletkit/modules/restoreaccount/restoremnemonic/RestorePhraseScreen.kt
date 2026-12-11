@@ -10,13 +10,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -159,9 +156,7 @@ fun RestorePhrase(
         title = stringResource(R.string.ManageAccounts_ImportWallet),
         onBack = onBackClick,
     ) {
-        Column(
-            modifier = Modifier.windowInsetsPadding(WindowInsets.ime)
-        ) {
+        Column {
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -345,8 +340,6 @@ fun RestorePhrase(
                         onEnterPassphrase = viewModel::onEnterPassphrase
                     )
                 }
-
-                VSpacer(72.dp)
             }
 
             ButtonsGroupWithShade {

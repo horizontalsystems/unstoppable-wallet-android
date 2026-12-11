@@ -140,7 +140,6 @@ fun EmaSettingsScreen(navigation: HSNavigation, indicatorSetting: ChartIndicator
                         viewModel.onEnterPeriod(it)
                     }
                 )
-                VSpacer(32.dp)
             }
             ButtonsGroupWithShade {
                 HSButton(

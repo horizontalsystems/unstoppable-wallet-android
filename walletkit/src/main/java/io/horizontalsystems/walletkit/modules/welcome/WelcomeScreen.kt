@@ -11,15 +11,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.union
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Text
@@ -165,7 +160,6 @@ private fun WelcomeContent(
             .background(ComposeAppTheme.colors.tyler)
     ) {
         val screenHeight = constraints.maxHeight
-        val statusBars = WindowInsets.statusBars
 
         WelcomeGlow(
             animate = !still,
@@ -191,8 +185,7 @@ private fun WelcomeContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.statusBars)
-                .windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets(bottom = MinBottomSpace)))
+                .padding(bottom = MinBottomSpace)
         ) {
             // The text takes the logo's place in the middle of the whole screen,
             // not of the space the bars and the buttons leave. Where that would
@@ -206,8 +199,7 @@ private fun WelcomeContent(
                         .layout { measurable, constraints ->
                             val text = measurable.measure(constraints)
                             val height = maxOf(spaceHeight, text.height)
-                            // The space starts below the status bar
-                            val centred = screenHeight / 2 - statusBars.getTop(this) - text.height / 2
+                            val centred = screenHeight / 2 - text.height / 2
                             layout(text.width, height) {
                                 text.placeRelative(0, centred.coerceIn(0, height - text.height))
                             }

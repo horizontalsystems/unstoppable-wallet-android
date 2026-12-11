@@ -3,7 +3,6 @@ package io.horizontalsystems.walletkit.modules.market.filtersresult
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -70,7 +69,7 @@ private fun SearchResultsScreen(
         title = stringResource(R.string.Market_AdvancedSearch_Results),
         onBack = navigation::removeLastOrNull,
     ) {
-        Column(Modifier.navigationBarsPadding()) {
+        Column {
             Crossfade(uiState.viewState, label = "") { state ->
                 when (state) {
                     ViewState.Loading -> {

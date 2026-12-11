@@ -205,8 +205,6 @@ fun EnterBirthdayHeightScreen(
                 Spacer(Modifier.weight(1f))
                 captionSB_grey(text = uiState.blockDateText ?: "")
             }
-
-            Spacer(Modifier.height(24.dp))
         }
     }
 }
