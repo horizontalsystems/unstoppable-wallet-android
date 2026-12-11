@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Icon
@@ -53,9 +54,12 @@ fun PremiumPage(
     ) {
         WelcomeGlow(animate = false, startAt = GLOW_SETTLED)
 
+        // The glow reaches the screen edges; only the content starts below the status bar. The
+        // bottom is kept clear by the button container.
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .statusBarsPadding()
         ) {
             Box(
                 modifier = Modifier
