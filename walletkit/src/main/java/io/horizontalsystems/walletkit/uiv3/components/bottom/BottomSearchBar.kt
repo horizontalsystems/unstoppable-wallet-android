@@ -4,6 +4,7 @@ import io.horizontalsystems.designkit.components.ButtonSize
 import io.horizontalsystems.designkit.components.HSIconButton
 import io.horizontalsystems.designkit.theme.ColoredTextStyle
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.bottomEdgeSpace
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
@@ -65,6 +66,7 @@ fun BoxScope.BottomSearchBar(
     Row(
         modifier = modifier
             .align(Alignment.BottomCenter)
+            .bottomEdgeSpace()
             .padding(horizontal = 24.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

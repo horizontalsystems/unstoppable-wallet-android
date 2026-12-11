@@ -515,6 +515,31 @@ that. `HSScaffoldEdgeToEdge` takes its bottom bar as an optional parameter:
 without one nothing is laid out in the slot, so the content keeps the full
 height.
 
+### Space under pinned and floating elements
+
+`Modifier.bottomEdgeSpace()` in `uiv3/components/bottombars/BottomEdgeSpace.kt`
+adds the space between a pinned element and the screen edge: the navigation
+bar's height, and at least 24 dp, the height the design reserves for the
+gesture handle. Both parts are window insets, so what an ancestor has padded
+for is not added again:
+
+| Where | Three buttons | Gestures |
+|---|---|---|
+| Inside `HSScaffold` | 0, the scaffold has padded | 24 dp |
+| Inside a main tab | 0 | 0, the main screen has counted the bar |
+
+It is applied in `ButtonsGroupVertical`, `ButtonsGroupHorizontal`,
+`ButtonsGroupWithShade` (inside its background) and `BottomSearchBar`. A
+container and an element inside it may both apply it without doubling.
+
+Not applied: the `bottomBar` slot of `HSScaffold` (an empty slot would still
+take 24 dp and lift the content), the Add button on Balance (a main tab), and
+the hand-made button columns and footers of the "Left in place" list, which
+get it by moving to a shared container.
+
+It is for pinned and floating elements only. A list reaches the screen edge
+and takes its room as content padding.
+
 ## Problems found without them
 
 To be filled in as screens are checked, per navigation mode and theme.
@@ -523,4 +548,4 @@ To be filled in as screens are checked, per navigation mode and theme.
 |---|---|---|
 | Send | Next is behind the three-button bar. Same cause as Swap; not rechecked after the scaffold change. | 1 |
 | Main tabs | Done. The tab bar was behind the three-button bar. Without a fixed height Material's `NavigationBar` pads itself correctly but is at least 80 dp tall, so solution 7 is back unchanged: the bar keeps 56 dp and the column around it paints `blade` first and pads for the navigation bar second. Checked on the emulator in both navigation modes, light theme. | 7, restored in `MainPage` |
-| Swap opened as a page (from Balance) | Done for three buttons: the action button was behind the bar, because the scaffold did not pad and the button is pinned by hand over the content. In gesture mode the page reaches the edge and the button ends 16 dp above it, right over the handle. Checked on the emulator, light theme. | The two scaffolds |
+| Swap opened as a page (from Balance) | Done. Three buttons: the action button is 16 dp above the bar. Gestures: the page reaches the edge with no grey strip and the button ends 40 dp above it, clear of the handle. As a main tab nothing changed. Checked on the emulator in both modes, light theme. | The two scaffolds and `bottomEdgeSpace()` |
