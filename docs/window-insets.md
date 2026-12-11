@@ -493,4 +493,4 @@ To be filled in as screens are checked, per navigation mode and theme.
 | Screen | What is wrong | Solution to apply |
 |---|---|---|
 | Send | Next is behind the three-button bar | |
-| Main tabs | The tab bar is behind the three-button bar | |
+| Main tabs | Done. The tab bar was behind the three-button bar. Without a fixed height Material's `NavigationBar` pads itself correctly but is at least 80 dp tall, so solution 7 is back unchanged: the bar keeps 56 dp and the column around it paints `blade` first and pads for the navigation bar second. Checked on the emulator in both navigation modes, light theme. | 7, restored in `MainPage` |
