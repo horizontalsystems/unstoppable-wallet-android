@@ -16,10 +16,12 @@ class RecentAddressManager(
 
     fun setRecentAddress(address: Address, blockchainType: BlockchainType) {
         accountManager.activeAccount?.let { activeAccount ->
-            val stored = dao.getAll(activeAccount.id, blockchainType).map { it.address }
+            val rows = dao.getAll(activeAccount.id, blockchainType)
+            val stored = rows.map { it.address }
             val kept = keptRecentAddresses(stored, address.hex)
+            val timestamp = nextTimestamp(currentTimeMillis(), rows.maxOfOrNull { it.timestamp })
             dao.replace(
-                RecentAddress(activeAccount.id, blockchainType, address.hex, currentTimeMillis()),
+                RecentAddress(activeAccount.id, blockchainType, address.hex, timestamp),
                 stored - kept.toSet()
             )
             actionCompletedDelegate.notifyContactAdded()
@@ -42,5 +44,12 @@ class RecentAddressManager(
          */
         internal fun keptRecentAddresses(stored: List<String>, added: String): List<String> =
             stored.filterNot { it.equals(added, ignoreCase = true) }.take(LIMIT - 1)
+
+        /**
+         * The timestamp of an address saved at [now]. It orders the rows, so it has to be later
+         * than [newestStored] even when the device clock has been set back since.
+         */
+        internal fun nextTimestamp(now: Long, newestStored: Long?): Long =
+            if (newestStored == null) now else maxOf(now, newestStored + 1)
     }
 }

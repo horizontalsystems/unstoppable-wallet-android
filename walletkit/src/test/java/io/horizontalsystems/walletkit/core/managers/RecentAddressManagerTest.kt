@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.core.managers
 
 import io.horizontalsystems.walletkit.core.managers.RecentAddressManager.Companion.keptRecentAddresses
+import io.horizontalsystems.walletkit.core.managers.RecentAddressManager.Companion.nextTimestamp
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -36,5 +37,17 @@ class RecentAddressManagerTest {
             listOf<String>(),
             keptRecentAddresses(stored = listOf(), added = "a")
         )
+    }
+
+    @Test
+    fun timestampIsTheClockWhenItIsAheadOfTheStoredRows() {
+        assertEquals(5000L, nextTimestamp(now = 5000, newestStored = 3000))
+        assertEquals(5000L, nextTimestamp(now = 5000, newestStored = null))
+    }
+
+    @Test
+    fun timestampStaysAheadOfTheStoredRowsWhenTheClockWentBack() {
+        assertEquals(3001L, nextTimestamp(now = 500, newestStored = 3000))
+        assertEquals(3001L, nextTimestamp(now = 3000, newestStored = 3000))
     }
 }
