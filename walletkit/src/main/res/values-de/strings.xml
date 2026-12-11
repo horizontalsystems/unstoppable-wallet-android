@@ -2007,4 +2007,5 @@
     <string name="CrossPay_SelectToken">Token auswählen</string>
     <string name="CrossPay_Button_SelectToken">Token auswählen</string>
     <string name="CrossPay_Quoting">Angebot wird abgerufen...</string>
+    <string name="Send_Address_Recents">Zuletzt</string>
 </resources>

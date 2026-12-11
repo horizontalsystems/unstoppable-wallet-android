@@ -2004,4 +2004,5 @@
     <string name="CrossPay_SelectToken">Sélectionner un jeton</string>
     <string name="CrossPay_Button_SelectToken">Sélectionner un jeton</string>
     <string name="CrossPay_Quoting">Cotation en cours...</string>
+    <string name="Send_Address_Recents">Récents</string>
 </resources>

@@ -1997,4 +1997,5 @@
     <string name="CrossPay_SelectToken">토큰 선택</string>
     <string name="CrossPay_Button_SelectToken">토큰 선택</string>
     <string name="CrossPay_Quoting">견적 조회 중...</string>
+    <string name="Send_Address_Recents">최근</string>
 </resources>

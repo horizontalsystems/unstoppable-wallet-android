@@ -20,11 +20,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,15 +28,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import io.horizontalsystems.designkit.components.ButtonSize
-import io.horizontalsystems.designkit.components.ButtonStyle
-import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
-import io.horizontalsystems.designkit.components.HSErrorMessage
-import io.horizontalsystems.designkit.components.HSFolderTab
 import io.horizontalsystems.designkit.components.HSLoader
-import io.horizontalsystems.designkit.components.HSTabsFolder
-import io.horizontalsystems.designkit.components.HSTabsFolderContent
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.adapters.NoTrustlineError
@@ -155,6 +143,7 @@ fun EnterAddressScreen(
 
                     if (uiState.value.isBlank() || invalid) {
                         AddressSuggestions(
+                            recents = uiState.recents,
                             wallets = uiState.wallets,
                             contacts = uiState.contacts,
                             onAddContact = {
@@ -195,124 +184,6 @@ fun EnterAddressScreen(
                     )
                 }
             }
-        }
-    }
-}
-
-private enum class SuggestionsTab(val title: Int, val icon: Int, val tag: String) {
-    Wallets(R.string.ManageAccount_Wallets, DesignR.drawable.wallet_filled_24, "wallets"),
-    Contacts(R.string.Contacts, DesignR.drawable.user_filled_24, "contacts"),
-}
-
-/**
- * The saved addresses to pick from, shown while there is no valid address in the
- * input. The Wallets tab exists only when another wallet has an address here.
- */
-@Composable
-private fun AddressSuggestions(
-    wallets: List<SContact>,
-    contacts: List<SContact>,
-    onAddContact: () -> Unit,
-    onClick: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val tabs = SuggestionsTab.entries.filter { it != SuggestionsTab.Wallets || wallets.isNotEmpty() }
-    var chosenTab by rememberSaveable { mutableStateOf<SuggestionsTab?>(null) }
-    val selectedTab = chosenTab?.takeIf { it in tabs } ?: tabs.first()
-
-    LastFillsColumn(modifier = modifier) {
-        // The wallets arrive after the first frame and bring their tab with them. Keyed by
-        // the tabs, the folder then starts on the new tab; only a tab the user picks animates.
-        key(tabs) {
-            HSTabsFolder(
-                tabs = tabs.map {
-                    HSFolderTab(
-                        title = stringResource(it.title),
-                        modifier = Modifier.testTag(TestTags.enterAddressTab(it.tag)),
-                    )
-                },
-                selectedIndex = tabs.indexOf(selectedTab),
-                onSelect = { chosenTab = tabs[it] },
-            )
-            HSTabsFolderContent(
-                selectedTab = selectedTab,
-                modifier = Modifier.fillMaxWidth(),
-            ) { tab ->
-                val items = if (tab == SuggestionsTab.Wallets) wallets else contacts
-                if (items.isEmpty()) {
-                    NoSavedAddresses(onAddContact)
-                } else {
-                    Column(modifier = Modifier.fillMaxWidth()) {
-                        items.forEachIndexed { index, item ->
-                            SuggestionCell(
-                                item = item,
-                                icon = tab.icon,
-                                onClick = { onClick(item.address) },
-                                modifier = Modifier.testTag(
-                                    when (tab) {
-                                        SuggestionsTab.Wallets -> TestTags.enterAddressWallet(index)
-                                        SuggestionsTab.Contacts -> TestTags.enterAddressContact(index)
-                                    }
-                                ),
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun SuggestionCell(
-    item: SContact,
-    icon: Int,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    BoxBordered(bottom = true) {
-        CellPrimary(
-            modifier = modifier,
-            left = {
-                Icon(
-                    modifier = Modifier.size(32.dp),
-                    painter = painterResource(icon),
-                    contentDescription = null,
-                    tint = ComposeAppTheme.colors.grey,
-                )
-            },
-            middle = {
-                CellMiddleInfo(
-                    title = item.name.hs,
-                    subtitle = item.address.shortenedAddress().hs,
-                )
-            },
-            onClick = onClick,
-        )
-    }
-}
-
-@Composable
-private fun NoSavedAddresses(onAddContact: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 24.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        HSErrorMessage(
-            icon = painterResource(DesignR.drawable.user_24),
-            subtitle = stringResource(R.string.Send_Address_NoSavedAddresses),
-        ) {
-            HSButton(
-                modifier = Modifier.testTag(TestTags.ENTER_ADDRESS_ADD_CONTACT),
-                variant = ButtonVariant.Secondary,
-                style = ButtonStyle.Transparent,
-                size = ButtonSize.Small,
-                title = stringResource(R.string.Button_Add),
-                icon = painterResource(DesignR.drawable.plus_24),
-                onClick = onAddContact,
-            )
         }
     }
 }
@@ -483,7 +354,3 @@ data class SContact(
     val name: String,
     val address: String
 )
-
-// Replaces tonkeeper's shortAddress extension: first and last 4 chars with an ellipsis.
-private fun String.shortenedAddress(): String =
-    if (length > 8) "${take(4)}…${takeLast(4)}" else this

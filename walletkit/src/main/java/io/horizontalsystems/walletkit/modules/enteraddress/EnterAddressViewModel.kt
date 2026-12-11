@@ -40,6 +40,7 @@ class EnterAddressViewModel(
     addressUriParser: AddressUriParser,
     initialAddress: String?,
     private val contactsRepository: ContactsRepository,
+    private val recentAddresses: List<String>,
     walletAddresses: suspend () -> List<SContact>,
     private val domainParser: AddressParserChain,
     private val addressValidator: EnterAddressValidator,
@@ -171,6 +172,7 @@ class EnterAddressViewModel(
         val contacts = contactNameAddresses.map { SContact(it.name, it.contactAddress.address) }
         return EnterAddressUiState(
             canBeSendToAddress = canBeSendToAddress,
+            recents = recentSuggestions(recentAddresses, contacts, wallets, token.blockchainType.isEvm),
             wallets = wallets,
             contacts = contacts,
             value = value,
@@ -303,6 +305,13 @@ class EnterAddressViewModel(
                 addressUriParser,
                 address,
                 App.contactsRepository,
+                // Read before the first frame: the screen opens on Recents when there are any,
+                // and a list arriving later would show Contacts first.
+                if (App.localStorage.recentlySentEnabled) {
+                    App.recentAddressManager.getRecentAddresses(blockchainType)
+                } else {
+                    listOf()
+                },
                 {
                     val plugin = ChainRegistry[blockchainType]
                     otherWalletAddresses(App.accountManager.accounts, App.accountManager.activeAccount?.id) {
@@ -327,6 +336,8 @@ class EnterAddressViewModel(
 
 data class EnterAddressUiState(
     val canBeSendToAddress: Boolean,
+    /** The addresses last sent to on the token's blockchain, newest first; empty when switched off. */
+    val recents: List<RecentSuggestion>,
     /** The user's other wallets with their address on the token's blockchain. */
     val wallets: List<SContact>,
     val contacts: List<SContact>,

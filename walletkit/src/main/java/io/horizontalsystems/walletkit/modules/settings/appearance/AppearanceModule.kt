@@ -49,7 +49,7 @@ object AppearanceDefaults {
     val chartButtonEnabled = true
     val amountRoundingEnabled = true
     val balanceViewType = BalanceViewType.CoinThenFiat
-    val recentlySentEnabled = false
+    const val recentlySentEnabled = true
 }
 
 /**

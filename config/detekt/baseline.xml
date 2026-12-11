@@ -687,7 +687,6 @@
     <ID>MayBeConstant:AppearanceModule.kt:AppearanceDefaults$val baseCurrencyCode = "USD"</ID>
     <ID>MayBeConstant:AppearanceModule.kt:AppearanceDefaults$val chartButtonEnabled = true</ID>
     <ID>MayBeConstant:AppearanceModule.kt:AppearanceDefaults$val marketsTabEnabled = true</ID>
-    <ID>MayBeConstant:AppearanceModule.kt:AppearanceDefaults$val recentlySentEnabled = false</ID>
     <ID>MayBeConstant:ChartIndicatorManager.kt:ChartIndicatorManager.Companion$val rsiPeriod = 12</ID>
     <ID>MayBeConstant:NetworkManager.kt:MiniAppRegisterService$private val apiUrl = "https://be.unstoppable.money/"</ID>
     <ID>MayBeConstant:TransactionViewItemFactoryHelper.kt:TransactionViewItemFactoryHelper$val zeroAddress = "0x0000000000000000000000000000000000000000"</ID>

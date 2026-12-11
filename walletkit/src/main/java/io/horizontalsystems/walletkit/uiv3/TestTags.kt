@@ -148,6 +148,7 @@ object TestTags {
     const val ENTER_ADDRESS_CLEAR = "enter_address_clear"
     const val ENTER_ADDRESS_ADD_CONTACT = "enter_address_add_contact"
     fun enterAddressTab(tab: String) = "enter_address_tab_$tab"
+    fun enterAddressRecent(index: Int) = "enter_address_recent_$index"
     fun enterAddressContact(index: Int) = "enter_address_contact_$index"
     fun enterAddressWallet(index: Int) = "enter_address_wallet_$index"
     fun enterAddressCheck(type: String) = "enter_address_check_$type"

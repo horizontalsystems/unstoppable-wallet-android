@@ -2011,4 +2011,5 @@
     <string name="CrossPay_SelectToken">Выберите токен</string>
     <string name="CrossPay_Button_SelectToken">Выберите токен</string>
     <string name="CrossPay_Quoting">Получение котировки...</string>
+    <string name="Send_Address_Recents">Недавние</string>
 </resources>

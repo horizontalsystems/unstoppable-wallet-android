@@ -2357,4 +2357,5 @@
     <string name="Send_MaybeSent_NotFound">The wallet moved to %s and did not find the transaction there. Check the transaction history before sending again.</string>
     <string name="Send_Max">MAX</string>
     <string name="Swap_RateUnavailable">rate unavailable</string>
+    <string name="Send_Address_Recents">Recents</string>
 </resources>
