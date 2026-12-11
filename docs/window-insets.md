@@ -515,6 +515,19 @@ that. `HSScaffoldEdgeToEdge` takes its bottom bar as an optional parameter:
 without one nothing is laid out in the slot, so the content keeps the full
 height.
 
+### The keyboard
+
+Both scaffolds also pad for `WindowInsets.ime`. `HSScaffold` takes the larger
+of it and the three-button bar, since the keyboard's inset contains the
+navigation bar. With the keyboard open a page ends at its top: the content
+gets shorter and scrolls, and whatever is pinned to the bottom rises with it,
+in the `bottomBar` slot or placed by hand. `bottomEdgeSpace()` adds nothing
+then, so a button sits 16 dp above the keyboard.
+
+This replaces solutions 11, 12 and 13. Not put back: hiding the notices while
+the keyboard is open (15) and Swap's own keyboard following (14). Pages
+outside the scaffolds and bottom sheets are not covered.
+
 ### Space under pinned and floating elements
 
 `Modifier.bottomEdgeSpace()` in `uiv3/components/bottombars/BottomEdgeSpace.kt`
@@ -549,3 +562,4 @@ To be filled in as screens are checked, per navigation mode and theme.
 | Send | Next is behind the three-button bar. Same cause as Swap; not rechecked after the scaffold change. | 1 |
 | Main tabs | Done. The tab bar was behind the three-button bar. Without a fixed height Material's `NavigationBar` pads itself correctly but is at least 80 dp tall, so solution 7 is back unchanged: the bar keeps 56 dp and the column around it paints `blade` first and pads for the navigation bar second. Checked on the emulator in both navigation modes, light theme. | 7, restored in `MainPage` |
 | Swap opened as a page (from Balance) | Done. Three buttons: the action button is 16 dp above the bar. Gestures: the page reaches the edge with no grey strip and the button ends 40 dp above it, clear of the handle. As a main tab nothing changed. Checked on the emulator in both modes, light theme. | The two scaffolds and `bottomEdgeSpace()` |
+| Keyboard on Swap opened as a page, Send token search and Enter Address | Done. The action button, the search bar and Next sit right above the keyboard. Checked on the emulator, light theme: Swap and the search bar in both modes, Enter Address with three buttons. | The keyboard, in the two scaffolds |
