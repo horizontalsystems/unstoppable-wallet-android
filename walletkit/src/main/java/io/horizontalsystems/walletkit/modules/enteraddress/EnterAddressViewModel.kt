@@ -362,7 +362,8 @@ data class AddressCheckData(
 /**
  * The address of every account but the active one, for the Wallets tab. An account
  * whose address [addressOf] cannot derive (a type the blockchain does not support) is
- * left out.
+ * left out. The order is that of Manage Wallets (`ManageAccountsViewModel`): the wallets
+ * with keys by name, then the watch wallets by name.
  */
 internal suspend fun otherWalletAddresses(
     accounts: List<Account>,
@@ -370,6 +371,8 @@ internal suspend fun otherWalletAddresses(
     addressOf: suspend (Account) -> String?,
 ): List<SContact> = accounts
     .filter { it.id != activeAccountId }
+    .sortedBy { it.name.lowercase() }
+    .sortedBy { it.isWatchAccount }
     .mapNotNull { account ->
         val address = try {
             addressOf(account)

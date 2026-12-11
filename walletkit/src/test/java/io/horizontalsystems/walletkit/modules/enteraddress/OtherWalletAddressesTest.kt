@@ -8,6 +8,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
+import java.math.BigInteger
 
 class OtherWalletAddressesTest {
 
@@ -28,6 +29,24 @@ class OtherWalletAddressesTest {
         assertEquals(
             listOf(SContact("Wallet 1", "address-1"), SContact("Wallet 3", "address-3")),
             wallets
+        )
+    }
+
+    @Test
+    fun walletsWithKeysComeFirstEachGroupByName() = runBlocking {
+        fun named(name: String, type: AccountType) =
+            Account(id = name, name = name, type = type, origin = AccountOrigin.Restored, level = 0)
+
+        val unordered = listOf(
+            named("watch B", AccountType.EvmAddress("0x1")),
+            named("Zebra", AccountType.EvmPrivateKey(BigInteger.ONE)),
+            named("Watch a", AccountType.EvmAddress("0x2")),
+            named("apple", AccountType.EvmPrivateKey(BigInteger.TWO)),
+        )
+
+        assertEquals(
+            listOf("apple", "Zebra", "Watch a", "watch B"),
+            otherWalletAddresses(unordered, activeAccountId = null) { "address" }.map { it.name }
         )
     }
 
