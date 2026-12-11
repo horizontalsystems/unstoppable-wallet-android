@@ -16,7 +16,7 @@ class RecentSuggestionTest {
                 RecentSuggestion("0xDDD", null),
                 RecentSuggestion("0xAAA", AddressOwner("Ermat", AddressOwner.Type.Contact)),
             ),
-            recentSuggestions(listOf("0xBBB", "0xDDD", "0xAAA"), contacts, wallets, ignoreCase = false)
+            recentSuggestions(listOf("0xBBB", "0xDDD", "0xAAA"), contacts, wallets)
         )
     }
 
@@ -24,7 +24,7 @@ class RecentSuggestionTest {
     fun addressOfBothAContactAndAWalletIsShownAsTheContact() {
         assertEquals(
             listOf(RecentSuggestion("0xCCC", AddressOwner("Shared", AddressOwner.Type.Contact))),
-            recentSuggestions(listOf("0xCCC"), contacts, wallets, ignoreCase = false)
+            recentSuggestions(listOf("0xCCC"), contacts, wallets)
         )
     }
 
@@ -32,11 +32,11 @@ class RecentSuggestionTest {
     fun addressOfADeletedContactFallsBackToItsWalletThenToNoOwner() {
         assertEquals(
             listOf(RecentSuggestion("0xCCC", AddressOwner("Wallet 2", AddressOwner.Type.Wallet))),
-            recentSuggestions(listOf("0xCCC"), listOf(), wallets, ignoreCase = false)
+            recentSuggestions(listOf("0xCCC"), listOf(), wallets)
         )
         assertEquals(
             listOf(RecentSuggestion("0xCCC", null)),
-            recentSuggestions(listOf("0xCCC"), listOf(), listOf(), ignoreCase = false)
+            recentSuggestions(listOf("0xCCC"), listOf(), listOf())
         )
     }
 }

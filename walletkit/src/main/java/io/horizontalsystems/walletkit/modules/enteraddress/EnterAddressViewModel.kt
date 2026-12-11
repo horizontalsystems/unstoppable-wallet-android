@@ -172,7 +172,7 @@ class EnterAddressViewModel(
         val contacts = contactNameAddresses.map { SContact(it.name, it.contactAddress.address) }
         return EnterAddressUiState(
             canBeSendToAddress = canBeSendToAddress,
-            recents = recentSuggestions(recentAddresses, contacts, wallets, token.blockchainType.isEvm),
+            recents = recentSuggestions(recentAddresses, contacts, wallets),
             wallets = wallets,
             contacts = contacts,
             value = value,
@@ -180,7 +180,7 @@ class EnterAddressViewModel(
             address = address,
             // Matched against the lists the suggestions are built from, so a picked suggestion and
             // a typed address resolve to the same owner.
-            owner = address?.let { addressOwner(it.hex, contacts, wallets, token.blockchainType.isEvm) },
+            owner = address?.let { addressOwner(it.hex, contacts, wallets) },
             addressValidationInProgress = addressValidationInProgress,
             addressValidationError = addressValidationError,
             checkResults = checkResults,

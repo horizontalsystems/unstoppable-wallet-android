@@ -14,7 +14,6 @@ internal fun recentSuggestions(
     addresses: List<String>,
     contacts: List<SContact>,
     wallets: List<SContact>,
-    ignoreCase: Boolean,
 ): List<RecentSuggestion> = addresses.map {
-    RecentSuggestion(it, addressOwner(it, contacts, wallets, ignoreCase))
+    RecentSuggestion(it, addressOwner(it, contacts, wallets))
 }

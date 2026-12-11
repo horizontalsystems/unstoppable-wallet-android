@@ -1,7 +1,6 @@
 package io.horizontalsystems.walletkit.core.managers
 
 import io.horizontalsystems.walletkit.core.IAccountManager
-import io.horizontalsystems.walletkit.core.isEvm
 import io.horizontalsystems.walletkit.core.storage.RecentAddressDao
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.RecentAddress
@@ -18,7 +17,7 @@ class RecentAddressManager(
     fun setRecentAddress(address: Address, blockchainType: BlockchainType) {
         accountManager.activeAccount?.let { activeAccount ->
             val stored = dao.getAll(activeAccount.id, blockchainType).map { it.address }
-            val kept = keptRecentAddresses(stored, address.hex, blockchainType.isEvm)
+            val kept = keptRecentAddresses(stored, address.hex)
             dao.replace(
                 RecentAddress(activeAccount.id, blockchainType, address.hex, currentTimeMillis()),
                 stored - kept.toSet()
@@ -39,10 +38,9 @@ class RecentAddressManager(
 
         /**
          * What stays of [stored] (newest first) once [added] goes in front of it: not [added]
-         * itself, and only as many as leave room for it within [LIMIT]. With [ignoreCase] another
-         * spelling of [added] is the same address, as on EVM chains.
+         * itself in any letter case, and only as many as leave room for it within [LIMIT].
          */
-        internal fun keptRecentAddresses(stored: List<String>, added: String, ignoreCase: Boolean): List<String> =
-            stored.filterNot { it.equals(added, ignoreCase) }.take(LIMIT - 1)
+        internal fun keptRecentAddresses(stored: List<String>, added: String): List<String> =
+            stored.filterNot { it.equals(added, ignoreCase = true) }.take(LIMIT - 1)
     }
 }
