@@ -8,10 +8,12 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.tappableElement
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
@@ -24,8 +26,9 @@ import io.horizontalsystems.walletkit.uiv3.components.bars.HSTopAppBar
 /**
  * A screen that ends above the three-button navigation bar: the content and the bottom bar both
  * stay clear of the buttons, and the page background shows behind them. In gesture navigation
- * the screen reaches the bottom edge and the handle is drawn over it. Screens need no inset
- * handling of their own.
+ * the screen reaches the bottom edge and the handle is drawn over it. With the keyboard open the
+ * screen ends at its top, so a pinned button rises with it. Screens need no inset handling of
+ * their own.
  */
 @Composable
 fun HSScaffold(
@@ -40,10 +43,13 @@ fun HSScaffold(
     Scaffold(
         // Painted first and padded second, so the background reaches the screen edge.
         // tappableElement is the bar's height with three buttons and zero with gestures. Its
-        // top side is the status bar, which the top bar handles.
+        // top side is the status bar, which the top bar handles. The keyboard's inset
+        // contains the navigation bar, so the larger of the two is taken, not their sum.
         modifier = Modifier
             .background(ComposeAppTheme.colors.tyler)
-            .windowInsetsPadding(WindowInsets.tappableElement.only(WindowInsetsSides.Bottom)),
+            .windowInsetsPadding(
+                WindowInsets.tappableElement.only(WindowInsetsSides.Bottom).union(WindowInsets.ime)
+            ),
         topBar = {
             HSTopAppBar(title, menuItems, onBack, backIcon, leadingIcon)
         },
@@ -81,7 +87,7 @@ fun HSScaffoldEdgeToEdge(
     val navigationBarHeight = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     Scaffold(
-        modifier = modifier,
+        modifier = modifier.windowInsetsPadding(WindowInsets.ime),
         topBar = {
             HSTopAppBar(title, menuItems, onBack, backIcon, leadingIcon)
         },
