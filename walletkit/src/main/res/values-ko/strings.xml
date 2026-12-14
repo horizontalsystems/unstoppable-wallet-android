@@ -1997,4 +1997,5 @@
     <string name="SwapConfirm_CommitFailed">스왑을 시작할 수 없습니다. 새 견적을 불러왔습니다.</string>
     <string name="Zcash_Confirming">확인 중</string>
     <string name="SwapInfo_CopyRawData">원시 데이터 복사</string>
+    <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Sapling 주소는 더 이상 새 자금을 받을 수 없습니다. 수신자에게 통합 주소(Unified Address)를 요청하세요.</string>
 </resources>

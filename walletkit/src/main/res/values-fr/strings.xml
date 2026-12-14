@@ -2003,4 +2003,5 @@
     <string name="SwapConfirm_CommitFailed">Le swap n\'a pas pu être lancé. Une nouvelle cotation a été chargée.</string>
     <string name="Zcash_Confirming">Confirmation</string>
     <string name="SwapInfo_CopyRawData">Copier les données brutes</string>
+    <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Les adresses Sapling n\'acceptent plus de nouveaux fonds. Demandez au destinataire une adresse unifiée (Unified Address).</string>
 </resources>

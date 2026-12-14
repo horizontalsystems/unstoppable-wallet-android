@@ -38,7 +38,9 @@ import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.walletkit.core.IReceiveAdapter
 import io.horizontalsystems.walletkit.core.adapters.zcash.ISendZcashAdapter
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
+import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.AccountType
@@ -71,7 +73,6 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.Instant
 import java.math.BigDecimal
-import java.util.Base64
 import java.util.Date
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.max
@@ -237,6 +238,8 @@ class ZcashAdapter(
         accountBirthday = birthday?.value
 
         synchronizer = runBlocking {
+            // The NU8 activation height must be in the SDK before anything builds a transaction
+            ZcashNu8Activation.manager.ensureApplied()
             SlipstreamSynchronizer.new(
                 alias = getValidAliasFromAccountId(wallet.account.id),
                 birthday = birthday,
@@ -298,6 +301,7 @@ class ZcashAdapter(
 
     override fun start() {
         subscribe(synchronizer)
+        adapterScope.launch { ZcashNu8Activation.manager.keepCurrent { synchronizer.latestHeight?.value } }
         if (!existingWallet) {
             localStorage.zcashAccountIds += wallet.account.id
         }
@@ -345,12 +349,26 @@ class ZcashAdapter(
 
     override suspend fun validate(address: String): ZCashAddressType {
         if (address == receiveAddress) throw ZcashError.SendToSelfNotAllowed
-        return when (synchronizer.validateAddress(address)) {
+        val recipient = synchronizer.validateAddress(address)
+        checkSaplingDeposit(address, recipient)
+        return when (recipient) {
             is AddressType.Invalid -> throw ZcashError.InvalidAddress
             is AddressType.Transparent -> ZCashAddressType.Transparent
             is AddressType.Shielded -> ZCashAddressType.Shielded
             is AddressType.Tex -> ZCashAddressType.Transparent
             AddressType.Unified -> ZCashAddressType.Unified
+        }
+    }
+
+    // ZIP 219, see saplingDepositsClosedFor. The address checks of the forms are for the user;
+    // the one on the proposal path, which every payment takes, is for the network.
+    private suspend fun checkSaplingDeposit(address: String) =
+        checkSaplingDeposit(address, synchronizer.validateAddress(address))
+
+    private suspend fun checkSaplingDeposit(address: String, recipient: AddressType) {
+        val tip = synchronizer.latestHeight?.value
+        if (ZcashNu8Activation.manager.saplingDepositsClosedFor(recipient, address, tip)) {
+            throw ZcashError.SaplingDepositsClosed
         }
     }
 
@@ -476,12 +494,15 @@ class ZcashAdapter(
         amount: BigDecimal,
         address: String,
         memo: String
-    ) = synchronizer.proposeTransfer(
-        account = zcashAccount,
-        recipient = address,
-        amount = amount.convertZecToZatoshi(),
-        memo = memo
-    )
+    ): Proposal {
+        checkSaplingDeposit(address)
+        return synchronizer.proposeTransfer(
+            account = zcashAccount,
+            recipient = address,
+            amount = amount.convertZecToZatoshi(),
+            memo = memo
+        )
+    }
 
     private suspend fun send(proposal: Proposal): List<String> {
         val spendingKey = DerivationTool.getInstance().deriveUnifiedSpendingKey(seed, network, Zip32AccountIndex.new(0))
@@ -520,7 +541,8 @@ class ZcashAdapter(
     }
 
     suspend fun createProposal(outputs: List<TransferOutput>): Proposal {
-        val paymentUri = createPaymentUri(outputs)
+        outputs.forEach { checkSaplingDeposit(it.address) }
+        val paymentUri = zcashPaymentUri(outputs)
         return synchronizer.proposeFulfillingPaymentUri(
             zcashAccount,
             paymentUri,
@@ -529,36 +551,6 @@ class ZcashAdapter(
 
     override suspend fun sendProposal(proposal: Proposal): String? {
         return send(proposal).firstOrNull()
-    }
-
-    private fun createPaymentUri(outputs: List<TransferOutput>): String {
-        val queryParams = mutableListOf<String>()
-
-        outputs.forEachIndexed { index, output ->
-            if (index == 0) {
-                queryParams.add("address=${output.address}")
-                queryParams.add("amount=${output.amount.toPlainString()}")
-                if (output.memo.isNotEmpty()) {
-                    queryParams.add("memo=${encodeBase64Url(output.memo)}")
-                }
-            } else {
-                queryParams.add("address.$index=${output.address}")
-                queryParams.add("amount.$index=${output.amount.toPlainString()}")
-                if (output.memo.isNotEmpty()) {
-                    queryParams.add("memo.$index=${encodeBase64Url(output.memo)}")
-                }
-            }
-        }
-
-        return "zcash:?${queryParams.joinToString("&")}"
-    }
-
-    private fun encodeBase64Url(string: String): String {
-        val encoded = Base64.getEncoder().encodeToString(string.toByteArray(Charsets.UTF_8))
-        return encoded
-            .replace("+", "-")
-            .replace("/", "_")
-            .replace("=", "")
     }
 
     data class TransferOutput(
@@ -833,6 +825,12 @@ class ZcashAdapter(
     sealed class ZcashError : Exception() {
         object InvalidAddress : ZcashError()
         object SendToSelfNotAllowed : ZcashError()
+
+        /** The recipient can be paid only into the Sapling pool, which NU8 closed to deposits. */
+        object SaplingDepositsClosed : ZcashError() {
+            override val message: String
+                get() = Translator.getString(R.string.Send_Address_Error_ZcashSaplingDepositsClosed)
+        }
     }
 
     companion object {
@@ -920,6 +918,7 @@ class ZcashAdapter(
                     }
             }
 
+            ZcashNu8Activation.manager.ensureApplied()
             val synchronizer = SlipstreamSynchronizer.new(
                 alias = alias,
                 birthday = birthday,

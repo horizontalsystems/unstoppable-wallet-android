@@ -2356,4 +2356,5 @@
     <string name="SwapConfirm_CommitFailed">The swap could not be started. A new quote has been loaded.</string>
     <string name="Zcash_Confirming">Confirming</string>
     <string name="SwapInfo_CopyRawData">Copy Raw Data</string>
+    <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Sapling addresses no longer accept new funds. Ask the recipient for a Unified Address.</string>
 </resources>

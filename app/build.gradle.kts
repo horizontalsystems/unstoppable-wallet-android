@@ -271,6 +271,8 @@ dependencies {
     // Supplies the ComponentActivity that Compose UI tests are hosted in
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     androidTestImplementation(libs.test.runner)
+    // ZcashNu8BridgeTest calls the SDK's native library directly
+    androidTestImplementation(libs.zcash.android.backend)
     androidTestImplementation(libs.espresso.core)
 
     // Unit Tests

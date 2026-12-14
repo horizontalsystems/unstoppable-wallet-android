@@ -72,6 +72,7 @@ interface ILocalStorage {
     var privateSendProviderIdsSyncTime: Long
     var zcashAccountIds: Set<String>
     var zcashMigrationTransactionIds: Set<String>
+    var zcashNu8ActivationHeight: Long?
     var autoLockInterval: AutoLockInterval
     var chartIndicatorsEnabled: Boolean
     var amountInputType: AmountInputType?

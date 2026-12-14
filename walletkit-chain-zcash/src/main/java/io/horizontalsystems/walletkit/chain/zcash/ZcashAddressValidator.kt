@@ -22,6 +22,7 @@ import io.horizontalsystems.marketkit.models.Token
 class ZcashAddressValidator(
     private val token: Token,
     private val adapterManager: IAdapterManager,
+    // set only for a swap recipient
     private val allowOwnAddress: Boolean = false,
     // the selected swap route delivers only to transparent addresses (CEX providers);
     // shielded/unified recipients would be rejected at order creation
@@ -50,7 +51,15 @@ class ZcashAddressValidator(
                         Translator.getString(R.string.Send_Error_SendToSelf, "ZEC")
                     )
                 }
+            } catch (e: ZcashError.SaplingDepositsClosed) {
+                throw saplingDepositsClosed().apply { initCause(e) }
             }
+        }
+
+        // A swap pays its recipient later and from someone else's funds, so a recipient that
+        // only the Sapling pool can receive for is refused before NU8 closes it as well.
+        if (allowOwnAddress && ZcashStaticAddressValidator.isSaplingOnly(address.hex)) {
+            throw saplingDepositsClosed()
         }
 
         if (transparentOnly && !ZcashStaticAddressValidator.isTransparent(address.hex)) {
@@ -60,6 +69,10 @@ class ZcashAddressValidator(
         }
     }
 }
+
+private fun saplingDepositsClosed() = AddressValidationError.InvalidAddress(
+    Translator.getString(R.string.Send_Address_Error_ZcashSaplingDepositsClosed)
+)
 
 // Address validation via the SDK's rust backend without a synchronizer. The backend's
 // address checks only forward (address, networkId) to JNI — the db/params paths are
@@ -93,6 +106,15 @@ internal object ZcashStaticAddressValidator {
     // For IAddressHandler, whose checks are synchronous. The checks are plain JNI calls; only
     // the first call blocks on loading the native library.
     fun isValidBlocking(address: String): Boolean = runBlocking { isValid(address) }
+
+    /**
+     * Whether the wallet can pay [address] only through a Sapling receiver: a Sapling address,
+     * or a Unified Address with a Sapling receiver and no Orchard one. A transparent receiver
+     * beside the Sapling one does not help: the SDK pays the shielded receiver.
+     */
+    suspend fun isSaplingOnly(address: String): Boolean = withContext(Dispatchers.IO) {
+        backend().isValidSaplingAddr(address) || RustBackend.isSaplingOnlyUnifiedAddress(address)
+    }
 
     // TEX counts as transparent, mirroring ZcashAdapter's AddressType.Tex mapping
     suspend fun isTransparent(address: String): Boolean = withContext(Dispatchers.IO) {
