@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
@@ -75,6 +76,7 @@ import io.horizontalsystems.walletkit.core.BaseActivity
 import io.horizontalsystems.walletkit.core.utils.ModuleField
 import io.horizontalsystems.walletkit.helpers.HudHelper
 import io.horizontalsystems.walletkit.ui.compose.components.AppBar
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.bottomEdgeSpace
 import io.horizontalsystems.walletkit.ui.compose.components.ButtonPrimaryDefaults
 import io.horizontalsystems.walletkit.ui.compose.components.HsIconButton
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
@@ -228,7 +230,8 @@ private fun QRScannerScreen(
             GoToSettingsBox(onCameraPermissionSettingsClick)
         }
 
-        Box(Modifier.align(Alignment.TopCenter).fillMaxWidth()) {
+        // The camera preview fills the window; the bar over it starts below the status bar
+        Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().statusBarsPadding()) {
             AppBar(
                 navigationIcon = {
                     HsIconButton(onClick = onCloseClick) {
@@ -246,7 +249,8 @@ private fun QRScannerScreen(
         Column(
             modifier = Modifier
                 .padding(horizontal = 24.dp)
-                .align(Alignment.BottomCenter),
+                .align(Alignment.BottomCenter)
+                .bottomEdgeSpace(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(Modifier.height(24.dp))
@@ -286,7 +290,7 @@ private fun QRScannerScreen(
                     }
                 )
             }
-            Spacer(Modifier.height(48.dp))
+            Spacer(Modifier.height(24.dp))
         }
     }
 }
