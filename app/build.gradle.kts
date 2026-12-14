@@ -25,7 +25,7 @@ android {
         applicationId = "io.horizontalsystems.bankwallet"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.compileSdk.get().toInt()
-        versionCode = 187
+        versionCode = 188
         versionName = "0.53.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
