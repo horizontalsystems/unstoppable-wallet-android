@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.modules.nearaccount
 
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,7 +25,6 @@ import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.AccountType
-import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.AccountPickerResult
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.nav3.LocalResultEventBus
@@ -187,10 +186,11 @@ private fun AccountList(
     onContinue: () -> Unit,
     onRetryAccessCheck: (String) -> Unit,
 ) {
-    Box(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .weight(1f)
+                .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
         ) {
             TextBlock(stringResource(R.string.NearAccount_Description))
@@ -221,16 +221,13 @@ private fun AccountList(
                 )
             }
         }
-        Column(modifier = Modifier.align(Alignment.BottomCenter)) {
+        ButtonsGroupVertical {
             HSButton(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp),
+                modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.Button_Continue),
                 enabled = uiState.continueEnabled,
                 onClick = onContinue,
             )
-            VSpacer(16.dp)
         }
     }
 }

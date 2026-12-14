@@ -1,6 +1,6 @@
 package io.horizontalsystems.walletkit.modules.nearaccount
 
-import androidx.compose.foundation.layout.Box
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -22,7 +21,6 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.nav3.LocalResultEventBus
 import io.horizontalsystems.walletkit.ui.compose.components.FormsInput
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.info.TextBlock
 import kotlinx.serialization.Serializable
@@ -48,8 +46,8 @@ data class NearAccountNamePage(val publicKey: String) : HSPage() {
             title = stringResource(R.string.NearAccountName_Title),
             onBack = { navigation.removeLastOrNull() },
         ) {
-            Box(modifier = Modifier.fillMaxSize()) {
-                Column {
+            Column(modifier = Modifier.fillMaxSize()) {
+                Column(modifier = Modifier.weight(1f)) {
                     TextBlock(stringResource(R.string.NearAccountName_Description))
                     FormsInput(
                         modifier = Modifier.padding(horizontal = 16.dp),
@@ -66,17 +64,14 @@ data class NearAccountNamePage(val publicKey: String) : HSPage() {
                         onValueChange = viewModel::onEnterText,
                     )
                 }
-                Column(modifier = Modifier.align(Alignment.BottomCenter)) {
+                ButtonsGroupVertical {
                     HSButton(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 24.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         title = stringResource(R.string.Button_Add),
                         loadingIndicator = uiState.state?.loading == true,
                         enabled = uiState.addEnabled,
                         onClick = viewModel::onAdd,
                     )
-                    VSpacer(16.dp)
                 }
             }
         }

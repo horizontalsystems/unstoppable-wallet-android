@@ -327,8 +327,12 @@ of this file), which needs no spacer:
 - [ ] `RestoreBlockchains`: `item { VSpacer(height = 100.dp) }` under a button
   column at `BottomCenter`.
 - [ ] `SelectBlockchainsPage`: `item { VSpacer(height = 100.dp) }`, the same.
-- [ ] `NearAccountPickerPage`: `VSpacer(120.dp)`, the same.
-  `NearAccountNamePage` has the button column and never had a spacer.
+- [x] `NearAccountPickerPage`: `VSpacer(120.dp)`, the same.
+  `NearAccountNamePage` has the button column and never had a spacer. Both
+  pages now put the scrolling content in a `weight(1f)` column with the button
+  under it in `ButtonsGroupVertical`, so nothing is covered, no spacer is
+  needed, and the button is clear of the gesture handle. Not opened on a
+  device.
 - [ ] `WatchAddressPage`: `VSpacer(72.dp)` under `ButtonsGroupWithShade` in a
   `Box` at `BottomCenter`.
 - [ ] `SwapPage`: `VSpacer(height = 32.dp)` under the notices and action
