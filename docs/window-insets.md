@@ -308,16 +308,22 @@ no screen holds a number. Checked on the emulator on the Send token list in
 both modes, light theme: the last row stops 16 dp above the bar. The other
 seven use the same line and were not opened.
 
-Under hand-pinned buttons:
+Under hand-pinned buttons. `ConfirmTransactionScreen`, `RestoreBlockchains`,
+`SelectBlockchainsPage` and `WatchAddressPage` lay a button group over the
+content; they wait for the move into the bottom bar slot (the plan at the end
+of this file), which needs no spacer:
 
 - [ ] `ConfirmTransactionScreen`: `VSpacer(height = 362.dp)` under its buttons
   (`Box` + `Alignment.BottomCenter` + `ButtonsGroupWithShade`). Every confirm
   page is built on it: swap, CrossPay, approve, revoke, speed up and cancel,
   Open CryptoPay, TON Connect, activate token.
-- [ ] `BalanceItems`: `contentPadding = PaddingValues(bottom = ListBottomPadding)`
+- [x] `BalanceItems`: `contentPadding = PaddingValues(bottom = ListBottomPadding)`
   with `private val ListBottomPadding = 80.dp`, under the floating Add button.
   The button's own `padding(bottom = 24.dp)` and its show-or-hide from scroll
-  state (`showsAddButton`) are kept.
+  state (`showsAddButton`) are kept. Put back as it was: without it the button
+  covered the last row. The 80 dp is the button's 32 dp and 24 dp on each side.
+  A main tab has no inset to count, so a fixed value is right here. Checked on
+  the emulator, three buttons, light theme.
 - [ ] `RestoreBlockchains`: `item { VSpacer(height = 100.dp) }` under a button
   column at `BottomCenter`.
 - [ ] `SelectBlockchainsPage`: `item { VSpacer(height = 100.dp) }`, the same.
@@ -326,7 +332,8 @@ Under hand-pinned buttons:
 - [ ] `WatchAddressPage`: `VSpacer(72.dp)` under `ButtonsGroupWithShade` in a
   `Box` at `BottomCenter`.
 - [ ] `SwapPage`: `VSpacer(height = 32.dp)` under the notices and action
-  button (what was left of solution 17).
+  button (what was left of solution 17). Left open with 17: no form tried was
+  long enough to reach the button.
 
 ### 21. A fixed padding clears a button that no longer floats
 
