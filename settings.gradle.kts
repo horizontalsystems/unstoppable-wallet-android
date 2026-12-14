@@ -13,6 +13,14 @@ dependencyResolutionManagement {
         mavenCentral()
         mavenLocal()
         maven { url = uri("https://jitpack.io") }
+        // horizontalsystems build of the Zodl Zcash SDK (branch hs/nu8-on-8.3.0: NU8 with an
+        // activation height set at runtime), until Zodl releases an SDK that knows NU8.
+        // Pinned to the commit of the fork's `maven` branch that published the current
+        // zcashSdk version, so the source is immutable; bump the commit together with the version.
+        maven {
+            url = uri("https://raw.githubusercontent.com/horizontalsystems/zodl-android-wallet-sdk/fa9dde3cb6af8eb20c55514abf99e6892cc015db/")
+            content { includeGroup("com.zodl.android") }
+        }
     }
 }
 
