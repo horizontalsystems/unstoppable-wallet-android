@@ -157,16 +157,38 @@ fun RestorePhrase(
         title = stringResource(R.string.ManageAccounts_ImportWallet),
         onBack = onBackClick,
         bottomBar = {
-            ButtonsGroupWithShade {
-                HSButton(
-                    title = stringResource(R.string.Button_Next),
-                    variant = ButtonVariant.Primary,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .testTag(TestTags.RESTORE_NEXT),
-                    onClick = viewModel::onProceed,
-                )
+            Column {
+                ButtonsGroupWithShade {
+                    HSButton(
+                        title = stringResource(R.string.Button_Next),
+                        variant = ButtonVariant.Primary,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 24.dp)
+                            .testTag(TestTags.RESTORE_NEXT),
+                        onClick = viewModel::onProceed,
+                    )
+                }
+                // Under the button, so that the suggestions sit on the keyboard.
+                if (isMnemonicPhraseInputFocused && keyboardState == Keyboard.Opened) {
+                    SuggestionsBar(wordSuggestions = uiState.wordSuggestions) { wordItem, suggestion ->
+                        HudHelper.vibrate(context)
+
+                        val cursorIndex = wordItem.range.first + suggestion.length + 1
+                        var text = textState.text.replaceRange(wordItem.range, suggestion)
+
+                        if (text.length < cursorIndex) {
+                            text = "$text "
+                        }
+
+                        textState = TextFieldValue(
+                            text = text,
+                            selection = TextRange(cursorIndex)
+                        )
+
+                        viewModel.onEnterMnemonicPhrase(text, cursorIndex)
+                    }
+                }
             }
         },
     ) {
@@ -355,25 +377,6 @@ fun RestorePhrase(
                     )
                 }
                 ButtonsGroupShadeSpace()
-            }
-            if (isMnemonicPhraseInputFocused && keyboardState == Keyboard.Opened) {
-                SuggestionsBar(wordSuggestions = uiState.wordSuggestions) { wordItem, suggestion ->
-                    HudHelper.vibrate(context)
-
-                    val cursorIndex = wordItem.range.first + suggestion.length + 1
-                    var text = textState.text.replaceRange(wordItem.range, suggestion)
-
-                    if (text.length < cursorIndex) {
-                        text = "$text "
-                    }
-
-                    textState = TextFieldValue(
-                        text = text,
-                        selection = TextRange(cursorIndex)
-                    )
-
-                    viewModel.onEnterMnemonicPhrase(text, cursorIndex)
-                }
             }
         }
     }
