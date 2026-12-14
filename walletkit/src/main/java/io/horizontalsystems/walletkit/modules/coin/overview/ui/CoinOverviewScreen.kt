@@ -74,6 +74,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.body_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.ui.helpers.LinkHelper
 import io.horizontalsystems.walletkit.ui.helpers.TextHelper
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.bottomEdgeSpace
 
 @Composable
 fun CoinOverviewScreen(
@@ -426,44 +427,47 @@ private fun CoinBottomButtons(
     popularToken: Token?,
     navigation: HSNavigation
 ) {
-    ButtonsGroupWithShade {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-        ) {
-            HSButton(
-                modifier = Modifier.weight(1f),
-                title = stringResource(R.string.CoinPage_Buy),
-                onClick = {
-                    navigation.slideFromRight(
-                        SwapPage(
-                            SwapPage.Input(
-                                tokenIn = popularToken,
-                                tokenOut = coinToken
+    // Not in a scaffold's bottom bar, which would keep the buttons clear of the gesture handle.
+    Box(modifier = Modifier.bottomEdgeSpace()) {
+        ButtonsGroupWithShade {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 24.dp)
+            ) {
+                HSButton(
+                    modifier = Modifier.weight(1f),
+                    title = stringResource(R.string.CoinPage_Buy),
+                    onClick = {
+                        navigation.slideFromRight(
+                            SwapPage(
+                                SwapPage.Input(
+                                    tokenIn = popularToken,
+                                    tokenOut = coinToken
+                                )
                             )
                         )
-                    )
-                }
-            )
+                    }
+                )
 
-            HSpacer(8.dp)
+                HSpacer(8.dp)
 
-            HSButton(
-                variant = ButtonVariant.Secondary,
-                modifier = Modifier.weight(1f),
-                title = stringResource(R.string.CoinPage_Sell),
-                onClick = {
-                    navigation.slideFromRight(
-                        SwapPage(
-                            SwapPage.Input(
-                                tokenIn = coinToken,
-                                tokenOut = popularToken
+                HSButton(
+                    variant = ButtonVariant.Secondary,
+                    modifier = Modifier.weight(1f),
+                    title = stringResource(R.string.CoinPage_Sell),
+                    onClick = {
+                        navigation.slideFromRight(
+                            SwapPage(
+                                SwapPage.Input(
+                                    tokenIn = coinToken,
+                                    tokenOut = popularToken
+                                )
                             )
                         )
-                    )
-                }
-            )
+                    }
+                )
+            }
         }
     }
 }

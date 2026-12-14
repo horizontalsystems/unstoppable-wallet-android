@@ -22,6 +22,7 @@ import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.bottomEdgeSpace
 
 
 @Composable
@@ -53,14 +54,17 @@ fun RootedDeviceScreen(
             }
         }
 
-        ButtonsGroupWithShade {
-            HSButton(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 16.dp, end = 16.dp),
-                title = stringResource(R.string.RootedDevice_Button_Understand),
-                onClick = onIgnoreWarningClicked,
-            )
+        // Not in a scaffold's bottom bar, which would keep the buttons clear of the gesture handle.
+        Box(modifier = Modifier.bottomEdgeSpace()) {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 16.dp),
+                    title = stringResource(R.string.RootedDevice_Button_Understand),
+                    onClick = onIgnoreWarningClicked,
+                )
+            }
         }
     }
 }

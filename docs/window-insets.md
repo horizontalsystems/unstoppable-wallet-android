@@ -693,9 +693,16 @@ Because of the 28, the modifier cannot leave the component yet. The steps:
    confirmation were captured on the emulator in both navigation modes, light
    theme, before the move and after it: the same to the pixel apart from
    prices. The other screens were not opened.
-4. **`ButtonsGroupWithShade` loses `bottomEdgeSpace()`**, once nothing inside
-   page content depends on it. The three uses outside `HSScaffold` pad
-   themselves.
+4. **`ButtonsGroupWithShade` loses `bottomEdgeSpace()`.** Done. Two uses are
+   not in a bottom bar slot and wrap the group in `bottomEdgeSpace()`
+   themselves: `RootedDeviceScreen`, which `MainPage` shows without a
+   scaffold, and the Buy and Sell buttons of `CoinOverviewScreen`, a tab
+   inside the content of `CoinPage`'s scaffold whose buttons depend on data
+   the tab loads. `ActionButton` in `manageaccount/ui/SharedComponents` is
+   used only in slots. Checked on the emulator, light theme: Market filters
+   in both navigation modes and the Bitcoin coin page with three buttons are
+   unchanged. The coin page's buttons in gesture mode and the rooted device
+   screen were not seen.
 
 `ButtonsGroupVertical`, `ButtonsGroupHorizontal` and `BottomSearchBar` keep
 the modifier: they float over the content and are not in the slot.

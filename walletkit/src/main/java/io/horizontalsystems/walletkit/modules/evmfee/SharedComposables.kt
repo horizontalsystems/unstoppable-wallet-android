@@ -29,7 +29,6 @@ import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSIconButton
 import io.horizontalsystems.designkit.components.HSInput
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
-import io.horizontalsystems.walletkit.uiv3.components.bottombars.bottomEdgeSpace
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.HSCaution
 import io.horizontalsystems.walletkit.core.Warning
@@ -128,11 +127,7 @@ fun ButtonsGroupWithShade(
                     )
                 )
         )
-        Box(
-            modifier = Modifier
-                .background(ComposeAppTheme.colors.tyler)
-                .bottomEdgeSpace()
-        ) {
+        Box(modifier = Modifier.background(ComposeAppTheme.colors.tyler)) {
             ButtonsContent()
         }
     }
