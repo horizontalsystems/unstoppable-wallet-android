@@ -106,6 +106,7 @@ import io.horizontalsystems.walletkit.uiv3.components.AlertCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellSecondary
@@ -600,7 +601,9 @@ private fun SwapScreenInner(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                     ) {
-                        SwapNotices(split = uiState.split, currentStep = uiState.currentStep)
+                        HiddenWithKeyboard {
+                            SwapNotices(split = uiState.split, currentStep = uiState.currentStep)
+                        }
                         SwapActionButton(
                             currentStep = uiState.currentStep,
                             navigation = navigation,

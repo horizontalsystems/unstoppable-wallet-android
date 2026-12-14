@@ -48,6 +48,7 @@ import io.horizontalsystems.walletkit.modules.send.v2.SectionArrow
 import io.horizontalsystems.walletkit.modules.send.v2.SendAddressPage
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
@@ -185,13 +186,15 @@ fun CrossPayTabBody(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
         ) {
-            InfoCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                title = stringResource(R.string.CrossPay_Info_Title),
-                text = stringResource(R.string.CrossPay_Info_Description)
-            )
+            HiddenWithKeyboard {
+                InfoCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    title = stringResource(R.string.CrossPay_Info_Title),
+                    text = stringResource(R.string.CrossPay_Info_Description)
+                )
+            }
 
             CrossPayActionButton(
                 navigation = navigation,

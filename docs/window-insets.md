@@ -524,9 +524,16 @@ gets shorter and scrolls, and whatever is pinned to the bottom rises with it,
 in the `bottomBar` slot or placed by hand. `bottomEdgeSpace()` adds nothing
 then, so a button sits 16 dp above the keyboard.
 
-This replaces solutions 11, 12 and 13. Not put back: hiding the notices while
-the keyboard is open (15) and Swap's own keyboard following (14). Pages
-outside the scaffolds and bottom sheets are not covered.
+This replaces solutions 11, 12 and 13. Not put back: Swap's own keyboard
+following (14). Pages outside the scaffolds and bottom sheets are not covered.
+
+### Notices that give their place to the keyboard
+
+`HiddenWithKeyboard { … }` in `uiv3/components/HiddenWithKeyboard.kt` shows
+its content only while the keyboard is closed (`WindowInsets.isImeVisible`).
+It wraps the notices pinned above the action button: the Swap notices, the
+Private Send note and the CrossPay note. This is solution 15 again, without
+the custom inset it used to read.
 
 ### Space under pinned and floating elements
 
@@ -566,6 +573,12 @@ To be filled in as screens are checked, per navigation mode and theme.
 | Keyboard on Swap as a main tab | Nothing wrong: the scaffold inside the tab pads for what is left of the keyboard after the tab bar, so the button sits right above it. Checked with three buttons, light theme. | The keyboard, in the two scaffolds |
 | Swap with the "No quotes available" card | Nothing wrong with the keyboard open: the card and the button both fit. The notices above the button (old solution 15) were not reproduced. | |
 | Premium page, the subscription thank-you page and the plan sheet | Done. The close cross was 1 dp under the status bar's lower edge; the design has a 64 dp row for it below the status bar. The shared `PremiumPage` layout pads its content for the status bar again, while its glow still reaches the edges. The buttons are clear of the three buttons and of the handle through `bottomEdgeSpace()`. Premium page checked on the emulator; the thank-you page uses the same layout and was not opened. | 8, in `PremiumPage`, for the top only |
+| Swap and Send, switching tabs with the keyboard open (14) | The tab being left follows the closing keyboard down while it fades out: its button is seen sliding for one or two frames. The new tab opens with the keyboard closed and the button at the bottom. Checked on Swap opened as a page, three buttons, light theme. | |
+| Swap and Send, notice above the button with the keyboard open (15) | Done. The Split Swap, Private Send and CrossPay notes stayed visible with the keyboard open; on CrossPay the note started 5 dp under the "You will pay" row, with no room for another row. They are hidden while the keyboard is open and come back when it closes. Checked on the emulator with three buttons, light theme. | `HiddenWithKeyboard` |
+| Swap, returning from the token selector (16) | Nothing wrong: the keyboard is closed on leaving and the button is at the bottom from the first frame on return. The provider list was not opened. | |
+| Swap and Send, end of the content under the floating button (17) | Not seen: every form tried ends above the button. Needs a quote on the Split or CrossPay tab to show. | |
+| Send and CrossPay, focused field behind the button (18) | Not checked: the forms opened have one field, at the top. Needs a token with a memo field. | |
+| Send and CrossPay, keyboard left open after an action (19) | Nothing wrong where checked: switching tabs and opening Pay With both close the keyboard. The risky address confirmation and the action button were not reached. | |
 | Passcode pages | Not checked: the app blocks screenshots there. | |
 | Dark theme, three buttons | Pages on `HSScaffold` show a black strip (`tyler`) behind the buttons under dark grey content (`lawrence`): Swap, Send token list, Enter Address, Manage Wallets. In gesture mode the content reaches the edge and there is no strip. Accepted: the strip has the top bar's colour in both themes, as in light theme. | |
 | Welcome screen | Done. The consent line was behind the three buttons, and the text was centred against a space that started under the status bar. The content pads for the status bar and takes `bottomEdgeSpace()` at the bottom; the 34 dp minimum is gone, since the design now has 16 dp under the consent line and 24 dp for the handle. Checked with the e2e build on the emulator in both modes, light theme. | 9, with `bottomEdgeSpace()` |

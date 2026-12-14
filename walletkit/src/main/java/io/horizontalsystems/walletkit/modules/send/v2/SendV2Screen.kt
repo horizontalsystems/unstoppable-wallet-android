@@ -76,6 +76,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.headline1_leah
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
@@ -378,13 +379,15 @@ private fun ColumnScope.SendFormTab(
                     .align(Alignment.BottomCenter)
             ) {
                 if (isPrivateSend) {
-                    InfoCard(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp),
-                        title = stringResource(R.string.PrivateSend_Toggle_Title),
-                        text = stringResource(R.string.PrivateSend_Tab_Description)
-                    )
+                    HiddenWithKeyboard {
+                        InfoCard(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp),
+                            title = stringResource(R.string.PrivateSend_Toggle_Title),
+                            text = stringResource(R.string.PrivateSend_Tab_Description)
+                        )
+                    }
                 }
                 ButtonsGroupVertical {
                     val step = uiState.step
