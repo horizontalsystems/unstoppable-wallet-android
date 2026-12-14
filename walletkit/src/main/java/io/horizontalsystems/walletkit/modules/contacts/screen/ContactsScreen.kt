@@ -57,6 +57,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
+import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBarSpace
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuGroup
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuItemX
@@ -186,32 +187,48 @@ fun ContactsScreen(
                         }
                     }
                     VSpacer(12.dp)
+                    // The card is drawn row by row, so that the space for the search bar that
+                    // ends the list is outside it.
                     LazyColumn(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                            .clip(RoundedCornerShape(16.dp))
-                            .background(ComposeAppTheme.colors.lawrence),
+                            .padding(horizontal = 16.dp),
                         state = lazyListState
                     ) {
                         itemsIndexed(uiState.contacts) { index, contact ->
-                            Contact(contact) {
-                                if (viewModel.shouldShowReplaceWarning(contact)) {
-                                    selectedContact = contact
-                                    bottomSheetType = ContactsScreenBottomSheetType.ReplaceAddressConfirmation
-                                } else {
-                                    isSearchActive = false
-                                    coroutineScope.launch {
-                                        onNavigateToContact(contact)
+                            val last = index == uiState.contacts.size - 1
+                            Column(
+                                modifier = Modifier
+                                    .clip(
+                                        RoundedCornerShape(
+                                            topStart = if (index == 0) 16.dp else 0.dp,
+                                            topEnd = if (index == 0) 16.dp else 0.dp,
+                                            bottomStart = if (last) 16.dp else 0.dp,
+                                            bottomEnd = if (last) 16.dp else 0.dp,
+                                        )
+                                    )
+                                    .background(ComposeAppTheme.colors.lawrence)
+                            ) {
+                                Contact(contact) {
+                                    if (viewModel.shouldShowReplaceWarning(contact)) {
+                                        selectedContact = contact
+                                        bottomSheetType = ContactsScreenBottomSheetType.ReplaceAddressConfirmation
+                                    } else {
+                                        isSearchActive = false
+                                        coroutineScope.launch {
+                                            onNavigateToContact(contact)
+                                        }
                                     }
                                 }
-                            }
-                            if (index < uiState.contacts.size - 1) {
-                                HsDivider()
+                                if (!last) {
+                                    HsDivider()
+                                }
                             }
                         }
+                        item {
+                            BottomSearchBarSpace()
+                        }
                     }
-                    VSpacer(32.dp)
                 }
             } else {
                 if (uiState.searchMode) {

@@ -300,7 +300,9 @@ vertical padding), removed `item { VSpacer(88.dp) }`:
 - [x] `ReceiveTokenSelectScreen`
 - [x] `RoiSelectCoinsPage`
 - [x] `TokenSelectScreen`
-- [ ] `ContactsScreen`: has the bar and never had a clearance; nothing removed.
+- [x] `ContactsScreen`: has the bar and never had a clearance, so the last
+  contacts ended under it. The list ends with `BottomSearchBarSpace()` like
+  the others; its card is drawn row by row so that the space is outside it.
 
 Done for the eight ticked lists: each ends with `item { BottomSearchBarSpace() }`
 from `uiv3/components/bottom/BottomSearchBar.kt`. The spacer is sized like the
@@ -539,8 +541,8 @@ larger or doubled:
   (two spacers, about 64 dp)
 - [ ] `TransactionsScreen` (`VSpacer(20.dp)` + `VSpacer(70.dp)`),
   `MainSettingsScreen` (`padding(bottom = 36.dp)`)
-- [ ] `ContactsScreen`, `SwapSelectProviderPage`: the spacer follows the
-  scroll container instead of ending it.
+- [ ] `SwapSelectProviderPage`: the spacer follows the scroll container
+  instead of ending it.
 
 ## What the page-by-page pass shows
 
