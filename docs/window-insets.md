@@ -119,8 +119,9 @@ that lives in a single place.
   screen.
 - **Why:** these pages draw a glow or their own top area and so do not use
   `HSScaffold`.
-- **Where:** `pin/ui/PinScreen`, `usersubscription/ui/UiElements` (Premium),
-  `markdown/MarkdownPage`, `releasenotes/ReleaseNotesPage`.
+- **Where:** `pin/ui/PinScreen`, `usersubscription/ui/UiElements` (Premium).
+  `markdown/MarkdownPage` and `releasenotes/ReleaseNotesPage` had the same
+  modifiers although they are on `HSScaffold`, where they added nothing.
 
 ### 9. The welcome screen keeps a minimum space at the bottom
 
@@ -455,23 +456,24 @@ floating.
 
 ### Bottom elements pinned by hand
 
-Besides the overlays of 20 and the `weight(1f)` columns of 22:
+Most pinned buttons are now in the `bottomBar` slot of `HSScaffold` (see the
+plan at the end of this file), among them `BackupKeyPage`,
+`SetDuressPinIntroPage`, `TonConnectMainScreen`, `WCSessionScreen` and the
+UTXO expert mode bars, which were listed here. What is still pinned by hand:
 
 - [ ] `EnterAddressScreen`: `BoxWithConstraints(weight(1f))` with
   `heightIn(min = maxHeight)` and the custom `LastFillsColumn` layout, then a
   `Box` with the button below it.
 - [ ] `ResendBitcoinPage`: `Spacer(weight(1f))`, then the button with
   `padding(bottom = 32.dp)`.
-- [ ] `BackupKeyPage`: `Spacer(weight(1f))` and the button in a column that
-  does not scroll.
-- [ ] `SetDuressPinIntroPage`: `Spacer(weight(1f))` inside a scrolling column,
-  where the weight has no effect, so the button scrolls with the content.
-- [ ] `TonConnectMainScreen`: `ButtonsGroupWithShade` placed in the scaffold's
-  content box without an alignment.
-- [ ] `WCSessionScreen`, `ReleaseNotesPage`, `CoinAuditsPage`, Premium
-  `UiElements`: a footer or button below a `weight(1f)` block.
-- [ ] `UtxoExpertModeScreen`, `MoneroUtxoExpertModeScreen`: a `bottomBar` of a
-  fixed 62 dp height.
+- [ ] `ReleaseNotesPage`, `CoinAuditsPage`, Premium `UiElements`: a footer or
+  button below a `weight(1f)` block.
+- [ ] `NearAccountPickerPage`, `NearAccountNamePage`: the button in
+  `ButtonsGroupVertical` below a `weight(1f)` column. `RestoreBlockchains`
+  has the same group in the `bottomBar` slot. None of the three has the
+  shade; whether they should is undecided.
+- [ ] `CoinOverviewScreen`: Buy and Sell in `ButtonsGroupWithShade` inside a
+  tab's content, because the tab loads the data they depend on.
 - [ ] `SendV2Screen`: the Private Send card over the content is made opaque
   and deaf to touches (`.background(lawrence).pointerInput(Unit) {}`).
 
@@ -486,6 +488,14 @@ Besides the overlays of 20 and the `weight(1f)` columns of 22:
 - [ ] `PinScreen` (set, confirm, duress passcode pages): a raw `Box` with its
   own 64 dp top bar.
 - [ ] Premium pages (`UiElements`), `EntryPage`, the lock overlay in `Nav3`.
+- [ ] `RootedDeviceScreen`: a bare column that `MainPage` shows, with no top
+  bar.
+- [ ] `QRScannerActivity`: its own activity, the camera preview fills the
+  window.
+
+These pad for the system bars by hand because `HSScaffold` always draws a top
+bar with a title. A scaffold without a top bar would let them use the shared
+template; that is not done on this branch.
 - [ ] `MarketWidgetConfigurationActivity`: its own activity around
   `HSScaffold`.
 - [ ] Own windows: `ReceiveAddressScreen`'s amount `Dialog`, the Monero
@@ -513,7 +523,8 @@ and is kept as it is (see "What is still in place").
   dialog (from a `SideEffect`), `EnterBirthdayHeightPage` (after clearing);
   `MarketSearchPage` opens with search active.
 - [ ] **Shown only with the keyboard:** the word suggestions bar of
-  `RestorePhraseScreen` (`observeKeyboardState()`).
+  `RestorePhraseScreen` (`observeKeyboardState()`). It is part of that page's
+  bottom bar, under the Next button, so that it sits on the keyboard.
 
 ### End spacing with nothing to clear
 
@@ -537,9 +548,10 @@ larger or doubled:
   `ConfirmTransactionScreen` and the shade offset of `ButtonsGroupWithShade`.
   Each made its callers guess a height. A piece that reserves its own room
   removes the guess in about fifty screens.
-- Buttons are pinned in four different ways: the `bottomBar` slot, below a
+- Buttons were pinned in four different ways: the `bottomBar` slot, below a
   `weight(1f)` column, over the content at `BottomCenter`, and by a weighted
-  spacer. Only the first lets one shared place pad for the navigation bar.
+  spacer. Only the first lets one shared place pad for the navigation bar, so
+  the button groups were moved there.
 
 ## Solutions put back
 
@@ -642,7 +654,27 @@ To be filled in as screens are checked, per navigation mode and theme.
 | Dark theme, three buttons | Pages on `HSScaffold` show a black strip (`tyler`) behind the buttons under dark grey content (`lawrence`): Swap, Send token list, Enter Address, Manage Wallets. In gesture mode the content reaches the edge and there is no strip. Accepted: the strip has the top bar's colour in both themes, as in light theme. | |
 | Welcome screen | Done. The consent line was behind the three buttons, and the text was centred against a space that started under the status bar. The content pads for the status bar and takes `bottomEdgeSpace()` at the bottom; the 34 dp minimum is gone, since the design now has 16 dp under the consent line and 24 dp for the handle. Checked with the e2e build on the emulator in both modes, light theme. | 9, with `bottomEdgeSpace()` |
 
-## Planned last: the bottom bar slot pads, the button group does not
+## Checked on a device at the end
+
+A phone with a 1080 x 2400 screen, the end-to-end build:
+
+- Gestures, light theme: the end of the Balance list, the Send token list,
+  Market filters and its Blockchains list, an EVM send confirmation while
+  loading and loaded, the restore blockchains list, the watch address page,
+  the recovery phrase and private key pages, the Bitcoin coin page, the add
+  node and new wallet forms with the keyboard, the set passcode page and the
+  QR scanner.
+- Three buttons, dark theme: Balance, the Send token list, Market filters, a
+  send confirmation, and the recovery phrase import with the keyboard open.
+
+Found there and fixed: the word suggestions bar of the recovery phrase import
+showed above the Next button.
+
+Not opened on any device: the NEAR account pages, the Monero UTXO screen,
+the swap info page with its refund button, the rooted device screen and the
+Zcash migration page.
+
+## Done last: the bottom bar slot pads, the button group does not
 
 Done after sections 20 to 23 of the to-do list.
 
