@@ -33,6 +33,9 @@ of `WindowInsets.tappableElement` joined with `WindowInsets.ime`.
   reaches the screen edge and the handle is drawn over it.
 - Only the bottom side is taken: the top side of `tappableElement` is the
   status bar, which the top bar handles.
+- Some phones report a tappable area in gesture mode too, taller than the
+  navigation bar they draw. The tappable area is counted only when the
+  navigation bar is as tall as it, which is the three-button case.
 - With the keyboard open the page ends at the keyboard's top: the content
   gets shorter and scrolls, and the bottom bar rises with it.
 - The `bottomBar` is wrapped in `bottomEdgeSpace()`, so a bar needs no
