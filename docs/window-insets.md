@@ -560,43 +560,6 @@ get it by moving to a shared container.
 It is for pinned and floating elements only. A list reaches the screen edge
 and takes its room as content padding.
 
-## Planned: the bottom bar slot pads, the button group does not
-
-Today the space above the handle is added by each pinned component:
-`ButtonsGroupWithShade`, the two `ButtonsGroup` containers, the search bar,
-and by hand on a bar that is none of these (the UTXO expert mode bars). The
-aim is one place for everything in a page's bottom bar: the `bottomBar` slot
-of `HSScaffold`.
-
-Where `ButtonsGroupWithShade` is used, 45 places:
-
-| Placement | Count |
-|---|---|
-| In the `bottomBar` slot of `HSScaffold` | 14 |
-| Inside the content of an `HSScaffold` page: under a `weight(1f)` column, or over the content at `BottomCenter` | 28 |
-| Outside `HSScaffold`: `CoinOverviewScreen`, `RootedDeviceScreen`, a sheet in `manageaccount/ui/SharedComponents` | 3 |
-
-Because of the 28, the modifier cannot leave the component yet. The steps:
-
-1. **The slot pads.** `HSScaffold` wraps its bottom bar in
-   `bottomEdgeSpace()`. `bottomBar` becomes nullable with `null` as the
-   default, as in `HSScaffoldEdgeToEdge`: a wrapper around an empty slot would
-   still take 24 dp in gesture mode and lift the content of every page
-   without a bar. The two UTXO screens drop their own `bottomEdgeSpace()`.
-   `SwapInfoPage` passes a bar whose content is conditional; it passes `null`
-   when it has nothing to show. Nothing doubles in the 14 screens: the space
-   is counted through window insets.
-2. **The 28 screens move their button group into the slot.** Most of them are
-   the screens of section 22, so the trailing spacer for the shade is settled
-   in the same pass. `ConfirmTransactionScreen` is one of them and covers
-   every confirm page.
-3. **`ButtonsGroupWithShade` loses `bottomEdgeSpace()`**, once nothing inside
-   page content depends on it. The three uses outside `HSScaffold` pad
-   themselves.
-
-`ButtonsGroupVertical`, `ButtonsGroupHorizontal` and `BottomSearchBar` keep
-the modifier: they float over the content and are not in the slot.
-
 ## Problems found without them
 
 To be filled in as screens are checked, per navigation mode and theme.
@@ -623,3 +586,54 @@ To be filled in as screens are checked, per navigation mode and theme.
 | Markdown and release notes pages (8) | Nothing to do: both are on `HSScaffold`, so the padding removed from their content was redundant. Not opened. | |
 | Dark theme, three buttons | Pages on `HSScaffold` show a black strip (`tyler`) behind the buttons under dark grey content (`lawrence`): Swap, Send token list, Enter Address, Manage Wallets. In gesture mode the content reaches the edge and there is no strip. Accepted: the strip has the top bar's colour in both themes, as in light theme. | |
 | Welcome screen | Done. The consent line was behind the three buttons, and the text was centred against a space that started under the status bar. The content pads for the status bar and takes `bottomEdgeSpace()` at the bottom; the 34 dp minimum is gone, since the design now has 16 dp under the consent line and 24 dp for the handle. Checked with the e2e build on the emulator in both modes, light theme. | 9, with `bottomEdgeSpace()` |
+
+## Planned last: the bottom bar slot pads, the button group does not
+
+To be done after sections 20, 21 and 23 of the to-do list. Section 22 is left
+for step 2 here.
+
+Today the space above the handle is added by each pinned component:
+`ButtonsGroupWithShade`, the two `ButtonsGroup` containers, the search bar,
+and by hand on a bar that is none of these (the UTXO expert mode bars). The
+aim is one place for everything in a page's bottom bar: the `bottomBar` slot
+of `HSScaffold`.
+
+Where `ButtonsGroupWithShade` is used, 45 places:
+
+| Placement | Count |
+|---|---|
+| In the `bottomBar` slot of `HSScaffold` | 14 |
+| Inside the content of an `HSScaffold` page: under a `weight(1f)` column, or over the content at `BottomCenter` | 28 |
+| Outside `HSScaffold`: `CoinOverviewScreen`, `RootedDeviceScreen`, a sheet in `manageaccount/ui/SharedComponents` | 3 |
+
+Because of the 28, the modifier cannot leave the component yet. The steps:
+
+1. **The slot pads.** `HSScaffold` wraps its bottom bar in
+   `bottomEdgeSpace()`. `bottomBar` becomes nullable with `null` as the
+   default, as in `HSScaffoldEdgeToEdge`: a wrapper around an empty slot would
+   still take 24 dp in gesture mode and lift the content of every page
+   without a bar. The two UTXO screens drop their own `bottomEdgeSpace()`.
+   `SwapInfoPage` passes a bar whose content is conditional; it passes `null`
+   when it has nothing to show. Nothing doubles in the 14 screens: the space
+   is counted through window insets.
+2. **The shade takes its own room.** `ButtonsGroupWithShade` is a 24 dp
+   gradient followed by the buttons, drawn shifted up with
+   `.offset(y = -(24.dp))`, so the gradient lies over the last 24 dp of the
+   content wherever the group sits. That is the cause of section 22, and the
+   slot padding does not touch it: it adds space under the buttons, not above
+   them. Without the offset the gradient is laid out above the buttons and
+   covers nothing, so no screen needs a trailing spacer and section 22 is
+   settled from the component. Two things change and need a look on a device
+   in both navigation modes: scrolling content no longer fades out under the
+   gradient but ends at a straight edge 24 dp above the buttons, and the
+   buttons move down by the 24 dp the offset left empty under the group.
+3. **The 28 screens move their button group into the slot.** Most of them are
+   the screens of section 22, which step 2 has already settled, so each is
+   touched once. `ConfirmTransactionScreen` is one of them and covers every
+   confirm page.
+4. **`ButtonsGroupWithShade` loses `bottomEdgeSpace()`**, once nothing inside
+   page content depends on it. The three uses outside `HSScaffold` pad
+   themselves.
+
+`ButtonsGroupVertical`, `ButtonsGroupHorizontal` and `BottomSearchBar` keep
+the modifier: they float over the content and are not in the slot.
