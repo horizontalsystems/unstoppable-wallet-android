@@ -42,6 +42,7 @@ import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.helpers.HudHelper
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.multiswap.SplitAddressRow
 import io.horizontalsystems.walletkit.modules.multiswap.SwapInfoSheet
@@ -201,9 +202,10 @@ fun SwapInfoScreen(recordId: Int, navigation: HSNavigation) {
                     titleCustom = stringResource(R.string.SwapInfo_SwapStoppedByProvider),
                     text = stringResource(R.string.SwapInfo_SwapStoppedByProviderDescription),
                 )
+                ButtonsGroupShadeSpace()
+            } else {
+                VSpacer(32.dp)
             }
-
-            VSpacer(32.dp)
         }
     }
 }

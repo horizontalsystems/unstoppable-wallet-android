@@ -34,6 +34,7 @@ import io.horizontalsystems.walletkit.core.title
 import io.horizontalsystems.walletkit.modules.balance.token.BirthdayHeightInputField
 import io.horizontalsystems.walletkit.modules.balance.ui.WheelDatePickerBottomSheet
 import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.BirthdayHeightConfig
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.ui.compose.components.InfoText
 import io.horizontalsystems.walletkit.ui.compose.components.TextPreprocessor
@@ -172,7 +173,7 @@ fun RestoreBirthdayHeightScreen(
                 captionSB_grey(text = uiState.blockDateText ?: "")
             }
 
-            Spacer(Modifier.height(24.dp))
+            ButtonsGroupShadeSpace()
         }
     }
 }

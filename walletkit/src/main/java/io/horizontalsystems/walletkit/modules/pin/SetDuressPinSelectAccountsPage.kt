@@ -18,6 +18,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.entities.Account
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
@@ -89,10 +90,12 @@ fun SetDuressPinSelectAccountsScreen(navigation: HSNavigation) {
                         selected.remove(account.id)
                     }
                 }
-                VSpacer(height = 32.dp)
             }
 
             if (watchAccounts.isNotEmpty()) {
+                if (regularAccounts.isNotEmpty()) {
+                    VSpacer(height = 32.dp)
+                }
                 ItemsSection(
                     title = stringResource(R.string.DuressPinSelectAccounts_SectionWatchWallets_Title),
                     items = watchAccounts,
@@ -104,8 +107,8 @@ fun SetDuressPinSelectAccountsScreen(navigation: HSNavigation) {
                         selected.remove(account.id)
                     }
                 }
-                VSpacer(height = 32.dp)
             }
+            ButtonsGroupShadeSpace()
         }
     }
 }
