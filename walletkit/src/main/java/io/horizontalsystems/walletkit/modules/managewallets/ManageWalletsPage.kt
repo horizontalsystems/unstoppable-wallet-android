@@ -43,6 +43,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.ListEmptyView
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
+import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBarSpace
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellLeftImage
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellPrimary
@@ -220,6 +221,7 @@ private fun ManageWalletsScreen(
                                     )
                                     HsDivider()
                                 }
+                                item { BottomSearchBarSpace() }
                             }
                         }
                     }

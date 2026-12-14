@@ -36,6 +36,7 @@ import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
+import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBarSpace
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellLeftSelectors
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellPrimary
@@ -159,6 +160,7 @@ fun ManageAccountsScreen(navigation: HSNavigation, mode: ManageAccountsModule.Mo
                             }
                         }
                     }
+                    item { BottomSearchBarSpace() }
                 }
             }
 

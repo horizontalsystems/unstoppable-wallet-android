@@ -43,6 +43,7 @@ import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
+import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBarSpace
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -167,6 +168,7 @@ fun RoiSelectCoinsScreen(navigation: HSNavigation) {
                         )
                     }
                 }
+                item { BottomSearchBarSpace() }
             }
         }
 

@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -67,7 +68,7 @@ fun BoxScope.BottomSearchBar(
         modifier = modifier
             .align(Alignment.BottomCenter)
             .bottomEdgeSpace()
-            .padding(horizontal = 24.dp, vertical = 16.dp),
+            .padding(horizontal = 24.dp, vertical = SearchBarVerticalPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         FloatingSearchBar(
@@ -104,6 +105,23 @@ fun BoxScope.BottomSearchBar(
     }
 }
 
+/**
+ * The room [BottomSearchBar] takes at the bottom of the screen. A list the bar floats over ends
+ * with it, so that its last row can be scrolled clear of the bar. It is sized like the bar
+ * itself, the space above the screen edge included, so no screen has to guess a height.
+ */
+@Composable
+fun BottomSearchBarSpace(modifier: Modifier = Modifier) {
+    Spacer(
+        modifier = modifier
+            .bottomEdgeSpace()
+            .height(SearchBarHeight + SearchBarVerticalPadding * 2)
+    )
+}
+
+private val SearchBarHeight = 48.dp
+private val SearchBarVerticalPadding = 16.dp
+
 @Composable
 fun FloatingSearchBar(
     searchQuery: String,
@@ -129,7 +147,7 @@ fun FloatingSearchBar(
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
             .background(ComposeAppTheme.colors.blade)
-            .height(48.dp)
+            .height(SearchBarHeight)
             .focusRequester(focusRequester)
             .testTag(TestTags.SEARCH_BAR)
             .clickable {

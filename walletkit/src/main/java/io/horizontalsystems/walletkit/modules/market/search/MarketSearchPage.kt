@@ -58,6 +58,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.headline2_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
+import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBarSpace
 import io.horizontalsystems.marketkit.models.Coin
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -206,6 +207,7 @@ fun MarketSearchScreen(
                         item {
                             HsDivider()
                         }
+                        item { BottomSearchBarSpace() }
                     }
                 }
 

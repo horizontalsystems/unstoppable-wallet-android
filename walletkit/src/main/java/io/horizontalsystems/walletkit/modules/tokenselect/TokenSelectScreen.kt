@@ -32,6 +32,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.ListEmptyView
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
+import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBarSpace
 import kotlinx.coroutines.launch
 
 @Composable
@@ -140,6 +141,7 @@ fun TokenSelectScreen(
                                     )
                                     HsDivider()
                                 }
+                                item { BottomSearchBarSpace() }
                             }
                         }
                     }

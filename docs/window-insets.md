@@ -291,15 +291,22 @@ a guessed height.
 Under `BottomSearchBar` (aligns itself `BottomCenter`, 48 dp high, 16 dp
 vertical padding), removed `item { VSpacer(88.dp) }`:
 
-- [ ] `ManageAccountsPage`
-- [ ] `ManageWalletsPage`
-- [ ] `MarketSearchPage`
-- [ ] `SelectSwapCoinDialogScreen`
-- [ ] `OpenCryptoPayScreen`
-- [ ] `ReceiveTokenSelectScreen`
-- [ ] `RoiSelectCoinsPage`
-- [ ] `TokenSelectScreen`
+- [x] `ManageAccountsPage`
+- [x] `ManageWalletsPage`
+- [x] `MarketSearchPage`
+- [x] `SelectSwapCoinDialogScreen`
+- [x] `OpenCryptoPayScreen`
+- [x] `ReceiveTokenSelectScreen`
+- [x] `RoiSelectCoinsPage`
+- [x] `TokenSelectScreen`
 - [ ] `ContactsScreen`: has the bar and never had a clearance; nothing removed.
+
+Done for the eight ticked lists: each ends with `item { BottomSearchBarSpace() }`
+from `uiv3/components/bottom/BottomSearchBar.kt`. The spacer is sized like the
+bar, `bottomEdgeSpace()` included, so it is right in both navigation modes and
+no screen holds a number. Checked on the emulator on the Send token list in
+both modes, light theme: the last row stops 16 dp above the bar. The other
+seven use the same line and were not opened.
 
 Under hand-pinned buttons:
 
