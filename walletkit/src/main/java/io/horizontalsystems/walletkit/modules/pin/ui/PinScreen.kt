@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.Icon
 import androidx.compose.material.ripple
 import androidx.compose.runtime.Composable
@@ -51,9 +53,13 @@ fun PinScreen(
     ) {
         WelcomeGlow(animate = false, startAt = GLOW_SETTLED)
 
+        // The glow reaches the screen edges; the top bar and the keypad stay clear of the
+        // system bars
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
         ) {
             // A short screen keeps only the room the button needs under the keypad
             val bottomRoom = if (maxHeight < SHORT_SCREEN_BELOW) 72.dp else 104.dp
