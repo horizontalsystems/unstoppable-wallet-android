@@ -518,11 +518,16 @@ private fun SwapScreenInner(
             }
         }
 
-        Box(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(ComposeAppTheme.colors.lawrence)
+        ) {
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .background(ComposeAppTheme.colors.lawrence)
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
             ) {
                 SwapInput(
                     amountIn = uiState.amountIn,
@@ -558,67 +563,49 @@ private fun SwapScreenInner(
                         onEnterAmount(null)
                     }
                 )
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                ) {
-                    Column(
+                var showRegularPrice by remember(uiState.initialShowRegularPrice, uiState.tokenIn, uiState.tokenOut) {
+                    mutableStateOf(uiState.initialShowRegularPrice)
+                }
+
+                if (quote != null) {
+                    ProviderCellInfo(
+                        quote = quote,
+                        showRegularPrice = showRegularPrice,
+                        onClickPrice = {
+                            showRegularPrice = !showRegularPrice
+                        },
+                        onClickProvider = {
+                            clearFocusAndNavigate(onClickProvider)
+                        },
+                    )
+                }
+
+                if (quote == null && uiState.suggestedPath != null) {
+                    VSpacer(height = 16.dp)
+                    SwapSuggestedPathCard(
+                        path = uiState.suggestedPath,
                         modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(rememberScrollState())
-                    ) {
-                        var showRegularPrice by remember(uiState.initialShowRegularPrice, uiState.tokenIn, uiState.tokenOut) {
-                            mutableStateOf(uiState.initialShowRegularPrice)
-                        }
-
-                        if (quote != null) {
-                            ProviderCellInfo(
-                                quote = quote,
-                                showRegularPrice = showRegularPrice,
-                                onClickPrice = {
-                                    showRegularPrice = !showRegularPrice
-                                },
-                                onClickProvider = {
-                                    clearFocusAndNavigate(onClickProvider)
-                                },
-                            )
-                        }
-
-                        if (quote == null && uiState.suggestedPath != null) {
-                            VSpacer(height = 16.dp)
-                            SwapSuggestedPathCard(
-                                path = uiState.suggestedPath,
-                                modifier = Modifier
-                                    .padding(horizontal = 16.dp)
-                                    .testTag(TestTags.SWAP_SUGGESTED_PATH),
-                                onSwapFirstHop = onSwapFirstHop,
-                            )
-                        }
-                    }
-
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                    ) {
-                        HiddenWithKeyboard {
-                            SwapNotices(split = uiState.split, currentStep = uiState.currentStep)
-                        }
-                        SwapActionButton(
-                            currentStep = uiState.currentStep,
-                            navigation = navigation,
-                            onActionCompleted = onActionCompleted,
-                            onActionStarted = onActionStarted,
-                            onEnableTokenIn = {
-                                focusManager.clearFocus()
-                                onEnableTokenIn()
-                            },
-                            proceedEnabled = proceedEnabled,
-                            onClickNext = onClickNext
-                        )
-                    }
+                            .padding(horizontal = 16.dp)
+                            .testTag(TestTags.SWAP_SUGGESTED_PATH),
+                        onSwapFirstHop = onSwapFirstHop,
+                    )
                 }
             }
+            HiddenWithKeyboard {
+                SwapNotices(split = uiState.split, currentStep = uiState.currentStep)
+            }
+            SwapActionButton(
+                currentStep = uiState.currentStep,
+                navigation = navigation,
+                onActionCompleted = onActionCompleted,
+                onActionStarted = onActionStarted,
+                onEnableTokenIn = {
+                    focusManager.clearFocus()
+                    onEnableTokenIn()
+                },
+                proceedEnabled = proceedEnabled,
+                onClickNext = onClickNext
+            )
         }
     }
 }

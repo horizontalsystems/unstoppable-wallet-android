@@ -339,15 +339,15 @@ its own:
   device.
 - [x] `WatchAddressPage`: `VSpacer(72.dp)` under `ButtonsGroupWithShade` in a
   `Box` at `BottomCenter`.
-- [ ] `SwapPage`: `VSpacer(height = 32.dp)` under the notices and action
-  button (what was left of solution 17). Left open with 17: no form tried was
-  long enough to reach the button.
-
-### 21. A fixed padding clears a button that no longer floats
-
-The button is in the `bottomBar` slot or below the column, so these looked
-like leftovers of an overlay layout.
-
+- [x] `SwapPage`: `VSpacer(height = 32.dp)` under the notices and action
+  button (what was left of solution 17). The fixed spacer stays out, but the
+  problem of 17 was real: on a phone, with the keyboard open, the suggested
+  path card ended under the action button and could not be scrolled clear.
+  On `SwapPage`, `SendV2Screen` and `CrossPayTab` the action button no longer
+  lies over the form: the scrolling form takes the room above and the button
+  is placed under it in the same column, so nothing can end behind it and no
+  spacer is needed. On Swap the two amount inputs scroll with the rest of the
+  form, so that with the keyboard open the whole form can be moved.
 - [x] `SendConfirmationScreen`: `.padding(bottom = 106.dp)` on the scrolled column.
 - [x] `ZcashMigrationScreen`: `.padding(bottom = 106.dp)`.
 - [x] `ResendBitcoinPage`: `.padding(bottom = 106.dp)`.

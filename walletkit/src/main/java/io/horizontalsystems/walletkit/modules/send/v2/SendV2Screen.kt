@@ -284,14 +284,15 @@ private fun ColumnScope.SendFormTab(
 
             SendStep.Proceed -> stringResource(R.string.Button_Next)
         }
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
         ) {
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
+                    .weight(1f)
+                    .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
             ) {
                 val step = uiState.step
@@ -373,52 +374,46 @@ private fun ColumnScope.SendFormTab(
                     )
                 }
             }
-
-            Column(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-            ) {
-                if (isPrivateSend) {
-                    HiddenWithKeyboard {
-                        InfoCard(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp),
-                            title = stringResource(R.string.PrivateSend_Toggle_Title),
-                            text = stringResource(R.string.PrivateSend_Tab_Description)
-                        )
-                    }
+            if (isPrivateSend) {
+                HiddenWithKeyboard {
+                    InfoCard(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp),
+                        title = stringResource(R.string.PrivateSend_Toggle_Title),
+                        text = stringResource(R.string.PrivateSend_Tab_Description)
+                    )
                 }
-                ButtonsGroupVertical {
-                    val step = uiState.step
-                    if (step is SendStep.ActionRequired) {
-                        val action = step.action
-                        val executor = action.executor(navigation, viewModel::onActionCompleted)
+            }
+            ButtonsGroupVertical {
+                val step = uiState.step
+                if (step is SendStep.ActionRequired) {
+                    val action = step.action
+                    val executor = action.executor(navigation, viewModel::onActionCompleted)
 
-                        HSButton(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag(TestTags.SEND_ACTION),
-                            variant = ButtonVariant.Secondary,
-                            title = buttonTitle,
-                            loadingIndicator = action.inProgress,
-                            enabled = !action.inProgress,
-                        ) {
-                            executor()
-                        }
-                    } else {
-                        HSButton(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag(TestTags.SEND_NEXT),
-                            title = buttonTitle,
-                            enabled = step is SendStep.Proceed,
-                        ) {
-                            if (uiState.riskyAddress) {
-                                confirmRiskyAddress()
-                            } else {
-                                proceed()
-                            }
+                    HSButton(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag(TestTags.SEND_ACTION),
+                        variant = ButtonVariant.Secondary,
+                        title = buttonTitle,
+                        loadingIndicator = action.inProgress,
+                        enabled = !action.inProgress,
+                    ) {
+                        executor()
+                    }
+                } else {
+                    HSButton(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag(TestTags.SEND_NEXT),
+                        title = buttonTitle,
+                        enabled = step is SendStep.Proceed,
+                    ) {
+                        if (uiState.riskyAddress) {
+                            confirmRiskyAddress()
+                        } else {
+                            proceed()
                         }
                     }
                 }

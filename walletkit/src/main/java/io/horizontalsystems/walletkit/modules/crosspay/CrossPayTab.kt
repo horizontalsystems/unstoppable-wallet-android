@@ -47,7 +47,6 @@ import io.horizontalsystems.walletkit.modules.send.v2.InfoCard
 import io.horizontalsystems.walletkit.modules.send.v2.SectionArrow
 import io.horizontalsystems.walletkit.modules.send.v2.SendAddressPage
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
@@ -129,10 +128,11 @@ fun CrossPayTabBody(
         viewModel.onSelectRecipient(SendRecipient(it.address, it.risky, it.owner))
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .weight(1f)
+                .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
         ) {
             // No balance and no percent shortcuts: the amount is what the recipient gets,
@@ -181,34 +181,28 @@ fun CrossPayTabBody(
                 },
             )
         }
-
-        Column(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-        ) {
-            HiddenWithKeyboard {
-                InfoCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    title = stringResource(R.string.CrossPay_Info_Title),
-                    text = stringResource(R.string.CrossPay_Info_Description)
-                )
-            }
-
-            CrossPayActionButton(
-                navigation = navigation,
-                uiState = uiState,
-                onActionComplete = viewModel::onActionCompleted,
-                onProceed = {
-                    if (uiState.riskyAddress) {
-                        confirmRiskyAddress()
-                    } else {
-                        proceed()
-                    }
-                },
+        HiddenWithKeyboard {
+            InfoCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                title = stringResource(R.string.CrossPay_Info_Title),
+                text = stringResource(R.string.CrossPay_Info_Description)
             )
         }
+
+        CrossPayActionButton(
+            navigation = navigation,
+            uiState = uiState,
+            onActionComplete = viewModel::onActionCompleted,
+            onProceed = {
+                if (uiState.riskyAddress) {
+                    confirmRiskyAddress()
+                } else {
+                    proceed()
+                }
+            },
+        )
     }
 }
 
