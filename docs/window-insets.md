@@ -419,11 +419,20 @@ Not removed: `SetDuressPinSelectAccountsPage` ends with
 Search is switched off, then the navigation waits. The wait is removed; the
 navigation runs at once.
 
-- [ ] `ContactsScreen`: `delay(200)` before opening a contact.
-- [ ] `MarketSearchPage`: `delay(200)` before opening a coin, `delay(500)`
+- [x] `ContactsScreen`: `delay(200)` before opening a contact.
+- [x] `MarketSearchPage`: `delay(200)` before opening a coin, `delay(500)`
   before opening the filters page.
-- [ ] `OpenCryptoPayScreen`: `delay(200)` before paying with the chosen token.
-- [ ] `TokenSelectScreen`: `delay(200)` before returning the chosen token.
+- [x] `OpenCryptoPayScreen`: `delay(200)` before paying with the chosen token.
+- [x] `TokenSelectScreen`: `delay(200)` before returning the chosen token.
+
+None of the waits is put back. Recorded on the emulator, three buttons, light
+theme, with the keyboard open: picking a token from the Send list and opening
+a coin from Market Search. The next page slides in at once while the keyboard
+slides away under it, the next page is laid out at full height from its first
+frame, and on return the list is whole. The closing of the keyboard on every
+page change in `Nav3` is what makes the waits unnecessary. `ContactsScreen`,
+`OpenCryptoPayScreen` and the Market Search filters page follow the same
+pattern and were not opened.
 
 ## Left in place
 
