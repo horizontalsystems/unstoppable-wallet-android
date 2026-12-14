@@ -3,13 +3,10 @@ package io.horizontalsystems.walletkit.uiv3.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.tappableElement
@@ -18,7 +15,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.ui.compose.components.IMenuItem
 import io.horizontalsystems.walletkit.uiv3.components.bars.HSTopAppBar
@@ -71,55 +67,6 @@ fun HSScaffold(
                 .padding(it)
                 .fillMaxSize(),
             content = { content() }
-        )
-    }
-}
-
-/**
- * A screen whose content reaches the bottom edge of the screen, behind the system navigation
- * bar. Meant for lists and other content that should show through the bar.
- *
- * [content] receives the space the navigation bar covers. A scrolling container passes it on as
- * its content padding, so that the last of the content can be scrolled clear of the bar. The
- * bottom bar is kept above the three-button bar, as in [HSScaffold].
- */
-@Composable
-fun HSScaffoldEdgeToEdge(
-    title: String,
-    modifier: Modifier = Modifier,
-    menuItems: List<IMenuItem> = listOf(),
-    onBack: (() -> Unit)? = null,
-    backIcon: Int? = null,
-    leadingIcon: (@Composable () -> Unit)? = null,
-    bottomBar: (@Composable () -> Unit)? = null,
-    content: @Composable BoxScope.(PaddingValues) -> Unit
-) {
-    val navigationBarHeight = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-
-    Scaffold(
-        modifier = modifier.windowInsetsPadding(WindowInsets.ime),
-        topBar = {
-            HSTopAppBar(title, menuItems, onBack, backIcon, leadingIcon)
-        },
-        bottomBar = {
-            // Without a bar nothing is laid out here, so the content keeps the full height.
-            if (bottomBar != null) {
-                Box(
-                    modifier = Modifier
-                        .windowInsetsPadding(WindowInsets.tappableElement.only(WindowInsetsSides.Bottom))
-                ) {
-                    bottomBar()
-                }
-            }
-        },
-        backgroundColor = ComposeAppTheme.colors.tyler,
-    ) {
-        val covered = (navigationBarHeight - it.calculateBottomPadding()).coerceAtLeast(0.dp)
-        Box(
-            modifier = Modifier
-                .padding(it)
-                .fillMaxSize(),
-            content = { content(PaddingValues(bottom = covered)) }
         )
     }
 }

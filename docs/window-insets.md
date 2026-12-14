@@ -476,8 +476,6 @@ UTXO expert mode bars, which were listed here. What is still pinned by hand:
   shade; whether they should is undecided.
 - [ ] `CoinOverviewScreen`: Buy and Sell in `ButtonsGroupWithShade` inside a
   tab's content, because the tab loads the data they depend on.
-- [ ] `SendV2Screen`: the Private Send card over the content is made opaque
-  and deaf to touches (`.background(lawrence).pointerInput(Unit) {}`).
 
 ### Screen-size arithmetic
 
@@ -557,7 +555,7 @@ larger or doubled:
 
 ## Solutions put back
 
-### The two scaffolds
+### The scaffold
 
 `uiv3/components/HSScaffold.kt` holds the rule for every page:
 
@@ -569,24 +567,17 @@ larger or doubled:
   the handle is drawn over it. A screen needs no inset handling of its own.
   This replaces solutions 1, 2 and 4: the bottom bar is lifted with the
   content, so a pinned button does not pad itself.
-- `HSScaffoldEdgeToEdge` lets the content reach the screen edge behind the
-  navigation bar. The content receives the height the bar covers as
-  `PaddingValues`, for a list to pass on as `contentPadding`, so that the last
-  row can be scrolled clear. Its bottom bar is kept above the three-button bar.
-  No screen uses it yet; the coin page and Transactions are the first
-  candidates.
 
-A page is on `HSScaffold` unless it is moved on purpose.
+It is the only scaffold. No page lets its content reach the screen edge
+behind the three-button bar; if one should, that is an option to add to
+`HSScaffold`, not a second scaffold.
 
-Both scaffolds pad for the bottom side of `tappableElement` only. Its top
-side is the status bar, in both navigation modes, and the top bar handles
-that. `HSScaffoldEdgeToEdge` takes its bottom bar as an optional parameter:
-without one nothing is laid out in the slot, so the content keeps the full
-height.
+The scaffold pads for the bottom side of `tappableElement` only. Its top side
+is the status bar, in both navigation modes, and the top bar handles that.
 
 ### The keyboard
 
-Both scaffolds also pad for `WindowInsets.ime`. `HSScaffold` takes the larger
+The scaffold also pads for `WindowInsets.ime`. It takes the larger
 of it and the three-button bar, since the keyboard's inset contains the
 navigation bar. With the keyboard open a page ends at its top: the content
 gets shorter and scrolls, and whatever is pinned to the bottom rises with it,
@@ -594,7 +585,7 @@ in the `bottomBar` slot or placed by hand. `bottomEdgeSpace()` adds nothing
 then, so a button sits 16 dp above the keyboard.
 
 This replaces solutions 11, 12 and 13. Not put back: Swap's own keyboard
-following (14). Pages outside the scaffolds and bottom sheets are not covered.
+following (14). Pages outside the scaffold and bottom sheets are not covered.
 
 ### Notices that give their place to the keyboard
 
@@ -699,7 +690,7 @@ Because of the 28, the modifier cannot leave the component yet. The steps:
 
 1. **The slot pads.** `HSScaffold` wraps its bottom bar in
    `bottomEdgeSpace()`. `bottomBar` becomes nullable with `null` as the
-   default, as in `HSScaffoldEdgeToEdge`: a wrapper around an empty slot would
+   default: a wrapper around an empty slot would
    still take 24 dp in gesture mode and lift the content of every page
    without a bar. The two UTXO screens drop their own `bottomEdgeSpace()`.
    `SwapInfoPage` passes a bar whose content is conditional; it passes `null`
