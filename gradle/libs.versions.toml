@@ -83,7 +83,7 @@ marketKit = "73387dd"
 solanaKit = "d5a3b0f"
 tronKit = "4033245"
 thorchainKit = "568a089"
-zcashSdk = "8.3.0-hs.1"
+zcashSdk = "8.3.0-hs.3"
 
 # Binance
 binanceConnector = "3.4.1"

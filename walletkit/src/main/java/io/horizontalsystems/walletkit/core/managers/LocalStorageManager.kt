@@ -217,19 +217,6 @@ class LocalStorageManager(
             preferences.edit().putStringSet("zcashMigrationTransactionIds", value).apply()
         }
 
-    // Absent until a height was decided; 0 is a decision too (see ZcashNu8ActivationManager).
-    override var zcashNu8ActivationHeight: Long?
-        get() = if (preferences.contains("zcashNu8ActivationHeight")) {
-            preferences.getLong("zcashNu8ActivationHeight", 0L)
-        } else {
-            null
-        }
-        set(value) {
-            value?.let {
-                preferences.edit().putLong("zcashNu8ActivationHeight", it).apply()
-            } ?: preferences.edit().remove("zcashNu8ActivationHeight").apply()
-        }
-
     override var baseCurrencyCode: String?
         get() = preferences.getString(BASE_CURRENCY_CODE, null)
         set(value) {

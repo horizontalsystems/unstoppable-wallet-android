@@ -238,8 +238,6 @@ class ZcashAdapter(
         accountBirthday = birthday?.value
 
         synchronizer = runBlocking {
-            // The NU8 activation height must be in the SDK before anything builds a transaction
-            ZcashNu8Activation.manager.ensureApplied()
             SlipstreamSynchronizer.new(
                 alias = getValidAliasFromAccountId(wallet.account.id),
                 birthday = birthday,
@@ -301,7 +299,6 @@ class ZcashAdapter(
 
     override fun start() {
         subscribe(synchronizer)
-        adapterScope.launch { ZcashNu8Activation.manager.keepCurrent() }
         if (!existingWallet) {
             localStorage.zcashAccountIds += wallet.account.id
         }
@@ -367,7 +364,7 @@ class ZcashAdapter(
 
     private suspend fun checkSaplingDeposit(address: String, recipient: AddressType) {
         val tip = synchronizer.latestHeight?.value
-        if (ZcashNu8Activation.manager.saplingDepositsClosedFor(recipient, address, tip)) {
+        if (saplingDepositsClosedFor(recipient, address, tip)) {
             throw ZcashError.SaplingDepositsClosed
         }
     }
@@ -918,7 +915,6 @@ class ZcashAdapter(
                     }
             }
 
-            ZcashNu8Activation.manager.ensureApplied()
             val synchronizer = SlipstreamSynchronizer.new(
                 alias = alias,
                 birthday = birthday,

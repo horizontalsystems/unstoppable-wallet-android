@@ -10,55 +10,23 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The NU8 activation height the wallet hands to the Zcash SDK's Rust core at runtime, checked
- * through the real native library. Testnet has a height compiled in, so the override is moved
- * there and put back; mainnet, whose height the wallet sets itself, must stay untouched by it.
+ * What the wallet asks of the Zcash SDK's Rust core for NU8, checked through the real native
+ * library: the activation heights of ZIP 280 it carries, and its reading of Unified Addresses.
  */
 @RunWith(AndroidJUnit4::class)
 class ZcashNu8BridgeTest {
 
     @Test
-    fun runtimeHeightMovesTheConsensusBranch() = runBlocking {
+    fun nu8ActivatesAtTheZip280Heights() = runBlocking {
         RustBackend.loadLibrary()
-        val mainnetBefore = RustBackend.nu8Height(MAINNET, false)
 
-        assertEquals(TESTNET_NU8, RustBackend.nu8Height(TESTNET, true))
-        assertEquals(TESTNET_NU8, RustBackend.nu8Height(TESTNET, false))
-
-        // Refused: not a height, not after NU7, not a network.
-        assertFalse(RustBackend.setNu8Height(TESTNET, -1L))
-        assertFalse(RustBackend.setNu8Height(TESTNET, 1L))
-        assertFalse(RustBackend.setNu8Height(2, EARLIER))
-        assertEquals(NU7, RustBackend.nu8BranchForHeight(TESTNET, EARLIER))
-
-        try {
-            assertTrue(RustBackend.setNu8Height(TESTNET, EARLIER))
-            assertEquals(EARLIER, RustBackend.nu8Height(TESTNET, false))
-            assertEquals(TESTNET_NU8, RustBackend.nu8Height(TESTNET, true))
-            assertEquals(NU7, RustBackend.nu8BranchForHeight(TESTNET, EARLIER - 1))
-            assertEquals(NU8, RustBackend.nu8BranchForHeight(TESTNET, EARLIER))
-            assertEquals(mainnetBefore, RustBackend.nu8Height(MAINNET, false))
-        } finally {
-            assertTrue(RustBackend.setNu8Height(TESTNET, 0L))
-        }
+        assertEquals(NU7, RustBackend.nu8BranchForHeight(MAINNET, MAINNET_NU8 - 1))
+        assertEquals(NU8, RustBackend.nu8BranchForHeight(MAINNET, MAINNET_NU8))
+        assertEquals(NU8, RustBackend.nu8BranchForHeight(MAINNET, MAINNET_NU8 + 1))
 
         assertEquals(NU7, RustBackend.nu8BranchForHeight(TESTNET, TESTNET_NU8 - 1))
         assertEquals(NU8, RustBackend.nu8BranchForHeight(TESTNET, TESTNET_NU8))
-    }
-
-    @Test
-    fun mainnetHasNoCompiledHeightAndTakesTheZip280One() = runBlocking {
-        RustBackend.loadLibrary()
-        val before = RustBackend.nu8Height(MAINNET, false)
-
-        assertEquals(-1L, RustBackend.nu8Height(MAINNET, true))
-        try {
-            assertTrue(RustBackend.setNu8Height(MAINNET, MAINNET_NU8))
-            assertEquals(NU7, RustBackend.nu8BranchForHeight(MAINNET, MAINNET_NU8 - 1))
-            assertEquals(NU8, RustBackend.nu8BranchForHeight(MAINNET, MAINNET_NU8))
-        } finally {
-            RustBackend.setNu8Height(MAINNET, before.coerceAtLeast(0L))
-        }
+        assertEquals(NU8, RustBackend.nu8BranchForHeight(TESTNET, TESTNET_NU8 + 1))
     }
 
     // Addresses of one test seed, printed by the SDK fork's Rust test `sapling_only_unified_addresses`.
@@ -85,7 +53,6 @@ class ZcashNu8BridgeTest {
         const val NU7 = 0x77190ad9L
         const val NU8 = 0x42e13092L
         const val TESTNET_NU8 = 4_726_000L
-        const val EARLIER = 4_720_144L
         const val MAINNET_NU8 = 3_685_000L
 
         const val UA_SAPLING =
