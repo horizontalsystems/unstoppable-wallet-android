@@ -74,9 +74,11 @@ internal object ZcashNu8Policy {
         val tip = answers.minOf { it.tip }
         val announced = announcedHeight(answers, tip)
         return when {
-            // Before activation. Once NU8 is active the fields announce the upgrade after it,
-            // which a stored height that the chain has passed rules out.
-            announced != null && (stored ?: Long.MAX_VALUE) > tip ->
+            // Before activation. Once NU8 is active the fields announce the upgrade after it:
+            // a host that already serves NU8, or a stored height the chain has passed, rules
+            // the announcement out.
+            announced != null && answers.none { it.branchId == NU8_BRANCH_ID } &&
+                (stored ?: Long.MAX_VALUE) > tip ->
                 if (announced == stored) ZcashNu8Decision.Keep else ZcashNu8Decision.Store(announced)
 
             // After activation the fields are empty and every host serves NU8 at its tip. The

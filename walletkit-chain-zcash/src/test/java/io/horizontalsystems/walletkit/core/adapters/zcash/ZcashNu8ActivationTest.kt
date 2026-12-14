@@ -151,6 +151,18 @@ class ZcashNu8PolicyTest {
     }
 
     @Test
+    fun `the upgrade after NU8 is not taken for NU8 by a wallet without a height`() {
+        // An earlier height was dropped; the servers are on NU8 by now and announce the next upgrade
+        val samples = listOf(
+            sample(HOST_A, tip = 3_800_000, branch = NU8, upgradeName = "NU9", upgradeHeight = 4_000_000),
+            sample(HOST_B, tip = 3_800_002, branch = NU8, upgradeName = "NU9", upgradeHeight = 4_000_000),
+        )
+
+        assertEquals(ZcashNu8Decision.Store(3_800_000), decide(samples, stored = null, localBranchAt = { NU7 }))
+        assertEquals(ZcashNu8Decision.Keep, decide(samples, stored = null, localBranchAt = { NU8 }))
+    }
+
+    @Test
     fun `a branch id is read with or without its prefix`() {
         fun branch(text: String) = ZcashNu8Activation.sample(HOST_A, "main", 1, text, "", 0).branchId
 
