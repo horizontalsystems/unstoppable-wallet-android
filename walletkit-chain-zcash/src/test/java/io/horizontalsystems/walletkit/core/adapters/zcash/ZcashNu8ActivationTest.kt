@@ -1,11 +1,17 @@
 package io.horizontalsystems.walletkit.core.adapters.zcash
 
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 private const val NU7 = 0x77190ad9L
 private const val NU8 = 0x42e13092L
@@ -322,6 +328,33 @@ class ZcashNu8ActivationManagerTest {
         assertEquals(3_690_000L, fixture.bridge.override)
         assertEquals(3_690_000L, fixture.stored)
         assertTrue(restarted.isActiveAfter(3_690_000))
+    }
+
+    @Test
+    fun `the check goes on after the wallet passed a height the servers did not confirm`() = runBlocking {
+        // The servers do not answer while the chain passes the ZIP 280 height
+        val fixture = Fixture()
+        val manager = fixture.manager()
+        val checking = launch { manager.keepCurrent(interval = 5.milliseconds) }
+
+        withTimeout(5.seconds) { while (fixture.fetches < 2) delay(5.milliseconds) }
+        assertTrue(manager.isActiveAfter(3_685_010))
+
+        // They answer later, still on NU7: the height is dropped after all
+        fixture.samples = servers(tip = 3_685_010, branch = NU7)
+        withTimeout(5.seconds) { while (fixture.stored != 0L) delay(5.milliseconds) }
+        assertFalse(manager.isActiveAfter(3_685_010))
+
+        checking.cancelAndJoin()
+    }
+
+    @Test
+    fun `the check ends when the SDK has the height itself`() = runBlocking {
+        val fixture = Fixture(bridge = FakeBridge(compiled = 3_685_000))
+
+        withTimeout(5.seconds) { fixture.manager().keepCurrent(interval = 5.milliseconds) }
+
+        assertEquals(0, fixture.fetches)
     }
 
     @Test

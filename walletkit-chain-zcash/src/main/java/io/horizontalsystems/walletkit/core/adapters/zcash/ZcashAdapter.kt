@@ -301,7 +301,7 @@ class ZcashAdapter(
 
     override fun start() {
         subscribe(synchronizer)
-        adapterScope.launch { ZcashNu8Activation.manager.keepCurrent { synchronizer.latestHeight?.value } }
+        adapterScope.launch { ZcashNu8Activation.manager.keepCurrent() }
         if (!existingWallet) {
             localStorage.zcashAccountIds += wallet.account.id
         }

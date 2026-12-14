@@ -20,6 +20,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
@@ -193,10 +194,15 @@ internal class ZcashNu8ActivationManager(
 
     private fun branchName(height: Long) = bridge.branchAt(height)?.toString(HEX) ?: "unknown"
 
+    /** False once the SDK carries the height itself: the servers are not asked then. */
+    suspend fun followsServers(): Boolean {
+        ensureApplied()
+        return bridge.compiledHeight() == null
+    }
+
     /** Asks the two servers and applies what they agree on. True when the height changed. */
     suspend fun refresh(): Boolean {
-        ensureApplied()
-        if (bridge.compiledHeight() != null) return false
+        if (!followsServers()) return false
 
         val samples = fetchSamples(ZcashNu8Policy.MAINNET_HOSTS)
         return mutex.withLock {
@@ -318,21 +324,22 @@ internal object ZcashNu8Activation {
 }
 
 /**
- * Asks the servers for the NU8 activation height until the wallet's own [tip] is under NU8, so
- * a wallet left open across the activation switches branches without a restart.
+ * Asks the servers for the NU8 activation height for as long as the SDK has none of its own, so
+ * a wallet left open across the activation switches branches without a restart. It does not
+ * stop when the wallet passes the height it holds: that height is confirmed by nobody until
+ * the servers answer, and a check they missed must still be able to correct it.
  */
-internal suspend fun ZcashNu8ActivationManager.keepCurrent(tip: () -> Long?) {
+internal suspend fun ZcashNu8ActivationManager.keepCurrent(interval: Duration = NU8_HEIGHT_CHECK_INTERVAL) {
     while (true) {
         try {
+            if (!followsServers()) return
             refresh()
-            val height = tip()
-            if (height != null && isActiveAfter(height)) return
         } catch (e: CancellationException) {
             throw e
         } catch (expected: Exception) {
             Timber.w(expected, "Zcash NU8 height check failed")
         }
-        delay(NU8_HEIGHT_CHECK_INTERVAL)
+        delay(interval)
     }
 }
 
