@@ -341,7 +341,8 @@ ButtonPrimaryYellow(
   keeps them clear of the gesture handle. A pinned element outside a
   scaffold's bottom bar uses `Modifier.bottomEdgeSpace()`.
 - Scrolling content that ends under a shared overlay ends with that overlay's
-  spacer: `ButtonsGroupShadeSpace()` above `ButtonsGroupWithShade`,
+  spacer: `BottomBarShadeSpace()` above a bottom bar with
+  `ButtonsGroupWithShade`,
   `BottomSearchBarSpace()` under `BottomSearchBar`. Do not guess a height.
 - A notice that should give its place to the keyboard is wrapped in
   `HiddenWithKeyboard`.

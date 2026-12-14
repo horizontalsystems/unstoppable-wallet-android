@@ -2,7 +2,6 @@ package io.horizontalsystems.walletkit.modules.watchaddress.selectblockchains
 
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.Image
@@ -40,6 +39,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.HsSwitch
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
@@ -177,7 +177,7 @@ private fun SelectBlockchainsScreen(
                 }
             }
             item {
-                ButtonsGroupShadeSpace()
+                BottomBarShadeSpace()
             }
         }
 

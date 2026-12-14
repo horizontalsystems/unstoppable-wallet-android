@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.transactions
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,6 +37,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
 import io.horizontalsystems.walletkit.uiv3.TestTags
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.serialization.Serializable
 
@@ -178,7 +178,7 @@ fun FilterScreen(
                 InfoText(
                     text = stringResource(R.string.Transactions_Filter_StablecoinDustAmount_Description),
                 )
-                ButtonsGroupShadeSpace()
+                BottomBarShadeSpace()
             }
         }
     }

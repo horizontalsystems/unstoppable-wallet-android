@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.market.filters
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -56,6 +55,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.cell.SectionPremiumU
 import io.horizontalsystems.walletkit.ui.compose.components.cell.SectionUniversalLawrence
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.uiv3.TestTags
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
 import io.horizontalsystems.subscriptions.core.AdvancedSearch
@@ -505,7 +505,7 @@ fun AdvancedSearchContent(
         )
     }
 
-    ButtonsGroupShadeSpace()
+    BottomBarShadeSpace()
 }
 
 @Composable

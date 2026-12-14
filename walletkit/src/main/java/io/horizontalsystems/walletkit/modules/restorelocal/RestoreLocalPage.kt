@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.restorelocal
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Column
@@ -51,6 +50,7 @@ import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.components.FormsInputPassword
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.Section
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
@@ -267,7 +267,7 @@ private fun RestoreLocalScreen(
                         hidePassphrase = !hidePassphrase
                     }
                 )
-                ButtonsGroupShadeSpace()
+                BottomBarShadeSpace()
             }
         }
     }

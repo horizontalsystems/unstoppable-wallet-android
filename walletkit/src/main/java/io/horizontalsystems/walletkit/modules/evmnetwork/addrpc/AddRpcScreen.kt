@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.evmnetwork.addrpc
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +23,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.FormsInputStateWarni
 import io.horizontalsystems.walletkit.ui.compose.components.HeaderText
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.marketkit.models.Blockchain
 
@@ -86,7 +86,7 @@ fun AddRpcScreen(
                     onValueChange = viewModel::onEnterBasicAuth,
                     hint = ""
                 )
-                ButtonsGroupShadeSpace()
+                BottomBarShadeSpace()
             }
         }
     }

@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.market.favorites
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -33,6 +32,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.TextImportantWarning
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.sectionItemBorder
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_leah
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.marketkit.models.Analytics.TechnicalAdvice.Advice
 import kotlinx.serialization.Serializable
@@ -126,7 +126,7 @@ fun MarketSignalsScreen(navigation: HSNavigation) {
                 item {
                     VSpacer(height = 16.dp)
                     TextImportantWarning(text = stringResource(id = R.string.Market_Signal_Warning))
-                    ButtonsGroupShadeSpace()
+                    BottomBarShadeSpace()
                 }
             }
         }

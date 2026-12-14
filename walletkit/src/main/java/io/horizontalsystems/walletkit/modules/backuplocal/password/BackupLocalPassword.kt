@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.backuplocal.password
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -30,6 +29,7 @@ import io.horizontalsystems.walletkit.SnackbarDuration
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.launchSafe
 import io.horizontalsystems.walletkit.helpers.HudHelper
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import kotlin.coroutines.cancellation.CancellationException
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.ui.compose.components.FormsInput
@@ -183,7 +183,7 @@ fun LocalBackupPasswordScreen(
                         hidePassphrase = !hidePassphrase
                     }
                 )
-                ButtonsGroupShadeSpace()
+                BottomBarShadeSpace()
             }
         }
     }

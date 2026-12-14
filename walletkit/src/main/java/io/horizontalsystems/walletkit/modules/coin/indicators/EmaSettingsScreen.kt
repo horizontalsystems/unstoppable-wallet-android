@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.coin.indicators
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -39,6 +38,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.RowUniversal
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
 import io.horizontalsystems.walletkit.uiv3.TestTags
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuGroup
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuItemX
@@ -155,7 +155,7 @@ fun EmaSettingsScreen(navigation: HSNavigation, indicatorSetting: ChartIndicator
                         viewModel.onEnterPeriod(it)
                     }
                 )
-                ButtonsGroupShadeSpace()
+                BottomBarShadeSpace()
             }
         }
     }

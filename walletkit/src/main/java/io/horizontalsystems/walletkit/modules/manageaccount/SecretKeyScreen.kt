@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.manageaccount
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -29,6 +28,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.TextImportantWarning
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.helpers.TextHelper
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.coroutines.launch
 
@@ -74,7 +74,7 @@ fun SecretKeyScreen(
             )
             VSpacer(24.dp)
             HidableContent(secretKey, hideScreenText, onToggleHidden)
-            ButtonsGroupShadeSpace()
+            BottomBarShadeSpace()
         }
         if (showBottomSheet) {
             ConfirmCopyBottomSheet(

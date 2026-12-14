@@ -360,7 +360,7 @@ the content cannot end under it and the padding only added empty scrolling.
 What is left belongs elsewhere:
 
 - The three that use `ButtonsGroupWithShade` end their scrolling content with
-  `ButtonsGroupShadeSpace()`, as section 22 says.
+  `BottomBarShadeSpace()`, as section 22 says.
 - `ResendBitcoinPage` places its button by hand with nothing above it, so a
   long form ends flush against the button. It is in the "Bottom elements
   pinned by hand" list.
@@ -415,8 +415,8 @@ nothing removed:
   `ShowExtendedKeyPage`, `ShowMoneroKeyPage`
 
 Done from one definition. The fade is wanted, so the offset stays, and
-scrolling content above the group ends with `ButtonsGroupShadeSpace()`
-(`modules/evmfee/SharedComposables.kt`), a spacer of the shade's height that
+scrolling content above the group ends with `BottomBarShadeSpace()`
+(`uiv3/components/BottomBarShadeSpace.kt`), a spacer of the shade's height that
 shares its constant with the gradient and the offset. It is placed on all 30
 screens above and the three of section 21 that use the group, the four that never had a spacer included, in the place the
 old spacer had. A new screen with scrolling content above the group needs it
@@ -705,7 +705,7 @@ Because of the 28, the modifier cannot leave the component yet. The steps:
 2. **The shade keeps its place.** Dropping the `.offset(y = -(24.dp))` of
    `ButtonsGroupWithShade` was considered and rejected: the gradient would
    cover nothing, and scrolling content would no longer fade out under it.
-   Section 22 is settled with `ButtonsGroupShadeSpace()` instead.
+   Section 22 is settled with `BottomBarShadeSpace()` instead.
 3. **The button groups move into the slot.** Done for the 32 uses of
    `ButtonsGroupWithShade` that sat inside the content of an `HSScaffold`
    page (the count of 28 above missed the pages that use it through
@@ -713,7 +713,7 @@ Because of the 28, the modifier cannot leave the component yet. The steps:
    is now in `ButtonsGroupVertical`. Where the group lay over the content
    (`ConfirmTransactionScreen`, which every confirm page is built on,
    `WatchAddressPage`, `SelectBlockchainsPage`), the content ends with
-   `ButtonsGroupShadeSpace()`. `ConfirmTransactionScreen` passes no bar while
+   `BottomBarShadeSpace()`. `ConfirmTransactionScreen` passes no bar while
    it is loading. Market filters, its Blockchains list and the ETH send
    confirmation were captured on the emulator in both navigation modes, light
    theme, before the move and after it: the same to the pixel apart from

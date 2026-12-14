@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.zcashmigration
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -31,6 +30,7 @@ import io.horizontalsystems.walletkit.modules.send.ConfirmationTopSection
 import io.horizontalsystems.walletkit.modules.send.SendResult
 import io.horizontalsystems.walletkit.ui.compose.components.TextWarningVersion2
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.coroutines.delay
 import kotlin.reflect.KClass
@@ -127,7 +127,7 @@ fun ZcashMigrationScreen(
             uiState.error?.let {
                 Cautions(listOf(CautionViewItem.fromThrowable(it)))
             }
-            ButtonsGroupShadeSpace()
+            BottomBarShadeSpace()
         }
     }
 }

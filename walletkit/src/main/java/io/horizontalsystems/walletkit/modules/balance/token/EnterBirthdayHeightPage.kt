@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.balance.token
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,6 +49,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.TextPreprocessor
 import io.horizontalsystems.walletkit.ui.compose.components.captionSB_grey
 import io.horizontalsystems.walletkit.ui.compose.components.caption_grey
 import io.horizontalsystems.walletkit.ui.helpers.TextHelper
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import java.time.LocalDate
 import kotlinx.coroutines.launch
@@ -207,7 +207,7 @@ fun EnterBirthdayHeightScreen(
                 captionSB_grey(text = uiState.blockDateText ?: "")
             }
 
-            ButtonsGroupShadeSpace()
+            BottomBarShadeSpace()
         }
     }
 }

@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.moneronetwork.addnode
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +23,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.FormsInput
 import io.horizontalsystems.walletkit.ui.compose.components.FormsInputStateWarning
 import io.horizontalsystems.walletkit.ui.compose.components.HeaderText
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 
 @Composable
@@ -89,7 +89,7 @@ fun AddMoneroNodeScreen(
                 onValueChange = viewModel::onEnterPassword,
                 hint = ""
             )
-            ButtonsGroupShadeSpace()
+            BottomBarShadeSpace()
         }
     }
 }

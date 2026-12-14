@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.restoreaccount.restoreprivatekey
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,6 +25,7 @@ import io.horizontalsystems.walletkit.modules.restoreaccount.RestoreViewModel
 import io.horizontalsystems.walletkit.ui.compose.components.FormsInputMultiline
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.TestTags
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.controls.WalletNameInput
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.section.SectionHeaderColored
@@ -128,7 +128,7 @@ fun RestorePrivateKey(
                         )
                     })
 
-                ButtonsGroupShadeSpace()
+                BottomBarShadeSpace()
             }
         }
     }

@@ -42,7 +42,6 @@ import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.helpers.HudHelper
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.multiswap.SplitAddressRow
 import io.horizontalsystems.walletkit.modules.multiswap.SwapInfoSheet
@@ -64,6 +63,7 @@ import io.horizontalsystems.walletkit.ui.helpers.TextHelper
 import io.horizontalsystems.walletkit.uiv3.components.AlertCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfoTextIcon
@@ -202,7 +202,7 @@ fun SwapInfoScreen(recordId: Int, navigation: HSNavigation) {
                     titleCustom = stringResource(R.string.SwapInfo_SwapStoppedByProvider),
                     text = stringResource(R.string.SwapInfo_SwapStoppedByProviderDescription),
                 )
-                ButtonsGroupShadeSpace()
+                BottomBarShadeSpace()
             } else {
                 VSpacer(32.dp)
             }

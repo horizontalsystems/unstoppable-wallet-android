@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.restoreaccount.restoremnemonic
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import android.app.Activity
 import android.content.Context
 import android.view.inputmethod.InputMethodManager
@@ -78,6 +77,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.caption_lucian
 import io.horizontalsystems.walletkit.ui.compose.observeKeyboardState
 import io.horizontalsystems.walletkit.ui.helpers.TextHelper
 import io.horizontalsystems.walletkit.uiv3.TestTags
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.controls.WalletNameInput
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.Section
@@ -376,7 +376,7 @@ fun RestorePhrase(
                         onEnterPassphrase = viewModel::onEnterPassphrase
                     )
                 }
-                ButtonsGroupShadeSpace()
+                BottomBarShadeSpace()
             }
         }
     }

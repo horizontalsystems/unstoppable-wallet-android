@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.manageaccount.evmaddress
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -26,6 +25,7 @@ import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.helpers.TextHelper
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.serialization.Serializable
 
@@ -104,7 +104,7 @@ private fun AddressScreen(
             ) {
                 Spacer(Modifier.height(12.dp))
                 HidableContent(address)
-                ButtonsGroupShadeSpace()
+                BottomBarShadeSpace()
             }
         }
     }

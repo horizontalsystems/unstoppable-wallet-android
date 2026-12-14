@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.createaccount
 
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,6 +42,7 @@ import io.horizontalsystems.walletkit.modules.nav3.EntryPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.uiv3.TestTags
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.controls.WalletNameInput
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.section.SectionHeaderColored
@@ -169,7 +169,7 @@ fun CreateAccountPasskeyScreen(
                     clearModifier = Modifier.testTag(TestTags.CREATE_NAME_CLEAR),
                 )
 
-                ButtonsGroupShadeSpace()
+                BottomBarShadeSpace()
             }
         }
     }

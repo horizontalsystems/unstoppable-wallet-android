@@ -2,8 +2,8 @@ package io.horizontalsystems.walletkit.modules.watchaddress
 
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import io.horizontalsystems.walletkit.uiv3.TestTags
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.controls.WalletNameInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.Column
@@ -187,7 +187,7 @@ fun WatchAddressScreen(navigation: HSNavigation, popUpToInclusiveId: KClass<out 
                     state = uiState.viewKeyState
                 )
             }
-            ButtonsGroupShadeSpace()
+            BottomBarShadeSpace()
         }
 
     }
