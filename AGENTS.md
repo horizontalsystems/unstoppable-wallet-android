@@ -340,6 +340,10 @@ ButtonPrimaryYellow(
 - Buttons pinned to the bottom go into the scaffold's `bottomBar`, which also
   keeps them clear of the gesture handle. A pinned element outside a
   scaffold's bottom bar uses `Modifier.bottomEdgeSpace()`.
+- `bottomEdgeSpace()` keeps at least 24 dp under a pinned element even where
+  the phone's navigation bar is lower, as in gesture navigation on many
+  phones. The design reserves that height for the gesture handle. Keep the
+  minimum: do not reduce it to the navigation bar's own height.
 - Scrolling content that ends under a shared overlay ends with that overlay's
   spacer: `BottomBarShadeSpace()` above a bottom bar with
   `ButtonsGroupWithShade`,

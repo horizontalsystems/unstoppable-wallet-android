@@ -49,7 +49,9 @@ behind the three-button bar; if one should, that is an option to add to
 ### `bottomEdgeSpace()`
 
 The navigation bar's height, and at least 24 dp, the height the design
-reserves for the gesture handle. Both parts are window insets, so what an
+reserves for the gesture handle. The minimum is deliberate: in gesture mode
+phones report a lower bar, about 15 dp on some and none with the handle
+hidden, and a pinned button must not sit closer to the edge there. Both parts are window insets, so what an
 ancestor has padded for is not added again, and a container and an element
 inside it may both apply it:
 

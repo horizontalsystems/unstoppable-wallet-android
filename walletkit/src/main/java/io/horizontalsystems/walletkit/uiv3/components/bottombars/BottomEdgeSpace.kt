@@ -6,7 +6,10 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-// The height the design reserves for the gesture handle.
+// The height the design reserves for the gesture handle. It is a deliberate minimum, not a
+// fallback: phones report a lower navigation bar in gesture navigation (about 15 dp on some),
+// or none when the handle is hidden, and pinned buttons must not move closer to the screen
+// edge there. Do not replace it with the navigation bar's own height.
 private val MinBottomEdgeSpace = WindowInsets(bottom = 24.dp)
 
 /**
