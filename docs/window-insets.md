@@ -344,10 +344,27 @@ of this file), which needs no spacer:
 The button is in the `bottomBar` slot or below the column, so these looked
 like leftovers of an overlay layout.
 
-- [ ] `SendConfirmationScreen`: `.padding(bottom = 106.dp)` on the scrolled column.
-- [ ] `ZcashMigrationScreen`: `.padding(bottom = 106.dp)`.
-- [ ] `ResendBitcoinPage`: `.padding(bottom = 106.dp)`.
-- [ ] `RestorePhraseScreen`: `VSpacer(72.dp)` ending the scrolled column.
+- [x] `SendConfirmationScreen`: `.padding(bottom = 106.dp)` on the scrolled column.
+- [x] `ZcashMigrationScreen`: `.padding(bottom = 106.dp)`.
+- [x] `ResendBitcoinPage`: `.padding(bottom = 106.dp)`.
+- [x] `RestorePhraseScreen`: `VSpacer(72.dp)` ending the scrolled column.
+
+Checked by reading all four: none of the paddings is put back. The button is
+in the `bottomBar` slot (`SendConfirmationScreen`, `ZcashMigrationScreen`) or
+below a `weight(1f)` column (`ResendBitcoinPage`, `RestorePhraseScreen`), so
+the content cannot end under it and the padding only added empty scrolling.
+What is left belongs elsewhere:
+
+- On the three that use `ButtonsGroupWithShade` the gradient covers the last
+  24 dp of the content, as in section 22. Step 2 of the plan at the end of
+  this file settles it.
+- `ResendBitcoinPage` places its button by hand with nothing above it, so a
+  long form ends flush against the button. It is in the "Bottom elements
+  pinned by hand" list.
+
+The send confirmation was opened on the emulator for ETH, three buttons, light
+theme: the content ends far above the button. The other three were not
+opened.
 
 ### 22. A trailing spacer clears the button shade
 
