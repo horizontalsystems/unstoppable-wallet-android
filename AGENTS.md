@@ -330,6 +330,24 @@ ButtonPrimaryYellow(
 - Keep Figma's values even when they look wrong, such as low contrast. Raise
   the question; do not deviate silently.
 
+### System bars and the keyboard
+
+- A page is built on `HSScaffold` (`uiv3/components/HSScaffold.kt`). It keeps
+  the page clear of the status bar, the three-button navigation bar and the
+  keyboard, so a screen adds no inset padding of its own:
+  no `navigationBarsPadding`, `imePadding`, `systemBarsPadding` or
+  `windowInsetsPadding`.
+- Buttons pinned to the bottom go into the scaffold's `bottomBar`, which also
+  keeps them clear of the gesture handle. A pinned element outside a
+  scaffold's bottom bar uses `Modifier.bottomEdgeSpace()`.
+- Scrolling content that ends under a shared overlay ends with that overlay's
+  spacer: `ButtonsGroupShadeSpace()` above `ButtonsGroupWithShade`,
+  `BottomSearchBarSpace()` under `BottomSearchBar`. Do not guess a height.
+- A notice that should give its place to the keyboard is wrapped in
+  `HiddenWithKeyboard`.
+- The pages that stay outside the scaffold, and what is still open, are in
+  `docs/window-insets.md`.
+
 ### Verifying
 
 - Confirm the component you changed is the one the screens use.
