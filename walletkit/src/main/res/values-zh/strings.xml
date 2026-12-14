@@ -610,7 +610,7 @@
     <string name="Swap_ConfirmApprove_Title">确认批准</string>
     <string name="Swap_ConfirmRevoke_Title">确认撤销</string>
     <string name="Swap_Confirm_Title">确认</string>
-    <string name="Swap_SlippageDescription">这一数额正在审定过程中。 一旦交易状态被验证，您将能够使用这些硬币。用户正在使用的最低金额 </string>
+    <string name="Swap_SlippageDescription">您为本次兑换接受的最大价格变动。如果价格变动超出此限制，兑换将不会完成，资金将在扣除网络费用后退回。</string>
     <string name="SwapDefense_PriceImpact_High_Title">太昂贵了！</string>
     <string name="SwapDefense_PriceImpact_High_Description">您将在这次交换中失去大部分资金 (-%s%%)。</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Title">取消优惠价格！</string>

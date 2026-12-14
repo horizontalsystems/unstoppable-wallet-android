@@ -611,7 +611,7 @@
     <string name="Swap_ConfirmApprove_Title">Bestätigen</string>
     <string name="Swap_ConfirmRevoke_Title">Widerruf bestätigen</string>
     <string name="Swap_Confirm_Title">Bestätigen</string>
-    <string name="Swap_SlippageDescription">Dieser Betrag ist im Prozess der Validierung. Sobald der Transaktionsstatus bestätigt ist, können Sie diese Münzen verwenden. Der Mindestbetrag für den ein Benutzer geht </string>
+    <string name="Swap_SlippageDescription">Die maximale Preisänderung, die Sie für diesen Swap akzeptieren. Ändert sich der Preis stärker, wird der Swap nicht ausgeführt und die Mittel werden abzüglich der Netzwerkgebühren zurückerstattet.</string>
     <string name="SwapDefense_PriceImpact_High_Title">Zu teuer!</string>
     <string name="SwapDefense_PriceImpact_High_Description">Sie verlieren einen großen Teil (-%s%%) Ihres Guthabens auf diesem Swap.</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Title">Ungünstiger Preis!</string>

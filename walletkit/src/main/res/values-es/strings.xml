@@ -611,7 +611,7 @@
     <string name="Swap_ConfirmApprove_Title">Confirmar aprobación</string>
     <string name="Swap_ConfirmRevoke_Title">Confirmar revocación</string>
     <string name="Swap_Confirm_Title">Confirmar</string>
-    <string name="Swap_SlippageDescription">Esta cantidad está en proceso de validación. Tan pronto como el estado de la transacción sea validado, podrá utilizar estas monedas. La cantidad mínima que un usuario va </string>
+    <string name="Swap_SlippageDescription">El cambio de precio máximo que aceptas para este intercambio. Si el precio supera este límite, el intercambio no se completa y los fondos se devuelven, descontando las comisiones de red.</string>
     <string name="SwapDefense_PriceImpact_High_Title">¡Demasiado caro!</string>
     <string name="SwapDefense_PriceImpact_High_Description">Perderás una gran parte (-%s%%) de tus fondos en este intercambio.</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Title">Precio desfavorable!</string>

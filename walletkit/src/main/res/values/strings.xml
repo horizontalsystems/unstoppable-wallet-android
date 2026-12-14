@@ -926,7 +926,7 @@
     <string name="Swap_ConfirmApprove_Title">Confirm Approve</string>
     <string name="Swap_ConfirmRevoke_Title">Confirm Revoke</string>
     <string name="Swap_Confirm_Title">Confirm Swap</string>
-    <string name="Swap_SlippageDescription">The maximum acceptable price deviation for your swap. Beyond this limit the transaction is reverted.</string>
+    <string name="Swap_SlippageDescription">The maximum price change you accept for this swap. If the price moves beyond this limit, the swap does not complete and the funds are returned, minus network fees.</string>
     <string name="SwapDefense_PriceImpact_High_Title">Too expensive!</string>
     <string name="SwapDefense_PriceImpact_High_Description">You’ll lose a big part (-%s%%) of your funds on this swap.</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Title">Unfavorable price!</string>
