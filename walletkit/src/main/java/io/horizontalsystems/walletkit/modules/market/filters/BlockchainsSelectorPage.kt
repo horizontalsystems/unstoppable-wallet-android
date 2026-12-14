@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.market.filters
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -93,6 +94,8 @@ private fun FilterByBlockchainsScreen(
                         }
                     }
                 }
+
+                ButtonsGroupShadeSpace()
             }
             ButtonsGroupWithShade {
                 HSButton(

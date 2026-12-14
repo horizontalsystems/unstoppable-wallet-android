@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.transactions
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -164,6 +165,7 @@ fun FilterScreen(
                 InfoText(
                     text = stringResource(R.string.Transactions_Filter_StablecoinDustAmount_Description),
                 )
+                ButtonsGroupShadeSpace()
             }
 
             ButtonsGroupWithShade {

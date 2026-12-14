@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.backuplocal.password
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -169,6 +170,7 @@ fun LocalBackupPasswordScreen(
                         hidePassphrase = !hidePassphrase
                     }
                 )
+                ButtonsGroupShadeSpace()
             }
             ButtonsGroupWithShade {
                 HSButton(

@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.manageaccount
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -77,11 +78,10 @@ fun SecretKeyScreen(
                 )
                 VSpacer(24.dp)
                 HidableContent(secretKey, hideScreenText, onToggleHidden)
+                ButtonsGroupShadeSpace()
             }
 
-            ActionButton(R.string.Alert_Copy) {
-                showBottomSheet = true
-            }
+            ActionButton(R.string.Alert_Copy) { showBottomSheet = true }
         }
         if (showBottomSheet) {
             ConfirmCopyBottomSheet(

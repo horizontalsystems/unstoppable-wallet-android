@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.manageaccount.recoveryphrase
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -100,6 +101,7 @@ private fun RecoveryPhraseScreen(
                 }
                 VSpacer(24.dp)
                 PassphraseCell(viewModel.passphrase, hidden)
+                ButtonsGroupShadeSpace()
             }
             ActionButton(R.string.Alert_Copy) {
                 showBottomSheet = true

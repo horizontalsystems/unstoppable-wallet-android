@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.createaccount
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -208,6 +209,8 @@ private fun CreateAccountIntroScreen(
                         text = stringResource(R.string.CreateWallet_PassphraseShortDescription)
                     )
                 }
+
+                ButtonsGroupShadeSpace()
             }
             ButtonsGroupWithShade {
                 HSButton(

@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.zcashnetwork.addendpoint
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -62,6 +63,7 @@ fun AddZcashEndpointScreen(navigation: HSNavigation) {
                     hint = "https://",
                     state = getState(viewModel.uiState.urlCaution)
                 )
+                ButtonsGroupShadeSpace()
             }
 
             ButtonsGroupWithShade {

@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.multiswap
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -230,6 +231,8 @@ private fun SplitSwapRecipientsScreen(navigation: HSNavigation, input: SplitSwap
                     text = stringResource(R.string.SplitSwap_DuplicateAddresses_Text),
                 )
             }
+
+            ButtonsGroupShadeSpace()
         }
     }
 }

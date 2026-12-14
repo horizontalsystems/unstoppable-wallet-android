@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.manageaccount.evmaddress
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -95,6 +96,7 @@ private fun AddressScreen(
             ) {
                 Spacer(Modifier.height(12.dp))
                 HidableContent(address)
+                ButtonsGroupShadeSpace()
             }
             ActionButton(R.string.Alert_Copy) {
                 TextHelper.copyText(address)

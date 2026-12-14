@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.restoreaccount.restoremnemonic
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import android.app.Activity
 import android.content.Context
 import android.view.inputmethod.InputMethodManager
@@ -340,6 +341,7 @@ fun RestorePhrase(
                         onEnterPassphrase = viewModel::onEnterPassphrase
                     )
                 }
+                ButtonsGroupShadeSpace()
             }
 
             ButtonsGroupWithShade {

@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.coin.indicators
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -140,6 +141,7 @@ fun EmaSettingsScreen(navigation: HSNavigation, indicatorSetting: ChartIndicator
                         viewModel.onEnterPeriod(it)
                     }
                 )
+                ButtonsGroupShadeSpace()
             }
             ButtonsGroupWithShade {
                 HSButton(

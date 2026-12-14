@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.restorelocal
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Column
@@ -251,6 +252,7 @@ private fun RestoreLocalScreen(
                         hidePassphrase = !hidePassphrase
                     }
                 )
+                ButtonsGroupShadeSpace()
             }
             ButtonsGroupWithShade {
                 HSButton(

@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.market.filters
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -502,6 +503,8 @@ fun AdvancedSearchContent(
             }
         )
     }
+
+    ButtonsGroupShadeSpace()
 }
 
 @Composable

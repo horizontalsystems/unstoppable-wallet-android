@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.multiswap.settings
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -119,6 +120,8 @@ fun SwapSlippageSettingsScreen(
             uiState.caution?.let {
                 Cautions(listOf(it))
             }
+
+            ButtonsGroupShadeSpace()
         }
     }
 }

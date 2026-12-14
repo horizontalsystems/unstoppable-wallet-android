@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.eip20approve
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -126,6 +127,7 @@ fun Eip20ApproveScreen(navigation: HSNavigation, input: Eip20ApprovePage.Input) 
                 }
             }
             InfoText(text = stringResource(R.string.Swap_Approve_Info))
+            ButtonsGroupShadeSpace()
         }
     }
 }

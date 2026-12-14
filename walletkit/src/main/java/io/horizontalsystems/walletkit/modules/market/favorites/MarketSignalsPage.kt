@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.market.favorites
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -111,6 +112,7 @@ fun MarketSignalsScreen(navigation: HSNavigation) {
                 item {
                     VSpacer(height = 16.dp)
                     TextImportantWarning(text = stringResource(id = R.string.Market_Signal_Warning))
+                    ButtonsGroupShadeSpace()
                 }
             }
 

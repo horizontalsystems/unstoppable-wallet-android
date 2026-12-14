@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.manageaccounts
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -83,6 +84,8 @@ fun PasskeyTermsScreen(
                         )
                     }
                 }
+
+                ButtonsGroupShadeSpace()
             }
 
             ButtonsGroupWithShade {

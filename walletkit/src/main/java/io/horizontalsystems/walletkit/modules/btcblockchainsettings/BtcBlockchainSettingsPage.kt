@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.btcblockchainsettings
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -94,6 +95,7 @@ private fun BtcBlockchainSettingsScreen(
                     modifier = Modifier.padding(horizontal = 16.dp),
                     text = stringResource(R.string.BtcBlockchainSettings_RestoreSourceChangeWarning)
                 )
+                ButtonsGroupShadeSpace()
             }
 
             ButtonsGroupWithShade {

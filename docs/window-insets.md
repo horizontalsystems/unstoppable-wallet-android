@@ -355,9 +355,8 @@ below a `weight(1f)` column (`ResendBitcoinPage`, `RestorePhraseScreen`), so
 the content cannot end under it and the padding only added empty scrolling.
 What is left belongs elsewhere:
 
-- On the three that use `ButtonsGroupWithShade` the gradient covers the last
-  24 dp of the content, as in section 22. Step 2 of the plan at the end of
-  this file settles it.
+- The three that use `ButtonsGroupWithShade` end their scrolling content with
+  `ButtonsGroupShadeSpace()`, as section 22 says.
 - `ResendBitcoinPage` places its button by hand with nothing above it, so a
   long form ends flush against the button. It is in the "Bottom elements
   pinned by hand" list.
@@ -375,41 +374,52 @@ compensate. The offset itself is kept.
 
 Button below a `weight(1f)` scroll column, inside the content:
 
-- [ ] `AddRpcScreen`: `VSpacer(60.dp)`
-- [ ] `AddMoneroNodeScreen`: `Spacer(Modifier.height(60.dp))`
-- [ ] `AddZanoNodeScreen`: `Spacer(Modifier.height(60.dp))`
-- [ ] `AddZcashEndpointScreen`: `Spacer(Modifier.height(60.dp))`
-- [ ] `PassKeyTermsPage`: `VSpacer(56.dp)`
-- [ ] `MarketSignalsPage`: `VSpacer(height = 50.dp)`
-- [ ] `RsiSettingsScreen`: `VSpacer(32.dp)`
-- [ ] `MacdSettingsScreen`: `VSpacer(32.dp)`
-- [ ] `EmaSettingsScreen`: `VSpacer(32.dp)`
-- [ ] `BackupLocalPassword`: `VSpacer(32.dp)`
-- [ ] `CreateAccountPasskeyPage`: `VSpacer(32.dp)`
-- [ ] `BtcBlockchainSettingsPage`: `Spacer(Modifier.height(32.dp))`
-- [ ] `BlockchainsSelectorPage`: `VSpacer(height = 32.dp)`
-- [ ] `MarketFiltersPage`: `VSpacer(32.dp)` ending `AdvancedSearchContent`
-- [ ] `RestorePrivateKeyScreen`: `VSpacer(32.dp)`
-- [ ] `RestoreLocalPage`: `VSpacer(32.dp)`
-- [ ] `CreateAccountStandardPage`: `VSpacer(24.dp)`
-- [ ] `AddressPage`: `Spacer(Modifier.height(24.dp))`
-- [ ] `SectorsSelectorPage`: `VSpacer(24.dp)`
-- [ ] `TransactionsFilterPage`: `VSpacer(24.dp)`
+- [x] `AddRpcScreen`: `VSpacer(60.dp)`
+- [x] `AddMoneroNodeScreen`: `Spacer(Modifier.height(60.dp))`
+- [x] `AddZanoNodeScreen`: `Spacer(Modifier.height(60.dp))`
+- [x] `AddZcashEndpointScreen`: `Spacer(Modifier.height(60.dp))`
+- [x] `PassKeyTermsPage`: `VSpacer(56.dp)`
+- [x] `MarketSignalsPage`: `VSpacer(height = 50.dp)`
+- [x] `RsiSettingsScreen`: `VSpacer(32.dp)`
+- [x] `MacdSettingsScreen`: `VSpacer(32.dp)`
+- [x] `EmaSettingsScreen`: `VSpacer(32.dp)`
+- [x] `BackupLocalPassword`: `VSpacer(32.dp)`
+- [x] `CreateAccountPasskeyPage`: `VSpacer(32.dp)`
+- [x] `BtcBlockchainSettingsPage`: `Spacer(Modifier.height(32.dp))`
+- [x] `BlockchainsSelectorPage`: `VSpacer(height = 32.dp)`
+- [x] `MarketFiltersPage`: `VSpacer(32.dp)` ending `AdvancedSearchContent`
+- [x] `RestorePrivateKeyScreen`: `VSpacer(32.dp)`
+- [x] `RestoreLocalPage`: `VSpacer(32.dp)`
+- [x] `CreateAccountStandardPage`: `VSpacer(24.dp)`
+- [x] `AddressPage`: `Spacer(Modifier.height(24.dp))`
+- [x] `SectorsSelectorPage`: `VSpacer(24.dp)`
+- [x] `TransactionsFilterPage`: `VSpacer(24.dp)`
 
 Button in the `bottomBar` slot:
 
-- [ ] `Eip20ApprovePage`: `VSpacer(height = 32.dp)`
-- [ ] `SelectBackupItemsScreen`: `VSpacer(height = 32.dp)`
-- [ ] `SplitSwapRecipientsPage`: `VSpacer(32.dp)`
-- [ ] `SwapSettingsSlippagePage`: `VSpacer(32.dp)`
-- [ ] `EnterBirthdayHeightPage`: `Spacer(Modifier.height(24.dp))`
-- [ ] `TonConnectNewScreen`: `VSpacer(24.dp)`
+- [x] `Eip20ApprovePage`: `VSpacer(height = 32.dp)`
+- [x] `SelectBackupItemsScreen`: `VSpacer(height = 32.dp)`
+- [x] `SplitSwapRecipientsPage`: `VSpacer(32.dp)`
+- [x] `SwapSettingsSlippagePage`: `VSpacer(32.dp)`
+- [x] `EnterBirthdayHeightPage`: `Spacer(Modifier.height(24.dp))`
+- [x] `TonConnectNewScreen`: `VSpacer(24.dp)`
 
 Never had a spacer, so the shade already covered the end of the content;
 nothing removed:
 
-- [ ] `RecoveryPhrasePage`, `SecretKeyScreen` (private key pages),
+- [x] `RecoveryPhrasePage`, `SecretKeyScreen` (private key pages),
   `ShowExtendedKeyPage`, `ShowMoneroKeyPage`
+
+Done from one definition. The fade is wanted, so the offset stays, and
+scrolling content above the group ends with `ButtonsGroupShadeSpace()`
+(`modules/evmfee/SharedComposables.kt`), a spacer of the shade's height that
+shares its constant with the gradient and the offset. It is placed on all 30
+screens above and the three of section 21 that use the group, the four that never had a spacer included, in the place the
+old spacer had. A new screen with scrolling content above the group needs it
+too. Checked on the emulator, three buttons, light theme, on Market filters
+and its Blockchains list scrolled to the end: the last card ends whole, 24 dp
+above the button, and rows still fade under the shade mid-scroll. The other
+28 were not opened.
 
 Not removed: `SetDuressPinSelectAccountsPage` ends with
 `VSpacer(height = 32.dp)` after each section, which reads as section spacing.
@@ -633,8 +643,7 @@ To be filled in as screens are checked, per navigation mode and theme.
 
 ## Planned last: the bottom bar slot pads, the button group does not
 
-To be done after sections 20, 21 and 23 of the to-do list. Section 22 is left
-for step 2 here.
+Done after sections 20 to 23 of the to-do list.
 
 Today the space above the handle is added by each pinned component:
 `ButtonsGroupWithShade`, the two `ButtonsGroup` containers, the search bar,
@@ -667,20 +676,12 @@ Because of the 28, the modifier cannot leave the component yet. The steps:
    modes, light theme, on the build before the change and after it: the
    bottom of each is the same to the pixel. The Monero UTXO screen and
    `SwapInfoPage` with its refund button were not opened.
-2. **The shade takes its own room.** `ButtonsGroupWithShade` is a 24 dp
-   gradient followed by the buttons, drawn shifted up with
-   `.offset(y = -(24.dp))`, so the gradient lies over the last 24 dp of the
-   content wherever the group sits. That is the cause of section 22, and the
-   slot padding does not touch it: it adds space under the buttons, not above
-   them. Without the offset the gradient is laid out above the buttons and
-   covers nothing, so no screen needs a trailing spacer and section 22 is
-   settled from the component. Two things change and need a look on a device
-   in both navigation modes: scrolling content no longer fades out under the
-   gradient but ends at a straight edge 24 dp above the buttons, and the
-   buttons move down by the 24 dp the offset left empty under the group.
+2. **The shade keeps its place.** Dropping the `.offset(y = -(24.dp))` of
+   `ButtonsGroupWithShade` was considered and rejected: the gradient would
+   cover nothing, and scrolling content would no longer fade out under it.
+   Section 22 is settled with `ButtonsGroupShadeSpace()` instead.
 3. **The 28 screens move their button group into the slot.** Most of them are
-   the screens of section 22, which step 2 has already settled, so each is
-   touched once. `ConfirmTransactionScreen` is one of them and covers every
+   the screens of section 22. `ConfirmTransactionScreen` is one of them and covers every
    confirm page.
 4. **`ButtonsGroupWithShade` loses `bottomEdgeSpace()`**, once nothing inside
    page content depends on it. The three uses outside `HSScaffold` pad

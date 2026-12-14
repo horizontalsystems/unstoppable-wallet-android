@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.tonconnect
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
@@ -187,6 +188,8 @@ fun TonConnectNewScreen(
                     text = stringResource(R.string.WalletConnect_Approve_Hint)
                 )
             }
+
+            ButtonsGroupShadeSpace()
         }
     }
 }

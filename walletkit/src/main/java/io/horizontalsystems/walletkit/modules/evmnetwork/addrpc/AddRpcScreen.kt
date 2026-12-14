@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.evmnetwork.addrpc
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -74,6 +75,7 @@ fun AddRpcScreen(
                     onValueChange = viewModel::onEnterBasicAuth,
                     hint = ""
                 )
+                ButtonsGroupShadeSpace()
             }
 
             ButtonsGroupWithShade {

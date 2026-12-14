@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.balance.token
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -205,6 +206,8 @@ fun EnterBirthdayHeightScreen(
                 Spacer(Modifier.weight(1f))
                 captionSB_grey(text = uiState.blockDateText ?: "")
             }
+
+            ButtonsGroupShadeSpace()
         }
     }
 }

@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.manageaccount.showmonerokey
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -124,6 +125,7 @@ private fun ShowMoneroKeyScreen(
                         }
                     )
                 }
+                ButtonsGroupShadeSpace()
             }
 
             ActionButton(R.string.Alert_Copy) {

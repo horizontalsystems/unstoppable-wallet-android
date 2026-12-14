@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.send
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -165,6 +166,7 @@ fun SendConfirmationScreen(
             if (cautions.isNotEmpty()) {
                 Cautions(cautions)
             }
+            ButtonsGroupShadeSpace()
         }
     }
 }

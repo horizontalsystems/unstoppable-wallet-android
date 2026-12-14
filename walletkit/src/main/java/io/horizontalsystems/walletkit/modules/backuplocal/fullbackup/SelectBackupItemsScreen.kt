@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.backuplocal.fullbackup
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -119,6 +120,7 @@ fun SelectBackupItemsScreen(
                                 )
                             }
                         }
+                        ButtonsGroupShadeSpace()
                     }
                 }
 

@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.market.filters
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -134,6 +135,7 @@ fun SectorsSelectorScreen(
                         }
                     }
                 }
+                ButtonsGroupShadeSpace()
             }
             ButtonsGroupWithShade {
                 HSButton(

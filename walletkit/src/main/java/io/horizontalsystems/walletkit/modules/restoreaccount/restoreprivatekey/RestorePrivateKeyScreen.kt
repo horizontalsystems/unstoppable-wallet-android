@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.restoreaccount.restoreprivatekey
 
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -92,6 +93,8 @@ fun RestorePrivateKey(
                             event = StatEvent.ScanQr(StatEntity.Key)
                         )
                     })
+
+                ButtonsGroupShadeSpace()
             }
             ButtonsGroupWithShade {
                 HSButton(

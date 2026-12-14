@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -99,18 +100,28 @@ fun NumberInputWithButtons(
     }
 }
 
+// The shade of ButtonsGroupWithShade is drawn over the end of whatever is above the group, so
+// that scrolling content fades out under it. Scrolling content ends with this, or its last
+// ShadeHeight would stay under the shade.
+@Composable
+fun ButtonsGroupShadeSpace(modifier: Modifier = Modifier) {
+    Spacer(modifier = modifier.height(ShadeHeight))
+}
+
+private val ShadeHeight = 24.dp
+
 @Composable
 fun ButtonsGroupWithShade(
     ButtonsContent: @Composable (() -> Unit)
 ) {
     Column(
         modifier = Modifier
-            .offset(y = -(24.dp))
+            .offset(y = -ShadeHeight)
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(24.dp)
+                .height(ShadeHeight)
                 .background(
                     brush = Brush.verticalGradient(
                         listOf(ComposeAppTheme.colors.transparent, ComposeAppTheme.colors.tyler)
