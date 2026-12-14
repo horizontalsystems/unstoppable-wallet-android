@@ -120,8 +120,8 @@ fun SwapInfoScreen(recordId: Int, navigation: HSNavigation) {
                 ),
             ),
         ),
-        bottomBar = {
-            if (uiState.status == SwapStatus.ActionRequired) {
+        bottomBar = if (uiState.status == SwapStatus.ActionRequired) {
+            {
                 val coroutineScope = rememberCoroutineScope()
                 var refundLoading by remember { mutableStateOf(false) }
                 ButtonsGroupWithShade {
@@ -151,6 +151,8 @@ fun SwapInfoScreen(recordId: Int, navigation: HSNavigation) {
                     )
                 }
             }
+        } else {
+            null
         },
     ) {
         Column(

@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.ui.compose.components.IMenuItem
 import io.horizontalsystems.walletkit.uiv3.components.bars.HSTopAppBar
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.bottomEdgeSpace
 
 /**
  * A screen that ends above the three-button navigation bar: the content and the bottom bar both
@@ -37,7 +38,7 @@ fun HSScaffold(
     onBack: (() -> Unit)? = null,
     backIcon: Int? = null,
     leadingIcon: (@Composable () -> Unit)? = null,
-    bottomBar: @Composable () -> Unit = {},
+    bottomBar: (@Composable () -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
     Scaffold(
@@ -53,7 +54,16 @@ fun HSScaffold(
         topBar = {
             HSTopAppBar(title, menuItems, onBack, backIcon, leadingIcon)
         },
-        bottomBar = bottomBar,
+        bottomBar = {
+            // Whatever is placed here is kept clear of the gesture handle, so a bar needs no
+            // padding of its own. Without a bar nothing is laid out: the space would otherwise
+            // be taken from every page that has none.
+            if (bottomBar != null) {
+                Box(modifier = Modifier.bottomEdgeSpace()) {
+                    bottomBar()
+                }
+            }
+        },
         backgroundColor = ComposeAppTheme.colors.tyler,
     ) {
         Box(

@@ -624,7 +624,7 @@ To be filled in as screens are checked, per navigation mode and theme.
 | Send and CrossPay, focused field behind the button (18) | Not seen. On Send BTC the focused memo field and its hint stay above the button with the text keyboard open, about 65 dp clear on a 2400 px screen. A shorter screen or a longer form was not tried, and no CrossPay field below the amount was reached. | |
 | Send and CrossPay, keyboard left open after an action (19) | Nothing wrong where checked: switching tabs and opening Pay With both close the keyboard. The risky address confirmation and the action button were not reached. | |
 | Bottom sheets (6) | Nothing wrong. Material 3's `ModalBottomSheet` pads its content for the navigation bar by default, and the three places that open one (`BottomSheet`, `BottomSheetContent`, the nav3 sheet scene) leave that default alone, so the padding that was removed added nothing. The sheet's colour reaches the screen edge behind the buttons and the handle. Checked on the emulator in both modes, light theme, with the New Wallet sheet and the Premium plan sheet. Not opened: a sheet shown from a page through `BottomSheetContent`, and the two Material 2 `ModalBottomSheetLayout` screens (`ReceiveActivatableTokenScreen`, `TonConnectMainScreen`). | None needed |
-| UTXO expert mode, Bitcoin and Monero (4) | The 62 dp bar with Select All and Unselect All is in the `bottomBar` slot, so the scaffold keeps it above the three buttons. In gesture mode it ended at the screen edge, under the handle. The bar takes `bottomEdgeSpace()` outside its fixed height: nothing more with three buttons, 24 dp with gestures. Checked on the emulator in both modes, light theme, on the Bitcoin screen; the Monero one has the same bar and was not opened. | `bottomEdgeSpace()` on the bar |
+| UTXO expert mode, Bitcoin and Monero (4) | The 62 dp bar with Select All and Unselect All is in the `bottomBar` slot, so the scaffold keeps it above the three buttons. In gesture mode it ended at the screen edge, under the handle. The space under it is `bottomEdgeSpace()`, which the `bottomBar` slot of `HSScaffold` now adds for every bar: nothing more with three buttons, 24 dp with gestures. Checked on the emulator in both modes, light theme, on the Bitcoin screen; the Monero one has the same bar and was not opened. | `bottomEdgeSpace()` on the bar |
 | Passcode pages (8) | Done. The back arrow was under the status bar, and the room under the keypad reached behind the three buttons. `PinScreen` pads its content for both bars again, while its glow still reaches the edges; the set, confirm and unlock pages all use it. Checked on the emulator in both modes, light theme, on the set-passcode page, with a build that allowed screenshots there. | 8, in `PinScreen` |
 | QR scanner (10) | Done. The back arrow was under the status bar, since the top bar it uses no longer pads itself, and the buttons touched the three-button bar. The bar over the camera preview pads for the status bar, and the button column takes `bottomEdgeSpace()` with 24 dp above it, which keeps the 48 dp of gesture mode. Checked on the emulator in both modes without camera permission. | `statusBarsPadding()` and `bottomEdgeSpace()` in `QRScannerScreen` |
 | Markdown and release notes pages (8) | Nothing to do: both are on `HSScaffold`, so the padding removed from their content was redundant. Not opened. | |
@@ -638,7 +638,8 @@ for step 2 here.
 
 Today the space above the handle is added by each pinned component:
 `ButtonsGroupWithShade`, the two `ButtonsGroup` containers, the search bar,
-and by hand on a bar that is none of these (the UTXO expert mode bars). The
+and, until step 1, by hand on a bar that is none of these (the UTXO expert
+mode bars). The
 aim is one place for everything in a page's bottom bar: the `bottomBar` slot
 of `HSScaffold`.
 
@@ -660,6 +661,12 @@ Because of the 28, the modifier cannot leave the component yet. The steps:
    `SwapInfoPage` passes a bar whose content is conditional; it passes `null`
    when it has nothing to show. Nothing doubles in the 14 screens: the space
    is counted through window insets.
+
+   Done. A page without a bar (Security), the Bitcoin UTXO screen and the
+   Bitcoin send confirmation were captured on the emulator in both navigation
+   modes, light theme, on the build before the change and after it: the
+   bottom of each is the same to the pixel. The Monero UTXO screen and
+   `SwapInfoPage` with its refund button were not opened.
 2. **The shade takes its own room.** `ButtonsGroupWithShade` is a 24 dp
    gradient followed by the buttons, drawn shifted up with
    `.offset(y = -(24.dp))`, so the gradient lies over the last 24 dp of the
