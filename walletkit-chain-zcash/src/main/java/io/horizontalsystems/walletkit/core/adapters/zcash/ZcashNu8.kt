@@ -15,6 +15,16 @@ internal object ZcashNu8 {
         RustBackend.loadLibrary()
         return RustBackend.nu8BranchForHeight(ZcashNetwork.Mainnet.id, latestHeight + 1) == BRANCH_ID
     }
+
+    /**
+     * [address] reduced to its Orchard receiver: the form of the wallet's own address it hands
+     * out, so that no sender is steered into a Sapling deposit, which NU8 closes (ZIP 219). An
+     * address without an Orchard receiver is returned as it is.
+     */
+    suspend fun orchardOnly(address: String): String {
+        RustBackend.loadLibrary()
+        return RustBackend.orchardOnlyUnifiedAddress(address) ?: address
+    }
 }
 
 /**

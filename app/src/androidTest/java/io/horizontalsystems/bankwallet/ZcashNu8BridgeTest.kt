@@ -5,6 +5,7 @@ import cash.z.ecc.android.sdk.internal.jni.RustBackend
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -47,6 +48,26 @@ class ZcashNu8BridgeTest {
         assertFalse(RustBackend.isSaplingOnlyUnifiedAddress("not an address"))
     }
 
+    @Test
+    fun aUnifiedAddressIsReducedToItsOrchardReceiver() = runBlocking {
+        RustBackend.loadLibrary()
+
+        assertEquals(UA_ORCHARD_OF_THE_MIXED, RustBackend.orchardOnlyUnifiedAddress(UA_ORCHARD_SAPLING))
+        assertEquals(
+            UA_ORCHARD_OF_THE_MIXED,
+            RustBackend.orchardOnlyUnifiedAddress(UA_ORCHARD_SAPLING_TRANSPARENT)
+        )
+        // already Orchard only: unchanged
+        assertEquals(UA_ORCHARD, RustBackend.orchardOnlyUnifiedAddress(UA_ORCHARD))
+        assertFalse(RustBackend.isSaplingOnlyUnifiedAddress(UA_ORCHARD_OF_THE_MIXED))
+
+        // No Orchard receiver, or no Unified Address.
+        assertNull(RustBackend.orchardOnlyUnifiedAddress(UA_SAPLING))
+        assertNull(RustBackend.orchardOnlyUnifiedAddress(UA_SAPLING_TRANSPARENT))
+        assertNull(RustBackend.orchardOnlyUnifiedAddress("t1Hsc1LR8yKnbbe3twRp88p6vFfC5t7DLbs"))
+        assertNull(RustBackend.orchardOnlyUnifiedAddress("not an address"))
+    }
+
     private companion object {
         const val TESTNET = 0
         const val MAINNET = 1
@@ -63,6 +84,9 @@ class ZcashNu8BridgeTest {
         const val UA_ORCHARD_SAPLING =
             "u1u2nwj5k0vj3rlhu4les65z3hpj5hvrrtal6nfexq4nh3cw79dqzg0sskhysp2qc9uptrmcyd5lu5zrtc36vgd89vuyr8xrq92dusfmga" +
                 "64a4x9ehpr7v0h8nvn83m5j40efakz9szuc2vp08aq2ra2x3ypn2apxhmlcdxrxwacct3e6f"
+        // The Orchard receiver that UA_ORCHARD_SAPLING and UA_ORCHARD_SAPLING_TRANSPARENT share, alone.
+        const val UA_ORCHARD_OF_THE_MIXED =
+            "u18n2486z6tyt8hkvq3yvsv8mvqg7k0dlqvqrdq8qy4phfj5wh0ujr322g38uedke86ezs45jqtmwlhf64pmn3ymt02c2txy7j0skh4s86"
         const val UA_ORCHARD =
             "u1slqj8czntzrta99ttue9dt6v7xlsfpcg2fyr2ege088w6vzte9x7vk2368qm4yt7z7cfw9xa2lq0z5a92fjfuf7xue62r9wumul6udng"
         const val UA_ORCHARD_SAPLING_TRANSPARENT =

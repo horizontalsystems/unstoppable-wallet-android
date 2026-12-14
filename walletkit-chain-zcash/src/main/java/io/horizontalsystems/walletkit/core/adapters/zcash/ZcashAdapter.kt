@@ -261,7 +261,8 @@ class ZcashAdapter(
                 throw e
             }
         }
-        receiveAddress = runBlocking { synchronizer.getUnifiedAddress(zcashAccount) }
+        // Handed out as the wallet's address (quick copy, swap destination): Orchard only
+        receiveAddress = runBlocking { ZcashNu8.orchardOnly(synchronizer.getUnifiedAddress(zcashAccount)) }
         receiveAddressTransparent = runBlocking { synchronizer.getTransparentAddress(zcashAccount) }
         val blockTimeResolver = ZcashBlockTimeResolver.forEndpoint(appContext, lightWalletEndpoint, network) {
             localStorage.torEnabled
@@ -370,15 +371,18 @@ class ZcashAdapter(
     }
 
     /**
-     * Gets a fresh unified address with Orchard and Sapling receivers (shielded only).
-     * Falls back to the standard unified address if custom address generation fails.
+     * Gets a fresh unified address with an Orchard receiver only: NU8 closes Sapling deposits
+     * (ZIP 219), so a new address carries no Sapling receiver a sender could be steered to.
+     * Falls back to the wallet's standing Orchard-only address if generation fails.
      */
     override suspend fun getFreshReceiveAddress(): String {
         // A new address stored while the engine is in a sync pass fails that pass, which shows
-        // as a sync error until the engine restarts it. The default address is just as valid.
+        // as a sync error until the engine restarts it. The standing address is just as valid.
         if (syncState != AdapterState.Synced) return receiveAddress
         return try {
-            synchronizer.getCustomUnifiedAddress(zcashAccount, UnifiedAddressRequest.shielded)
+            ZcashNu8.orchardOnly(
+                synchronizer.getCustomUnifiedAddress(zcashAccount, UnifiedAddressRequest.Orchard)
+            )
         } catch (_: Exception) {
             receiveAddress
         }
@@ -857,7 +861,7 @@ class ZcashAdapter(
 
         suspend fun getUnifiedAddress(account: WalletAccount, lightWalletEndpoint: LightWalletEndpoint): String =
             withTemporarySynchronizer(account, lightWalletEndpoint) { synchronizer ->
-                synchronizer.getUnifiedAddress(awaitFirstAccount(synchronizer))
+                ZcashNu8.orchardOnly(synchronizer.getUnifiedAddress(awaitFirstAccount(synchronizer)))
             }
 
         /**
