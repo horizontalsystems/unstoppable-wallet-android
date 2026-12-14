@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
@@ -16,6 +14,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -99,27 +100,37 @@ fun NumberInputWithButtons(
     }
 }
 
+/**
+ * Buttons pinned under scrolling content, with 16 dp under them. A shade as high as
+ * [BottomBarShadeHeight] is drawn above the group, over the end of the content, so that
+ * content fades out as it scrolls under the buttons. The shade takes no room: the content
+ * ends with BottomBarShadeSpace to stay clear of it.
+ */
 @Composable
 fun ButtonsGroupWithShade(
     ButtonsContent: @Composable (() -> Unit)
 ) {
-    Column(
+    val background = ComposeAppTheme.colors.tyler
+    val transparent = ComposeAppTheme.colors.transparent
+    Box(
         modifier = Modifier
-            .offset(y = -BottomBarShadeHeight)
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(BottomBarShadeHeight)
-                .background(
+            .fillMaxWidth()
+            .drawBehind {
+                val shadeHeight = BottomBarShadeHeight.toPx()
+                drawRect(
                     brush = Brush.verticalGradient(
-                        listOf(ComposeAppTheme.colors.transparent, ComposeAppTheme.colors.tyler)
-                    )
+                        colors = listOf(transparent, background),
+                        startY = -shadeHeight,
+                        endY = 0f
+                    ),
+                    topLeft = Offset(0f, -shadeHeight),
+                    size = Size(size.width, shadeHeight)
                 )
-        )
-        Box(modifier = Modifier.background(ComposeAppTheme.colors.tyler)) {
-            ButtonsContent()
-        }
+            }
+            .background(background)
+            .padding(bottom = 16.dp)
+    ) {
+        ButtonsContent()
     }
 }
 
