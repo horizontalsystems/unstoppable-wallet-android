@@ -80,6 +80,18 @@ private fun BtcBlockchainSettingsScreen(
                 onClick = navigation::removeLastOrNull
             )
         ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .padding(start = 16.dp, end = 16.dp)
+                        .fillMaxWidth(),
+                    title = stringResource(R.string.Button_Save),
+                    enabled = viewModel.saveButtonEnabled,
+                    onClick = { viewModel.onSaveClick() }
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -96,17 +108,6 @@ private fun BtcBlockchainSettingsScreen(
                     text = stringResource(R.string.BtcBlockchainSettings_RestoreSourceChangeWarning)
                 )
                 ButtonsGroupShadeSpace()
-            }
-
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .padding(start = 16.dp, end = 16.dp)
-                        .fillMaxWidth(),
-                    title = stringResource(R.string.Button_Save),
-                    enabled = viewModel.saveButtonEnabled,
-                    onClick = { viewModel.onSaveClick() }
-                )
             }
         }
     }

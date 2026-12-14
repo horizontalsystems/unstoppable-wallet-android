@@ -90,7 +90,20 @@ fun FilterScreen(
                     viewModel.resetFilters()
                 }
             )
-        )
+        ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    title = stringResource(R.string.Button_Apply),
+                    onClick = {
+                        navigation.removeLastOrNull()
+                    },
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -166,18 +179,6 @@ fun FilterScreen(
                     text = stringResource(R.string.Transactions_Filter_StablecoinDustAmount_Description),
                 )
                 ButtonsGroupShadeSpace()
-            }
-
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    title = stringResource(R.string.Button_Apply),
-                    onClick = {
-                        navigation.removeLastOrNull()
-                    },
-                )
             }
         }
     }

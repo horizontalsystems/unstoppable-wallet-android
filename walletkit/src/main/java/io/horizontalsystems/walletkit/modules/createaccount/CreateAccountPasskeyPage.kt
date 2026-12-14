@@ -103,31 +103,7 @@ fun CreateAccountPasskeyScreen(
     HSScaffold(
         title = stringResource(R.string.ManageAccounts_CreateNewWallet),
         onBack = navigation::removeLastOrNull,
-    ) {
-        Column {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState())
-                    .fillMaxSize()
-            ) {
-                SectionHeaderColored(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    color = ComposeAppTheme.colors.grey,
-                    title = stringResource(id = R.string.ManageAccount_WalletName)
-                )
-                WalletNameInput(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    initial = uiState.defaultAccountName,
-                    hint = uiState.defaultAccountName,
-                    onValueChange = viewModel::onChangeAccountName,
-                    randomName = viewModel::randomAccountName,
-                    randomModifier = Modifier.testTag(TestTags.CREATE_NAME_RANDOM),
-                    clearModifier = Modifier.testTag(TestTags.CREATE_NAME_CLEAR),
-                )
-
-                ButtonsGroupShadeSpace()
-            }
+        bottomBar = {
             ButtonsGroupWithShade {
                 HSButton(
                     title = stringResource(R.string.Button_Create),
@@ -168,6 +144,32 @@ fun CreateAccountPasskeyScreen(
                         }
                     },
                 )
+            }
+        },
+    ) {
+        Column {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState())
+                    .fillMaxSize()
+            ) {
+                SectionHeaderColored(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    color = ComposeAppTheme.colors.grey,
+                    title = stringResource(id = R.string.ManageAccount_WalletName)
+                )
+                WalletNameInput(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    initial = uiState.defaultAccountName,
+                    hint = uiState.defaultAccountName,
+                    onValueChange = viewModel::onChangeAccountName,
+                    randomName = viewModel::randomAccountName,
+                    randomModifier = Modifier.testTag(TestTags.CREATE_NAME_RANDOM),
+                    clearModifier = Modifier.testTag(TestTags.CREATE_NAME_CLEAR),
+                )
+
+                ButtonsGroupShadeSpace()
             }
         }
     }

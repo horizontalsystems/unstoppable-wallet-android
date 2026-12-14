@@ -72,6 +72,16 @@ private fun ShowMoneroKeyScreen(
     HSScaffold(
         title = stringResource(keys.title),
         onBack = navigation::removeLastOrNull,
+        bottomBar = {
+            ActionButton(R.string.Alert_Copy) {
+                if (keys.isPrivate) {
+                    showBottomSheet = true
+                } else {
+                    TextHelper.copyText(keys.getKey(keyType))
+                    HudHelper.showSuccessMessage(view, R.string.Hud_Text_Copied)
+                }
+            }
+        },
     ) {
         Column {
             Column(
@@ -126,15 +136,6 @@ private fun ShowMoneroKeyScreen(
                     )
                 }
                 ButtonsGroupShadeSpace()
-            }
-
-            ActionButton(R.string.Alert_Copy) {
-                if (keys.isPrivate) {
-                    showBottomSheet = true
-                } else {
-                    TextHelper.copyText(keys.getKey(keyType))
-                    HudHelper.showSuccessMessage(view, R.string.Hud_Text_Copied)
-                }
             }
         }
         if (showBottomSheet) {

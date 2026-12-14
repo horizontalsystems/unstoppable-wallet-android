@@ -43,7 +43,18 @@ fun AddZanoNodeScreen(navigation: HSNavigation) {
                 icon = R.drawable.close_24,
                 onClick = { navigation.removeLastOrNull() }
             )
-        )
+        ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp),
+                    title = stringResource(R.string.Button_Add),
+                    onClick = { viewModel.onAddClick() },
+                )
+            }
+        },
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             Column(
@@ -61,16 +72,6 @@ fun AddZanoNodeScreen(navigation: HSNavigation) {
                     state = getState(viewModel.uiState.urlCaution)
                 )
                 ButtonsGroupShadeSpace()
-            }
-
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp),
-                    title = stringResource(R.string.Button_Add),
-                    onClick = { viewModel.onAddClick() },
-                )
             }
         }
     }

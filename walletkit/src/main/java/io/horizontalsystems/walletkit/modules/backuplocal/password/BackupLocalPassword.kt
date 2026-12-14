@@ -120,6 +120,19 @@ fun LocalBackupPasswordScreen(
     HSScaffold(
         title = stringResource(R.string.LocalBackup_ProtectBackup),
         onBack = onBackClick,
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    title = stringResource(R.string.Button_Save),
+                    loadingIndicator = uiState.showButtonSpinner,
+                    enabled = !uiState.showButtonSpinner,
+                    onClick = { viewModel.onSaveClick() }
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -171,17 +184,6 @@ fun LocalBackupPasswordScreen(
                     }
                 )
                 ButtonsGroupShadeSpace()
-            }
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    title = stringResource(R.string.Button_Save),
-                    loadingIndicator = uiState.showButtonSpinner,
-                    enabled = !uiState.showButtonSpinner,
-                    onClick = { viewModel.onSaveClick() }
-                )
             }
         }
     }

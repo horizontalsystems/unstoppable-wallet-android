@@ -100,6 +100,21 @@ private fun AdvancedSearchScreen(
                 tint = ComposeAppTheme.colors.orange
             )
         ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    title = uiState.buttonTitle,
+                    onClick = {
+                        navigation.slideFromRight(MarketFiltersResultsPage)
+                    },
+                    loadingIndicator = uiState.showSpinner,
+                    enabled = uiState.buttonEnabled,
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -117,20 +132,6 @@ private fun AdvancedSearchScreen(
                         bottomSheetType = type
                         isBottomSheetVisible = true
                     }
-                )
-            }
-
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
-                    title = uiState.buttonTitle,
-                    onClick = {
-                        navigation.slideFromRight(MarketFiltersResultsPage)
-                    },
-                    loadingIndicator = uiState.showSpinner,
-                    enabled = uiState.buttonEnabled,
                 )
             }
         }

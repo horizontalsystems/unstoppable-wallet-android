@@ -131,7 +131,25 @@ fun WCSessionsScreen(
                     FaqManager.showFaqPage(navigation, FaqManager.faqPathDefiRisks)
                 }
             )
-        )
+        ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .padding(start = 16.dp, end = 16.dp)
+                        .fillMaxWidth(),
+                    title = stringResource(R.string.WalletConnect_NewConnect),
+                    onClick = {
+                        qrScannerLauncher.launch(
+                            QRScannerActivity.getScanQrIntent(
+                                context,
+                                true
+                            )
+                        )
+                    }
+                )
+            }
+        },
     ) {
         Column {
             Column(modifier = Modifier.weight(1f)) {
@@ -152,22 +170,6 @@ fun WCSessionsScreen(
                         }
                     )
                 }
-            }
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .padding(start = 16.dp, end = 16.dp)
-                        .fillMaxWidth(),
-                    title = stringResource(R.string.WalletConnect_NewConnect),
-                    onClick = {
-                        qrScannerLauncher.launch(
-                            QRScannerActivity.getScanQrIntent(
-                                context,
-                                true
-                            )
-                        )
-                    }
-                )
             }
         }
         if (showInvalidUrlBottomSheet) {

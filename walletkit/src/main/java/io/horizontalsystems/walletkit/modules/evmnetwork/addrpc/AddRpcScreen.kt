@@ -48,7 +48,18 @@ fun AddRpcScreen(
                     navigation.removeLastOrNull()
                 }
             )
-        )
+        ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp),
+                    title = stringResource(R.string.Button_Add),
+                    onClick = { viewModel.onAddClick() },
+                )
+            }
+        },
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
             Column(
@@ -76,16 +87,6 @@ fun AddRpcScreen(
                     hint = ""
                 )
                 ButtonsGroupShadeSpace()
-            }
-
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp),
-                    title = stringResource(R.string.Button_Add),
-                    onClick = { viewModel.onAddClick() },
-                )
             }
         }
     }

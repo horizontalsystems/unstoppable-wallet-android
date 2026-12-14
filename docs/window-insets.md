@@ -309,11 +309,12 @@ both modes, light theme: the last row stops 16 dp above the bar. The other
 seven use the same line and were not opened.
 
 Under hand-pinned buttons. `ConfirmTransactionScreen`, `RestoreBlockchains`,
-`SelectBlockchainsPage` and `WatchAddressPage` lay a button group over the
-content; they wait for the move into the bottom bar slot (the plan at the end
-of this file), which needs no spacer:
+`SelectBlockchainsPage` and `WatchAddressPage` laid a button group over the
+content. Their buttons are now in the bottom bar slot (step 3 of the plan at
+the end of this file), so the content ends above them and needs no spacer of
+its own:
 
-- [ ] `ConfirmTransactionScreen`: `VSpacer(height = 362.dp)` under its buttons
+- [x] `ConfirmTransactionScreen`: `VSpacer(height = 362.dp)` under its buttons
   (`Box` + `Alignment.BottomCenter` + `ButtonsGroupWithShade`). Every confirm
   page is built on it: swap, CrossPay, approve, revoke, speed up and cancel,
   Open CryptoPay, TON Connect, activate token.
@@ -324,16 +325,16 @@ of this file), which needs no spacer:
   covered the last row. The 80 dp is the button's 32 dp and 24 dp on each side.
   A main tab has no inset to count, so a fixed value is right here. Checked on
   the emulator, three buttons, light theme.
-- [ ] `RestoreBlockchains`: `item { VSpacer(height = 100.dp) }` under a button
+- [x] `RestoreBlockchains`: `item { VSpacer(height = 100.dp) }` under a button
   column at `BottomCenter`.
-- [ ] `SelectBlockchainsPage`: `item { VSpacer(height = 100.dp) }`, the same.
+- [x] `SelectBlockchainsPage`: `item { VSpacer(height = 100.dp) }`, the same.
 - [x] `NearAccountPickerPage`: `VSpacer(120.dp)`, the same.
   `NearAccountNamePage` has the button column and never had a spacer. Both
   pages now put the scrolling content in a `weight(1f)` column with the button
   under it in `ButtonsGroupVertical`, so nothing is covered, no spacer is
   needed, and the button is clear of the gesture handle. Not opened on a
   device.
-- [ ] `WatchAddressPage`: `VSpacer(72.dp)` under `ButtonsGroupWithShade` in a
+- [x] `WatchAddressPage`: `VSpacer(72.dp)` under `ButtonsGroupWithShade` in a
   `Box` at `BottomCenter`.
 - [ ] `SwapPage`: `VSpacer(height = 32.dp)` under the notices and action
   button (what was left of solution 17). Left open with 17: no form tried was
@@ -680,9 +681,18 @@ Because of the 28, the modifier cannot leave the component yet. The steps:
    `ButtonsGroupWithShade` was considered and rejected: the gradient would
    cover nothing, and scrolling content would no longer fade out under it.
    Section 22 is settled with `ButtonsGroupShadeSpace()` instead.
-3. **The 28 screens move their button group into the slot.** Most of them are
-   the screens of section 22. `ConfirmTransactionScreen` is one of them and covers every
-   confirm page.
+3. **The button groups move into the slot.** Done for the 32 uses of
+   `ButtonsGroupWithShade` that sat inside the content of an `HSScaffold`
+   page (the count of 28 above missed the pages that use it through
+   `ActionButton`), and for the plain button of `RestoreBlockchains`, which
+   is now in `ButtonsGroupVertical`. Where the group lay over the content
+   (`ConfirmTransactionScreen`, which every confirm page is built on,
+   `WatchAddressPage`, `SelectBlockchainsPage`), the content ends with
+   `ButtonsGroupShadeSpace()`. `ConfirmTransactionScreen` passes no bar while
+   it is loading. Market filters, its Blockchains list and the ETH send
+   confirmation were captured on the emulator in both navigation modes, light
+   theme, before the move and after it: the same to the pixel apart from
+   prices. The other screens were not opened.
 4. **`ButtonsGroupWithShade` loses `bottomEdgeSpace()`**, once nothing inside
    page content depends on it. The three uses outside `HSScaffold` pad
    themselves.

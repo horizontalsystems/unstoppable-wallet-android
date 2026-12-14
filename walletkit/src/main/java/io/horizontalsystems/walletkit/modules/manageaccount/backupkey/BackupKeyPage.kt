@@ -65,22 +65,8 @@ fun RecoveryPhraseScreen(
                     navigation.removeLastOrNull()
                 }
             )
-        )
-    ) {
-        Column {
-            var hidden by remember { mutableStateOf(true) }
-
-            InfoText(text = stringResource(R.string.RecoveryPhrase_Description))
-            Spacer(Modifier.height(12.dp))
-            SeedPhraseList(
-                wordsNumbered = viewModel.wordsNumbered,
-                hidden = hidden
-            ) {
-                hidden = !hidden
-            }
-            Spacer(Modifier.height(24.dp))
-            PassphraseCell(viewModel.passphrase, hidden)
-            Spacer(modifier = Modifier.weight(1f))
+        ),
+        bottomBar = {
             ButtonsGroupWithShade {
                 HSButton(
                     modifier = Modifier
@@ -95,6 +81,21 @@ fun RecoveryPhraseScreen(
                     },
                 )
             }
+        },
+    ) {
+        Column {
+            var hidden by remember { mutableStateOf(true) }
+
+            InfoText(text = stringResource(R.string.RecoveryPhrase_Description))
+            Spacer(Modifier.height(12.dp))
+            SeedPhraseList(
+                wordsNumbered = viewModel.wordsNumbered,
+                hidden = hidden
+            ) {
+                hidden = !hidden
+            }
+            Spacer(Modifier.height(24.dp))
+            PassphraseCell(viewModel.passphrase, hidden)
         }
     }
 }

@@ -67,6 +67,26 @@ private fun FilterByBlockchainsScreen(
                 onClick = navigation::removeLastOrNull
             )
         ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp),
+                    title = if (uiState.selectedBlockchains.isEmpty()) {
+                        stringResource(R.string.Button_Done)
+                    } else {
+                        stringResource(
+                            R.string.Market_Filters_Select,
+                            uiState.selectedBlockchains.size
+                        )
+                    },
+                    onClick = {
+                        navigation.removeLastOrNull()
+                    },
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -96,24 +116,6 @@ private fun FilterByBlockchainsScreen(
                 }
 
                 ButtonsGroupShadeSpace()
-            }
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp),
-                    title = if (uiState.selectedBlockchains.isEmpty()) {
-                        stringResource(R.string.Button_Done)
-                    } else {
-                        stringResource(
-                            R.string.Market_Filters_Select,
-                            uiState.selectedBlockchains.size
-                        )
-                    },
-                    onClick = {
-                        navigation.removeLastOrNull()
-                    },
-                )
             }
         }
     }

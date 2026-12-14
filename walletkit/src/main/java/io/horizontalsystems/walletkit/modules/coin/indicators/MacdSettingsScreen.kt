@@ -54,7 +54,21 @@ fun MacdSettingsScreen(navigation: HSNavigation, indicatorSetting: ChartIndicato
                     viewModel.reset()
                 }
             )
-        )
+        ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 16.dp),
+                    title = stringResource(R.string.SwapSettings_Apply),
+                    onClick = {
+                        viewModel.save()
+                    },
+                    enabled = uiState.applyEnabled
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -117,18 +131,6 @@ fun MacdSettingsScreen(navigation: HSNavigation, indicatorSetting: ChartIndicato
                     }
                 )
                 ButtonsGroupShadeSpace()
-            }
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp),
-                    title = stringResource(R.string.SwapSettings_Apply),
-                    onClick = {
-                        viewModel.save()
-                    },
-                    enabled = uiState.applyEnabled
-                )
             }
         }
     }

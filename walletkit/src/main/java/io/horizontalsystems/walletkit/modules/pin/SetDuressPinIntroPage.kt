@@ -3,7 +3,6 @@ package io.horizontalsystems.walletkit.modules.pin
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,6 +22,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
@@ -53,6 +53,23 @@ fun SetDuressPinIntroScreen(navigation: HSNavigation) {
     HSScaffold(
         title = stringResource(R.string.DuressPin_Title),
         onBack = navigation::removeLastOrNull,
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 16.dp),
+                    title = stringResource(R.string.Button_Continue),
+                    onClick = {
+                        if (viewModel.shouldShowSelectAccounts) {
+                            navigation.slideFromRight(SetDuressPinSelectAccountsPage)
+                        } else {
+                            navigation.slideFromRight(SetDuressPinPage())
+                        }
+                    },
+                )
+            }
+        },
     ) {
         Column(
             Modifier
@@ -91,22 +108,7 @@ fun SetDuressPinIntroScreen(navigation: HSNavigation) {
                     borderTop = true
                 )
             }
-            Spacer(modifier = Modifier.weight(1f))
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp),
-                    title = stringResource(R.string.Button_Continue),
-                    onClick = {
-                        if (viewModel.shouldShowSelectAccounts) {
-                            navigation.slideFromRight(SetDuressPinSelectAccountsPage)
-                        } else {
-                            navigation.slideFromRight(SetDuressPinPage())
-                        }
-                    },
-                )
-            }
+            ButtonsGroupShadeSpace()
         }
     }
 }

@@ -229,6 +229,21 @@ private fun RestoreLocalScreen(
                 onClick = onBackClick
             )
         ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp),
+                    title = stringResource(R.string.Button_Next),
+                    loadingIndicator = uiState.showButtonSpinner,
+                    enabled = uiState.showButtonSpinner.not(),
+                    onClick = {
+                        viewModel.onImportClick()
+                    }
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -253,19 +268,6 @@ private fun RestoreLocalScreen(
                     }
                 )
                 ButtonsGroupShadeSpace()
-            }
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp),
-                    title = stringResource(R.string.Button_Next),
-                    loadingIndicator = uiState.showButtonSpinner,
-                    enabled = uiState.showButtonSpinner.not(),
-                    onClick = {
-                        viewModel.onImportClick()
-                    }
-                )
             }
         }
     }

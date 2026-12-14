@@ -43,6 +43,40 @@ fun RestorePrivateKey(
     HSScaffold(
         title = stringResource(R.string.ManageAccounts_ImportWallet),
         onBack = onBackClick,
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    title = stringResource(R.string.Button_Next),
+                    variant = ButtonVariant.Primary,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp),
+                    onClick = {
+                        val accountTypes = viewModel.resolveAccountTypes()
+                        if (accountTypes.isNotEmpty()) {
+                            mainViewModel.setAccountData(
+                                accountTypes.singleOrNull(),
+                                viewModel.accountName.ifBlank { viewModel.defaultName },
+                                true,
+                                false,
+                                StatPage.ImportWalletFromPrivateKey
+                            )
+                            if (accountTypes.size == 1) {
+                                openSelectCoinsScreen.invoke()
+
+                                stat(
+                                    page = StatPage.ImportWalletFromKeyAdvanced,
+                                    event = StatEvent.Open(StatPage.RestoreSelect)
+                                )
+                            } else {
+                                mainViewModel.accountTypes = accountTypes
+                                openSelectNetworkScreen()
+                            }
+                        }
+                    },
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -95,38 +129,6 @@ fun RestorePrivateKey(
                     })
 
                 ButtonsGroupShadeSpace()
-            }
-            ButtonsGroupWithShade {
-                HSButton(
-                    title = stringResource(R.string.Button_Next),
-                    variant = ButtonVariant.Primary,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp),
-                    onClick = {
-                        val accountTypes = viewModel.resolveAccountTypes()
-                        if (accountTypes.isNotEmpty()) {
-                            mainViewModel.setAccountData(
-                                accountTypes.singleOrNull(),
-                                viewModel.accountName.ifBlank { viewModel.defaultName },
-                                true,
-                                false,
-                                StatPage.ImportWalletFromPrivateKey
-                            )
-                            if (accountTypes.size == 1) {
-                                openSelectCoinsScreen.invoke()
-
-                                stat(
-                                    page = StatPage.ImportWalletFromKeyAdvanced,
-                                    event = StatEvent.Open(StatPage.RestoreSelect)
-                                )
-                            } else {
-                                mainViewModel.accountTypes = accountTypes
-                                openSelectNetworkScreen()
-                            }
-                        }
-                    },
-                )
             }
         }
     }

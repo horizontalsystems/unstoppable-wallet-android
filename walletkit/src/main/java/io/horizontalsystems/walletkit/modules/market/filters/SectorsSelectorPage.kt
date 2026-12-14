@@ -76,6 +76,23 @@ fun SectorsSelectorScreen(
                 onClick = navigation::removeLastOrNull
             )
         ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp),
+                    title = if (selectedItems.size == 1 && selectedItems[0].item == null) {
+                        stringResource(R.string.Button_Done)
+                    } else {
+                        stringResource(R.string.Market_Filters_Select, selectedItems.size)
+                    },
+                    onClick = {
+                        navigation.removeLastOrNull()
+                    },
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -136,21 +153,6 @@ fun SectorsSelectorScreen(
                     }
                 }
                 ButtonsGroupShadeSpace()
-            }
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp),
-                    title = if (selectedItems.size == 1 && selectedItems[0].item == null) {
-                        stringResource(R.string.Button_Done)
-                    } else {
-                        stringResource(R.string.Market_Filters_Select, selectedItems.size)
-                    },
-                    onClick = {
-                        navigation.removeLastOrNull()
-                    },
-                )
             }
         }
     }

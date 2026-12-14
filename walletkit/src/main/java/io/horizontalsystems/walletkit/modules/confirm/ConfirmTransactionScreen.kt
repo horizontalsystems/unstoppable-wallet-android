@@ -1,7 +1,6 @@
 package io.horizontalsystems.walletkit.modules.confirm
 
 import androidx.compose.animation.Crossfade
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.modules.coin.overview.ui.Loading
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
@@ -89,32 +89,33 @@ fun ConfirmTransactionScreen(
                 )
             }
         },
+        bottomBar = if (initialLoading) {
+            null
+        } else {
+            {
+                ButtonsGroupWithShade {
+                    Column(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        content = buttonsSlot
+                    )
+                }
+            }
+        },
     ) {
         Crossfade(initialLoading) {
             if (it) {
                 Loading()
             } else {
-                Box {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(rememberScrollState())
-                    ) {
-                        VSpacer(height = 16.dp)
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    VSpacer(height = 16.dp)
 
-                        content.invoke(this)
-                    }
-                    Column(
-                        modifier = Modifier.align(Alignment.BottomCenter)
-                    ) {
-                        ButtonsGroupWithShade {
-                            Column(
-                                modifier = Modifier.padding(horizontal = 16.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                content = buttonsSlot
-                            )
-                        }
-                    }
+                    content.invoke(this)
+                    ButtonsGroupShadeSpace()
                 }
             }
         }

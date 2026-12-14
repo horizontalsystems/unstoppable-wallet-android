@@ -87,7 +87,21 @@ fun EmaSettingsScreen(navigation: HSNavigation, indicatorSetting: ChartIndicator
                     viewModel.reset()
                 }
             )
-        )
+        ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 16.dp),
+                    title = stringResource(R.string.SwapSettings_Apply),
+                    onClick = {
+                        viewModel.save()
+                    },
+                    enabled = uiState.applyEnabled
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -142,18 +156,6 @@ fun EmaSettingsScreen(navigation: HSNavigation, indicatorSetting: ChartIndicator
                     }
                 )
                 ButtonsGroupShadeSpace()
-            }
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp),
-                    title = stringResource(R.string.SwapSettings_Apply),
-                    onClick = {
-                        viewModel.save()
-                    },
-                    enabled = uiState.applyEnabled
-                )
             }
         }
     }

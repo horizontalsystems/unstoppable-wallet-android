@@ -156,6 +156,19 @@ fun RestorePhrase(
     HSScaffold(
         title = stringResource(R.string.ManageAccounts_ImportWallet),
         onBack = onBackClick,
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    title = stringResource(R.string.Button_Next),
+                    variant = ButtonVariant.Primary,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp)
+                        .testTag(TestTags.RESTORE_NEXT),
+                    onClick = viewModel::onProceed,
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -342,18 +355,6 @@ fun RestorePhrase(
                     )
                 }
                 ButtonsGroupShadeSpace()
-            }
-
-            ButtonsGroupWithShade {
-                HSButton(
-                    title = stringResource(R.string.Button_Next),
-                    variant = ButtonVariant.Primary,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .testTag(TestTags.RESTORE_NEXT),
-                    onClick = viewModel::onProceed,
-                )
             }
             if (isMnemonicPhraseInputFocused && keyboardState == Keyboard.Opened) {
                 SuggestionsBar(wordSuggestions = uiState.wordSuggestions) { wordItem, suggestion ->

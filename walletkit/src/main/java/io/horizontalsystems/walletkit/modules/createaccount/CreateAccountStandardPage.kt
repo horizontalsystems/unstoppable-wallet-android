@@ -103,6 +103,19 @@ private fun CreateAccountIntroScreen(
     HSScaffold(
         title = stringResource(R.string.ManageAccounts_CreateNewWallet),
         onBack = onBackClick,
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    title = stringResource(R.string.Button_Create),
+                    variant = ButtonVariant.Primary,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp)
+                        .testTag(TestTags.CREATE_SUBMIT),
+                    onClick = viewModel::createAccount,
+                )
+            }
+        },
     ) {
         Column {
             Column(
@@ -211,17 +224,6 @@ private fun CreateAccountIntroScreen(
                 }
 
                 ButtonsGroupShadeSpace()
-            }
-            ButtonsGroupWithShade {
-                HSButton(
-                    title = stringResource(R.string.Button_Create),
-                    variant = ButtonVariant.Primary,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .testTag(TestTags.CREATE_SUBMIT),
-                    onClick = viewModel::createAccount,
-                )
             }
         }
     }

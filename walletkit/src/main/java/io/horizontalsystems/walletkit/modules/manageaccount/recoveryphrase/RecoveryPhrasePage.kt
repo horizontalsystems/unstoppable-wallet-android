@@ -80,7 +80,12 @@ private fun RecoveryPhraseScreen(
                     )
                 }
             )
-        )
+        ),
+        bottomBar = {
+            ActionButton(R.string.Alert_Copy) {
+                showBottomSheet = true
+            }
+        },
     ) {
         Column {
             Column(
@@ -102,9 +107,6 @@ private fun RecoveryPhraseScreen(
                 VSpacer(24.dp)
                 PassphraseCell(viewModel.passphrase, hidden)
                 ButtonsGroupShadeSpace()
-            }
-            ActionButton(R.string.Alert_Copy) {
-                showBottomSheet = true
             }
         }
         if (showBottomSheet) {

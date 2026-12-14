@@ -125,7 +125,19 @@ private fun ShowExtendedKeyScreen(
                     viewModel.logEvent(StatEvent.Open(StatPage.Info))
                 }
             )
-        )
+        ),
+        bottomBar = {
+            ActionButton(R.string.Alert_Copy) {
+                if (viewModel.displayKeyType.isPrivate) {
+                    showBottomSheet = true
+                } else {
+                    TextHelper.copyText(viewModel.extendedKey)
+                    HudHelper.showSuccessMessage(view, R.string.Hud_Text_Copied)
+
+                    viewModel.logEvent(StatEvent.Copy(StatEntity.Key))
+                }
+            }
+        },
     ) {
         Column {
             Column(
@@ -243,17 +255,6 @@ private fun ShowExtendedKeyScreen(
                     )
                 }
                 ButtonsGroupShadeSpace()
-            }
-
-            ActionButton(R.string.Alert_Copy) {
-                if (viewModel.displayKeyType.isPrivate) {
-                    showBottomSheet = true
-                } else {
-                    TextHelper.copyText(viewModel.extendedKey)
-                    HudHelper.showSuccessMessage(view, R.string.Hud_Text_Copied)
-
-                    viewModel.logEvent(StatEvent.Copy(StatEntity.Key))
-                }
             }
         }
         if (showBottomSheet) {

@@ -1,7 +1,6 @@
 package io.horizontalsystems.walletkit.modules.manageaccount
 
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -62,26 +61,20 @@ fun SecretKeyScreen(
                     onOpenFaq()
                 }
             )
-        )
-    ) {
-        Column {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.Top
-            ) {
-                VSpacer(12.dp)
-                TextImportantWarning(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    text = stringResource(R.string.PrivateKeys_NeverShareWarning)
-                )
-                VSpacer(24.dp)
-                HidableContent(secretKey, hideScreenText, onToggleHidden)
-                ButtonsGroupShadeSpace()
-            }
-
+        ),
+        bottomBar = {
             ActionButton(R.string.Alert_Copy) { showBottomSheet = true }
+        },
+    ) {
+        Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            VSpacer(12.dp)
+            TextImportantWarning(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                text = stringResource(R.string.PrivateKeys_NeverShareWarning)
+            )
+            VSpacer(24.dp)
+            HidableContent(secretKey, hideScreenText, onToggleHidden)
+            ButtonsGroupShadeSpace()
         }
         if (showBottomSheet) {
             ConfirmCopyBottomSheet(

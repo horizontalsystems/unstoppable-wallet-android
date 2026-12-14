@@ -2,10 +2,10 @@ package io.horizontalsystems.walletkit.modules.watchaddress.selectblockchains
 
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupShadeSpace
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -107,6 +107,20 @@ private fun SelectBlockchainsScreen(
     HSScaffold(
         title = stringResource(title),
         onBack = navigation::removeLastOrNull,
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    title = stringResource(R.string.Button_Done),
+                    variant = ButtonVariant.Primary,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp)
+                        .testTag(TestTags.WATCH_CHAINS_DONE),
+                    enabled = submitEnabled,
+                    onClick = viewModel::onClickWatch,
+                )
+            }
+        },
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxWidth()
@@ -162,21 +176,10 @@ private fun SelectBlockchainsScreen(
                     }
                 }
             }
-        }
-
-        Box(modifier = Modifier.align(Alignment.BottomCenter)) {
-            ButtonsGroupWithShade {
-                HSButton(
-                    title = stringResource(R.string.Button_Done),
-                    variant = ButtonVariant.Primary,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp)
-                        .testTag(TestTags.WATCH_CHAINS_DONE),
-                    enabled = submitEnabled,
-                    onClick = viewModel::onClickWatch,
-                )
+            item {
+                ButtonsGroupShadeSpace()
             }
         }
+
     }
 }

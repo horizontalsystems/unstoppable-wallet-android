@@ -97,6 +97,24 @@ fun TonConnectMainScreen(navigation: HSNavigation, deepLinkUri: String?) {
         HSScaffold(
             title = stringResource(R.string.TonConnect_Title),
             onBack = navigation::removeLastOrNull,
+            bottomBar = {
+                ButtonsGroupWithShade {
+                    HSButton(
+                        modifier = Modifier
+                            .padding(start = 16.dp, end = 16.dp)
+                            .fillMaxWidth(),
+                        title = stringResource(R.string.TonConnect_NewConnect),
+                        onClick = {
+                            qrScannerLauncher.launch(
+                                QRScannerActivity.getScanQrIntent(
+                                    context,
+                                    true
+                                )
+                            )
+                        }
+                    )
+                }
+            },
         ) {
             Column {
                 val dapps = uiState.dapps
@@ -112,22 +130,6 @@ fun TonConnectMainScreen(navigation: HSNavigation, deepLinkUri: String?) {
                         onDelete = viewModel::disconnect
                     )
                 }
-            }
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .padding(start = 16.dp, end = 16.dp)
-                        .fillMaxWidth(),
-                    title = stringResource(R.string.TonConnect_NewConnect),
-                    onClick = {
-                        qrScannerLauncher.launch(
-                            QRScannerActivity.getScanQrIntent(
-                                context,
-                                true
-                            )
-                        )
-                    }
-                )
             }
         }
     }

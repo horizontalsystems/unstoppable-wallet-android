@@ -60,6 +60,18 @@ fun PasskeyTermsScreen(
     HSScaffold(
         title = stringResource(R.string.CreateNewWallet_PasskeyTerms),
         onBack = navigation::removeLastOrNull,
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp),
+                    title = stringResource(R.string.Button_UnderstandAndContinue),
+                    onClick = { viewModel.onContinueClick() },
+                    enabled = viewModel.uiState.buttonEnabled
+                )
+            }
+        },
     ) {
         Column(
             modifier = Modifier.fillMaxSize()
@@ -86,17 +98,6 @@ fun PasskeyTermsScreen(
                 }
 
                 ButtonsGroupShadeSpace()
-            }
-
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 24.dp),
-                    title = stringResource(R.string.Button_UnderstandAndContinue),
-                    onClick = { viewModel.onContinueClick() },
-                    enabled = viewModel.uiState.buttonEnabled
-                )
             }
         }
     }

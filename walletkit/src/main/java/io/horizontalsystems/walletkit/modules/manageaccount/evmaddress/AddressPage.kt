@@ -85,7 +85,15 @@ private fun AddressScreen(
                     stat(page = statPage, event = StatEvent.Open(StatPage.Info))
                 }
             )
-        )
+        ),
+        bottomBar = {
+            ActionButton(R.string.Alert_Copy) {
+                TextHelper.copyText(address)
+                HudHelper.showSuccessMessage(view, R.string.Hud_Text_Copied)
+
+                stat(page = statPage, event = StatEvent.Copy(statEntity))
+            }
+        },
     ) {
         Column {
             Column(
@@ -97,12 +105,6 @@ private fun AddressScreen(
                 Spacer(Modifier.height(12.dp))
                 HidableContent(address)
                 ButtonsGroupShadeSpace()
-            }
-            ActionButton(R.string.Alert_Copy) {
-                TextHelper.copyText(address)
-                HudHelper.showSuccessMessage(view, R.string.Hud_Text_Copied)
-
-                stat(page = statPage, event = StatEvent.Copy(statEntity))
             }
         }
     }

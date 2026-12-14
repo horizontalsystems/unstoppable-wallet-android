@@ -52,6 +52,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.ui.extensions.BottomSheetSelectorMultiple
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.info.TextBlock
@@ -159,6 +160,19 @@ fun ManageWalletsScreen(
     HSScaffold(
         title = stringResource(R.string.Restore_Title),
         onBack = onBackClick,
+        bottomBar = {
+            ButtonsGroupVertical {
+                HSButton(
+                    title = stringResource(R.string.Button_Restore),
+                    variant = ButtonVariant.Primary,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag(TestTags.RESTORE_SUBMIT),
+                    enabled = doneButtonEnabled,
+                    onClick = { viewModel.onRestore() },
+                )
+            }
+        },
     ) {
         LazyColumn(
             modifier = Modifier
@@ -230,21 +244,6 @@ fun ManageWalletsScreen(
                     }
                 }
             }
-        }
-        Column (
-            modifier = Modifier.align(Alignment.BottomCenter)
-        ) {
-            HSButton(
-                title = stringResource(R.string.Button_Restore),
-                variant = ButtonVariant.Primary,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
-                    .testTag(TestTags.RESTORE_SUBMIT),
-                enabled = doneButtonEnabled,
-                onClick = { viewModel.onRestore() },
-            )
-            VSpacer(16.dp)
         }
         if (showBottomSheet) {
             blockchainTokensViewModel.config?.let { config ->

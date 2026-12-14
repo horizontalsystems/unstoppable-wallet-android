@@ -60,6 +60,20 @@ fun MarketSignalsScreen(navigation: HSNavigation) {
                 onClick = navigation::removeLastOrNull
             )
         ),
+        bottomBar = {
+            ButtonsGroupWithShade {
+                HSButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 16.dp, end = 16.dp),
+                    title = stringResource(R.string.Market_Signal_TurnOn),
+                    onClick = {
+                        resultEventBus.sendResult(MarketSignalsPage.Result(true))
+                        navigation.removeLastOrNull()
+                    }
+                )
+            }
+        },
     ) {
         Column {
             LazyColumn(
@@ -114,19 +128,6 @@ fun MarketSignalsScreen(navigation: HSNavigation) {
                     TextImportantWarning(text = stringResource(id = R.string.Market_Signal_Warning))
                     ButtonsGroupShadeSpace()
                 }
-            }
-
-            ButtonsGroupWithShade {
-                HSButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp),
-                    title = stringResource(R.string.Market_Signal_TurnOn),
-                    onClick = {
-                        resultEventBus.sendResult(MarketSignalsPage.Result(true))
-                        navigation.removeLastOrNull()
-                    }
-                )
             }
         }
     }
