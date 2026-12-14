@@ -41,6 +41,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_lucian
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.bottomEdgeSpace
 import io.horizontalsystems.marketkit.models.Token
 
 @Composable
@@ -67,6 +68,7 @@ fun UtxoExpertModeScreen(
         bottomBar = {
             Box(
                 modifier = Modifier
+                    .bottomEdgeSpace()
                     .height(62.dp)
                     .fillMaxWidth()
             ) {

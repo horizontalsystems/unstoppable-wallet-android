@@ -560,6 +560,43 @@ get it by moving to a shared container.
 It is for pinned and floating elements only. A list reaches the screen edge
 and takes its room as content padding.
 
+## Planned: the bottom bar slot pads, the button group does not
+
+Today the space above the handle is added by each pinned component:
+`ButtonsGroupWithShade`, the two `ButtonsGroup` containers, the search bar,
+and by hand on a bar that is none of these (the UTXO expert mode bars). The
+aim is one place for everything in a page's bottom bar: the `bottomBar` slot
+of `HSScaffold`.
+
+Where `ButtonsGroupWithShade` is used, 45 places:
+
+| Placement | Count |
+|---|---|
+| In the `bottomBar` slot of `HSScaffold` | 14 |
+| Inside the content of an `HSScaffold` page: under a `weight(1f)` column, or over the content at `BottomCenter` | 28 |
+| Outside `HSScaffold`: `CoinOverviewScreen`, `RootedDeviceScreen`, a sheet in `manageaccount/ui/SharedComponents` | 3 |
+
+Because of the 28, the modifier cannot leave the component yet. The steps:
+
+1. **The slot pads.** `HSScaffold` wraps its bottom bar in
+   `bottomEdgeSpace()`. `bottomBar` becomes nullable with `null` as the
+   default, as in `HSScaffoldEdgeToEdge`: a wrapper around an empty slot would
+   still take 24 dp in gesture mode and lift the content of every page
+   without a bar. The two UTXO screens drop their own `bottomEdgeSpace()`.
+   `SwapInfoPage` passes a bar whose content is conditional; it passes `null`
+   when it has nothing to show. Nothing doubles in the 14 screens: the space
+   is counted through window insets.
+2. **The 28 screens move their button group into the slot.** Most of them are
+   the screens of section 22, so the trailing spacer for the shade is settled
+   in the same pass. `ConfirmTransactionScreen` is one of them and covers
+   every confirm page.
+3. **`ButtonsGroupWithShade` loses `bottomEdgeSpace()`**, once nothing inside
+   page content depends on it. The three uses outside `HSScaffold` pad
+   themselves.
+
+`ButtonsGroupVertical`, `ButtonsGroupHorizontal` and `BottomSearchBar` keep
+the modifier: they float over the content and are not in the slot.
+
 ## Problems found without them
 
 To be filled in as screens are checked, per navigation mode and theme.
@@ -577,9 +614,10 @@ To be filled in as screens are checked, per navigation mode and theme.
 | Swap and Send, notice above the button with the keyboard open (15) | Done. The Split Swap, Private Send and CrossPay notes stayed visible with the keyboard open; on CrossPay the note started 5 dp under the "You will pay" row, with no room for another row. They are hidden while the keyboard is open and come back when it closes. Checked on the emulator with three buttons, light theme. | `HiddenWithKeyboard` |
 | Swap, returning from the token selector (16) | Nothing wrong: the keyboard is closed on leaving and the button is at the bottom from the first frame on return. The provider list was not opened. | |
 | Swap and Send, end of the content under the floating button (17) | Not seen: every form tried ends above the button. Needs a quote on the Split or CrossPay tab to show. | |
-| Send and CrossPay, focused field behind the button (18) | Not checked: the forms opened have one field, at the top. Needs a token with a memo field. | |
+| Send and CrossPay, focused field behind the button (18) | Not seen. On Send BTC the focused memo field and its hint stay above the button with the text keyboard open, about 65 dp clear on a 2400 px screen. A shorter screen or a longer form was not tried, and no CrossPay field below the amount was reached. | |
 | Send and CrossPay, keyboard left open after an action (19) | Nothing wrong where checked: switching tabs and opening Pay With both close the keyboard. The risky address confirmation and the action button were not reached. | |
 | Bottom sheets (6) | Nothing wrong. Material 3's `ModalBottomSheet` pads its content for the navigation bar by default, and the three places that open one (`BottomSheet`, `BottomSheetContent`, the nav3 sheet scene) leave that default alone, so the padding that was removed added nothing. The sheet's colour reaches the screen edge behind the buttons and the handle. Checked on the emulator in both modes, light theme, with the New Wallet sheet and the Premium plan sheet. Not opened: a sheet shown from a page through `BottomSheetContent`, and the two Material 2 `ModalBottomSheetLayout` screens (`ReceiveActivatableTokenScreen`, `TonConnectMainScreen`). | None needed |
+| UTXO expert mode, Bitcoin and Monero (4) | The 62 dp bar with Select All and Unselect All is in the `bottomBar` slot, so the scaffold keeps it above the three buttons. In gesture mode it ended at the screen edge, under the handle. The bar takes `bottomEdgeSpace()` outside its fixed height: nothing more with three buttons, 24 dp with gestures. Checked on the emulator in both modes, light theme, on the Bitcoin screen; the Monero one has the same bar and was not opened. | `bottomEdgeSpace()` on the bar |
 | Passcode pages (8) | Done. The back arrow was under the status bar, and the room under the keypad reached behind the three buttons. `PinScreen` pads its content for both bars again, while its glow still reaches the edges; the set, confirm and unlock pages all use it. Checked on the emulator in both modes, light theme, on the set-passcode page, with a build that allowed screenshots there. | 8, in `PinScreen` |
 | QR scanner (10) | Done. The back arrow was under the status bar, since the top bar it uses no longer pads itself, and the buttons touched the three-button bar. The bar over the camera preview pads for the status bar, and the button column takes `bottomEdgeSpace()` with 24 dp above it, which keeps the 48 dp of gesture mode. Checked on the emulator in both modes without camera permission. | `statusBarsPadding()` and `bottomEdgeSpace()` in `QRScannerScreen` |
 | Markdown and release notes pages (8) | Nothing to do: both are on `HSScaffold`, so the padding removed from their content was redundant. Not opened. | |
