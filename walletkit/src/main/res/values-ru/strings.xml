@@ -613,7 +613,7 @@
     <string name="Swap_ConfirmApprove_Title">Подтвердить</string>
     <string name="Swap_ConfirmRevoke_Title">Подтвердить отмену</string>
     <string name="Swap_Confirm_Title">Подтвердить</string>
-    <string name="Swap_SlippageDescription">Эта сумма находится в процессе проверки. Как только состояние транзакции будет проверено, вы сможете использовать эти монеты. Минимальная сумма пользователя </string>
+    <string name="Swap_SlippageDescription">Максимальное изменение цены, которое вы допускаете для этого обмена. Если цена изменится сильнее, обмен не состоится, а средства вернутся за вычетом комиссии сети.</string>
     <string name="SwapDefense_PriceImpact_High_Title">Слишком дорого!</string>
     <string name="SwapDefense_PriceImpact_High_Description">Вы потеряете большую часть (-%s%%) Ваших средств на этом свопе.</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Title">Неблагоприятная цена!</string>

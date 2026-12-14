@@ -1259,7 +1259,7 @@
     <string name="Swap_Quoting">در حال دریافت قیمت</string>
     <string name="Swap_ConfirmApprove_Title">تأیید مجوز</string>
     <string name="Swap_ConfirmRevoke_Title">تأیید لغو مجوز</string>
-    <string name="Swap_SlippageDescription">این مقدار در حال اعتبارسنجی است. به محض تأیید وضعیت تراکنش می‌توانید از این کوین‌ها استفاده کنید. حداقل مقداری که کاربر دریافت خواهد کرد</string>
+    <string name="Swap_SlippageDescription">حداکثر تغییر قیمتی که برای این سواپ می‌پذیرید. اگر قیمت بیش از این حد تغییر کند، سواپ انجام نمی‌شود و وجوه پس از کسر کارمزد شبکه بازگردانده می‌شود.</string>
     <string name="SwapDefense_PriceImpact_High_Title">خیلی گران است!</string>
     <string name="SwapDefense_PriceImpact_High_Description">در این سواپ بخش بزرگی (-%s%%) از دارایی خود را از دست می‌دهید.</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Title">قیمت نامطلوب!</string>

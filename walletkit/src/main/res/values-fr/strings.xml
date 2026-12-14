@@ -611,7 +611,7 @@
     <string name="Swap_ConfirmApprove_Title">Confirmer l\'approbation</string>
     <string name="Swap_ConfirmRevoke_Title">Confirmer la révocation</string>
     <string name="Swap_Confirm_Title">Confirmer l\'échange</string>
-    <string name="Swap_SlippageDescription">Ce montant est en cours de validation. Dès que le statut de la transaction est validé, vous serez en mesure d\'utiliser ces pièces. Le montant minimum d\'un utilisateur va </string>
+    <string name="Swap_SlippageDescription">La variation de prix maximale que vous acceptez pour cet échange. Si le prix dépasse cette limite, l\'échange n\'est pas effectué et les fonds sont restitués, déduction faite des frais de réseau.</string>
     <string name="SwapDefense_PriceImpact_High_Title">Trop cher !</string>
     <string name="SwapDefense_PriceImpact_High_Description">Vous perdrez une grande partie de vos fonds (-%s%%) sur cet échange.</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Title">Prix défavorable !</string>

@@ -1679,7 +1679,7 @@
     <string name="Swap_ProviderRisk_AlertBody">Bu belirli takasın sağlayıcısı (%s), bu takasın büyük olasılıkla reddedileceği ve hatta dondurulabileceği konusunda uyardı. Geri dönün ve farklı bir takas sağlayıcısı seçin.</string>
     <string name="Swap_ProviderRisk_AlertTitle">Yüksek Dondurma Riski!</string>
     <string name="Swap_ProviderRisk_NoRisk">Risk Yok</string>
-    <string name="Swap_SlippageDescription">Bu tutar doğrulama sürecindedir. İşlem durumu doğrulandığında bu coinleri kullanabileceksiniz. Bir kullanıcının alacağı minimum tutar</string>
+    <string name="Swap_SlippageDescription">Bu takas için kabul ettiğiniz en yüksek fiyat değişimi. Fiyat bu sınırın ötesine geçerse takas tamamlanmaz ve fonlar ağ ücretleri düşülerek iade edilir.</string>
     <string name="Transactions_ChangeTrust">Güveni Değiştir</string>
     <string name="Transactions_OperationType">İşlem Türü</string>
     <string name="Transactions_OperationType_ChangeTrust">Güveni Değiştir</string>
