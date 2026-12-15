@@ -84,7 +84,7 @@
     <string name="Idle" translatable="false">-</string>
     <string name="Any">Any</string>
     <string name="SyncError">Sync error. Try again.</string>
-    <string name="Search_NotFounded">No results found.</string>
+    <string name="Search_NotFounded">No results found</string>
 
     <string name="FooterText" translatable="false">© Horizontal Systems %d</string>
 
@@ -113,7 +113,7 @@
     <string name="CreateWallet_N_Words">%s words</string>
     <string name="CreateWallet_Error_EmptyPassphrase">Passphrase cannot be empty</string>
     <string name="CreateWallet_Error_PassphraseForbiddenSymbols">Please use only supported symbols: <![CDATA[A-Z a-z 0-9 \' " ` & / ? ! : ; . , ~ * $ = + - [ ](){} <> \ _ # @ | % ]]></string>
-    <string name="CreateWallet_Error_InvalidConfirmation">Passphrase doesn’t match</string>
+    <string name="CreateWallet_Error_InvalidConfirmation">Passphrase doesn\'t match</string>
     <string name="CreateWallet_PassphraseDescription">Passphrases provide an additional layer of security for wallets. When restoring a wallet protected by a passphrase, the user must provide both the recovery phrase and the passphrase.\n\nPassphrases also allow users to create multiple independent multi-coin wallets from the same mnemonic, simply by using different passphrases.</string>
     <string name="CreateWallet_AdvancedOptions">Advanced Options</string>
     <string name="CreateWallet_PassphraseOptional">Passphrase (optional)</string>
@@ -463,7 +463,7 @@
     <string name="Balance_Zcash_Shielded" translatable="false">Shielded</string>
     <string name="Balance_Zcash_MigrationRequired">Migration Required</string>
     <string name="Balance_Zcash_Migration_Title">Migration to Ironwood</string>
-    <string name="Balance_Zcash_Migration_Description">Zcash has upgraded to a new shielded pool. Your shielded balance must be migrated to that new pool to remain fully anonymous in future transactions.\n\nPlease note that migration transactions aren’t fully anonymous and expose the amounts involved.\n\nTo maintain a high level of privacy you may consider using VPN or TOR when making migration transactions.</string>
+    <string name="Balance_Zcash_Migration_Description">Zcash has upgraded to a new shielded pool. Your shielded balance must be migrated to that new pool to remain fully anonymous in future transactions.\n\nPlease note that migration transactions aren\'t fully anonymous and expose the amounts involved.\n\nTo maintain a high level of privacy you may consider using VPN or TOR when making migration transactions.</string>
     <string name="Balance_Zcash_Migration_Migrate">Migrate</string>
     <string name="Zcash_Migration_Confirm_Title">Confirm Migration</string>
     <string name="Transactions_Migrate">Migrate</string>
@@ -472,7 +472,7 @@
     <string name="Zcash_Migration_PubliclyVisible_Description">Moving funds between pools requires the migrated amount to be publicly visible on the blockchain. The sender, recipient and your addresses remain private.</string>
     <string name="Balance_Zcash_ShieldedDescription">Use for personal and private transfers between wallets.</string>
     <string name="Balance_Zcash_Transparent">Transparent</string>
-    <string name="Balance_Zcash_TransparentDescription">Use for receiving from exchanges or services that don’t support unified addresses.</string>
+    <string name="Balance_Zcash_TransparentDescription">Use for receiving from exchanges or services that don\'t support unified addresses.</string>
 
     <!--Send-->
 
@@ -498,8 +498,8 @@
     <string name="CrossPay_YouWillPay_Info">The amount taken from your wallet to fund this payment, including the provider\'s fee and a refundable reserve. The network fee is charged separately.</string>
     <string name="CrossPay_PayWith">Pay With</string>
     <string name="CrossPay_BuyToSend">Buy to send</string>
-    <string name="CrossPay_SelectToken">Select token</string>
-    <string name="CrossPay_Quoting">Quoting...</string>
+    <string name="CrossPay_SelectToken">Select Token</string>
+    <string name="CrossPay_Quoting">Quoting…</string>
     <string name="Send_Title">Send %s</string>
 
     <string name="Send_Hint_Address">Address or Domain</string>
@@ -554,18 +554,18 @@
     <string name="SecureSend_Config_BlacklistCheckDescription">Checks the address against fraud and high-risk databases.</string>
     <string name="SecureSend_Config_SanctionCheckDescription">Verifies whether the address is subject to sanctions restrictions.</string>
     <string name="SecureSend_Config_Disabled">Disabled</string>
-    <string name="Send_Address_ErrorMessage_PhishingDetected">Phishing Address Detected!</string>
+    <string name="Send_Address_ErrorMessage_PhishingDetected">Phishing Address Detected</string>
     <string name="Send_Address_ErrorMessage_BlacklistDetected">Blacklisted Address</string>
     <string name="Send_Address_ErrorMessage_SanctionDetected">Sanctioned Address</string>
     <string name="Send_Address_ErrorMessage_PhishingDetected_Description">The address you entered may be fraudulent. Scammers often alter the first and last characters. Verify the full address carefully before proceeding to avoid loss.</string>
     <string name="Send_Address_ErrorMessage_BlacklistDetected_Description">The address you entered is flagged as blacklisted. Transactions to this address could lead to loss or other risks. Please verify the recipient\'s details before proceeding.</string>
     <string name="Send_Address_ErrorMessage_SanctionDetected_Description">The address you entered is flagged as sanctioned. Transactions to this address could lead to loss or other risks. Please verify the recipient\'s details before proceeding.</string>
-    <string name="AddressEnter_NeedSubscription_Title">Attention!</string>
+    <string name="AddressEnter_NeedSubscription_Title">Attention</string>
     <string name="AddressEnter_NeedSubscription_Content">Secure Send is off. Your transfer may go to a risky address and funds can be lost.</string>
     <string name="AddressEnter_Safe_Title">Safe</string>
-    <string name="AddressEnter_Safe_Content">Address checked. No phishing, blacklist, or sanctions found. It’s safe to use.</string>
+    <string name="AddressEnter_Safe_Content">Address checked. No phishing, blacklist, or sanctions found. It\'s safe to use.</string>
 
-    <string name="Send_RiskyAddress">Risky Address!</string>
+    <string name="Send_RiskyAddress">Risky Address</string>
     <string name="Send_RiskyAddress_AlertText">You are about to send funds to a high-risk address. Proceeding may result in loss of funds or other security risks. By continuing, you accept the potential dangers. Are you sure you want to proceed?</string>
 
     <string name="Send_Success">\u2713 Sent</string>
@@ -595,7 +595,7 @@
     <string name="Send_Memo_PublicWarning">This memo will be public on the blockchain.</string>
     <string name="Send_Memo_EncryptedInfo">This memo is encrypted and visible only to you and the recipient.</string>
     <string name="Send_Memo_OffchainInfo">Stored on this device only — not on-chain.</string>
-    <string name="Send_DialogLockTime" translatable="false">TimeLock</string>
+    <string name="Send_DialogLockTime" translatable="false">Time Lock</string>
     <string name="Send_LockTime_Off">Off</string>
     <string name="Send_LockTime_Hour">1 hour</string>
     <string name="Send_LockTime_Month">1 month</string>
@@ -609,7 +609,7 @@
     <string name="Send_Warning_LowFee">Warning! Risk of getting stuck</string>
     <string name="Send_Error_LowFee">Fee Error</string>
     <string name="Send_Error_LowFee_Description">Fee Rate is too low.</string>
-    <string name="Send_Warning_LowFee_Description">The transaction may get stuck or fail</string>
+    <string name="Send_Warning_LowFee_Description">The transaction may get stuck or fail.</string>
     <string name="Send_Error_FetchFeeRateFailed">Fee Error</string>
     <string name="Send_Error_FetchFeeRateFailed_Description">The connection to the server has been lost. To proceed, set up the fees manually using the data on the site.</string>
 
@@ -625,7 +625,7 @@
     <string name="PrivateSend_ReservedAmount_Info">An additional amount is temporarily reserved to cover possible price changes while your transaction is processed. Any unused part is returned to your wallet in a separate transaction after the send completes.</string>
     <string name="PrivateSend_EstimatedTime">Estimated arrival</string>
     <string name="PrivateSend_CommitFailed">Couldn\'t set up the private send. Try again.</string>
-    <string name="PrivateSend_Caution_Title">Private send</string>
+    <string name="PrivateSend_Caution_Title">Private Send</string>
     <string name="PrivateSend_Caution_BelowMinimum">Private send requires the recipient to receive at least %s.</string>
     <string name="PrivateSend_Caution_AboveMaximum">Private send supports at most %s.</string>
     <string name="PrivateSend_Caution_NoRoute">No private route is available for this token and amount right now.</string>
@@ -742,7 +742,7 @@
     <string name="WalletConnect_Solana_UnknownInstructions">Besides what is shown, this transaction calls programs whose effect this wallet cannot display. They may move or delegate your funds. Only continue if you fully trust this app.</string>
     <string name="WalletConnect_Stellar_Operation">Operation</string>
     <string name="WalletConnect_Stellar_Op_Payment">Payment</string>
-    <string name="WalletConnect_Stellar_Op_CreateAccount">Create account</string>
+    <string name="WalletConnect_Stellar_Op_CreateAccount">Create Account</string>
     <string name="WalletConnect_Stellar_Op_AccountMerge">Merge account (sends entire balance)</string>
     <string name="WalletConnect_Stellar_Op_PathPayment">Path payment</string>
     <string name="WalletConnect_Stellar_Op_ChangeTrust">Change trustline</string>
@@ -784,7 +784,7 @@
     <string name="WalletConnect_Error_UnsupportedMethods">Unsupported methods: %s</string>
     <string name="WalletConnect_Error_UnsupportedEvents">Unsupported events: %s</string>
     <string name="WalletConnect_Error_RequestNotFoundError">Request not found error</string>
-    <string name="WalletConnect_NoConnection">You don\'t have any connected dapps</string>
+    <string name="WalletConnect_NoConnection">You don\'t have any connected dApps</string>
     <string name="WalletConnect_ActiveWallet">Wallet</string>
     <string name="WalletConnect_NotSupportedDescription">Your current wallet type %s does not support WalletConnect</string>
     <string name="WalletConnect_Unnamed">Unnamed</string>
@@ -798,8 +798,8 @@
     <string name="WalletConnect_ConnectedTo">Connected to %s</string>
     <string name="WalletConnect_Disconnect">Disconnect %s</string>
     <string name="WalletConnect_ConnectWarning">By connecting, you allow this app to view your public address.</string>
-    <string name="WalletConnect_Attention">Attention!</string>
-    <string name="WalletConnect_Danger">Danger!</string>
+    <string name="WalletConnect_Attention">Attention</string>
+    <string name="WalletConnect_Danger">Danger</string>
     <string name="WalletConnect_Safe">Safe</string>
     <string name="WalletConnect_Domain">Domain</string>
     <string name="WalletConnect_Message">Message</string>
@@ -820,19 +820,19 @@
     <string name="WalletConnect_DAppCheck">dApp Check</string>
     <string name="WalletConnect_DAppCheck_Secure">Secure</string>
     <string name="WalletConnect_DAppCheck_Risky">Risky</string>
-    <string name="WalletConnect_Verify_Mismatch_Title">Impersonation Detected!</string>
+    <string name="WalletConnect_Verify_Mismatch_Title">Impersonation Detected</string>
     <string name="WalletConnect_Verify_Mismatch">This request comes from %s, which does not match the site it claims to be. This is a common phishing technique.</string>
     <string name="WalletConnect_Verify_Mismatch_NoOrigin">This request comes from a different site than the one it claims to be. This is a common phishing technique.</string>
-    <string name="WalletConnect_Verify_Scam_Title">Known Scam!</string>
+    <string name="WalletConnect_Verify_Scam_Title">Known Scam</string>
     <string name="WalletConnect_Verify_Scam">This site is on a list of known malicious domains. Connecting is very likely to cost you funds.</string>
     <string name="WalletConnect_TypedData_Contract">Contract</string>
     <string name="WalletConnect_Permit_Token">Token</string>
     <string name="WalletConnect_Permit_Expires">Allowance Expires</string>
     <string name="WalletConnect_Permit_SignatureValid">Signature Valid Until</string>
-    <string name="WalletConnect_Permit_Unlimited_Title">Unlimited Allowance!</string>
+    <string name="WalletConnect_Permit_Unlimited_Title">Unlimited Allowance</string>
     <string name="WalletConnect_Permit_Unlimited">Signing this lets %s move any amount of this token from your wallet, at any time until the allowance is revoked. Nothing appears on chain now, so you will not see it happen.</string>
     <string name="WalletConnect_TypedData_Type">Request Type</string>
-    <string name="WalletConnect_TypedData_ChainMismatch_Title">Wrong Network!</string>
+    <string name="WalletConnect_TypedData_ChainMismatch_Title">Wrong Network</string>
     <string name="WalletConnect_TypedData_ChainMismatch">This request is bound to a different network than the one you are connected to. Signing it would produce a signature valid somewhere you did not intend.</string>
     <string name="WalletConnect_Verify_Unknown_Title">Unverified Site</string>
     <string name="WalletConnect_Verify_Unknown">The identity of this site could not be confirmed. Check the address carefully before connecting.</string>
@@ -870,12 +870,12 @@
     <string name="Swap_ProviderRisk_NoRisk">No Risk</string>
     <string name="Swap_ProviderRisk_Risky">Risky</string>
     <string name="Swap_ProviderRisk_Unknown">Unknown</string>
-    <string name="Swap_ProviderRisk_AlertTitle">High Freeze Risk!</string>
+    <string name="Swap_ProviderRisk_AlertTitle">High Freeze Risk</string>
     <string name="Swap_ProviderRisk_AlertBody">The provider for this specific swap (%s) alerted that this swap most likely will be rejected or may even get frozen. Go back and select a different swap provider.</string>
     <string name="Swap_AmlRisk_Title">Risk Detected</string>
     <string name="Swap_AmlRisk_Description">Potential risks were identified for this transaction. During processing, your funds may be rejected or restricted. Please choose another route.</string>
     <string name="Swap_AmlRisk_Button">Choose Another Route</string>
-    <string name="Swap_AmlUnknown_Title">Alert!</string>
+    <string name="Swap_AmlUnknown_Title">Alert</string>
     <string name="Swap_AmlUnknown_Description">We couldn\'t complete the risk check for this transaction. If you continue, this swap may encounter delays, rejection, or restrictions during processing.</string>
     <string name="Swap_AmlUnknown_Button">Continue with Risk</string>
     <string name="Swap_AmlError_Title">Connection Issue</string>
@@ -911,7 +911,7 @@
     <string name="Swap_RecentSearch">Recent Search</string>
     <string name="Swap_EnterAmount">Enter Amount</string>
     <string name="Swap_Revoke">Revoke</string>
-    <string name="Swap_Revoking">Revoking...</string>
+    <string name="Swap_Revoking">Revoking…</string>
     <string name="Swap_Approve">Approve</string>
     <string name="Swap_Approving">Approving</string>
     <string name="Swap_Swapping">Swapping</string>
@@ -925,12 +925,12 @@
     <string name="Swap_ConfirmRevoke_Title">Confirm Revoke</string>
     <string name="Swap_Confirm_Title">Confirm Swap</string>
     <string name="Swap_SlippageDescription">The maximum price change you accept for this swap. If the price moves beyond this limit, the swap does not complete and the funds are returned, minus network fees.</string>
-    <string name="SwapDefense_PriceImpact_High_Title">Too expensive!</string>
-    <string name="SwapDefense_PriceImpact_High_Description">You’ll lose a big part (-%s%%) of your funds on this swap.</string>
-    <string name="SwapDefense_PriceImpact_Forbidden_Title">Unfavorable price!</string>
+    <string name="SwapDefense_PriceImpact_High_Title">Too expensive</string>
+    <string name="SwapDefense_PriceImpact_High_Description">You\'ll lose a big part (-%s%%) of your funds on this swap.</string>
+    <string name="SwapDefense_PriceImpact_Forbidden_Title">Unfavorable price</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Description">This swap would result in a major loss (-%s%%) due to very low liquidity.</string>
     <string name="SwapDefense_Safe_Title">Protected</string>
-    <string name="SwapDefense_Safe_Description">I’m blocking bots from taking value in your swap.</string>
+    <string name="SwapDefense_Safe_Description">I\'m blocking bots from taking value in your swap.</string>
     <string name="SwapConfirm_SwapProtection">Swap Protection</string>
     <string name="SwapConfirm_Mev">MEV</string>
     <string name="SwapConfirm_MevDescription">Turn on protection to secure your swap and avoid losing value to bots.</string>
@@ -944,8 +944,8 @@
 
     <string name="SwapSettings_Error_SlippageZero">Zero Slippage</string>
     <string name="SwapSettings_Error_SlippageTooLow">Your transaction is likely to fail.</string>
-    <string name="SwapSettings_Error_SlippageTooHigh">Slippage Tolerance can’t be more than %s%%</string>
-    <string name="SwapSettings_Error_InvalidAddress">Invalid address</string>
+    <string name="SwapSettings_Error_SlippageTooHigh">Slippage Tolerance can\'t be more than %s%%</string>
+    <string name="SwapSettings_Error_InvalidAddress">Invalid Address</string>
     <string name="SwapSettings_Error_InvalidBlockchainAddress">Invalid %s address</string>
     <string name="SwapSettings_Warning_UnusualSlippage">Your transaction may be frontrun</string>
 
@@ -996,7 +996,7 @@
     <string name="SwapInfo_StatusRefunded">Refunded</string>
     <string name="SwapInfo_StatusFailed">Failed</string>
     <string name="SwapInfo_RequestRefund">Request Refund</string>
-    <string name="SwapInfo_RequestRefundDescription">The provider needs your swap details to process a refund. They’ll be included when you contact the provider.</string>
+    <string name="SwapInfo_RequestRefundDescription">The provider needs your swap details to process a refund. They\'ll be included when you contact the provider.</string>
     <string name="SwapInfo_SwapId">Swap ID</string>
     <string name="SwapInfo_Amount">Amount</string>
     <string name="SwapInfo_RefundAddress">Refund Address</string>
@@ -1071,17 +1071,17 @@
     <string name="Transactions_OperationType">Operation Type</string>
     <string name="Transactions_OperationType_ChangeTrust">Change Trust</string>
     <string name="Transactions_OperationType_CreateAccount">Create Account</string>
-    <string name="Transactions_TonTransaction">Ton Transaction</string>
+    <string name="Transactions_TonTransaction">TON Transaction</string>
     <string name="Transactions_StellarTransaction">Stellar Transaction</string>
     <string name="Transactions_XrpTransaction">XRP Ledger Transaction</string>
-    <string name="Transactions_TrustSet">Trust Line</string>
+    <string name="Transactions_TrustSet">Trustline</string>
     <string name="Transactions_TrustLimit">Trust Limit</string>
     <string name="Transactions_Unknown_Description">Transaction cannot be parsed</string>
     <string name="Transactions_Multiple">Multiple</string>
     <string name="Transactions_Filter">Filter</string>
     <string name="Transactions_Filter_HideSuspiciousTx">Hide suspicious tx</string>
     <string name="Transactions_Filter_StablecoinDustAmount_Description">Hides small-value incoming transfers (e.g. USDT below $1.5). These transactions are often used for phishing and address-poisoning attacks.</string>
-    <string name="Transactions_Filter_ChooseContact_Hint">Filtering by contacts works on the following blockchains: Ethereum, BNB Smart Chain, Polygon, Avalanche, Gnosis, Fantom, Arbitrum, Optimism, Tron, Ton and ZCash. Below are the suitable contacts</string>
+    <string name="Transactions_Filter_ChooseContact_Hint">Filtering by contacts works on the following blockchains: Ethereum, BNB Smart Chain, Polygon, Avalanche, Gnosis, Fantom, Arbitrum, Optimism, TRON, TON and Zcash. Below are the suitable contacts</string>
     <string name="Transactions_Filter_ChooseContact_NoSuitableContact">You don\'t have any suitable contacts </string>
 
     <!--Transaction Info-->
@@ -1104,7 +1104,7 @@
     <string name="TransactionInfo_Fee">Fee</string>
     <string name="TransactionInfo_FeeEstimated">Fee (est.)</string>
     <string name="TransactionInfo_SentToSelfNote">The transaction is sent to your own address</string>
-    <string name="TransactionInfo_DoubleSpendNote">Double Spend Risk!</string>
+    <string name="TransactionInfo_DoubleSpendNote">Double Spend Risk</string>
     <string name="TransactionInfo_ButtonViewOnExplorerName">View on %s</string>
     <string name="TransactionInfo_Price">Price</string>
     <string name="TransactionInfo_YouGot">You Got</string>
@@ -1144,7 +1144,7 @@
 
     <!-- Info -->
 
-    <string name="Info_LockTime_Title" translatable="false">TimeLock</string>
+    <string name="Info_LockTime_Title" translatable="false">Time Lock</string>
     <string name="Info_LockTime_Description">The sender sent these funds with a spending lock that will expire on %s.\n\nNo worries, the received Bitcoins are already yours, but until the lock period expires you cannot spend them on the Bitcoin network.</string>
     <string name="Info_LockTime_NoDateDescription">The sender sent these funds with a spending lock that will expire on the shown date.\n\nNo worries, the received Bitcoins are already yours, but until the lock period expires you cannot spend them on the Bitcoin network.</string>
 
@@ -1158,7 +1158,7 @@
     <string name="ActivationRequired_Xrp_DialogDescription">To receive %1$s, you need to activate the token. The XRP Ledger requires a trust line for each token, which locks 0.2 XRP of your balance while it exists. Without it, your wallet cannot receive %2$s — the transaction will be rejected and the funds will not be delivered.</string>
     <string name="Activate_Xrp_ReserveNote">Activating locks %1$s as a reserve in your wallet. It is released if the trust line is removed later.</string>
     <string name="Activate_Xrp_InsufficientBalance_Description">You don\'t have enough spendable XRP to cover the trust line reserve and the network fee.</string>
-    <string name="Send_DestinationTag_Title">Destination tag</string>
+    <string name="Send_DestinationTag_Title">Destination Tag</string>
     <string name="Send_DestinationTag_Info">Exchanges and some services require a destination tag to credit your deposit. The tag is public on the ledger.</string>
     <string name="Send_DestinationTag_Required">This address requires a destination tag. Payments without one are rejected.</string>
     <string name="Send_DestinationTag_Invalid">Destination tag must be a whole number from 0 to 4294967295.</string>
@@ -1182,7 +1182,7 @@
     <string name="SettingsCurrency_Title">Base Currency</string>
     <string name="SettingsCurrency_Other">Other</string>
     <string name="SettingsCurrency_DisclaimerTitle">Disclaimer</string>
-    <string name="SettingsCurrency_DisclaimerText">The exchange rate data is provided by a third party service - Coingecko.com.\n\nThe Unstoppable wallet app doesn\'t guarantee these values are always correct and match market data. The chance for inconsistency is higher if you select any base currency other than %s.</string>
+    <string name="SettingsCurrency_DisclaimerText">The exchange rate data is provided by a third-party service - CoinGecko.com.\n\nThe Unstoppable wallet app doesn\'t guarantee these values are always correct and match market data. The chance for inconsistency is higher if you select any base currency other than %s.</string>
 
     <!--Settings-->
 
@@ -1237,7 +1237,7 @@
     <string name="SettingsBanner_DonateUnstoppableHasBeenFreeFromDayOne">“Unstoppable Wallet has been free, ad-free, and open-source from day one — and it will stay that way.”</string>
     <string name="SettingsBanner_DonateByJoiningMovement">By joining the Unstoppable movement, you stand for open and private finance:</string>
     <string name="SettingsBanner_DonateUnstoppableWalletTeam">The Unstoppable Wallet Team</string>
-    <string name="SettingsBanner_DonateYourSupportIsCommitment">Your support isn’t just about unlocking features — it’s a commitment to privacy, freedom, and open access for all.</string>
+    <string name="SettingsBanner_DonateYourSupportIsCommitment">Your support isn\'t just about unlocking features — it\'s a commitment to privacy, freedom, and open access for all.</string>
     <string name="SettingsBanner_DonateItHelpsWalletToBeAdFree">It helps keep the wallet ad-free, secure, and truly independent — for you and for hundreds of thousands who rely on it worldwide.</string>
     <string name="SettingsBanner_DonateExclusivelyOnFDroid">Exclusively on F-Droid</string>
     <string name="SettingsBanner_DonateUnstoppableWalletGivesYouAdvancedFeatures">Unstoppable Wallet gives you advanced features — with no subscription, no limits:</string>
@@ -1287,7 +1287,7 @@
 
     <string name="Premium_UpgradeFeature_AdvancedSearch_Description">Filter tokens to narrow your search.</string>
     <string name="Premium_UpgradeFeature_TradeSignals_Description">Get alerts for trading signals.</string>
-    <string name="Premium_UpgradeFeature_RobberyProtection_Description">Safeguards your funds if you’re forced to unlock the app.</string>
+    <string name="Premium_UpgradeFeature_RobberyProtection_Description">Safeguards your funds if you\'re forced to unlock the app.</string>
     <string name="Premium_UpgradeFeature_SecureSend_Description">Prevents sending funds to risky or phishing addresses.</string>
     <string name="Premium_UpgradeFeature_ScamProtection_Description">Warns you when connecting to fake or malicious dApps.</string>
     <string name="Premium_UpgradeFeature_PrioritySupport_Description">Direct access to our support team.</string>
@@ -1358,7 +1358,7 @@
     <string name="BackupManager_CountAssets">%d assets</string>
     <string name="BackupManager_CountNetworks">%d networks</string>
     <string name="BackupManager_CountWallets">%d wallets</string>
-    <string name="BackupManager_MergeTitle">Attention!</string>
+    <string name="BackupManager_MergeTitle">Attention</string>
     <string name="BackupManager_MergeButton">Replace</string>
     <string name="BackupManager_MergeDescription">Saved contacts will be replaced with data from the backup.</string>
 
@@ -1402,13 +1402,13 @@
     <string name="AddMoneroNode_AddNode">Add Node</string>
     <string name="AddZanoNode_AddNode">Add Node</string>
     <string name="AddZanoNode_NodeUrl">Node URL</string>
-    <string name="AddMoneroNode_NodeUrl">Node Url</string>
+    <string name="AddMoneroNode_NodeUrl">Node URL</string>
     <string name="AddMoneroNode_Username">Username (optional)</string>
     <string name="AddMoneroNode_Pasword">Password (optional)</string>
     <string name="AddMoneroNode_Warning_UrlExists">Node with this URL already exists</string>
     <string name="AddMoneroNode_Error_InvalidUrl">Entered URL is invalid. A valid URL must have one of the following schemes: https. HTTP is allowed only for .onion hosts</string>
     <string name="AddMoneroNode_Error_PortRequired">Node url must include a port, e.g. https://node.com:18081</string>
-    <string name="AddZanoNode_Warning_UrlExists">Node with this url already exists</string>
+    <string name="AddZanoNode_Warning_UrlExists">Node with this URL already exists</string>
     <string name="AddZanoNode_Error_InvalidUrl">Entered URL is invalid. A valid URL must have one of the following schemes: http, https</string>
     <string name="MoneroNodeSettings_TrustedTitle">Node Preferences</string>
     <string name="MoneroNodeSettings_TrustedDescription">Trusted node — the wallet trusts the selected node and uses its data without extra verification.
@@ -1563,7 +1563,7 @@
     <string name="CreateNewWallet_CreatePasskeyNotSupported_Description">This device does not support passkey wallets. You can create a Standard wallet instead.</string>
     <string name="Passkey_ProviderAttention_Title">Check Your Passkey Provider</string>
     <string name="Passkey_ProviderAttention_Description">Your passkey provider couldn\'t complete the request. Open the app or account that stores your passkeys, finish any sign-in or verification it asks for, and try again.</string>
-    <string name="Passkey_ProviderAttention_Gpm_Description">Google Password Manager needs you to unlock it before it can use passkeys.\n\n1. Open Settings → Google → Manage your Google Account — or simpler, open Chrome signed into that account — and look for a “Verify it’s you” or passphrase prompt. Enter your sync passphrase (or your old device’s PIN or pattern when asked).\n\n2. Alternatively, open Google Password Manager directly (Settings → Passwords &amp; accounts, or passwordmanager.google.com in Chrome) — it will surface the unlock prompt if the vault is locked.\n\n3. If you’ve forgotten a custom passphrase, the only path Google offers is resetting sync data (Chrome settings → “Reset sync”), which clears the passphrase.\n\n4. Then try again.</string>
+    <string name="Passkey_ProviderAttention_Gpm_Description">Google Password Manager needs you to unlock it before it can use passkeys.\n\n1. Open Settings → Google → Manage your Google Account — or simpler, open Chrome signed into that account — and look for a “Verify it\'s you” or passphrase prompt. Enter your sync passphrase (or your old device\'s PIN or pattern when asked).\n\n2. Alternatively, open Google Password Manager directly (Settings → Passwords &amp; accounts, or passwordmanager.google.com in Chrome) — it will surface the unlock prompt if the vault is locked.\n\n3. If you\'ve forgotten a custom passphrase, the only path Google offers is resetting sync data (Chrome settings → “Reset sync”), which clears the passphrase.\n\n4. Then try again.</string>
     <string name="CreateNewWallet_Button_CreateStandardWallet">Create Standard Wallet</string>
 
     <!-- Import Wallet -->
@@ -1591,7 +1591,7 @@
     <string name="WatchWallet">Watch Wallet</string>
     <string name="PublicKeys_ZcashViewingKey">Zcash Viewing Key</string>
     <string name="PublicKeys_ZcashViewingKey_Description">Unified Full Viewing Key (UFVK). Shows the balance and every transaction of the Zcash wallet, but cannot spend.</string>
-    <string name="Watch_Address_Hint">Paste your address (EVM, Tron, TON, Stellar, XRP, NEAR, Monero, BTC, LTC, BCH, Dash) or XPUB / Zcash UFVK</string>
+    <string name="Watch_Address_Hint">Paste your address (EVM, TRON, TON, Stellar, XRP, NEAR, Monero, BTC, LTC, BCH, Dash) or XPUB / Zcash UFVK</string>
     <string name="Watch_ViewKey">Private View Key</string>
     <string name="Watch_Select_Blockchains">Choose Blockchains</string>
     <string name="Watch_Select_Coins">Choose Coins</string>
@@ -1849,7 +1849,7 @@
     <string name="AddToken_Blockchain">Blockchain</string>
 
     <string name="AddToken_CoinAlreadyInListWarning">This token is already in the Coin Manager list</string>
-    <string name="AddToken_InvalidContractAddress">Invalid contract address</string>
+    <string name="AddToken_InvalidContractAddress">Invalid Contract Address</string>
     <string name="AddEvmToken_ContractAddressNotFoundInBlockchain">Contract address not found in %s blockchain</string>
 
     <!-- Address Format Settings List -->
@@ -2155,7 +2155,7 @@
     <string name="BalanceSyncError_Title">Sync Error</string>
     <string name="BalanceSyncError_ButtonRetry">Retry</string>
     <string name="BalanceSyncError_ButtonChangeSource">Change Source</string>
-    <string name="BalanceSyncError_Text">Sync error</string>
+    <string name="BalanceSyncError_Text">Sync Error</string>
     <string name="BalanceSyncError_ChangableSourceErrorText">Failed to fetch data from the current source. You can retry or switch to a different sync source.</string>
     <string name="BalanceSyncError_ErrorText">Failed to fetch data from the current source. Please try again later.</string>
 
@@ -2198,7 +2198,7 @@
     <string name="PinSet_Title">Create passcode</string>
     <string name="PinSet_Info">Passcode will be used to unlock</string>
     <string name="PinSet_ConfirmInfo">Confirm</string>
-    <string name="PinSet_ErrorPinsDontMatch">Invalid confirmation</string>
+    <string name="PinSet_ErrorPinsDontMatch">Invalid Confirmation</string>
     <string name="PinSet_ErrorFailedToSavePin">An error occurred while saving your passcode. Please try again.</string>
     <string name="PinSet_ForBiometrics">Set a passcode to enable Biometrics</string>
     <string name="PinSet_ForDuress">Set a passcode to enable Robbery Protection</string>
@@ -2299,7 +2299,7 @@
     <string name="SplitSwap_Recipients_Description">Add recipient addresses and choose how the received amount is split between them.</string>
     <string name="SplitSwap_Address">Address %d</string>
     <string name="SplitSwap_AddAddress">Add Address %d</string>
-    <string name="SplitSwap_InvalidSplit_Title">Invalid split</string>
+    <string name="SplitSwap_InvalidSplit_Title">Invalid Split</string>
     <string name="SplitSwap_InvalidSplit_Text">Couldn\'t price this split. Adjust the split or try again.</string>
     <string name="SplitSwap_InvalidSplit_BelowMinimum">One of the recipient amounts is below the minimum allowed. Adjust the split to continue.</string>
     <string name="SplitSwap_DuplicateAddresses_Title">Duplicate Addresses</string>
@@ -2345,7 +2345,7 @@
     <string name="Welcome_ImportWallet">Import Wallet</string>
     <string name="Welcome_Consent">By continuing, I agree to the %1$s.</string>
     <string name="Welcome_TermsAndPrivacyPolicy">Terms &amp; Privacy Policy</string>
-    <string name="ImportWallet_ViewOnly">View Only Wallet</string>
+    <string name="ImportWallet_ViewOnly">View-Only Wallet</string>
     <string name="ImportWallet_ViewOnly_Description">Balance and activity only</string>
     <string name="Balance_NoWallets">No wallets. Add one below.</string>
     <string name="WalletName_Default">Wallet %d</string>
