@@ -46,6 +46,8 @@ import io.horizontalsystems.walletkit.ui.compose.components.TitleAndValueCell
 import io.horizontalsystems.walletkit.ui.compose.components.TransactionInfoAddressCell
 import io.horizontalsystems.walletkit.ui.compose.components.TransactionInfoContactCell
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
@@ -121,134 +123,131 @@ data class ResendBitcoinPage(val input: Input) : HSPage() {
         HSScaffold(
             title = stringResource(uiState.titleResId),
             onBack = navigation::removeLastOrNull,
+            bottomBar = {
+                ButtonsGroupWithShade {
+                    ResendButton(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp),
+                        titleResId = uiState.sendButtonTitleResId,
+                        error = uiState.feeCaution?.type == HSCaution.Type.Error,
+                        sendResult = uiState.sendResult,
+                        onClickSend = resendViewModel::onClickSend
+                    )
+                }
+            }
         ) {
-            Column {
-                Column(
-                    modifier = Modifier
-                        .verticalScroll(rememberScrollState())
-                        .weight(1f)
-                ) {
-                    VSpacer(height = 12.dp)
-                    val topSectionItems = buildList<@Composable () -> Unit> {
-                        add {
-                            SectionTitleCell(
-                                stringResource(R.string.Send_Confirmation_YouSend),
-                                uiState.coin.name,
-                                R.drawable.arrow_m_up_24
-                            )
-                        }
-                        add {
-                            val coinAmount = App.numberFormatter.formatCoinFull(
-                                uiState.amount,
-                                uiState.coin.code,
-                                uiState.coinMaxAllowedDecimals
-                            )
-
-                            val currencyAmount = uiState.coinRate?.let { rate ->
-                                rate.copy(value = uiState.amount.times(rate.value))
-                                    .getFormattedFull()
-                            }
-
-                            ConfirmAmountCell(currencyAmount, coinAmount, uiState.coin)
-                        }
-                        add {
-                            TransactionInfoAddressCell(
-                                title = stringResource(uiState.addressTitleResId),
-                                value = uiState.address.hex,
-                                showAdd = uiState.contact == null,
-                                blockchainType = uiState.blockchainType,
-                                navigation = navigation,
-                                onCopy = {
-                                    stat(
-                                        page = StatPage.Resend,
-                                        event = StatEvent.Copy(StatEntity.Address),
-                                        section = StatSection.AddressTo
-                                    )
-                                },
-                                onAddToExisting = {
-                                    stat(
-                                        page = StatPage.Resend,
-                                        event = StatEvent.Open(StatPage.ContactAddToExisting),
-                                        section = StatSection.AddressTo
-                                    )
-                                },
-                                onAddToNew = {
-                                    stat(
-                                        page = StatPage.Resend,
-                                        event = StatEvent.Open(StatPage.ContactNew),
-                                        section = StatSection.AddressTo
-                                    )
-                                }
-                            )
-                        }
-                        uiState.contact?.let {
-                            add {
-                                TransactionInfoContactCell(name = it.name)
-                            }
-                        }
-                        if (uiState.lockTimeInterval != null) {
-                            add {
-                                HSHodler(lockTimeInterval = uiState.lockTimeInterval)
-                            }
-                        }
-
-                        add {
-                            TitleAndValueCell(
-                                title = stringResource(R.string.TransactionInfoOptions_Rbf_ReplacedTransactions),
-                                value = uiState.replacedTransactionHashes.size.toString()
-                            )
-                        }
-
-                    }
-
-                    CellUniversalLawrenceSection(topSectionItems)
-
-                    VSpacer(16.dp)
-                    HSFee(
-                        coinCode = uiState.feeCoin.code,
-                        coinDecimal = uiState.coinMaxAllowedDecimals,
-                        fee = uiState.fee,
-                        rate = uiState.coinRate,
-                        navigation = navigation
-                    )
-
-                    Spacer(modifier = Modifier.height(24.dp))
-                    EvmSettingsInput(
-                        title = stringResource(R.string.TransactionInfoOptions_Rbf_FeeTitle),
-                        info = stringResource(R.string.FeeSettings_FeeRate_Info),
-                        value = uiState.minFee.toBigDecimal(),
-                        decimals = 0,
-                        caution = uiState.feeCaution,
-                        navigation = navigation,
-                        onValueChange = {
-                            resendViewModel.setMinFee(it.toLong())
-                        },
-                        onClickIncrement = {
-                            resendViewModel.incrementMinFee()
-                        },
-                        onClickDecrement = {
-                            resendViewModel.decrementMinFee()
-                        }
-                    )
-
-                    uiState.feeCaution?.let {
-                        FeeRateCaution(
-                            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp),
-                            feeRateCaution = it
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                VSpacer(height = 12.dp)
+                val topSectionItems = buildList<@Composable () -> Unit> {
+                    add {
+                        SectionTitleCell(
+                            stringResource(R.string.Send_Confirmation_YouSend),
+                            uiState.coin.name,
+                            R.drawable.arrow_m_up_24
                         )
                     }
+                    add {
+                        val coinAmount = App.numberFormatter.formatCoinFull(
+                            uiState.amount,
+                            uiState.coin.code,
+                            uiState.coinMaxAllowedDecimals
+                        )
+
+                        val currencyAmount = uiState.coinRate?.let { rate ->
+                            rate.copy(value = uiState.amount.times(rate.value))
+                                .getFormattedFull()
+                        }
+
+                        ConfirmAmountCell(currencyAmount, coinAmount, uiState.coin)
+                    }
+                    add {
+                        TransactionInfoAddressCell(
+                            title = stringResource(uiState.addressTitleResId),
+                            value = uiState.address.hex,
+                            showAdd = uiState.contact == null,
+                            blockchainType = uiState.blockchainType,
+                            navigation = navigation,
+                            onCopy = {
+                                stat(
+                                    page = StatPage.Resend,
+                                    event = StatEvent.Copy(StatEntity.Address),
+                                    section = StatSection.AddressTo
+                                )
+                            },
+                            onAddToExisting = {
+                                stat(
+                                    page = StatPage.Resend,
+                                    event = StatEvent.Open(StatPage.ContactAddToExisting),
+                                    section = StatSection.AddressTo
+                                )
+                            },
+                            onAddToNew = {
+                                stat(
+                                    page = StatPage.Resend,
+                                    event = StatEvent.Open(StatPage.ContactNew),
+                                    section = StatSection.AddressTo
+                                )
+                            }
+                        )
+                    }
+                    uiState.contact?.let {
+                        add {
+                            TransactionInfoContactCell(name = it.name)
+                        }
+                    }
+                    if (uiState.lockTimeInterval != null) {
+                        add {
+                            HSHodler(lockTimeInterval = uiState.lockTimeInterval)
+                        }
+                    }
+
+                    add {
+                        TitleAndValueCell(
+                            title = stringResource(R.string.TransactionInfoOptions_Rbf_ReplacedTransactions),
+                            value = uiState.replacedTransactionHashes.size.toString()
+                        )
+                    }
+
                 }
 
-                Spacer(modifier = Modifier.weight(1f))
-                ResendButton(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
-                    titleResId = uiState.sendButtonTitleResId,
-                    error = uiState.feeCaution?.type == HSCaution.Type.Error,
-                    sendResult = uiState.sendResult,
-                    onClickSend = resendViewModel::onClickSend
+                CellUniversalLawrenceSection(topSectionItems)
+
+                VSpacer(16.dp)
+                HSFee(
+                    coinCode = uiState.feeCoin.code,
+                    coinDecimal = uiState.coinMaxAllowedDecimals,
+                    fee = uiState.fee,
+                    rate = uiState.coinRate,
+                    navigation = navigation
                 )
+
+                Spacer(modifier = Modifier.height(24.dp))
+                EvmSettingsInput(
+                    title = stringResource(R.string.TransactionInfoOptions_Rbf_FeeTitle),
+                    info = stringResource(R.string.FeeSettings_FeeRate_Info),
+                    value = uiState.minFee.toBigDecimal(),
+                    decimals = 0,
+                    caution = uiState.feeCaution,
+                    navigation = navigation,
+                    onValueChange = {
+                        resendViewModel.setMinFee(it.toLong())
+                    },
+                    onClickIncrement = {
+                        resendViewModel.incrementMinFee()
+                    },
+                    onClickDecrement = {
+                        resendViewModel.decrementMinFee()
+                    }
+                )
+
+                uiState.feeCaution?.let {
+                    FeeRateCaution(
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp),
+                        feeRateCaution = it
+                    )
+                }
+                BottomBarShadeSpace()
             }
         }
     }
