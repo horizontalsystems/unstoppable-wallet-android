@@ -192,17 +192,12 @@ class CrossPayTabViewModel(
     private fun defaultTokenOut(): Token? {
         val marketKit = App.marketKit
         return SwapPopularTokens.build(marketKit, null).firstOrNull()
-            ?.let { token ->
-                App.walletManager.activeWallets.firstOrNull {
-                    it.token.coin.uid == token.coin.uid && it.token.blockchainType == token.blockchainType
-                }?.token ?: token
-            }
+            ?.let { heldVariant(it, App.walletManager.activeWallets.map { wallet -> wallet.token }) }
             ?: marketKit.token(TokenQuery(BlockchainType.Bitcoin, TokenType.Derived(TokenType.Derivation.Bip84)))
     }
 
     private fun applyTokenOut(token: Token?) {
-        // An address belongs to a blockchain, so it does not outlive a change of it.
-        if (recipient != null && tokenOut?.blockchainType != token?.blockchainType) {
+        if (!keepsRecipient(tokenOut, token)) {
             recipient = null
         }
         tokenOut = token
@@ -223,7 +218,9 @@ class CrossPayTabViewModel(
         applyTokenOut(token)
     }
 
-    fun onSelectTokenIn(token: Token) {
+    fun onSelectTokenIn(picked: Token) {
+        // The picker's Popular Tokens are canonical variants; the user pays from the one they hold.
+        val token = heldVariant(picked, App.walletManager.activeWallets.map { it.token })
         if (tokenIn == token) return
         tokenIn = token
         payWallet = walletOf(token)
@@ -432,6 +429,21 @@ sealed class CrossPayStep {
  * the quote says about paying [amountOut] with that token. [availableBalance] and [spendStep]
  * are the paying token's.
  */
+/**
+ * The variant of [token] among [held]: the token itself, else another of the same coin on
+ * the same blockchain (another derivation, say), else [token] as it is.
+ */
+internal fun heldVariant(token: Token, held: List<Token>): Token =
+    held.firstOrNull { it == token }
+        ?: held.firstOrNull { it.coin.uid == token.coin.uid && it.blockchainType == token.blockchainType }
+        ?: token
+
+/**
+ * Whether the recipient chosen for [from] stays when the token to buy becomes [to]. An
+ * address is entered and checked for one token, so it stays only while that token does.
+ */
+internal fun keepsRecipient(from: Token?, to: Token?): Boolean = from == to
+
 internal fun crossPayStep(
     tokenOutSelected: Boolean,
     amountOut: BigDecimal?,
