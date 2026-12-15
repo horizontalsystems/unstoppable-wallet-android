@@ -67,29 +67,28 @@ private fun CoinAuditsScreen(
     HSScaffold(
         title = stringResource(R.string.Coin_Analytics_Audits),
         onBack = onPressBack,
+        bottomBar = {
+            CellFooter(text = stringResource(id = R.string.CoinPage_Audits_PoweredBy))
+        }
     ) {
-        Column(Modifier.fillMaxSize()) {
-            LazyColumn(modifier = Modifier.weight(1f)) {
-                uiState.auditors.forEach { viewItem ->
-                    item {
-                        CoinAuditHeader(viewItem.name, viewItem.logoUrl)
-                    }
-                    item {
-                        CellMultilineLawrenceSection(viewItem.auditViewItems) { auditViewItem ->
-                            CoinAudit(auditViewItem) {
-                                auditViewItem.reportUrl?.let {
-                                    onClickReportUrl(
-                                        it
-                                    )
-                                }
+        LazyColumn(modifier = Modifier.fillMaxSize()) {
+            uiState.auditors.forEach { viewItem ->
+                item {
+                    CoinAuditHeader(viewItem.name, viewItem.logoUrl)
+                }
+                item {
+                    CellMultilineLawrenceSection(viewItem.auditViewItems) { auditViewItem ->
+                        CoinAudit(auditViewItem) {
+                            auditViewItem.reportUrl?.let {
+                                onClickReportUrl(
+                                    it
+                                )
                             }
                         }
-                        VSpacer(24.dp)
                     }
+                    VSpacer(24.dp)
                 }
             }
-
-            CellFooter(text = stringResource(id = R.string.CoinPage_Audits_PoweredBy))
         }
     }
 }
