@@ -109,8 +109,13 @@ class TransactionViewItemFactory(
 
         when (item.kind) {
             SwapRecordKind.Swap,
-            SwapRecordKind.SplitSwap -> {
-                type = if (item.kind == SwapRecordKind.Swap) TransactionViewItem.Type.Swap else TransactionViewItem.Type.SplitSwap
+            SwapRecordKind.SplitSwap,
+            SwapRecordKind.CrossPay -> {
+                type = when (item.kind) {
+                    SwapRecordKind.SplitSwap -> TransactionViewItem.Type.SplitSwap
+                    SwapRecordKind.CrossPay -> TransactionViewItem.Type.CrossPay
+                    else -> TransactionViewItem.Type.Swap
+                }
                 title = TransactionViewItem.Title.Pair(titleIn, titleOut)
                 completedSubtitle = Translator.getString(R.string.Transactions_Swap)
                 // Bought for someone else, the amount is not the user's: grey, as for an on-chain swap.
@@ -126,15 +131,6 @@ class TransactionViewItemFactory(
                 completedSubtitle = recipient
                 primaryValue = ColoredValue("-$amountIn", ColorName.Leah)
                 secondaryValue = item.fiatIn?.let { ColoredValue(getCurrencyString(it), ColorName.Grey) }
-            }
-
-            SwapRecordKind.CrossPay -> {
-                type = TransactionViewItem.Type.CrossPay
-                title = TransactionViewItem.Title.Pair(titleIn, titleOut)
-                completedSubtitle = recipient
-                // What the recipient was paid, then what it cost.
-                primaryValue = ColoredValue("-${amountOut ?: amountIn}", ColorName.Leah)
-                secondaryValue = amountOut?.let { ColoredValue(amountIn, ColorName.Grey) }
             }
         }
 

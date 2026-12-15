@@ -53,7 +53,7 @@ class TransactionViewItemTypeTest {
         assertEquals(R.string.Transactions_Status_SwapFailed, Type.Swap.stateText(TransactionIconState.Failed))
         assertEquals(R.string.Transactions_Status_SwapFailed, Type.SplitSwap.stateText(TransactionIconState.Failed))
         assertEquals(R.string.Transactions_Status_TransferFailed, Type.PrivateSend.stateText(TransactionIconState.Failed))
-        assertEquals(R.string.Transactions_Status_TransferFailed, Type.CrossPay.stateText(TransactionIconState.Failed))
+        assertEquals(R.string.Transactions_Status_SwapFailed, Type.CrossPay.stateText(TransactionIconState.Failed))
         assertEquals(R.string.Transactions_Status_ShieldingFailed, Type.Shield.stateText(TransactionIconState.Failed))
         assertEquals(R.string.Transactions_Status_UnshieldFailed, Type.Unshield.stateText(TransactionIconState.Failed))
         assertEquals(R.string.Transactions_Status_TransactionFailed, Type.Contract.stateText(TransactionIconState.Failed))

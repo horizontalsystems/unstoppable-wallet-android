@@ -308,7 +308,7 @@ data class TransactionViewItem(
         Swap(R.drawable.swap_e_24, R.string.Transactions_Status_Swapping, R.string.Transactions_Status_SwapFailed),
         SplitSwap(R.drawable.split_filled_24, R.string.Transactions_Status_Swapping, R.string.Transactions_Status_SwapFailed),
         PrivateSend(R.drawable.private_send_24, R.string.Transactions_Status_Sending, R.string.Transactions_Status_TransferFailed),
-        CrossPay(R.drawable.cross_filled_24, R.string.Transactions_Status_Swapping, R.string.Transactions_Status_TransferFailed),
+        CrossPay(R.drawable.cross_filled_24, R.string.Transactions_Status_Swapping, R.string.Transactions_Status_SwapFailed),
         Shield(R.drawable.shield_24, R.string.Transactions_Status_Shielding, R.string.Transactions_Status_ShieldingFailed),
         Unshield(R.drawable.shield_off_24, R.string.Transactions_Status_Unshielding, R.string.Transactions_Status_UnshieldFailed),
         Migrate(R.drawable.arrow_out_24, R.string.Transactions_Status_Pending, R.string.Transactions_Status_TransactionFailed),
