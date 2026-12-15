@@ -2,7 +2,6 @@ package io.horizontalsystems.walletkit.modules.send.v2
 
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
-import io.horizontalsystems.walletkit.modules.crosspay.CrossPayManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -51,12 +50,12 @@ import io.horizontalsystems.designkit.components.HSFolderTab
 import io.horizontalsystems.designkit.components.HSTabsFolder
 import io.horizontalsystems.designkit.components.HSTabsFolderContent
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.walletkit.modules.crosspay.CrossPayTabBody
 import io.horizontalsystems.walletkit.modules.enteraddress.AddressOwner
 import io.horizontalsystems.walletkit.modules.memo.HSMemoInput
 import io.horizontalsystems.walletkit.modules.multiswap.SwapError
@@ -101,15 +100,8 @@ fun SendV2Screen(
     var amountFocusRequested by rememberSaveable { mutableStateOf(false) }
 
     // The Standard and Private tabs each keep their own form and share the recipient and the
-    // amount with each other and with CrossPay through the screen's view model.
-    val formViewModel = if (uiState.tab != SendTab.CrossPay) {
-        viewModel<SendFormViewModel>(
-            key = "SendForm.${uiState.tab}",
-            factory = SendFormViewModel.Factory(wallet, uiState.tab, purpose, viewModel.chainSettingsFlow, viewModel.sharedInput),
-        )
-    } else {
-        null
-    }
+    // amount with each other through the screen's view model.
+    val formViewModel = sendFormViewModel(wallet, uiState.tab, purpose, viewModel)
 
     HSScaffold(
         title = title ?: stringResource(R.string.Send_Title, wallet.coin.code),
@@ -120,7 +112,7 @@ fun SendV2Screen(
                     title = TranslatableString.ResString(R.string.SendEvmSettings_Title),
                     icon = R.drawable.manage_24,
                     onClick = {
-                        chainPlugin?.sendSettingsPage(wallet, formViewModel?.uiState?.address?.hex)
+                        chainPlugin?.sendSettingsPage(wallet, formViewModel.uiState.address?.hex)
                             ?.let { navigation.slideFromRight(it) }
                     },
                 )
@@ -133,9 +125,6 @@ fun SendV2Screen(
             when (it) {
                 SendTab.Standard -> true
                 SendTab.Private -> uiState.privateSendSupported
-                // Not for a token CrossPay cannot pay out: the recipient gets the wallet's token.
-                SendTab.CrossPay -> purpose is SendV2Page.Purpose.Transfer &&
-                    CrossPayManager.supportsDestination(wallet.token)
             }
         }
 
@@ -161,33 +150,33 @@ fun SendV2Screen(
                     modifier = Modifier
                         .fillMaxSize()
                 ) {
-                    if (tab == SendTab.CrossPay) {
-                        CrossPayTabBody(
-                            navigation = navigation,
-                            wallet = wallet,
-                            sharedInput = viewModel.sharedInput,
-                            sendEntryPointDestId = sendEntryPointDestId,
-                        )
-                    } else {
-                        // The tab being left is still shown while it fades out, so each form
-                        // is found by its own tab, not by the selected one.
-                        SendFormTab(
-                            navigation = navigation,
-                            viewModel = viewModel<SendFormViewModel>(
-                                key = "SendForm.$tab",
-                                factory = SendFormViewModel.Factory(wallet, tab, purpose, viewModel.chainSettingsFlow, viewModel.sharedInput),
-                            ),
-                            isPrivateSend = tab == SendTab.Private,
-                            sendEntryPointDestId = sendEntryPointDestId,
-                            focusAmount = !amountFocusRequested,
-                            onAmountFocused = { amountFocusRequested = true },
-                        )
-                    }
+                    // The tab being left is still shown while it fades out, so each form
+                    // is found by its own tab, not by the selected one.
+                    SendFormTab(
+                        navigation = navigation,
+                        viewModel = sendFormViewModel(wallet, tab, purpose, viewModel),
+                        isPrivateSend = tab == SendTab.Private,
+                        sendEntryPointDestId = sendEntryPointDestId,
+                        focusAmount = !amountFocusRequested,
+                        onAmountFocused = { amountFocusRequested = true },
+                    )
                 }
             }
         }
     }
 }
+
+/** The form of [tab], kept in the screen's store under the tab's own key. */
+@Composable
+private fun sendFormViewModel(
+    wallet: Wallet,
+    tab: SendTab,
+    purpose: SendV2Page.Purpose,
+    sendViewModel: SendViewModel,
+): SendFormViewModel = viewModel(
+    key = "SendForm.$tab",
+    factory = SendFormViewModel.Factory(wallet, tab, purpose, sendViewModel.chainSettingsFlow, sendViewModel.sharedInput),
+)
 
 /** One send form: what a tab types, and the confirmation it proceeds to. */
 @Composable
@@ -450,12 +439,7 @@ private fun SendTab.tabItem() = when (this) {
     SendTab.Private -> HSFolderTab(
         title = stringResource(R.string.Send_Tab_Private),
         modifier = Modifier.testTag(TestTags.sendTab("private")),
-        icon = painterResource(R.drawable.fraud_24),
-    )
-
-    SendTab.CrossPay -> HSFolderTab(
-        title = stringResource(R.string.Send_Tab_CrossPay),
-        modifier = Modifier.testTag(TestTags.sendTab("crosspay")),
+        icon = painterResource(R.drawable.private_send_24),
     )
 }
 
@@ -509,7 +493,8 @@ internal fun AddressRow(
     address: Address?,
     onClick: () -> Unit,
     owner: AddressOwner?,
-    risky: Boolean
+    risky: Boolean,
+    testTag: String = TestTags.SEND_RECIPIENT_ROW,
 ) {
     val name = owner?.name ?: address?.domain
     BoxBordered(bottom = true) {
@@ -517,7 +502,7 @@ internal fun AddressRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(89.dp)
-                .testTag(TestTags.SEND_RECIPIENT_ROW)
+                .testTag(testTag)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,

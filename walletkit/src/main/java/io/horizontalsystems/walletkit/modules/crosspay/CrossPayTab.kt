@@ -3,8 +3,6 @@ package io.horizontalsystems.walletkit.modules.crosspay
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
-import io.horizontalsystems.walletkit.modules.send.v2.SendSharedInput
-import io.horizontalsystems.walletkit.entities.Wallet
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.material.Icon
@@ -51,42 +49,47 @@ import io.horizontalsystems.walletkit.uiv3.components.HiddenWithKeyboard
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
-import kotlin.reflect.KClass
-import io.horizontalsystems.walletkit.modules.nav3.HSPage
 
 /**
- * Body of the CrossPay tab on the send screen: the exact amount of the wallet's token the
- * recipient gets, their address, and a live "You will pay" quote in the token the user picks
- * to pay with.
+ * Body of the CrossPay tab on the swap screen: the token the recipient gets and its exact
+ * amount, their address, and a live "You will pay" quote in the token the user picks to pay
+ * with. [tokenOut] and [tokenIn] are the tokens the screen was opened for, if any.
  */
 @Composable
 fun CrossPayTabBody(
     navigation: HSNavigation,
-    wallet: Wallet,
-    sharedInput: SendSharedInput,
-    sendEntryPointDestId: KClass<out HSPage>,
-    viewModel: CrossPayTabViewModel = viewModel(factory = CrossPayTabViewModel.Factory(wallet, sharedInput)),
+    tokenIn: Token?,
+    tokenOut: Token?,
+    closeAfterPayment: Boolean,
+    viewModel: CrossPayTabViewModel = viewModel(factory = CrossPayTabViewModel.Factory(tokenOut, tokenIn)),
 ) {
     val uiState = viewModel.uiState
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
 
-    val proceed = {
-        val payWallet = uiState.payWallet
-        val address = uiState.address
-        val amountOut = uiState.amountOut
-        if (payWallet != null && address != null && amountOut != null) {
-            navigation.slideFromRight(
-                CrossPayConfirmationPage(
-                    CrossPayConfirmationPage.Input(
-                        wallet = payWallet,
-                        tokenOut = uiState.tokenOut,
-                        recipient = address.hex,
-                        amount = amountOut,
-                        sendEntryPointDestId = sendEntryPointDestId,
-                    )
+    val openConfirmation = navigation.slideFromRightForResult<CrossPayConfirmationPage.Result>(
+        {
+            // The button that leads here is enabled only once all four are set.
+            CrossPayConfirmationPage(
+                CrossPayConfirmationPage.Input(
+                    wallet = checkNotNull(uiState.payWallet),
+                    tokenOut = checkNotNull(uiState.tokenOut),
+                    recipient = checkNotNull(uiState.address).hex,
+                    amount = checkNotNull(uiState.amountOut),
                 )
             )
+        }
+    ) {
+        if (it.success) {
+            viewModel.onPaymentSent()
+            if (closeAfterPayment) {
+                navigation.removeLastOrNull()
+            }
+        }
+    }
+    val proceed = {
+        if (uiState.step is CrossPayStep.Proceed) {
+            openConfirmation()
         }
     }
     val confirmRiskyAddress = navigation.slideFromBottomForResult<AddressRiskySheet.Result>(
@@ -98,7 +101,29 @@ fun CrossPayTabBody(
             )
         }
     ) {
+        // The sheet is closed first, so the confirmation returns straight to this form.
+        navigation.removeLastOrNull()
         proceed()
+    }
+
+    // The picker of the swap screen's "You Get" side: the recipient's token needs no wallet
+    // of the user's. The token that pays is left out, since paying with the token sent is a
+    // plain send.
+    val chooseCoinTitle = stringResource(R.string.Transactions_Filter_ChooseCoin)
+    val openTokenOutSelect = navigation.slideFromBottomForResult<Token>(
+        {
+            SwapSelectCoinPage(
+                SwapSelectCoinPage.Input(
+                    uiState.tokenIn,
+                    chooseCoinTitle,
+                    allowExternalReceive = true,
+                    excludeToken = true,
+                    closeIcon = true,
+                )
+            )
+        }
+    ) {
+        viewModel.onSelectTokenOut(it)
     }
 
     // The picker the swap screen opens for its "You Pay" side, minus the token being sent
@@ -123,7 +148,7 @@ fun CrossPayTabBody(
     }
 
     val openAddress = navigation.slideFromBottomForResult<SendAddressPage.Result>(
-        { SendAddressPage(uiState.tokenOut, uiState.address?.hex) }
+        { SendAddressPage(checkNotNull(uiState.tokenOut), uiState.address?.hex) }
     ) {
         viewModel.onSelectRecipient(SendRecipient(it.address, it.risky, it.owner))
     }
@@ -145,7 +170,7 @@ fun CrossPayTabBody(
                     viewModel.onEnterAmount(null)
                 },
                 showClear = uiState.amountOut != null,
-                clearTestTag = TestTags.SEND_CLEAR,
+                clearTestTag = TestTags.CROSSPAY_CLEAR,
             )
 
             Box {
@@ -160,14 +185,25 @@ fun CrossPayTabBody(
                         onValueChange = viewModel::onEnterAmount,
                         onFiatValueChange = viewModel::onEnterFiatAmount,
                         amountExceedsBalance = false,
-                        onTokenClick = null,
-                        amountInputModifier = Modifier.testTag(TestTags.SEND_AMOUNT_INPUT),
+                        onTokenClick = {
+                            focusManager.clearFocus()
+                            openTokenOutSelect()
+                        },
+                        amountInputModifier = Modifier.testTag(TestTags.CROSSPAY_AMOUNT_INPUT),
+                        tokenSelectorModifier = Modifier.testTag(TestTags.CROSSPAY_TOKEN),
                     )
                     AddressRow(
                         address = uiState.address,
-                        onClick = openAddress,
+                        onClick = {
+                            // An address is entered for a token's blockchain.
+                            if (uiState.tokenOut != null) {
+                                focusManager.clearFocus()
+                                openAddress()
+                            }
+                        },
                         owner = uiState.addressOwner,
-                        risky = uiState.riskyAddress
+                        risky = uiState.riskyAddress,
+                        testTag = TestTags.CROSSPAY_RECIPIENT,
                     )
                 }
                 SectionArrow()
@@ -216,6 +252,7 @@ private fun CrossPayActionButton(
 
     val buttonTitle = when (val step = uiState.step) {
         CrossPayStep.EnterAmount -> stringResource(R.string.Send_EnterAmount)
+        CrossPayStep.SelectTokenOut,
         CrossPayStep.SelectToken -> stringResource(R.string.CrossPay_Button_SelectToken)
         CrossPayStep.EnterAddress -> stringResource(R.string.Send_EnterAddress)
         CrossPayStep.InsufficientBalance -> stringResource(R.string.CrossPay_InsufficientBalance)
@@ -238,7 +275,7 @@ private fun CrossPayActionButton(
             HSButton(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .testTag(TestTags.SEND_ACTION),
+                    .testTag(TestTags.CROSSPAY_ACTION),
                 variant = ButtonVariant.Secondary,
                 title = buttonTitle,
                 loadingIndicator = action.inProgress,
@@ -250,7 +287,7 @@ private fun CrossPayActionButton(
             HSButton(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .testTag(TestTags.SEND_NEXT),
+                    .testTag(TestTags.CROSSPAY_NEXT),
                 title = buttonTitle,
                 loadingIndicator = step is CrossPayStep.Quoting,
                 enabled = step is CrossPayStep.Proceed,
@@ -320,8 +357,8 @@ private fun YouWillPayRow(uiState: CrossPayTabUiState, onClick: () -> Unit) {
 }
 
 @Composable
-private fun quoteErrorText(error: CrossPayQuoteState.Error, tokenOut: Token): String {
-    val limit = error.amount?.let { CoinValue(tokenOut, it).getFormattedFull() }
+private fun quoteErrorText(error: CrossPayQuoteState.Error, tokenOut: Token?): String {
+    val limit = tokenOut?.let { token -> error.amount?.let { CoinValue(token, it).getFormattedFull() } }
 
     return when (error.kind) {
         CrossPayQuoteState.ErrorKind.NotSupported -> stringResource(R.string.CrossPay_TokenNotSupported)

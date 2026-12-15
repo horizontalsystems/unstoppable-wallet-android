@@ -118,6 +118,7 @@ import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVer
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.FiatUnavailable
 import io.horizontalsystems.walletkit.helpers.HudHelper
+import io.horizontalsystems.walletkit.modules.crosspay.CrossPayTabBody
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -141,10 +142,14 @@ data class SwapPage(val input: Input? = null) : HSPage() {
     data class Input(val tokenIn: Token? = null, val tokenOut: Token? = null)
 }
 
-/** What a tab of the swap screen offers: one output, or a Private split between several addresses. */
+/**
+ * What a tab of the swap screen offers: one output, a split between several addresses,
+ * or a payment of an exact amount to someone else, paid with another token.
+ */
 enum class SwapTab {
     Standard,
     Split,
+    CrossPay,
 }
 
 @Composable
@@ -175,7 +180,12 @@ fun SwapScreen(
                     HSFolderTab(
                         title = stringResource(R.string.Swap_Tab_Split),
                         modifier = Modifier.testTag(TestTags.SWAP_TAB_SPLIT),
-                        icon = painterResource(R.drawable.doublesend_24),
+                        icon = painterResource(R.drawable.split_filled_24),
+                    ),
+                    HSFolderTab(
+                        title = stringResource(R.string.Swap_Tab_CrossPay),
+                        modifier = Modifier.testTag(TestTags.SWAP_TAB_CROSSPAY),
+                        icon = painterResource(R.drawable.cross_filled_24),
                     ),
                 ),
                 selectedIndex = selectedTab.ordinal,
@@ -195,16 +205,25 @@ fun SwapScreen(
                     .fillMaxWidth()
                     .weight(1f),
             ) { tab ->
-                SwapTabScreen(
-                    navigation = navigation,
-                    parentScreenContentKey = parentScreenContentKey,
-                    tokenIn = tokenIn,
-                    tokenOut = tokenOut,
-                    split = tab == SwapTab.Split,
-                    closeAfterSwap = closeAfterSwap,
-                    autofocus = autofocus && tab == SwapTab.Standard,
-                    leaving = tab != selectedTab,
-                )
+                if (tab == SwapTab.CrossPay) {
+                    CrossPayTabBody(
+                        navigation = navigation,
+                        tokenIn = tokenIn,
+                        tokenOut = tokenOut,
+                        closeAfterPayment = closeAfterSwap,
+                    )
+                } else {
+                    SwapTabScreen(
+                        navigation = navigation,
+                        parentScreenContentKey = parentScreenContentKey,
+                        tokenIn = tokenIn,
+                        tokenOut = tokenOut,
+                        split = tab == SwapTab.Split,
+                        closeAfterSwap = closeAfterSwap,
+                        autofocus = autofocus && tab == SwapTab.Standard,
+                        leaving = tab != selectedTab,
+                    )
+                }
             }
         }
     }
@@ -223,7 +242,7 @@ private fun SwapTabScreen(
     autofocus: Boolean,
     leaving: Boolean,
 ) {
-    val swapViewModelKey = if (split) SwapViewModel.PRIVATE_VIEW_MODEL_KEY else null
+    val swapViewModelKey = if (split) SwapViewModel.SPLIT_VIEW_MODEL_KEY else null
     val viewModel = viewModel<SwapViewModel>(
         key = swapViewModelKey,
         factory = SwapViewModel.Factory(tokenIn, tokenOut, split = split)

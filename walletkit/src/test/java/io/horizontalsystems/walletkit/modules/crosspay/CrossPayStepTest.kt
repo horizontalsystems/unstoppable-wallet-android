@@ -12,6 +12,7 @@ class CrossPayStepTest {
     private val quoted = CrossPayQuoteState.Success(sellAmount = BigDecimal("100"))
 
     private fun step(
+        tokenOutSelected: Boolean = true,
         amountOut: BigDecimal? = amount,
         tokenSelected: Boolean = true,
         quote: CrossPayQuoteState? = quoted,
@@ -19,16 +20,29 @@ class CrossPayStepTest {
         availableBalance: BigDecimal? = BigDecimal("150"),
         spendStep: (BigDecimal) -> ISwapProviderAction? = { null },
         hasAddress: Boolean = true,
-    ) = crossPayStep(amountOut, tokenSelected, quote, hasPayWallet, availableBalance, spendStep, hasAddress)
+    ) = crossPayStep(tokenOutSelected, amountOut, tokenSelected, quote, hasPayWallet, availableBalance, spendStep, hasAddress)
 
     @Test
-    fun amountIsAskedForFirst() {
+    fun recipientTokenIsAskedForFirst() {
+        assertEquals(CrossPayStep.SelectTokenOut, step(tokenOutSelected = false, amountOut = null, tokenSelected = false, quote = null, hasAddress = false))
+        assertEquals(CrossPayStep.SelectTokenOut, step(tokenOutSelected = false))
+    }
+
+    @Test
+    fun amountIsAskedForOnceThereIsARecipientToken() {
         assertEquals(CrossPayStep.EnterAmount, step(amountOut = null, tokenSelected = false, quote = null))
         assertEquals(CrossPayStep.EnterAmount, step(amountOut = BigDecimal.ZERO, quote = null))
     }
 
     @Test
-    fun tokenIsAskedForOnceThereIsAnAmount() {
+    fun addressIsAskedForOnceThereIsAnAmount() {
+        assertEquals(CrossPayStep.EnterAddress, step(tokenSelected = false, quote = null, hasAddress = false))
+        assertEquals(CrossPayStep.EnterAddress, step(hasAddress = false))
+        assertEquals(CrossPayStep.EnterAddress, step(hasAddress = false, availableBalance = BigDecimal.ONE))
+    }
+
+    @Test
+    fun payingTokenIsAskedForOnceThereIsAnAddress() {
         assertEquals(CrossPayStep.SelectToken, step(tokenSelected = false, quote = null))
     }
 
@@ -73,12 +87,6 @@ class CrossPayStepTest {
         val error = CrossPayQuoteState.Error(CrossPayQuoteState.ErrorKind.NoRoute)
 
         assertEquals(CrossPayStep.EnterAmount, step(amountOut = null, quote = error))
-    }
-
-    @Test
-    fun missingAddressIsAskedForAfterTheQuote() {
-        assertEquals(CrossPayStep.EnterAddress, step(hasAddress = false))
-        assertEquals(CrossPayStep.InsufficientBalance, step(hasAddress = false, availableBalance = BigDecimal.ONE))
     }
 
     @Test

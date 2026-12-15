@@ -124,7 +124,7 @@ object TestTags {
     const val DETECTORS_TAB_GENERAL = "detectors_tab_general"
 
     const val SEND_AMOUNT_INPUT = "send_amount_input"
-    // tab: standard, private, crosspay
+    // tab: standard, private
     fun sendTab(tab: String) = "send_tab_$tab"
     // percent: 25, 50, 75 or 100 (the MAX button)
     fun sendPercent(percent: Int) = "send_percent_$percent"
@@ -135,9 +135,17 @@ object TestTags {
     const val SEND_RECIPIENT_ROW = "send_recipient_row"
     const val SEND_NEXT = "send_next"
     const val SEND_ACTION = "send_action"
-    // The CrossPay tab's "You will pay" row, which opens the token list, and the value it shows
+    // The swap screen's CrossPay tab. The token the recipient gets, which opens the token list
+    const val CROSSPAY_TOKEN = "crosspay_token"
+    const val CROSSPAY_AMOUNT_INPUT = "crosspay_amount_input"
+    const val CROSSPAY_CLEAR = "crosspay_clear"
+    const val CROSSPAY_RECIPIENT = "crosspay_recipient"
+    // The "You will pay" row, which opens the token list, and the value it shows
     const val CROSSPAY_PAY_WITH = "crosspay_pay_with"
     const val CROSSPAY_PAY_AMOUNT = "crosspay_pay_amount"
+    const val CROSSPAY_NEXT = "crosspay_next"
+    // Replaces crosspay_next while the paying token needs a step first, such as shielding
+    const val CROSSPAY_ACTION = "crosspay_action"
 
     // The address entry page is shared by send, swap recipient and other flows
     const val ENTER_ADDRESS_INPUT = "enter_address_input"
@@ -191,6 +199,7 @@ object TestTags {
     const val SWAP_PRICE = "swap_price"
     const val SWAP_TAB_STANDARD = "swap_tab_standard"
     const val SWAP_TAB_SPLIT = "swap_tab_split"
+    const val SWAP_TAB_CROSSPAY = "swap_tab_crosspay"
     // The fiat lines; each reads "$ n/a" while its token has no fiat rate
     const val SWAP_FIAT_AMOUNT_IN = "swap_fiat_amount_in"
     const val SWAP_FIAT_AMOUNT_OUT = "swap_fiat_amount_out"

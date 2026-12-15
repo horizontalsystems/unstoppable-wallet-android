@@ -17,8 +17,7 @@ import kotlin.reflect.KClass
  * Send screen for every blockchain type. After a successful send the flow pops back to and
  * including [sendEntryPointDestId], or this page when none is given. [purpose] says what the
  * flow is for and carries its inputs: a plain transfer asks for the recipient, possibly
- * seeded from a payment link, and offers every tab; a donation goes to a fixed address and
- * leaves CrossPay out.
+ * seeded from a payment link; a donation goes to a fixed address.
  */
 @Serializable
 data class SendV2Page(
@@ -51,8 +50,8 @@ data class SendV2Page(
         data class Transfer(val prefill: Prefill? = null) : Purpose()
 
         /**
-         * A destination the app itself chose. [address] is taken as is and not shown, the
-         * header reads [title], and CrossPay is left out.
+         * A destination the app itself chose. [address] is taken as is and not shown, and
+         * the header reads [title].
          */
         @Serializable
         data class Donation(val address: String, val title: String) : Purpose()

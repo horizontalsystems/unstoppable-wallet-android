@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
-enum class SendTab { Standard, Private, CrossPay }
+enum class SendTab { Standard, Private }
 
 data class SendUiState(
     val wallet: Wallet,

@@ -70,7 +70,7 @@ class SwapViewModel(
     private val autoResolveTokenOut: Boolean = true,
 ) : ViewModelUiState<SwapUiState>() {
 
-    // The Private tab: the quote service prices one deposit split between several recipients,
+    // The Split tab: the quote service prices one deposit split between several recipients,
     // whose shares and addresses live here until the confirmation is opened.
     val split: Boolean = quoteService.isSplit
 
@@ -661,7 +661,7 @@ class SwapViewModel(
         private val allowancePolicy: ISwapAllowancePolicy? = null,
         // false = tokenOut stays empty until the user picks it explicitly
         private val autoResolveTokenOut: Boolean = true,
-        // true = the Private tab: split quotes from the split-capable providers
+        // true = the Split tab: split quotes from the split-capable providers
         private val split: Boolean = false,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
@@ -699,8 +699,8 @@ class SwapViewModel(
     }
 
     companion object {
-        /** Key of the Private tab's view model in the swap screen's store; the Standard tab uses the default key. */
-        const val PRIVATE_VIEW_MODEL_KEY = "private"
+        /** Key of the Split tab's view model in the swap screen's store; the Standard tab uses the default key. */
+        const val SPLIT_VIEW_MODEL_KEY = "split"
 
         // A slider reports every step it passes; the quote is requested once it rests.
         private const val SPLIT_REQUOTE_DEBOUNCE_MS = 250L

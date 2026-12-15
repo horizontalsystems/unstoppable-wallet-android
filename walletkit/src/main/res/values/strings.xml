@@ -482,7 +482,6 @@
     <string name="Send_ToAddress">To Address</string>
     <string name="Send_Tab_Standard">Standard</string>
     <string name="Send_Tab_Private">Private</string>
-    <string name="Send_Tab_CrossPay" translatable="false">CrossPay</string>
     <string name="CrossPay_YouWillPay">You will pay</string>
     <string name="CrossPay_ChooseCoin">Choose coin</string>
     <string name="CrossPay_Info_Title" translatable="false">CrossPay</string>
@@ -2294,6 +2293,7 @@
     <string name="Zcash_Confirming">Confirming</string>
     <string name="Swap_Tab_Standard">Standard</string>
     <string name="Swap_Tab_Split">Split</string>
+    <string name="Swap_Tab_CrossPay" translatable="false">CrossPay</string>
     <string name="SplitSwap_Caution_Title">Split Swap</string>
     <string name="SplitSwap_Caution_Text">Split Swap splits the received amount across multiple addresses, making the transaction flow harder to trace and improving privacy.</string>
     <string name="SplitSwap_Recipients_Title">Recipients</string>

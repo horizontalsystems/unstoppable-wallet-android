@@ -53,7 +53,7 @@ import java.math.BigDecimal
 import kotlinx.serialization.Serializable
 
 /**
- * The Private tab's step between the swap screen and the confirmation: where each output goes
+ * The Split tab's step between the swap screen and the confirmation: where each output goes
  * and how the deposit is divided. The shares are requoted as the slider moves; the amounts on the
  * cards are what the provider expects to pay each address. Opens the confirmation itself and
  * stays in the back stack, so going back from it returns here with everything intact.
@@ -76,7 +76,7 @@ data class SplitSwapRecipientsPage(val input: Input) : HSPage() {
 private fun SplitSwapRecipientsScreen(navigation: HSNavigation, input: SplitSwapRecipientsPage.Input) {
     val swapViewModel = navigation.viewModelForScreen<SwapViewModel>(
         input.parentScreenContentKey,
-        key = SwapViewModel.PRIVATE_VIEW_MODEL_KEY,
+        key = SwapViewModel.SPLIT_VIEW_MODEL_KEY,
     )
     val uiState = swapViewModel.uiState
     val tokenOut = uiState.tokenOut ?: return
@@ -86,7 +86,7 @@ private fun SplitSwapRecipientsScreen(navigation: HSNavigation, input: SplitSwap
             SwapConfirmPage(
                 parentScreenContentKey = input.parentScreenContentKey,
                 splitRecipients = swapViewModel.splitRecipientsForConfirm(),
-                swapViewModelKey = SwapViewModel.PRIVATE_VIEW_MODEL_KEY,
+                swapViewModelKey = SwapViewModel.SPLIT_VIEW_MODEL_KEY,
             )
         }
     ) { result ->
