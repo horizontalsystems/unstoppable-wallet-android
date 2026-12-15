@@ -306,12 +306,12 @@
     <string name="Market_Filter_Top_2000">Top 2000</string>
     <string name="Market_Filter_Top_2500">Top 2500</string>
     <string name="Market_Filter_Top_100_Description" translatable="false">M.Cap > $1B</string>
-    <string name="Market_Filter_Top_200_Description" translatable="false">M.Cap > $500M </string>
-    <string name="Market_Filter_Top_300_Description" translatable="false">M.Cap > $250M </string>
-    <string name="Market_Filter_Top_1000_Description" translatable="false">M.Cap > $25M </string>
-    <string name="Market_Filter_Top_1500_Description" translatable="false">M.Cap > $10M </string>
-    <string name="Market_Filter_Top_2000_Description" translatable="false">M.Cap > $5M </string>
-    <string name="Market_Filter_Top_2500_Description" translatable="false">M.Cap > $1M </string>
+    <string name="Market_Filter_Top_200_Description" translatable="false">M.Cap > $500M</string>
+    <string name="Market_Filter_Top_300_Description" translatable="false">M.Cap > $250M</string>
+    <string name="Market_Filter_Top_1000_Description" translatable="false">M.Cap > $25M</string>
+    <string name="Market_Filter_Top_1500_Description" translatable="false">M.Cap > $10M</string>
+    <string name="Market_Filter_Top_2000_Description" translatable="false">M.Cap > $5M</string>
+    <string name="Market_Filter_Top_2500_Description" translatable="false">M.Cap > $1M</string>
     <string name="Market_Filter_ShowResults">Show Results</string>
     <string name="Market_Filter_ShowResults_Counter">Show Results: %d</string>
 
@@ -486,7 +486,7 @@
     <string name="CrossPay_ChooseCoin">Choose coin</string>
     <string name="CrossPay_Info_Title" translatable="false">Crosspay</string>
     <string name="CrossPay_Info_Description">Send one token and pay with another. CrossPay automatically converts your payment token into the one the recipient receives.</string>
-    <string name="CrossPay_InsufficientBalance">Insufficient balance</string>
+    <string name="CrossPay_InsufficientBalance">Insufficient Balance</string>
     <string name="CrossPay_TokenNotSupported">Token not supported</string>
     <string name="CrossPay_NoRoute">No Quotes</string>
     <string name="CrossPay_BelowMinimum">Minimum amount is %s</string>
@@ -898,7 +898,7 @@
     <string name="Swap_RecipientAddress_NoTrustline">The recipient address has no %s trustline and cannot receive it</string>
     <string name="Swap_ErrorNoProviders">No Routes</string>
     <string name="Swap_ErrorNoQuote">No Quote</string>
-    <string name="Swap_ErrorInsufficientBalance">Insufficient balance</string>
+    <string name="Swap_ErrorInsufficientBalance">Insufficient Balance</string>
     <string name="Swap_ErrorTokenNotEnabled">Token Not Enabled</string>
     <string name="Swap_ErrorWalletSyncing">Wallet is Syncing</string>
     <string name="Swap_ErrorWalletNotSynced">Wallet Not Synced</string>
@@ -1082,7 +1082,7 @@
     <string name="Transactions_Filter_HideSuspiciousTx">Hide suspicious tx</string>
     <string name="Transactions_Filter_StablecoinDustAmount_Description">Hides small-value incoming transfers (e.g. USDT below $1.5). These transactions are often used for phishing and address-poisoning attacks.</string>
     <string name="Transactions_Filter_ChooseContact_Hint">Filtering by contacts works on the following blockchains: Ethereum, BNB Smart Chain, Polygon, Avalanche, Gnosis, Fantom, Arbitrum, Optimism, TRON, TON and Zcash. Below are the suitable contacts</string>
-    <string name="Transactions_Filter_ChooseContact_NoSuitableContact">You don\'t have any suitable contacts </string>
+    <string name="Transactions_Filter_ChooseContact_NoSuitableContact">You don\'t have any suitable contacts</string>
 
     <!--Transaction Info-->
 
@@ -1362,7 +1362,7 @@
     <string name="BackupManager_MergeButton">Replace</string>
     <string name="BackupManager_MergeDescription">Saved contacts will be replaced with data from the backup.</string>
 
-    <string name="BackupManager_BackupRequired">Backup required</string>
+    <string name="BackupManager_BackupRequired">Backup Required</string>
     <string name="BackupManager_WatchWallets">Watch Wallets</string>
     <string name="BackupManager_Watchlist">Favorites</string>
     <string name="BackupManager_CustomRpc">Custom RPC</string>
@@ -2140,7 +2140,7 @@
 
     <string name="Detectors_TokenDetectors">Token Detectors</string>
     <string name="Detectors_GeneralDetectors">General Detectors</string>
-    <string name="Detectors_IssuesCount">Issues %d</string>
+    <string name="Detectors_IssuesCount">Issues: %d</string>
 
     <!--Rate list-->
     <string name="RateList_TopGainers">Gainers</string>
@@ -2213,7 +2213,7 @@
     <string name="Contacts">Contacts</string>
     <string name="Contacts_Backup">Backup Contacts</string>
     <string name="Contacts_Restore">Restore Contacts</string>
-    <string name="Contacts_Restore_Warning">This action will completely overwrite your contacts and delete your existing contact list. Do you want to replace your contact list? </string>
+    <string name="Contacts_Restore_Warning">This action will completely overwrite your contacts and delete your existing contact list. Do you want to replace your contact list?</string>
     <string name="Contacts_AddressesCount">Addresses: %s</string>
     <string name="Contacts_NewContact">New Contact</string>
     <string name="Contacts_AddNewContact">Add New Contact</string>
