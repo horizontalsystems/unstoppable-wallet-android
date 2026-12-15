@@ -2000,7 +2000,6 @@
     <string name="CrossPay_PayWith">Şununla Öde</string>
     <string name="CrossPay_BuyToSend">Göndermek için satın al</string>
     <string name="CrossPay_SelectToken">Token seç</string>
-    <string name="CrossPay_Button_SelectToken">Token Seç</string>
     <string name="CrossPay_Quoting">Teklif alınıyor...</string>
     <string name="Send_Address_Recents">Son Kullanılanlar</string>
 </resources>

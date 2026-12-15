@@ -2004,7 +2004,6 @@
     <string name="CrossPay_PayWith">Pagar com</string>
     <string name="CrossPay_BuyToSend">Comprar para enviar</string>
     <string name="CrossPay_SelectToken">Selecionar token</string>
-    <string name="CrossPay_Button_SelectToken">Selecionar token</string>
     <string name="CrossPay_Quoting">Cotando...</string>
     <string name="Send_Address_Recents">Recentes</string>
 </resources>

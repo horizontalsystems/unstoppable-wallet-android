@@ -22,8 +22,6 @@ data class SwapSelectCoinPage(val input: Input) : HSPage() {
         val title: String,
         val allowExternalReceive: Boolean = false,
         val excludeToken: Boolean = false,
-        /** Whether the list starts with the Popular Tokens suggested for [token]. */
-        val showPopular: Boolean = true,
         /** Closes with a cross instead of the back arrow. */
         val closeIcon: Boolean = false,
     )
@@ -39,7 +37,6 @@ private fun SwapSelectCoinScreen(
             input.token,
             input.allowExternalReceive,
             input.excludeToken,
-            input.showPopular,
         )
     ),
 ) {

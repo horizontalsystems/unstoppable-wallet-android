@@ -1999,7 +1999,6 @@
     <string name="CrossPay_PayWith">Pagar con</string>
     <string name="CrossPay_BuyToSend">Comprar para enviar</string>
     <string name="CrossPay_SelectToken">Seleccionar token</string>
-    <string name="CrossPay_Button_SelectToken">Seleccionar token</string>
     <string name="CrossPay_Quoting">Cotizando...</string>
     <string name="Send_Address_Recents">Recientes</string>
 </resources>

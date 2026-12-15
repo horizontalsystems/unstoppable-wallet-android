@@ -1987,7 +1987,6 @@
     <string name="CrossPay_PayWith">پرداخت با</string>
     <string name="CrossPay_BuyToSend">خرید برای ارسال</string>
     <string name="CrossPay_SelectToken">انتخاب توکن</string>
-    <string name="CrossPay_Button_SelectToken">انتخاب توکن</string>
     <string name="CrossPay_Quoting">در حال دریافت قیمت...</string>
     <string name="Send_Address_Recents">اخیر</string>
 </resources>

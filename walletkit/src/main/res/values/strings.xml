@@ -484,7 +484,7 @@
     <string name="Send_Tab_Private">Private</string>
     <string name="CrossPay_YouWillPay">You will pay</string>
     <string name="CrossPay_ChooseCoin">Choose coin</string>
-    <string name="CrossPay_Info_Title" translatable="false">CrossPay</string>
+    <string name="CrossPay_Info_Title" translatable="false">Crosspay</string>
     <string name="CrossPay_Info_Description">Send one token and pay with another. CrossPay automatically converts your payment token into the one the recipient receives.</string>
     <string name="CrossPay_InsufficientBalance">Insufficient balance</string>
     <string name="CrossPay_TokenNotSupported">Token not supported</string>
@@ -492,14 +492,13 @@
     <string name="CrossPay_BelowMinimum">Minimum amount is %s</string>
     <string name="CrossPay_AboveMaximum">Maximum amount is %s</string>
     <string name="CrossPay_NetworkError">Quote failed. Check connection.</string>
-    <string name="CrossPay_Caution_Title" translatable="false">CrossPay</string>
+    <string name="CrossPay_Caution_Title" translatable="false">Crosspay</string>
     <string name="CrossPay_CommitFailed">The payment could not be set up. Please try again later.</string>
     <string name="CrossPay_ProviderSuspended">The payment provider is temporarily unavailable. Please try again later.</string>
     <string name="CrossPay_YouWillPay_Info">The amount taken from your wallet to fund this payment, including the provider\'s fee and a refundable reserve. The network fee is charged separately.</string>
     <string name="CrossPay_PayWith">Pay With</string>
     <string name="CrossPay_BuyToSend">Buy to send</string>
     <string name="CrossPay_SelectToken">Select token</string>
-    <string name="CrossPay_Button_SelectToken">Select Token</string>
     <string name="CrossPay_Quoting">Quoting...</string>
     <string name="Send_Title">Send %s</string>
 
@@ -2293,7 +2292,7 @@
     <string name="Zcash_Confirming">Confirming</string>
     <string name="Swap_Tab_Standard">Standard</string>
     <string name="Swap_Tab_Split">Split</string>
-    <string name="Swap_Tab_CrossPay" translatable="false">CrossPay</string>
+    <string name="Swap_Tab_CrossPay" translatable="false">Crosspay</string>
     <string name="SplitSwap_Caution_Title">Split Swap</string>
     <string name="SplitSwap_Caution_Text">Split Swap splits the received amount across multiple addresses, making the transaction flow harder to trace and improving privacy.</string>
     <string name="SplitSwap_Recipients_Title">Recipients</string>

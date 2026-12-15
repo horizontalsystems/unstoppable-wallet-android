@@ -2001,7 +2001,6 @@
     <string name="CrossPay_PayWith">Payer avec</string>
     <string name="CrossPay_BuyToSend">Acheter pour envoyer</string>
     <string name="CrossPay_SelectToken">Sélectionner un jeton</string>
-    <string name="CrossPay_Button_SelectToken">Sélectionner un jeton</string>
     <string name="CrossPay_Quoting">Cotation en cours...</string>
     <string name="Send_Address_Recents">Récents</string>
 </resources>
