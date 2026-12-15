@@ -13,28 +13,25 @@ import kotlinx.serialization.Serializable
 enum class ActivityTab(@StringRes val title: Int, @StringRes val emptyText: Int) {
     Transfers(R.string.Activity_Tab_Transfers, R.string.Activity_Empty_Transfers),
     Swaps(R.string.Transactions_Swaps, R.string.Activity_Empty_Swaps),
-    Privates(R.string.Activity_Tab_Privates, R.string.Activity_Empty_PrivateSends),
-    CrossPays(R.string.Activity_Tab_CrossPay, R.string.Activity_Empty_CrossPay);
+    Privates(R.string.Activity_Tab_Privates, R.string.Activity_Empty_PrivateSends);
 
     // Transfers lists on-chain transactions only; the other tabs list swap records only.
     fun shows(kind: SwapRecordKind): Boolean = when (this) {
         Transfers -> false
-        Swaps -> kind == SwapRecordKind.Swap || kind == SwapRecordKind.PrivateSwap
+        // A CrossPay payment is a swap whose output goes to someone else.
+        Swaps -> kind != SwapRecordKind.PrivateSend
         Privates -> kind == SwapRecordKind.PrivateSend
-        CrossPays -> kind == SwapRecordKind.CrossPay
     }
 }
 
 /** What a swap record is to the user, which decides its tab and its row. */
 enum class SwapRecordKind {
-    Swap, PrivateSwap, PrivateSend, CrossPay;
+    Swap, SplitSwap, PrivateSend, CrossPay;
 
     companion object {
-        // A swap is private when it ran on the swap screen's Private tab (a split swap) or
-        // through a confidential provider quoted beside the public ones on the Standard tab.
-        fun of(operation: SwapOperation, providerId: String, confidentialProviderIds: Set<String>) = when (operation) {
-            SwapOperation.SplitSwap -> PrivateSwap
-            SwapOperation.Swap -> if (providerId in confidentialProviderIds) PrivateSwap else Swap
+        fun of(operation: SwapOperation) = when (operation) {
+            SwapOperation.SplitSwap -> SplitSwap
+            SwapOperation.Swap -> Swap
             SwapOperation.PrivateSend -> PrivateSend
             SwapOperation.CrossPay -> CrossPay
         }

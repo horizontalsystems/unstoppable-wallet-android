@@ -1974,7 +1974,6 @@
     <string name="Activity_Empty_Transfers">Henüz bekleyen veya geçmiş bir transferiniz yok.</string>
     <string name="Activity_Empty_Swaps">Henüz bekleyen veya geçmiş bir swap işleminiz yok.</string>
     <string name="Activity_Empty_PrivateSends">Henüz bekleyen veya geçmiş bir gizli gönderiminiz yok.</string>
-    <string name="Activity_Empty_CrossPay">Henüz bekleyen veya geçmiş bir CrossPay ödemeniz yok.</string>
     <string name="Transactions_FromUnknown">bilinmeyen gönderenden</string>
     <string name="Welcome_Description">İlke gereği gizli. Tasarım gereği bağımsız</string>
     <string name="Welcome_CreateWallet">Cüzdan Oluştur</string>

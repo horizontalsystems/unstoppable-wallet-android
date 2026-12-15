@@ -458,7 +458,6 @@ private val ActivityTab.testTag: String
         ActivityTab.Transfers -> TestTags.ACTIVITY_TAB_TRANSFER
         ActivityTab.Swaps -> TestTags.ACTIVITY_TAB_SWAP
         ActivityTab.Privates -> TestTags.ACTIVITY_TAB_PRIVATE_SEND
-        ActivityTab.CrossPays -> TestTags.ACTIVITY_TAB_CROSS_PAY
     }
 
 data class Filter<T>(val item: T, val selected: Boolean)

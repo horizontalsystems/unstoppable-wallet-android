@@ -355,7 +355,6 @@ val ActivityTab.statTab: StatTab
         ActivityTab.Transfers -> StatTab.All
         ActivityTab.Swaps -> StatTab.Swap
         ActivityTab.Privates -> StatTab.PrivateSend
-        ActivityTab.CrossPays -> StatTab.CrossPay
     }
 
 val SpeedUpCancelType.statResendType: StatResendType

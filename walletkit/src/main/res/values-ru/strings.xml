@@ -1982,7 +1982,6 @@
     <string name="Activity_Empty_Transfers">У вас пока нет ожидающих или завершённых переводов.</string>
     <string name="Activity_Empty_Swaps">У вас пока нет ожидающих или завершённых свопов.</string>
     <string name="Activity_Empty_PrivateSends">У вас пока нет ожидающих или завершённых приватных отправок.</string>
-    <string name="Activity_Empty_CrossPay">У вас пока нет ожидающих или завершённых платежей CrossPay.</string>
     <string name="Transactions_FromUnknown">от неизвестного</string>
     <string name="Welcome_Description">Приватность как принцип. Независимость по замыслу</string>
     <string name="Welcome_CreateWallet">Создать кошелёк</string>

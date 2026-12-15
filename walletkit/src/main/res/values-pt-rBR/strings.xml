@@ -1978,7 +1978,6 @@
     <string name="Activity_Empty_Transfers">Você ainda não tem transferências pendentes ou anteriores.</string>
     <string name="Activity_Empty_Swaps">Você ainda não tem swaps pendentes ou anteriores.</string>
     <string name="Activity_Empty_PrivateSends">Você ainda não tem envios privados pendentes ou anteriores.</string>
-    <string name="Activity_Empty_CrossPay">Você ainda não tem pagamentos CrossPay pendentes ou anteriores.</string>
     <string name="Transactions_FromUnknown">de desconhecido</string>
     <string name="Welcome_Description">Privada por princípio. Independente por design</string>
     <string name="Welcome_CreateWallet">Criar carteira</string>

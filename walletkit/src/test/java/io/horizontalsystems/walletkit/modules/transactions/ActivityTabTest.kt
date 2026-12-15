@@ -15,8 +15,6 @@ import org.junit.Test
 
 class ActivityTabTest {
 
-    private val confidential = setOf("u_NEAR_CONFIDENTIAL")
-
     @Test
     fun `transfers shows no swap records`() {
         SwapRecordKind.entries.forEach {
@@ -25,41 +23,34 @@ class ActivityTabTest {
     }
 
     @Test
-    fun `swaps shows swaps and split swaps only`() {
+    fun `swaps shows every kind of swap and cross pays`() {
         assertTrue(ActivityTab.Swaps.shows(SwapRecordKind.Swap))
-        assertTrue(ActivityTab.Swaps.shows(SwapRecordKind.PrivateSwap))
+        assertTrue(ActivityTab.Swaps.shows(SwapRecordKind.SplitSwap))
+        assertTrue(ActivityTab.Swaps.shows(SwapRecordKind.CrossPay))
         assertFalse(ActivityTab.Swaps.shows(SwapRecordKind.PrivateSend))
-        assertFalse(ActivityTab.Swaps.shows(SwapRecordKind.CrossPay))
     }
 
     @Test
     fun `privates shows private sends only`() {
         assertFalse(ActivityTab.Privates.shows(SwapRecordKind.Swap))
-        assertFalse(ActivityTab.Privates.shows(SwapRecordKind.PrivateSwap))
+        assertFalse(ActivityTab.Privates.shows(SwapRecordKind.SplitSwap))
         assertTrue(ActivityTab.Privates.shows(SwapRecordKind.PrivateSend))
         assertFalse(ActivityTab.Privates.shows(SwapRecordKind.CrossPay))
     }
 
     @Test
-    fun `cross pays shows cross pays only`() {
-        assertFalse(ActivityTab.CrossPays.shows(SwapRecordKind.Swap))
-        assertFalse(ActivityTab.CrossPays.shows(SwapRecordKind.PrivateSwap))
-        assertFalse(ActivityTab.CrossPays.shows(SwapRecordKind.PrivateSend))
-        assertTrue(ActivityTab.CrossPays.shows(SwapRecordKind.CrossPay))
+    fun `every swap record has a tab that shows it`() {
+        SwapRecordKind.entries.forEach { kind ->
+            assertEquals(kind.name, 1, ActivityTab.entries.count { it.shows(kind) })
+        }
     }
 
     @Test
-    fun `a swap is private when split or routed through a confidential provider`() {
-        assertEquals(SwapRecordKind.Swap, SwapRecordKind.of(SwapOperation.Swap, "u_THORCHAIN", confidential))
-        assertEquals(SwapRecordKind.PrivateSwap, SwapRecordKind.of(SwapOperation.Swap, "u_NEAR_CONFIDENTIAL", confidential))
-        assertEquals(SwapRecordKind.PrivateSwap, SwapRecordKind.of(SwapOperation.SplitSwap, "u_SWAPUZ", confidential))
-    }
-
-    @Test
-    fun `private sends and cross pays keep their kind whatever the provider`() {
-        assertEquals(SwapRecordKind.PrivateSend, SwapRecordKind.of(SwapOperation.PrivateSend, "u_NEAR_CONFIDENTIAL", confidential))
-        assertEquals(SwapRecordKind.CrossPay, SwapRecordKind.of(SwapOperation.CrossPay, "u_NEAR_CONFIDENTIAL", confidential))
-        assertEquals(SwapRecordKind.CrossPay, SwapRecordKind.of(SwapOperation.CrossPay, "u_THORCHAIN", confidential))
+    fun `a record's kind follows its operation`() {
+        assertEquals(SwapRecordKind.Swap, SwapRecordKind.of(SwapOperation.Swap))
+        assertEquals(SwapRecordKind.SplitSwap, SwapRecordKind.of(SwapOperation.SplitSwap))
+        assertEquals(SwapRecordKind.PrivateSend, SwapRecordKind.of(SwapOperation.PrivateSend))
+        assertEquals(SwapRecordKind.CrossPay, SwapRecordKind.of(SwapOperation.CrossPay))
     }
 
     @Test

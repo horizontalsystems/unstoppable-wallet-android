@@ -109,8 +109,8 @@ class TransactionViewItemFactory(
 
         when (item.kind) {
             SwapRecordKind.Swap,
-            SwapRecordKind.PrivateSwap -> {
-                type = if (item.kind == SwapRecordKind.Swap) TransactionViewItem.Type.Swap else TransactionViewItem.Type.PrivateSwap
+            SwapRecordKind.SplitSwap -> {
+                type = if (item.kind == SwapRecordKind.Swap) TransactionViewItem.Type.Swap else TransactionViewItem.Type.SplitSwap
                 title = TransactionViewItem.Title.Pair(titleIn, titleOut)
                 completedSubtitle = Translator.getString(R.string.Transactions_Swap)
                 // Bought for someone else, the amount is not the user's: grey, as for an on-chain swap.

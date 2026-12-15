@@ -582,7 +582,6 @@ enum class StatTab(val key: String) {
     Swap("swap"),
     Approve("approve"),
     PrivateSend("private_send"),
-    CrossPay("cross_pay"),
     Coins("coins"),
     Pairs("pairs"),
     Sectors("sectors"),

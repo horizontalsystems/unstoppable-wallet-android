@@ -164,7 +164,6 @@ object TestTags {
     const val ACTIVITY_TAB_TRANSFER = "activity_tab_transfer"
     const val ACTIVITY_TAB_SWAP = "activity_tab_swap"
     const val ACTIVITY_TAB_PRIVATE_SEND = "activity_tab_private_send"
-    const val ACTIVITY_TAB_CROSS_PAY = "activity_tab_cross_pay"
     const val ACTIVITY_EMPTY = "activity_empty"
 
     // The record uid is the transaction hash on most chains. Bitcoin-family
