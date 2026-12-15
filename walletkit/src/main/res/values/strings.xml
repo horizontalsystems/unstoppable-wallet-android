@@ -83,7 +83,7 @@
     <string name="NotAvailable">n/a</string>
     <string name="Idle" translatable="false">-</string>
     <string name="Any">Any</string>
-    <string name="SyncError">Sync error. Try Again</string>
+    <string name="SyncError">Sync error. Try again.</string>
     <string name="Search_NotFounded">No results found.</string>
 
     <string name="FooterText" translatable="false">© Horizontal Systems %d</string>
@@ -186,13 +186,13 @@
     <string name="Market_Title">Markets</string>
     <string name="Market_Search">Search</string>
     <string name="Market_All">All</string>
-    <string name="Market_Search_Sections_RecentTitle">RECENT</string>
-    <string name="Market_Search_Sections_PopularTitle">POPULAR</string>
+    <string name="Market_Search_Sections_RecentTitle">Recent</string>
+    <string name="Market_Search_Sections_PopularTitle">Popular</string>
     <string name="Market_Field_HighestCap">Highest Cap</string>
     <string name="Market_Field_LowestCap">Lowest Cap</string>
     <string name="Market_Field_HighestVolume">Highest Volume</string>
     <string name="Market_Field_LowestVolume">Lowest Volume</string>
-    <string name="Market_Sort_PopupTitle">Sort by</string>
+    <string name="Market_Sort_PopupTitle">Sort By</string>
     <string name="Market_Filter_PopupTitle">Filter by</string>
     <string name="Market_BtcDominance">BTC Dominance</string>
     <string name="Market_SeeAll">See All</string>
@@ -218,7 +218,7 @@
     <string name="Market_Signal_StrongSell_Description">High probability of price decrease.</string>
     <string name="Market_Signal_Risky_Description">Elevated risk level, requires caution.</string>
     <string name="Market_Signal_Warning">Always remember to apply risk management, and note that this is not financial advice.</string>
-    <string name="Market_Signal_TurnOn">Turn on</string>
+    <string name="Market_Signal_TurnOn">Turn On</string>
 
     <string name="Market_Top_100">Top 100</string>
     <string name="Market_Top_200">Top 200</string>
@@ -375,17 +375,17 @@
     <string name="Market_Vaults_Sorting_APY">Highest APY</string>
     <string name="Market_Vaults_Sorting_TVL">Highest TVL</string>
 
-    <string name="Market_Vaults_Filter_AllAssets">All assets</string>
-    <string name="Market_Vaults_Filter_AllChains">All chains</string>
-    <string name="Market_Vaults_Filter_ETHYield">ETH yield</string>
-    <string name="Market_Vaults_Filter_USDYield">USD yield</string>
-    <string name="Market_Vaults_OpenDapp">Open dapp</string>
+    <string name="Market_Vaults_Filter_AllAssets">All Assets</string>
+    <string name="Market_Vaults_Filter_AllChains">All Chains</string>
+    <string name="Market_Vaults_Filter_ETHYield">ETH Yield</string>
+    <string name="Market_Vaults_Filter_USDYield">USD Yield</string>
+    <string name="Market_Vaults_OpenDapp">Open DApp</string>
     <string name="Market_Vaults_Filter_MultipleChains">%d Chains</string>
 
     <string name="Market_Vaults_Vault_TVL">TVL</string>
     <string name="Market_Vaults_Vault_Network">Network</string>
     <string name="Market_Vaults_Vault_Protocol">Protocol</string>
-    <string name="Market_Vaults_Vault_UnderlyingToken">Underlying token</string>
+    <string name="Market_Vaults_Vault_UnderlyingToken">Underlying Token</string>
     <string name="Market_Vaults_Vault_Holders">Holders</string>
     <string name="Market_Vaults_ChartTvl">TVL</string>
 
@@ -432,7 +432,7 @@
     <string name="Balance_NoAssetsToSend">You have no assets to send.</string>
     <string name="Balance_Network">Network</string>
     <string name="Balance_Format">Format</string>
-    <string name="Balance_NetworkSelectDescription">Choose network to get an address to receive.</string>
+    <string name="Balance_NetworkSelectDescription">Choose a network and get an address to receive.</string>
     <string name="Balance_Receive_AddressFormatDescription">Choose a format for providing an address to receive.</string>
     <string name="Balance_Receive_AddressFormat">Address Format</string>
     <string name="Balance_Receive_AddressType">Address Type</string>
@@ -442,7 +442,7 @@
     <string name="Balance_Receive_Amount">Amount</string>
     <string name="Balance_Receive_SetAmount">Set Amount</string>
     <string name="Balance_Receive_Memo">Memo (Tag)</string>
-    <string name="Balance_Error_InvalidQrCode">Can\'t recognize</string>
+    <string name="Balance_Error_InvalidQrCode">Can\'t Recognize</string>
     <string name="Balance_Receive_WatchAddressAlert">This address is the address of the watched account</string>
     <string name="Balance_Receive_UsedAddresses">Used Addresses</string>
     <string name="Balance_Receive_UsedAddressesDescriptoin">%s addresses change for privacy and security. Below is a list of used addresses in this wallet.</string>
@@ -457,7 +457,7 @@
     <string name="Balance_Receive_SubaddressesTransactions">Transactions: %s</string>
 
     <string name="Balance_Zcash_UnshieldedBalanceDetected_Info_Title">Detected Transparent ZEC</string>
-    <string name="Balance_Zcash_UnshieldedBalance_Info_Title">Transparent amount</string>
+    <string name="Balance_Zcash_UnshieldedBalance_Info_Title">Transparent Amount</string>
     <string name="Balance_Zcash_UnshieldedBalance_Info_Description">You have a ZEC balance held in a transparent address. To use it in Unstoppable, it must be shielded for full privacy.</string>
     <string name="Balance_Zcash_UnshieldedBalance_Shield" translatable="false">Shield</string>
     <string name="Balance_Zcash_Shielded" translatable="false">Shielded</string>
@@ -472,7 +472,7 @@
     <string name="Zcash_Migration_PubliclyVisible_Description">Moving funds between pools requires the migrated amount to be publicly visible on the blockchain. The sender, recipient and your addresses remain private.</string>
     <string name="Balance_Zcash_ShieldedDescription">Use for personal and private transfers between wallets.</string>
     <string name="Balance_Zcash_Transparent">Transparent</string>
-    <string name="Balance_Zcash_TransparentDescription">Use for receiving from exchanges or services that don’t support shielded addresses.</string>
+    <string name="Balance_Zcash_TransparentDescription">Use for receiving from exchanges or services that don’t support unified addresses.</string>
 
     <!--Send-->
 
@@ -568,7 +568,7 @@
     <string name="AddressEnter_Safe_Content">Address checked. No phishing, blacklist, or sanctions found. It’s safe to use.</string>
 
     <string name="Send_RiskyAddress">Risky Address!</string>
-    <string name="Send_RiskyAddress_AlertText">You are about to send funds to a high-risk address. Proceeding may result in loss or other security risks. By continuing, you accept the potential dangers. Are you sure you want to proceed?</string>
+    <string name="Send_RiskyAddress_AlertText">You are about to send funds to a high-risk address. Proceeding may result in loss of funds or other security risks. By continuing, you accept the potential dangers. Are you sure you want to proceed?</string>
 
     <string name="Send_Success">\u2713 Sent</string>
 
@@ -604,7 +604,7 @@
     <string name="Send_LockTime_HalfYear">6 months</string>
     <string name="Send_LockTime_Year">1 year</string>
     <string name="Send_Sending">Sending</string>
-    <string name="Send_UnexpectedError">Unexpected error</string>
+    <string name="Send_UnexpectedError">Unexpected Error</string>
     <string name="Send_UnexpectedError_Description">Something went wrong while sending your transaction. Please try again or copy the error code and contact support.</string>
 
 
@@ -661,7 +661,7 @@
     <string name="FeeSettings_GasPrice" translatable="false">Gas Price (Gwei)</string>
     <string name="FeeSettings_GasPrice_Info">The fee for transacting on the network is measured in gas units. Gas Price is the amount a user is willing to spend per unit of gas. When the network is busy, gas prices are high, and low when it\'s idle. An insufficient gas price is often a reason for a transaction to remain pending for an extended period.</string>
     <string name="FeeSettings_BaseFee">Base Fee</string>
-    <string name="FeeSettings_BaseFee_Info">The network protocol determines the base price per gas for each block, called base fee rate. It varies according to the network utilization level from block to block. It can increase or decrease by no more than 12.5% in the next block, making fees more predictable. The value shown here is the current block\'s base fee rate.</string>
+    <string name="FeeSettings_BaseFee_Info">The network protocol determines the base price per gas for each block, called the base fee rate. It varies according to the network utilization level from block to block. It can increase or decrease by no more than 12.5% in the next block, making fees more predictable. The value shown here is the current block\'s base fee rate.</string>
     <string name="FeeSettings_MaxFee">Max Fee Rate</string>
     <string name="FeeSettings_MaxFee_Info">This is the maximum total price per gas the user is willing to pay. It must cover the network\'s base fee rate and max priority fee rate. The value shown here is suggested based on an estimate of the next block\'s base fee rate plus the max priority fee rate chosen by the user. The actual fee rate paid will normally be lower. Setting this lower than the current base fee rate will limit the fee paid, but will result in longer waiting times for the transaction to be confirmed, or even in a stuck transaction.</string>
     <string name="FeeSettings_MaxMinerTips">Max Priority Fee</string>
@@ -688,7 +688,7 @@
     <string name="FeeInfo_AverageDescription">Typically, the recommended fee value should be sufficient for a transaction to be processed within minutes or an hour for Bitcoin and within minutes for Ethereum.</string>
     <string name="FeeInfo_Fast">High</string>
     <string name="FeeInfo_FastDescription">For transactions where priority is important, we recommend using the high fee value. It\'s expected to be sufficient for a transaction to be completed within 10 minutes for Bitcoin and within 1-2 minutes for Ethereum.</string>
-    <string name="FeeInfo_TronFee_Description">The estimated cost of sending the given transaction on the network. (Without excluding Energy, Bandwidth and Activating Fee)</string>
+    <string name="FeeInfo_TronFee_Description">The estimated cost of sending a given transaction on the network. (Without excluding Energy, Bandwidth, and Activating Fee)</string>
     <string name="FeeInfo_TronActivationFee_Title">Activation Fee</string>
     <string name="FeeInfo_TronActivationFee_Description">This address is not active. Transferring TRX or TRC-10 tokens to an inactive account address will activate the account.</string>
     <string name="FeeInfo_TronResourcesConsumed_Title">Resources Consumed</string>
@@ -738,7 +738,7 @@
     <string name="WalletConnect_Solana_UnreadableTransaction_Title">Unreadable transaction</string>
     <string name="WalletConnect_Solana_UnreadableTransaction">This transaction\'s details could not be decoded, so you cannot see what it does — the recipient, amount and programs are hidden. Only continue if you fully trust this app.</string>
     <string name="WalletConnect_Solana_UnknownRecipient">Unknown (address lookup table)</string>
-    <string name="WalletConnect_Solana_HiddenRecipient_Title">Hidden recipient</string>
+    <string name="WalletConnect_Solana_HiddenRecipient_Title">Hidden Recipient</string>
     <string name="WalletConnect_Solana_HiddenRecipient">This transaction sends funds to an address loaded from an on-chain lookup table, which this wallet cannot resolve, so you cannot verify who receives them. Only continue if you fully trust this app.</string>
     <string name="WalletConnect_Solana_UnknownInstructions_Title">Undisplayed actions</string>
     <string name="WalletConnect_Solana_UnknownInstructions">Besides what is shown, this transaction calls programs whose effect this wallet cannot display. They may move or delegate your funds. Only continue if you fully trust this app.</string>
@@ -752,7 +752,7 @@
     <string name="WalletConnect_Stellar_Op_BuyOffer">Buy offer</string>
     <string name="WalletConnect_Stellar_Op_SetOptions">Change account settings</string>
     <string name="WalletConnect_Stellar_Amount">Amount</string>
-    <string name="WalletConnect_Stellar_MaxSent">Maximum sent</string>
+    <string name="WalletConnect_Stellar_MaxSent">Maximum Sent</string>
     <string name="WalletConnect_Stellar_MinReceived">Minimum received</string>
     <string name="WalletConnect_Stellar_Received">Received</string>
     <string name="WalletConnect_Stellar_Asset">Asset</string>
@@ -763,15 +763,15 @@
     <string name="WalletConnect_Stellar_Price">Price</string>
     <string name="WalletConnect_Stellar_SourceAccount">Source account</string>
     <string name="WalletConnect_Stellar_Signer">Signer</string>
-    <string name="WalletConnect_Stellar_SignerWeight">Signer weight</string>
-    <string name="WalletConnect_Stellar_MasterKeyWeight">Master key weight</string>
-    <string name="WalletConnect_Stellar_LowThreshold">Low threshold</string>
-    <string name="WalletConnect_Stellar_MediumThreshold">Medium threshold</string>
-    <string name="WalletConnect_Stellar_HighThreshold">High threshold</string>
-    <string name="WalletConnect_Stellar_SetFlags">Set flags</string>
-    <string name="WalletConnect_Stellar_ClearFlags">Clear flags</string>
-    <string name="WalletConnect_Stellar_HomeDomain">Home domain</string>
-    <string name="WalletConnect_Stellar_InflationDestination">Inflation destination</string>
+    <string name="WalletConnect_Stellar_SignerWeight">Signer Weight</string>
+    <string name="WalletConnect_Stellar_MasterKeyWeight">Master Key Weight</string>
+    <string name="WalletConnect_Stellar_LowThreshold">Low Threshold</string>
+    <string name="WalletConnect_Stellar_MediumThreshold">Medium Threshold</string>
+    <string name="WalletConnect_Stellar_HighThreshold">High Threshold</string>
+    <string name="WalletConnect_Stellar_SetFlags">Set Flags</string>
+    <string name="WalletConnect_Stellar_ClearFlags">Clear Flags</string>
+    <string name="WalletConnect_Stellar_HomeDomain">Home Domain</string>
+    <string name="WalletConnect_Stellar_InflationDestination">Inflation Destination</string>
     <string name="WalletConnect_Stellar_UnreadableOperation_Title">Unreadable operation</string>
     <string name="WalletConnect_Stellar_UnreadableOperation">This request contains an operation (%s) whose effect this wallet cannot display. Only continue if you fully trust this app.</string>
     <string name="WalletConnect_Stellar_SetOptions_Title">Account control change</string>
@@ -799,7 +799,7 @@
     <string name="WalletConnect_ConnectTo">Connect to %s</string>
     <string name="WalletConnect_ConnectedTo">Connected to %s</string>
     <string name="WalletConnect_Disconnect">Disconnect %s</string>
-    <string name="WalletConnect_ConnectWarning">By clicking connect, you allow this app to view your public address.</string>
+    <string name="WalletConnect_ConnectWarning">By connecting, you allow this app to view your public address.</string>
     <string name="WalletConnect_Attention">Attention!</string>
     <string name="WalletConnect_Danger">Danger!</string>
     <string name="WalletConnect_Safe">Safe</string>
@@ -955,8 +955,8 @@
     <string name="SwapSort_BestTime">Fastest</string>
 
     <string name="RiskLevel_ProviderRiskLevel">Route Score</string>
-    <string name="RiskLevel_ProviderRiskLevel_Description">These levels show how routes handle swaps and transaction checks.</string>
-    <string name="RiskLevel_Excellent_Description">Direct on-chain execution. No route checks or freezes. Automatic refunds if swap fails.</string>
+    <string name="RiskLevel_ProviderRiskLevel_Description">These scores show how each route handles swaps and transaction checks.</string>
+    <string name="RiskLevel_Excellent_Description">Direct on-chain execution. No checks or freezes. Automatic refund if the swap fails.</string>
     <string name="RiskLevel_Good_Description">Route checks transactions automatically before completion. If issues are detected, the swap is rejected and funds are refunded.</string>
     <string name="RiskLevel_Fair_Description">Additional verification may be required for some transactions. If issues are detected, funds are usually refunded automatically.</string>
     <string name="RiskLevel_Excellent">Excellent</string>
@@ -984,7 +984,7 @@
     <string name="Activate_InsufficientBalance_Description">You don\'t have enough XLM balance to activate this token.</string>
 
     <!-- Swap History -->
-    <string name="SwapHistory_StatusActionRequired">Action required</string>
+    <string name="SwapHistory_StatusActionRequired">Action Required</string>
     <string name="SwapInfo_Title">Swap Info</string>
 
     <!-- Swap Info -->
@@ -1003,8 +1003,8 @@
     <string name="SwapInfo_Amount">Amount</string>
     <string name="SwapInfo_RefundAddress">Refund Address</string>
     <string name="SwapInfo_CopyDetails">Copy Details</string>
-    <string name="SwapInfo_SwapStoppedByProvider">Swap stopped by provider</string>
-    <string name="SwapInfo_SwapStoppedByProviderDescription">Your deposit was received, but the provider could not complete the swap. Request a refund below to get your funds back.</string>
+    <string name="SwapInfo_SwapStoppedByProvider">Swap Stopped by Route</string>
+    <string name="SwapInfo_SwapStoppedByProviderDescription">Your deposit was received, but the route could not complete the swap. Request a refund below to get your funds back.</string>
     <string name="Button_View">View</string>
 
     <!--Approve-->
@@ -1182,7 +1182,7 @@
 
     <!--Setting_Currency-->
     <string name="SettingsCurrency_Title">Base Currency</string>
-    <string name="SettingsCurrency_Other">OTHER</string>
+    <string name="SettingsCurrency_Other">Other</string>
     <string name="SettingsCurrency_DisclaimerTitle">Disclaimer</string>
     <string name="SettingsCurrency_DisclaimerText">The exchange rate data is provided by a third party service - Coingecko.com.\n\nThe Unstoppable wallet app doesn\'t guarantee these values are always correct and match market data. The chance for inconsistency is higher if you select any base currency other than %s.</string>
 
@@ -1317,7 +1317,7 @@
     <string name="Appearance_HideMarketsTab">Hide Markets</string>
     <string name="Appearance_HideMarketsTab_Tip">Remove the Markets tab from view.</string>
     <string name="Appearance_HideBalanceTabButtons">Hide Buttons</string>
-    <string name="Appearance_HideBalanceTabButtons_Tip">Hide Send, Receive, and Swap buttons in Balance.</string>
+    <string name="Appearance_HideBalanceTabButtons_Tip">Hide the Send, Receive, and Swap buttons from the Balance tab.</string>
     <string name="Appearance_ChartButton">Chart Button</string>
     <string name="Appearance_ChartButton_Tip">Show the Chart button on the token balance page.</string>
     <string name="Appearance_AmountRounding">Amount Rounding</string>
@@ -1349,7 +1349,7 @@
     <string name="BackupManager_CreateBackup">Create Backup</string>
     <string name="BackupManager_CreateBackupDescription">Create a backup file of your wallets and app data.</string>
 
-    <string name="BackupManager_BаckupFile">Backup File</string>
+    <string name="BackupManager_BаckupFile">Backup to File</string>
     <string name="BackupManager_SelectItemsDescription">Choose what to include in your backup. You can back up all or selected items.</string>
     <string name="BackupManager_Wallets">Wallets</string>
     <string name="BackupManager_Other">Data</string>
@@ -1375,7 +1375,7 @@
     <!-- Privacy  -->
 
     <string name="Privacy_Information">Unstoppable doesn\'t collect personal data like your balances or wallet addresses. We only use anonymous data to improve the app.</string>
-    <string name="ShareUiData">Share UI data</string>
+    <string name="ShareUiData">Share UI Data</string>
     <string name="ShareUiDataDescription">This setting lets you turn off analytics and keep your activity fully private.</string>
 
     <!-- Security Center -->
@@ -1387,10 +1387,10 @@
 
     <!--Add RPC Source-->
 
-    <string name="AddEvmSyncSource_RpcUrl">RPC Url</string>
+    <string name="AddEvmSyncSource_RpcUrl">RPC URL</string>
     <string name="AddEvmSyncSource_AddRPCSource">Add RPC Source</string>
     <string name="AddEvmSyncSource_BasicAuthentication">Basic Auth (optional)</string>
-    <string name="AddEvmSyncSource_Warning_UrlExists">RPC Source with this url already exists</string>
+    <string name="AddEvmSyncSource_Warning_UrlExists">RPC Source with this URL already exists</string>
     <string name="AddEvmSyncSource_Error_InvalidUrl">Entered URL is invalid. A valid URL must have one of the following schemes: https, wss. HTTP is allowed only for .onion hosts</string>
 
 
@@ -1407,7 +1407,7 @@
     <string name="AddMoneroNode_NodeUrl">Node Url</string>
     <string name="AddMoneroNode_Username">Username (optional)</string>
     <string name="AddMoneroNode_Pasword">Password (optional)</string>
-    <string name="AddMoneroNode_Warning_UrlExists">Node with this url already exists</string>
+    <string name="AddMoneroNode_Warning_UrlExists">Node with this URL already exists</string>
     <string name="AddMoneroNode_Error_InvalidUrl">Entered URL is invalid. A valid URL must have one of the following schemes: https. HTTP is allowed only for .onion hosts</string>
     <string name="AddMoneroNode_Error_PortRequired">Node url must include a port, e.g. https://node.com:18081</string>
     <string name="AddZanoNode_Warning_UrlExists">Node with this url already exists</string>
@@ -1465,16 +1465,16 @@
 
     <string name="DuressPin_Title">Duress Mode</string>
     <string name="DuressPin_Description">This mode allows you to set up multiple app unlock passcodes where a desired passcode shows only specified wallets. Designed to keep selected wallets safe under coercion or threats.</string>
-    <string name="DuressPin_Notes">NOTES</string>
+    <string name="DuressPin_Notes">Notes</string>
     <string name="DuressPin_Notes_Biometrics_Title">Biometrics</string>
     <string name="DuressPin_Notes_Biometrics_Description">The Biometric Authentication feature will work to unlock the Duress Mode. You can disable Biometric Authentication for convenience.</string>
     <string name="DuressPin_Notes_PasscodeDisabling_Title">Passcode Disabling</string>
-    <string name="DuressPin_Notes_PasscodeDisabling_Description">Disabling the passcode in the main mode will automatically reset the duress mode.</string>
+    <string name="DuressPin_Notes_PasscodeDisabling_Description">Disabling the passcode in the main mode will automatically reset the Duress Mode.</string>
     <string name="DuressPin_Notes_PasscodeChange_Title">Passcode Change</string>
-    <string name="DuressPin_Notes_PasscodeChange_Description">Changing the passcode in the Duress Mode will also change the current PIN code for that mode.</string>
+    <string name="DuressPin_Notes_PasscodeChange_Description">Changing the passcode in the Duress Mode will also change the current passcode for that mode.</string>
 
     <string name="DuressPinSelectAccounts_Title">Select Wallets</string>
-    <string name="DuressPinSelectAccounts_Description">Select the wallets that will be displayed in duress mode.</string>
+    <string name="DuressPinSelectAccounts_Description">Select the wallets that will be displayed in Duress Mode.</string>
     <string name="DuressPinSelectAccounts_SectionWallets_Title">WALLETS</string>
     <string name="DuressPinSelectAccounts_SectionWatchWallets_Title">WATCH WALLETS</string>
 
@@ -1513,8 +1513,8 @@
     <string name="Hud_Text_AddressAdded">Address Added</string>
     <string name="Hud_Text_Done">Done</string>
     <string name="Hud_Text_Verified">Verified</string>
-    <string name="Hud_Added_To_Watchlist">Added To Favorites</string>
-    <string name="Hud_Added_To_Wallet">Added To Wallet</string>
+    <string name="Hud_Added_To_Watchlist">Added to Favorites</string>
+    <string name="Hud_Added_To_Wallet">Added to Wallet</string>
     <string name="Hud_Removed_From_Wallet">Removed from Wallet</string>
     <string name="Hud_Removed_from_Watchlist">Removed from Favorites</string>
     <string name="Hud_Removed">Removed</string>
@@ -1731,7 +1731,7 @@
     <string name="ShowKey_Passphrase">Passphrase</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Text">As a security measure we recommend not to use copy action on private key.</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Proceed">I will risk it</string>
-    <string name="ShowKey_PrivateKeyCopyWarning_Cancel">Don\'t copy</string>
+    <string name="ShowKey_PrivateKeyCopyWarning_Cancel">Don\'t Copy</string>
 
     <!-- Backup Recovery Phrase -->
     <string name="BackupRecoveryPhrase_ManualBackup">Manual Backup</string>
@@ -1759,7 +1759,7 @@
     <string name="LocalBackup_DontForgetPasswordWarning">This password is used to encrypt the backup file of your wallet. It can\'t be recovered or reset if lost or forgotten.</string>
     <string name="LocalBackup_ProtextBackupWithPasswordInfo">Set an unlock password for your backup. It must consist of at least 8 symbols and include at least one lowercase letter, uppercase letter, number and a special character.</string>
     <string name="LocalBackup_TermsWarningText">Storage devices, e.g. hard drives, USB drives, storage on a smartphone etc. are all vulnerable to loss due to physical damage, theft or other unforeseen circumstances.</string>
-    <string name="LocalBackup_Term1">I understand that theft or damage of a backup device will result in loss of a backup to a respective wallet.</string>
+    <string name="LocalBackup_Term1">I understand that theft or damage of a backup device will result in the loss of a backup to a respective wallet.</string>
 
     <!-- Recovery Phrase -->
     <string name="RecoveryPhrase_Title">Recovery Phrase</string>
@@ -1795,7 +1795,7 @@
     <string name="PrivateKeys_EvmPrivateKey">EVM Private Key</string>
     <string name="PrivateKeys_EvmPrivateKeyDescription">Grants full control over assets on EVM-based networks (e.g., Ethereum, BNB Smart Chain, Polygon, Avalanche) within this wallet.</string>
     <string name="PrivateKeys_TronPrivateKey">TRON Private Key</string>
-    <string name="PrivateKeys_TronPrivateKeyDescription">Grants full control over assets on TRON network within this wallet.</string>
+    <string name="PrivateKeys_TronPrivateKeyDescription">Grants full control over assets on the TRON network within this wallet.</string>
     <string name="PrivateKeys_StellarSecretKey">Stellar Secret Key</string>
     <string name="PrivateKeys_StellarSecretKeyDescription">Grants full control over assets on the Stellar network within this wallet.</string>
     <string name="PrivateKeys_Bip32RootKey" translatable="false">BIP32 Root Key</string>
@@ -1857,7 +1857,7 @@
     <!-- Address Format Settings List -->
 
     <string name="AddressFormatSettings_Description">Proceed with recommended option if unsure. A correct format should be chosen when restoring an existing wallet.</string>
-    <string name="AddressFormatSettings_Subtitle">Select address format for the coin.</string>
+    <string name="AddressFormatSettings_Subtitle">Select the address format for the coin.</string>
 
     <!-- Coin Platforms -->
 
@@ -1957,7 +1957,7 @@
     <string name="CoinPage_ShowLess">Show Less</string>
     <string name="CoinPage_LaunchDate">Inception Date</string>
     <string name="CoinPage_Tvl">Total Value Locked</string>
-    <string name="CoinPage_MajorHolders_InTopWallets">in Top 10 Holders</string>
+    <string name="CoinPage_MajorHolders_InTopWallets">in top 10 holders</string>
     <string name="CoinPage_MajorHolders_HoldersNumber">Total Holders: %s</string>
     <string name="CoinPage_CoinInvestments_Lead">Lead</string>
     <string name="CoinPage_CoinNotFound">[%s]\nNot found</string>
@@ -2013,13 +2013,13 @@
     <string name="CoinAnalytics_ActiveAddresses_Info1">Total number of unique daily active addresses over a 24-hour period.</string>
     <string name="CoinAnalytics_ActiveAddresses_Info2">Chart showing variation in daily active address count over a 1-year period.</string>
     <string name="CoinAnalytics_ActiveAddresses_Info3">Total number of unique blockchain addresses transacting with the token over a 30-day period.</string>
-    <string name="CoinAnalytics_ActiveAddresses_Info4">Token\'s rank based on the number of active wallets transacting with the token over a 30-day period.</string>
+    <string name="CoinAnalytics_ActiveAddresses_Info4">Token\'s rank is based on the number of active wallets transacting with the token over a 30-day period.</string>
     <string name="CoinAnalytics_ActiveAddresses_Info5">List of all tokens ranked based on the number of daily active addresses transacting with the token over 24h / 7D / 1M intervals.</string>
 
 
-    <string name="CoinAnalytics_TransactionCount_Info1">Total number of unique blockchain transactions with token over a 30-day period.</string>
+    <string name="CoinAnalytics_TransactionCount_Info1">Total number of unique blockchain transactions with the token over a 30-day period.</string>
     <string name="CoinAnalytics_TransactionCount_Info2">Chart showing variation in transaction count over a 1-year period.</string>
-    <string name="CoinAnalytics_TransactionCount_Info3">Token\'s rank based on the number of transactions with the token over a 30-day period.</string>
+    <string name="CoinAnalytics_TransactionCount_Info3">Token\'s rank is based on the number of transactions with the token over a 30-day period.</string>
     <string name="CoinAnalytics_TransactionCount_Info4">List of all tokens ranked based on the number of transactions with the token over 24h / 7D / 1M intervals.</string>
     <string name="CoinAnalytics_TransactionCount_Info5">The total number of tokens transferred over the blockchain over the 30 day period.</string>
 
@@ -2027,13 +2027,13 @@
     <string name="CoinAnalytics_Holders_Info2">Top 10 wallets holding the token on each blockchain.</string>
     <string name="CoinAnalytics_Holders_TrackedBlockchains">Tracked blockchains: Ethereum, Binance Smart Chain, Optimism, Arbitrum, Celo, Cronos, Avalanche, Fantom, Polygon</string>
 
-    <string name="CoinAnalytics_ProjectTVL_Info1">Total-Value-Locked (or Assets Under Management) in the project\'s smart contracts.</string>
+    <string name="CoinAnalytics_ProjectTVL_Info1">Total-value-locked (or Assets Under Management) in the project\'s smart contracts.</string>
     <string name="CoinAnalytics_ProjectTVL_Info2">Chart showing variation in Total-Value-Locked in the project\'s smart contracts over a 1-year period.</string>
     <string name="CoinAnalytics_ProjectTVL_Info3">Token\'s rank is based on current Total-Value-Locked.</string>
     <string name="CoinAnalytics_ProjectTVL_Info4">List of all tokens ranked based on current Total-Value-Locked.</string>
     <string name="CoinAnalytics_ProjectTVL_Info5">Market Cap / TVL ratio for the project.</string>
 
-    <string name="CoinAnalytics_ProjectNoAnalyticData">This project has no analytical data</string>
+    <string name="CoinAnalytics_ProjectNoAnalyticData">This project has no analytics data</string>
     <string name="CoinAnalytics_ThreeDots" translatable="false">•••</string>
     <string name="CoinAnalytics_CexVolume">CEX Volume</string>
     <string name="CoinAnalytics_CexVolumeRank">CEX Volume Rank</string>
@@ -2043,10 +2043,10 @@
     <string name="CoinAnalytics_DexVolumeRank_Description">Tokens are ranked by trading volume for the token on decentralized exchanges.</string>
     <string name="CoinAnalytics_DexLiquidity">DEX Liquidity</string>
     <string name="CoinAnalytics_DexLiquidityRank">DEX Liquidity Rank</string>
-    <string name="CoinAnalytics_DexLiquidityRank_Description">Tokens are ranked by available liquidity on decentralized exchanges.</string>
+    <string name="CoinAnalytics_DexLiquidityRank_Description">Tokens ranked by available liquidity on decentralized exchanges.</string>
     <string name="CoinAnalytics_ActiveAddresses">Daily Active Addresses</string>
     <string name="CoinAnalytics_ActiveAddressesRank">Active Addresses Rank</string>
-    <string name="CoinAnalytics_ActiveAddressesRank_Description">Tokens are ranked by the number of unique addresses transacting with the token.</string>
+    <string name="CoinAnalytics_ActiveAddressesRank_Description">Tokens ranked by the number of unique addresses transacting with the token.</string>
     <string name="CoinAnalytics_TransactionCount">Transaction Count</string>
     <string name="CoinAnalytics_TransactionCountRank">Tx Count Rank</string>
     <string name="CoinAnalytics_Holders">Holders</string>
@@ -2083,7 +2083,7 @@
     <string name="Coin_Analytics_OverallScore_ActiveAddresses">The overall score is based on the average daily active addresses over the last 7 days.</string>
     <string name="Coin_Analytics_OverallScore_ProjectTvl">The overall score is based on the total value locked (assets under management) on the project represented by the given token.</string>
     <string name="Coin_Analytics_OverallScore_TransactionCount">The overall score is based on the average daily transaction count over the last 7 days.</string>
-    <string name="Coin_Analytics_OverallScore_Holders">The overall score is based on the total number of addresses holding the respective tokens.</string>
+    <string name="Coin_Analytics_OverallScore_Holders">The overall score is based on the total number of addresses holding the respective token.</string>
     <string name="Coin_Analytics_Period_30m">30 minutes</string>
     <string name="Coin_Analytics_Period_1h">1 hour</string>
     <string name="Coin_Analytics_Period_4h">4 hours</string>
@@ -2115,11 +2115,11 @@
     <string name="TechnicalAdvice_OverIndicators">The asset is outside the Bollinger Band channel and %s.</string>
     <string name="TechnicalAdvice_OverRsi"> RSI = %1$s. This also indicates that the asset is %2$s.</string>
     <string name="TechnicalAdvice_OverAdvice"> There might be a strong %sward movement, so it\'s better to wait for the asset price to return to the channel.</string>
-    <string name="TechnicalAdvice_StrongIndicators">the asset was %s, but now it has returned to the Bollinger Band channel. This indicates a possible trend reversal.</string>
+    <string name="TechnicalAdvice_StrongIndicators">The asset was %s, but now it has returned to the Bollinger Band channel. This indicates a possible trend reversal.</string>
     <string name="TechnicalAdvice_StrongRsi">Meanwhile, the RSI is %1$s, which still indicates that it is %2$s.</string>
     <string name="TechnicalAdvice_StrongAdvice">This could be a very strong signal to enter the market. Keep in mind that there may be several attempts of %sward movement after returning to the channel, so do not forget about risk management.</string>
     <string name="TechnicalAdvice_StableRsi">Meanwhile, the RSI is %s, which also indicates a trend reversal (RSI crossed the boundary at 70\%%).</string>
-    <string name="TechnicalAdvice_NeutralIndicators">the asset was in the overbought/oversold zone, but at the moment the price has returned to the Bollinger Band channel in the neutral zone. The RSI of %s also confirms the absence of a strong trend, so overall the asset price is moving towards averaging and further movement is possible in any direction.</string>
+    <string name="TechnicalAdvice_NeutralIndicators">The asset was in the overbought/oversold zone, but at the moment the price has returned to the Bollinger Band channel in the neutral zone. The RSI of %s also confirms the absence of a strong trend, so overall the asset price is moving towards averaging and further movement is possible in any direction.</string>
     <string name="TechnicalAdvice_NeutralAdvice">In general, the asset price is moving towards averaging and further movement is possible in any direction.</string>
     <string name="TechnicalAdvice_OtherTitle">Please note:</string>
     <string name="TechnicalAdvice_EmaAbove">above</string>
@@ -2253,7 +2253,7 @@
     <string name="UnstoppableLabs_SignalSwapBot">Signal Swap Bot</string>
     <string name="UnstoppableLabs_SignalSwapBot_Description">Private crypto swaps right in Signal.</string>
     <string name="UnstoppableLabs_SwapWeb_Description">Swap crypto directly from your browser.</string>
-    <string name="NearSend_ReceiverRegistration">Receiver registration</string>
+    <string name="NearSend_ReceiverRegistration">Receiver Registration</string>
     <string name="NearSend_StorageDepositTooHigh">This token asks for an unusually large deposit to register the receiver and may be a scam.</string>
     <string name="NearSend_StorageDepositChanged">The receiver registration fee has changed. Check the updated fee and send again.</string>
     <string name="NearSend_PreviousTransactionPending">A previous transaction is still pending. Check your transaction history before sending again.</string>
@@ -2356,6 +2356,6 @@
     <string name="Send_MaybeSent_Checking">The node did not confirm the transaction. The wallet is switching to another node to check whether it was sent.</string>
     <string name="Send_MaybeSent_NotFound">The wallet moved to %s and did not find the transaction there. Check the transaction history before sending again.</string>
     <string name="Send_Max">MAX</string>
-    <string name="Swap_RateUnavailable">rate unavailable</string>
+    <string name="Swap_RateUnavailable">Rate not available</string>
     <string name="Send_Address_Recents">Recents</string>
 </resources>
