@@ -117,7 +117,6 @@ import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.FiatUnavailable
-import kotlinx.coroutines.flow.first
 import io.horizontalsystems.walletkit.helpers.HudHelper
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
