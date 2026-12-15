@@ -172,7 +172,7 @@
     <string name="Restore_ZCash_Birthday_Hint">000000000 (optional)</string>
     <string name="BirthdayHeight_Description">You can change the block height or select an approximate date to rescan your transaction history.</string>
     <string name="BirthdayHeight_RestoreDescription">Your wallet will be restored from a default starting point. You can change the block height or select an approximate wallet creation date.</string>
-    <string name="BirthdayHeight_BlockDate">Block Date:</string>
+    <string name="BirthdayHeight_BlockDate">Block Date</string>
     <string name="BirthdayHeight_Rescan">Rescan</string>
     <string name="Restore_ZCash_RestoreAsNew">Restore as New</string>
 
@@ -510,7 +510,7 @@
     <string name="Send_Advanced">Advanced</string>
     <string name="Send_Hodler_Description">TimeLock works only for sending to BIP44 addresses (starting with 1).</string>
     <string name="Send_Hodler_PrivateSendUnavailable">Not available when Private Send is on.</string>
-    <string name="Send_Utxos" translatable="false">UTxOs</string>
+    <string name="Send_Utxos" translatable="false">UTXOs</string>
     <string name="Send_Utxos_Description">Manually choose which coins to spend in the transaction.</string>
     <string name="Send_Utxos_Auto">Auto</string>
     <string name="Send_InputsOutputs_Description">Changes how transaction inputs and outputs are structured.</string>
@@ -700,7 +700,7 @@
     <string name="Tron_TokenPage_AddressNotActive_Info">TRON requires at least 1 TRX for activation. Until the wallet is activated, tokens can be received, but balances may not be shown.</string>
 
     <!--TonConnect-->
-    <string name="TonConnect_Title" translatable="false">Ton Connect</string>
+    <string name="TonConnect_Title" translatable="false">TON Connect</string>
     <string name="TonConnect_NewConnect">New Connection</string>
     <string name="TonConnect_Error_InvalidUrl">Invalid URL Address</string>
     <string name="TonConnect_Unnamed">Unnamed</string>
@@ -734,7 +734,7 @@
     <string name="WalletConnect_Solana_SignMessage_LooksLikeTransaction">This request asks you to sign what is actually a transaction disguised as a message. Signing it could authorize moving your funds. It was blocked for your safety.</string>
     <string name="WalletConnect_Solana_SignMessage_ForeignPubkey">This message-signing request is for a different account than your active wallet. It was blocked.</string>
     <string name="WalletConnect_Solana_UnreadableTransaction_Title">Unreadable transaction</string>
-    <string name="WalletConnect_Solana_UnreadableTransaction">This transaction\'s details could not be decoded, so you cannot see what it does — the recipient, amount and programs are hidden. Only continue if you fully trust this app.</string>
+    <string name="WalletConnect_Solana_UnreadableTransaction">This transaction\'s details could not be decoded, so you cannot see what it does: the recipient, amount and programs are hidden. Only continue if you fully trust this app.</string>
     <string name="WalletConnect_Solana_UnknownRecipient">Unknown (address lookup table)</string>
     <string name="WalletConnect_Solana_HiddenRecipient_Title">Hidden Recipient</string>
     <string name="WalletConnect_Solana_HiddenRecipient">This transaction sends funds to an address loaded from an on-chain lookup table, which this wallet cannot resolve, so you cannot verify who receives them. Only continue if you fully trust this app.</string>
@@ -811,7 +811,7 @@
     <string name="WalletConnect_DappWillBeAbleToMoveToken">%s will be able to move these tokens on your behalf.</string>
     <string name="WalletConnect_SignTransactionRequest_Title">Sign Transaction</string>
     <string name="WalletConnect_SignTransactionRequest_Description">%s will receive the signed transaction and can broadcast it at any time.</string>
-    <string name="WalletConnect_RequestFailedDescription">Something went wrong and the request couldn’t be completed</string>
+    <string name="WalletConnect_RequestFailedDescription">Something went wrong and the request couldn\'t be completed</string>
     <string name="WalletConnect_DisconnectWarning">Are you sure you want to remove this connection?</string>
     <string name="WalletConnect_DefenseMessage_Warning">You may connect to a fake site and lose funds. Turn me on to stay protected.</string>
     <string name="WalletConnect_DefenseMessage_Danger">This dApp is not verified. Connecting may put your funds at risk.</string>
@@ -1331,7 +1331,7 @@
     <string name="BalanceViewType_FiatCoin">Fiat / Coin</string>
 
     <string name="SettingsAboutApp_Title">About App</string>
-    <string name="SettingsAboutApp_Github" translatable="false">Github</string>
+    <string name="SettingsAboutApp_Github" translatable="false">GitHub</string>
     <string name="SettingsAboutApp_Site">Website</string>
     <string name="SettingsAboutApp_AppVersion">App Version</string>
 
@@ -1367,7 +1367,7 @@
     <string name="BackupManager_Watchlist">Favorites</string>
     <string name="BackupManager_CustomRpc">Custom RPC</string>
     <string name="BackupManager_AppSettingsTitle">App Settings</string>
-    <string name="BackupManager_AppSettingsDescription">Language, Currency, Appearance …</string>
+    <string name="BackupManager_AppSettingsDescription">Language, Currency, Appearance…</string>
 
 
     <!-- Privacy  -->
@@ -1753,10 +1753,10 @@
     <string name="LocalBackup_AddPassword">Add Password</string>
     <string name="LocalBackup_ConfirmPassword">Confirm Password</string>
     <string name="LocalBackup_BackupSaved">Backup Saved</string>
-    <string name="LocalBackup_PasswordInvalid">At least 8 characters, including one uppercase letter, one lowercase letter, one number and one symbol.</string>
+    <string name="LocalBackup_PasswordInvalid">At least 8 characters, including one uppercase letter, one lowercase letter, one number, and one symbol.</string>
     <string name="LocalBackup_DontForgetPasswordWarning">This password is used to encrypt the backup file of your wallet. It can\'t be recovered or reset if lost or forgotten.</string>
     <string name="LocalBackup_ProtextBackupWithPasswordInfo">Set an unlock password for your backup. It must consist of at least 8 symbols and include at least one lowercase letter, uppercase letter, number and a special character.</string>
-    <string name="LocalBackup_TermsWarningText">Storage devices, e.g. hard drives, USB drives, storage on a smartphone etc. are all vulnerable to loss due to physical damage, theft or other unforeseen circumstances.</string>
+    <string name="LocalBackup_TermsWarningText">Storage devices, e.g. hard drives, USB drives, storage on a smartphone, etc., are all vulnerable to loss due to physical damage, theft, or other unforeseen circumstances.</string>
     <string name="LocalBackup_Term1">I understand that theft or damage of a backup device will result in the loss of a backup to a respective wallet.</string>
 
     <!-- Recovery Phrase -->
@@ -1814,7 +1814,7 @@
     <string name="PublicKeys_EvmAddress">EVM Address</string>
     <string name="PublicKeys_TronAddress">TRON Address</string>
     <string name="PublicKeys_AccountExtendedPublicKey" translatable="false">Account Extended Public Key</string>
-    <string name="PublicKeys_EvmAddress_Description">Allows read-only monitoring of wallets holding assets on Ethereum, Binance Smart Chain and other EVM based blockchains.</string>
+    <string name="PublicKeys_EvmAddress_Description">Allows read-only monitoring of wallets holding assets on Ethereum, Binance Smart Chain and other EVM-based blockchains.</string>
     <string name="PublicKeys_TronAddress_Description">Allows read-only monitoring of wallets holding assets on the TRON blockchain.</string>
     <string name="PublicKeys_AccountExtendedPublicKeyDescription">Allows read-only monitoring of wallets holding Bitcoin and other UTXO based crypto (e.g. Litecoin, Bitcoin Cash, Dash).</string>
     <string name="PublicKeys_MoneroPublicKey">Monero Public Keys</string>
@@ -1870,7 +1870,7 @@
     <!-- Nym VPN -->
 
     <string name="NymVpn_GetNymVpn" translatable="false">Get Nym VPN</string>
-    <string name="NymVpn_Description" translatable="false">Unstoppable recommends NYM VPN for increased privacy.</string>
+    <string name="NymVpn_Description" translatable="false">Unstoppable recommends Nym VPN for increased privacy.</string>
 
     <!-- Tor -->
 
@@ -1920,7 +1920,7 @@
     <string name="CoinPage_Reddit" translatable="false">Reddit</string>
     <string name="CoinPage_Twitter" translatable="false">Twitter</string>
     <string name="CoinPage_Telegram" translatable="false">Telegram</string>
-    <string name="CoinPage_Github" translatable="false">Github</string>
+    <string name="CoinPage_Github" translatable="false">GitHub</string>
     <string name="CoinPage_MarketCap">Market Cap</string>
     <string name="CoinPage_DilutedMarketCap">Diluted MCap</string>
     <string name="CoinPage_inCirculation">In Circulation</string>
@@ -1997,16 +1997,16 @@
     <string name="CoinAnalytics_DexVolume_Info4">List of all tokens ranked based on trading volume on decentralized exchanges over 24H / 7D / 1M intervals.</string>
 
     <string name="CoinAnalytics_DexVolume_TrackedDexes">DEXes that are being tracked:</string>
-    <string name="CoinAnalytics_DexVolume_TrackedDexes_Info1" translatable="false">Ethereum : Uniswap V2/3, Sushiswap</string>
-    <string name="CoinAnalytics_DexVolume_TrackedDexes_Info2" translatable="false">Binance-Smart-Chain : PancakeSwap</string>
+    <string name="CoinAnalytics_DexVolume_TrackedDexes_Info1" translatable="false">Ethereum: Uniswap V2/3, Sushiswap</string>
+    <string name="CoinAnalytics_DexVolume_TrackedDexes_Info2" translatable="false">Binance-Smart-Chain: PancakeSwap</string>
 
     <string name="CoinAnalytics_DexLiquidity_Info1">Total currently available liquidity for the token on leading decentralized exchanges.</string>
     <string name="CoinAnalytics_DexLiquidity_Info2">Chart showing variation in available liquidity for the token on leading decentralized exchanges over a 1-year period.</string>
     <string name="CoinAnalytics_DexLiquidity_Info3">List of all tokens ranked based on available liquidity for the token on leading decentralized exchanges.</string>
 
     <string name="CoinAnalytics_DexLiquidity_TrackedDexes">DEXes that are being tracked:</string>
-    <string name="CoinAnalytics_DexLiquidity_TrackedDexes_Info1" translatable="false">Ethereum : Uniswap V2/3, Balancer V1/2, Bancor V2, Curve, Sushiswap</string>
-    <string name="CoinAnalytics_DexLiquidity_TrackedDexes_Info2" translatable="false">Binance-Smart-Chain : PancakeSwap, DODO V1/2</string>
+    <string name="CoinAnalytics_DexLiquidity_TrackedDexes_Info1" translatable="false">Ethereum: Uniswap V2/3, Balancer V1/2, Bancor V2, Curve, Sushiswap</string>
+    <string name="CoinAnalytics_DexLiquidity_TrackedDexes_Info2" translatable="false">Binance-Smart-Chain: PancakeSwap, DODO V1/2</string>
 
     <string name="CoinAnalytics_ActiveAddresses_Info1">Total number of unique daily active addresses over a 24-hour period.</string>
     <string name="CoinAnalytics_ActiveAddresses_Info2">Chart showing variation in daily active address count over a 1-year period.</string>
@@ -2328,7 +2328,7 @@
     <string name="Transactions_Status_Shielding" translatable="false">Shielding…</string>
     <string name="Transactions_Status_Unshielding" translatable="false">Unshielding…</string>
     <string name="Transactions_Status_ShieldingFailed" translatable="false">Shielding failed</string>
-    <string name="Transactions_Status_UnshieldFailed" translatable="false">Unshield failed</string>
+    <string name="Transactions_Status_UnshieldFailed" translatable="false">Unshielding failed</string>
     <string name="Transactions_Shielded" translatable="false">Shielded</string>
     <string name="Transactions_Unshielded" translatable="false">Unshielded</string>
     <string name="Activity_Title">Activity</string>
