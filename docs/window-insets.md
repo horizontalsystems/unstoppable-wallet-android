@@ -127,16 +127,15 @@ decision: move to a shared piece, or stay.
 - [ ] `EnterAddressScreen`: `BoxWithConstraints(weight(1f))` with
   `heightIn(min = maxHeight)` and the custom `LastFillsColumn` layout, then a
   `Box` with the button below it.
-- [ ] `ResendBitcoinPage`: `Spacer(weight(1f))`, then the button with
-  `padding(bottom = 32.dp)`.
-- [ ] `ReleaseNotesPage`, `CoinAuditsPage`, Premium `UiElements`: a footer or
-  button below a `weight(1f)` block.
+- [ ] Premium `UiElements`: the button in `ButtonsGroupVertical` below a
+  `weight(1f)` block.
 - [ ] `NearAccountPickerPage`, `NearAccountNamePage`
   (`walletkit-chain-near`): the button in `ButtonsGroupVertical` below a
   `weight(1f)` column. `RestoreBlockchains` has the same group in its bottom
   bar. None of the three has the shade; whether every bottom bar should have
   it, drawn by the scaffold, is undecided.
-- [ ] `BackupKeyPage`: the content does not scroll.
+- [ ] `BackupKeyPage`: the button is in the bottom bar, but the content
+  above it does not scroll.
 
 ### Other windows
 
