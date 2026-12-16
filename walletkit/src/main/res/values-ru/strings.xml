@@ -1388,7 +1388,7 @@
     <string name="CoinAnalytics_ProjectTVL_Info2">График, показывающий колебания TVL в смарт-контрактах проекта за 1 год.</string>
     <string name="CoinAnalytics_ProjectTVL_Info3">Рейтинг токена основан на текущем TVL.</string>
     <string name="CoinAnalytics_ProjectTVL_Info4">Список всех токенов, ранжированных по текущему TVL.</string>
-    <string name="CoinAnalytics_ProjectTVL_Info5">Соотношение рыночной капитализации к TVL проекта.</string>
+    <string name="CoinAnalytics_ProjectTVL_Info5">Соотношение рыночной капитализации и TVL для проекта.</string>
     <string name="CoinAnalytics_ProjectNoAnalyticData">Этот проект не имеет аналитических данных</string>
     <string name="CoinAnalytics_CexVolume">Объем CEX</string>
     <string name="CoinAnalytics_CexVolumeRank">Рейтинг объема CEX</string>
