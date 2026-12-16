@@ -126,24 +126,22 @@ fun LockTimeInterval?.stringResId(): Int {
     }
 }
 
+/**
+ * An address, hash, id or memo cut to its first and last six characters. A scheme in front
+ * of a colon (`bitcoincash:`, `ecash:`) is kept whole and only what follows it is cut, so the
+ * visible characters are always the value's own.
+ */
 fun String.shorten(): String {
-    val prefixes = listOf("0x", "bc", "bnb", "ltc", "bitcoincash:", "ecash:", "xpub", "ypub", "zpub")
+    val characters = 6
+    val schemeLength = indexOf(':') + 1
+    val scheme = take(schemeLength)
+    val body = drop(schemeLength)
 
-    var prefix = ""
-    for (p in prefixes) {
-        if (this.startsWith(p)) {
-            prefix = p
-            break
-        }
-    }
-
-    val withoutPrefix = this.removePrefix(prefix)
-
-    val characters = 4
-    return if (withoutPrefix.length > characters * 2)
-        prefix + withoutPrefix.take(characters) + "..." + withoutPrefix.takeLast(characters)
-    else
+    return if (body.length > characters * 2) {
+        scheme + body.take(characters) + "…" + body.takeLast(characters)
+    } else {
         this
+    }
 }
 
 suspend fun <T> retryWhen(

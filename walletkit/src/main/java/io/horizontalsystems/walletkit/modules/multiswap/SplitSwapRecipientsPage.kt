@@ -30,10 +30,10 @@ import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.CoinValue
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
-import io.horizontalsystems.walletkit.modules.multiswap.history.shortenAddress
 import io.horizontalsystems.walletkit.modules.multiswap.settings.SwapSettingsRecipientPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
@@ -287,11 +287,11 @@ private fun RecipientCard(
 
                         contactName != null -> CellMiddleInfo(
                             title = contactName.hs(leah),
-                            subtitle = address.hex.shortenAddress().hs(addressColor),
+                            subtitle = address.hex.shorten().hs(addressColor),
                         )
 
                         else -> CellMiddleInfo(
-                            title = address.hex.shortenAddress().hs(addressColor),
+                            title = address.hex.shorten().hs(addressColor),
                         )
                     }
                     Icon(

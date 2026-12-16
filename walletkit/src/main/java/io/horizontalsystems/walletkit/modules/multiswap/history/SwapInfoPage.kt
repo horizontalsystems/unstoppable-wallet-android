@@ -41,6 +41,7 @@ import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.helpers.HudHelper
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.multiswap.SplitAddressRow
@@ -528,7 +529,7 @@ internal fun RecipientRow(address: String, view: android.view.View) {
         },
         right = {
             CellRightControlsButtonText(
-                subtitle = address.shortenAddress().hs(color = leah),
+                subtitle = address.shorten().hs(color = leah),
                 icon = painterResource(R.drawable.copy_filled_24),
                 iconTint = leah,
                 onIconClick = {
@@ -785,10 +786,6 @@ private fun StepIndicator(isActive: Boolean, isDone: Boolean, isFailed: Boolean 
             contentDescription = null,
         )
     }
-}
-
-internal fun String.shortenAddress(): String {
-    return if (length > 12) take(6) + "..." + takeLast(6) else this
 }
 
 @Composable

@@ -41,6 +41,7 @@ import io.horizontalsystems.walletkit.core.alternativeImageUrl
 import io.horizontalsystems.walletkit.core.badge
 import io.horizontalsystems.walletkit.core.iconPlaceholder
 import io.horizontalsystems.walletkit.core.imageUrl
+import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.CoinValue
@@ -72,7 +73,6 @@ import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.modules.multiswap.history.DividerWithArrow
-import io.horizontalsystems.walletkit.modules.multiswap.history.shortenAddress
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_orange
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_leah
@@ -582,7 +582,7 @@ fun SplitAddressRow(title: String, address: String, view: android.view.View) {
         },
         right = {
             CellRightControlsButtonText(
-                subtitle = address.shortenAddress().hs(color = leah),
+                subtitle = address.shorten().hs(color = leah),
                 icon = painterResource(R.drawable.copy_filled_24),
                 iconTint = leah,
                 onIconClick = {
