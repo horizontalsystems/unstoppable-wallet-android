@@ -206,9 +206,11 @@ class EnterAddressViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Throwable) {
-                onEnterAddress(value)
+                ensureActive()
+                enterAddress(value)
                 return@launch
             }
+            ensureActive()
             // The owner is looked up among the wallets, so they have to be loaded first
             walletsJob.join()
             val contacts = contactNameAddresses.map { SContact(it.name, it.contactAddress.address) }
@@ -223,6 +225,12 @@ class EnterAddressViewModel(
     }
 
     fun onEnterAddress(value: String) {
+        // What the user enters replaces a suggestion that is still on its way
+        pickJob?.cancel()
+        enterAddress(value)
+    }
+
+    private fun enterAddress(value: String) {
         cancelAllJobs()
 
         // An invalid input stays marked invalid until the new text is validated. Cleared
