@@ -241,10 +241,11 @@ object TradeSignals : IPaidAction
 
 The Defense System actions (`SecureSend`, `ScamProtection`, `SwapProtection`)
 are free: they are not part of the Premium subscription, so never gate them
-with `isActionAllowed`. `ScamProtection` and `SwapProtection` follow the user's
-switch in `PaidActionSettingsManager`; Swap Protection also needs a route that
-supports MEV protection. Secure Send has no switch of its own: each address
-check (`AddressCheckType`) is enabled separately.
+with `isActionAllowed`. All three follow the user's switch in
+`PaidActionSettingsManager`; Swap Protection also needs a route that supports
+MEV protection. `SecureSend` is the Phishing Check of the Security screen: its
+switch is stored under the check's name (`AddressCheckType.Phishing`), which
+the Enter Address screen reads.
 
 ## Conventions
 

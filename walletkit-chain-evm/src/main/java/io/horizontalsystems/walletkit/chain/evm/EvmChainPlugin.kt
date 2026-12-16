@@ -11,8 +11,6 @@ import io.horizontalsystems.walletkit.core.EvmError
 import io.horizontalsystems.walletkit.core.adapters.Eip20Adapter
 import io.horizontalsystems.walletkit.core.adapters.EvmAdapter
 import io.horizontalsystems.walletkit.core.adapters.EvmTransactionsAdapter
-import io.horizontalsystems.walletkit.core.address.AddressChecker
-import io.horizontalsystems.walletkit.core.address.Eip20AddressValidator
 import io.horizontalsystems.walletkit.core.chain.ChainKeyRow
 import io.horizontalsystems.walletkit.core.chain.ChainPlugin
 import io.horizontalsystems.walletkit.core.managers.EvmKitManagerRegistry
@@ -211,9 +209,6 @@ class EvmChainPlugin(override val blockchainType: BlockchainType) : ChainPlugin 
 
     override fun addressValidator(token: Token): EnterAddressValidator = EvmAddressValidator()
 
-    override fun blacklistAddressChecker(): AddressChecker? =
-        if (isFamilyAnchor) Eip20BlacklistAddressChecker(Eip20AddressValidator(App.evmSyncSourceManager)) else null
-
     override val supportsCustomTokens: Boolean get() = true
 
     override fun addTokenBlockchainService(blockchain: Blockchain): AddTokenModule.IAddTokenBlockchainService =
@@ -319,17 +314,4 @@ class EvmChainPlugin(override val blockchainType: BlockchainType) : ChainPlugin 
     }
 
     private fun toHexString(key: BigInteger): String = key.toPrivateKeyBytes().toRawHexString()
-}
-
-/** Consults the USDT/USDC/PYUSD blacklist and freeze contract methods for EVM tokens. */
-private class Eip20BlacklistAddressChecker(
-    private val eip20AddressValidator: Eip20AddressValidator,
-) : AddressChecker {
-
-    override suspend fun isClear(
-        address: io.horizontalsystems.walletkit.entities.Address,
-        token: Token,
-    ): Boolean = eip20AddressValidator.isClear(address, token)
-
-    override fun supports(token: Token): Boolean = eip20AddressValidator.supports(token)
 }

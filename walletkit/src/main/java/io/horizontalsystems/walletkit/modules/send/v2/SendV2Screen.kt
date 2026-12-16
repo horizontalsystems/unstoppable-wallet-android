@@ -50,11 +50,10 @@ import io.horizontalsystems.designkit.components.HSFolderTab
 import io.horizontalsystems.designkit.components.HSTabsFolder
 import io.horizontalsystems.designkit.components.HSTabsFolderContent
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
-import io.horizontalsystems.walletkit.core.providers.Translator
-import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.modules.enteraddress.AddressOwner
 import io.horizontalsystems.walletkit.modules.memo.HSMemoInput
@@ -231,22 +230,16 @@ private fun ColumnScope.SendFormTab(
             navigation.slideFromRight(page)
         }
     }
-    val confirmRiskyAddress = navigation.slideFromBottomForResult<AddressRiskySheet.Result>(
-        {
-            AddressRiskySheet(
-                AddressRiskySheet.Input(
-                    alertText = Translator.getString(R.string.Send_RiskyAddress_AlertText)
-                )
-            )
-        }
-    ) {
-        proceed()
-    }
-
     val openAddress = navigation.slideFromBottomForResult<SendAddressPage.Result>(
         { SendAddressPage(wallet.token, uiState.address?.hex) }
     ) {
         viewModel.onSelectRecipient(SendRecipient(it.address, it.risky, it.owner))
+    }
+
+    val confirmRiskyAddress = navigation.slideFromBottomForResult<AddressRiskySheet.Result>(
+        { AddressRiskySheet }
+    ) {
+        if (it.canContinue) proceed() else openAddress()
     }
 
         val buttonTitle = when (val step = uiState.step) {

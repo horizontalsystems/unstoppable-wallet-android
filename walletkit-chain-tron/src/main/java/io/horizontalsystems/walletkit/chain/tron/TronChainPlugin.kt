@@ -13,8 +13,6 @@ import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
 import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
-import io.horizontalsystems.walletkit.core.address.AddressChecker
-import io.horizontalsystems.walletkit.core.address.Trc20AddressValidator
 import io.horizontalsystems.walletkit.core.adapters.Trc20Adapter
 import io.horizontalsystems.walletkit.core.adapters.TronAdapter
 import io.horizontalsystems.walletkit.core.adapters.TronTransactionConverter
@@ -30,7 +28,6 @@ import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.core.toRawHexString
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
-import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.entities.transactionrecords.tron.TronApproveTransactionRecord
 import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule
@@ -174,8 +171,6 @@ class TronChainPlugin : ChainPlugin {
         transparentOnly: Boolean,
     ): EnterAddressValidator = TronAddressValidator(token, App.adapterManager, allowOwnAddress)
 
-    override fun blacklistAddressChecker(): AddressChecker = Trc20BlacklistAddressChecker(Trc20AddressValidator())
-
     override val supportsCustomTokens: Boolean get() = true
 
     override fun addTokenBlockchainService(blockchain: Blockchain): AddTokenModule.IAddTokenBlockchainService =
@@ -309,11 +304,4 @@ class TronChainPlugin : ChainPlugin {
         "fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
         16
     )
-}
-
-private class Trc20BlacklistAddressChecker(
-    private val validator: Trc20AddressValidator
-) : AddressChecker {
-    override suspend fun isClear(address: Address, token: Token): Boolean = validator.isClear(address, token)
-    override fun supports(token: Token): Boolean = validator.supports(token)
 }

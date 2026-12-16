@@ -160,6 +160,8 @@ object TestTags {
     fun enterAddressContact(index: Int) = "enter_address_contact_$index"
     fun enterAddressWallet(index: Int) = "enter_address_wallet_$index"
     fun enterAddressCheck(type: String) = "enter_address_check_$type"
+    const val ADDRESS_RISKY_CHANGE = "address_risky_change"
+    const val ADDRESS_RISKY_CONTINUE = "address_risky_continue"
 
     const val CONFIRM_AMOUNT = "confirm_amount"
     const val CONFIRM_RECIPIENT = "confirm_recipient"
@@ -281,6 +283,12 @@ object TestTags {
     const val SECURITY_PASSCODE = "security_passcode"
     const val SECURITY_BIOMETRICS = "security_biometrics"
     const val SECURITY_BALANCE_AUTO_HIDE = "security_balance_auto_hide"
+    const val SECURITY_SECURE_SEND = "security_secure_send"
+    const val SECURITY_SCAM_PROTECTION = "security_scam_protection"
+    const val SECURITY_SWAP_PROTECTION = "security_swap_protection"
+    const val SECURITY_ROBBERY_PROTECTION_ADD = "security_robbery_protection_add"
+    const val SECURITY_ROBBERY_PROTECTION_EDIT = "security_robbery_protection_edit"
+    const val SECURITY_ROBBERY_PROTECTION_DISABLE = "security_robbery_protection_disable"
     const val SECURITY_AUTOLOCK = "security_autolock"
     // The dropdown button inside the row above; it opens the same list
     const val SECURITY_AUTOLOCK_VALUE = "security_autolock_value"

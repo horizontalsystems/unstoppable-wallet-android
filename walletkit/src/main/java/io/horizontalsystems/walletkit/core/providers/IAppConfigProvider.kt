@@ -62,10 +62,6 @@ interface IAppConfigProvider {
     val donateAddresses: Map<BlockchainType, String>
     val spamCoinValueLimits: Map<String, BigDecimal>
     val spamCoinsWithoutMicroDust: Set<String>
-    val chainalysisBaseUrl: String
-    val chainalysisApiKey: String
-    val hashDitBaseUrl: String
-    val hashDitApiKey: String
     val uswapApiBaseUrl: String
     val uswapApiKey: String
     val tonApiKey: String

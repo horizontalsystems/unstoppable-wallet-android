@@ -32,6 +32,7 @@ import io.horizontalsystems.designkit.components.HSTabsFolder
 import io.horizontalsystems.designkit.components.HSTabsFolderContent
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellPrimary
@@ -44,9 +45,8 @@ private enum class SuggestionsTab(val title: Int, val tag: String) {
 }
 
 /**
- * The addresses to pick from, shown while there is no valid address in the input. Contacts
- * is always there; Recents and Wallets exist only when they have an address to offer. The
- * first tab is the one the screen opens on.
+ * The addresses to pick from. Contacts is always there; Recents and Wallets exist only when
+ * they have an address to offer. The first tab is the one the screen opens on.
  */
 @Composable
 internal fun AddressSuggestions(
@@ -151,7 +151,7 @@ private val AddressOwner.Type.icon: Int
 
 /**
  * An address under the [name] of its contact or wallet. An address nobody owns has no
- * [name] and no [icon]: it is written out in full instead.
+ * [name] and no [icon]: the address itself is the title, over a line that says so.
  */
 @Composable
 private fun SuggestionCell(
@@ -183,19 +183,17 @@ private fun SuggestionCell(
             middle = {
                 Column {
                     Text(
-                        text = name ?: address,
+                        text = name ?: address.shorten(),
                         style = ComposeAppTheme.typography.headline2,
                         color = ComposeAppTheme.colors.leah,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    if (name != null) {
-                        Text(
-                            text = address.shortenedAddress(),
-                            style = ComposeAppTheme.typography.subhead,
-                            color = ComposeAppTheme.colors.grey,
-                        )
-                    }
+                    Text(
+                        text = if (name != null) address.shorten() else stringResource(R.string.Send_Address_Unknown),
+                        style = ComposeAppTheme.typography.subhead,
+                        color = ComposeAppTheme.colors.grey,
+                    )
                 }
             },
             onClick = onClick,
@@ -227,7 +225,3 @@ private fun NoSavedAddresses(onAddContact: () -> Unit) {
         }
     }
 }
-
-// Replaces tonkeeper's shortAddress extension: first and last 4 chars with an ellipsis.
-private fun String.shortenedAddress(): String =
-    if (length > 8) "${take(4)}…${takeLast(4)}" else this

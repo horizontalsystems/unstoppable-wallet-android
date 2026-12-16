@@ -1,37 +1,17 @@
 package io.horizontalsystems.walletkit.core.address
 
-import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
-import io.horizontalsystems.walletkit.core.chain.ChainRegistry
-import io.horizontalsystems.walletkit.core.managers.EvmSyncSourceManager
-import io.horizontalsystems.walletkit.core.managers.SpamManager
-import io.horizontalsystems.walletkit.core.providers.IAppConfigProvider
-import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.core.managers.SpamManager
+import io.horizontalsystems.walletkit.entities.Address
 
 class AddressCheckManager(
     spamManager: SpamManager,
-    appConfigProvider: IAppConfigProvider,
-    evmBlockchainManager: EvmBlockchainManager,
-    evmSyncSourceManager: EvmSyncSourceManager
 ) {
-    private val checkers = mapOf(
+    private val checkers: Map<AddressCheckType, AddressChecker> = mapOf(
         AddressCheckType.Phishing to PhishingAddressChecker(spamManager),
-        AddressCheckType.Blacklist to BlacklistAddressChecker(
-            HashDitAddressValidator(
-                appConfigProvider.hashDitBaseUrl,
-                appConfigProvider.hashDitApiKey,
-                evmBlockchainManager
-            ),
-            ChainRegistry.all.mapNotNull { it.blacklistAddressChecker() },
-        ),
-        AddressCheckType.Sanction to SanctionAddressChecker(
-            ChainalysisAddressValidator(
-                appConfigProvider.chainalysisBaseUrl,
-                appConfigProvider.chainalysisApiKey
-            )
-        )
     )
 
+    /** The checks that can run for [token]; empty on a blockchain no check supports. */
     fun availableCheckTypes(token: Token): List<AddressCheckType> {
         return checkers.mapNotNull { (type, checker) -> if (checker.supports(token)) type else null }
     }

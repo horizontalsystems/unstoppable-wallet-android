@@ -417,9 +417,6 @@ interface ChainPlugin {
     @Composable
     fun WcRequestSheetScreen(navigation: HSNavigation): Boolean = false
 
-    /** Chain-specific blacklist checker consulted by the address-check flow, or null. */
-    fun blacklistAddressChecker(): io.horizontalsystems.walletkit.core.address.AddressChecker? = null
-
     /** Page for speeding up / cancelling a pending transaction, or null when unsupported. */
     fun resendTransactionPage(type: SpeedUpCancelType, transactionHash: String): HSPage? = null
 

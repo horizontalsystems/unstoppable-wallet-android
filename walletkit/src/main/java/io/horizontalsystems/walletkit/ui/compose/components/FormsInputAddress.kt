@@ -4,46 +4,45 @@ import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.components.ButtonSize
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.components.HSIconButton
 import io.horizontalsystems.designkit.components.HSInput
 import io.horizontalsystems.designkit.components.InputState
-import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.designkit.components.InputType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.utils.ModuleField
-import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.walletkit.entities.DataState
 import io.horizontalsystems.walletkit.modules.qrscanner.QRScannerActivity
 import io.horizontalsystems.walletkit.ui.helpers.TextHelper
 import io.horizontalsystems.walletkit.uiv3.TestTags
 
 /**
- * @param error marks the input as wrong: a red frame with [description] under it.
- * @param textColor the colour of the entered text, for an address that is valid
- * but flagged, which keeps the plain frame.
+ * The address input of the Enter Address screen: the text on top, its buttons in a row
+ * underneath.
+ *
+ * @param status shown at the start of the buttons row, for what is known about the
+ * entered address.
  */
 @Composable
 fun FormsInputAddress(
     modifier: Modifier = Modifier,
     value: String,
     hint: String,
-    state: DataState<Address>? = null,
-    showStateIcon: Boolean = true,
-    error: Boolean = state is DataState.Error,
-    description: String? = state?.errorOrNull?.localizedMessage,
-    textColor: Color = if (state is DataState.Error) ComposeAppTheme.colors.lucian else ComposeAppTheme.colors.leah,
+    state: InputState = InputState.Default,
+    status: (@Composable () -> Unit)? = null,
     textPreprocessor: TextPreprocessor = TextPreprocessorImpl,
     onValueChange: (String) -> Unit,
 ) {
@@ -56,15 +55,19 @@ fun FormsInputAddress(
         onValueChange = { text ->
             onValueChange.invoke(textPreprocessor.process(text))
         },
+        type = InputType.Area,
         hint = hint,
-        state = if (error) InputState.Error else InputState.Default,
-        description = description,
-        descriptionModifier = Modifier.testTag(TestTags.ENTER_ADDRESS_ERROR),
-        textColor = textColor,
+        state = state,
+        // The frame is as tall empty as it is with an address in it
+        minLines = 2,
         textFieldModifier = Modifier.focusRequester(focusRequester),
     ) {
-        if (showStateIcon || state is DataState.Loading) {
-            InputStatusIcon(state)
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 16.dp)
+        ) {
+            status?.invoke()
         }
 
         if (value.isNotEmpty()) {

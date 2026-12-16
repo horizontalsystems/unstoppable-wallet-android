@@ -47,7 +47,7 @@ enum class InputType {
 }
 
 enum class InputState {
-    Default, Error, Warning
+    Default, Error, Warning, Success
 }
 
 /**
@@ -56,6 +56,7 @@ enum class InputState {
  *
  * @param description the line under the input. It takes the colour of
  * [state], so it carries the error or warning message as well as a hint.
+ * @param minLines the lines the text keeps room for while it is shorter.
  * @param textFieldModifier applied to the text field itself, for focus
  * requesters and focus callbacks.
  * @param descriptionModifier applied to the description line, for a test tag.
@@ -75,6 +76,7 @@ fun HSInput(
     enabled: Boolean = true,
     singleLine: Boolean = false,
     maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
+    minLines: Int = 1,
     textStyle: TextStyle = ComposeAppTheme.typography.body,
     textColor: Color = ComposeAppTheme.colors.leah,
     hintStyle: TextStyle = ComposeAppTheme.typography.body,
@@ -92,6 +94,7 @@ fun HSInput(
         InputState.Default -> null
         InputState.Error -> colors.lucian
         InputState.Warning -> colors.jacob
+        InputState.Success -> colors.remus
     }
     val shape = RoundedCornerShape(16.dp)
     val frame = Modifier
@@ -108,6 +111,7 @@ fun HSInput(
             textStyle = textStyle.copy(color = textColor),
             singleLine = singleLine,
             maxLines = maxLines,
+            minLines = minLines,
             cursorBrush = SolidColor(colors.leah),
             visualTransformation = visualTransformation,
             keyboardOptions = keyboardOptions,
@@ -198,6 +202,7 @@ fun HSInput(
     enabled: Boolean = true,
     singleLine: Boolean = false,
     maxLines: Int = if (singleLine) 1 else Int.MAX_VALUE,
+    minLines: Int = 1,
     textStyle: TextStyle = ComposeAppTheme.typography.body,
     textColor: Color = ComposeAppTheme.colors.leah,
     hintStyle: TextStyle = ComposeAppTheme.typography.body,
@@ -243,6 +248,7 @@ fun HSInput(
         enabled = enabled,
         singleLine = singleLine,
         maxLines = maxLines,
+        minLines = minLines,
         textStyle = textStyle,
         textColor = textColor,
         hintStyle = hintStyle,

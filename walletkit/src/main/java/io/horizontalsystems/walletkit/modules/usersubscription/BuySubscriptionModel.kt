@@ -21,7 +21,7 @@ object BuySubscriptionModel {
         get() = when (this) {
             AdvancedSearch -> R.string.Premium_UpgradeFeature_AdvancedSearch
             TradeSignals -> R.string.Premium_UpgradeFeature_TradeSignals
-            SecureSend -> R.string.Premium_UpgradeFeature_SecureSend
+            SecureSend -> R.string.Send_Address_PhishingCheck
             ScamProtection -> R.string.Premium_UpgradeFeature_ScamProtection
             PrioritySupport -> R.string.Premium_UpgradeFeature_PrioritySupport
             SwapProtection -> R.string.Premium_UpgradeFeature_SwapProtection
@@ -32,7 +32,7 @@ object BuySubscriptionModel {
         get() = when (this) {
             AdvancedSearch -> R.string.Premium_UpgradeFeature_AdvancedSearch_Description
             TradeSignals -> R.string.Premium_UpgradeFeature_TradeSignals_Description
-            SecureSend -> R.string.Premium_UpgradeFeature_SecureSend_Description
+            SecureSend -> R.string.SettingsSecurity_PhishingCheck_Description
             ScamProtection -> R.string.Premium_UpgradeFeature_ScamProtection_Description
             PrioritySupport -> R.string.Premium_UpgradeFeature_PrioritySupport_Description
             SwapProtection -> R.string.Premium_UpgradeFeature_SwapProtection_Description

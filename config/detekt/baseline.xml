@@ -219,7 +219,6 @@
     <ID>ConstructorParameterNaming:ContactsPage.kt:AddressPage.Result$val added_address: ContactAddress? = null</ID>
     <ID>ConstructorParameterNaming:ContactsPage.kt:AddressPage.Result$val deleted_address: ContactAddress? = null</ID>
     <ID>ConstructorParameterNaming:ContactsRepository.kt:ContactsRepository.ContactJson.AddressJson$val blockchain_uid: String</ID>
-    <ID>ConstructorParameterNaming:HashDitAddressValidator.kt:HashDitAddressValidator.AddressSecurityResponse.Data$val overall_score: String</ID>
     <ID>ConstructorParameterNaming:MoneroAdapter.kt:MoneroAdapter$private val _activeAccountFlow: MutableStateFlow&lt;Int&gt;</ID>
     <ID>ConstructorParameterNaming:Typography.kt:Typography$title2М: TextStyle = TextStyle( fontWeight = FontWeight.Medium, fontSize = 36.sp, letterSpacing = 0.sp, )</ID>
     <ID>ConstructorParameterNaming:Typography.kt:Typography$val title2М: TextStyle</ID>
@@ -554,7 +553,6 @@
     <ID>LongMethod:RoiSelectCoinsPage.kt:@OptIn(ExperimentalMaterialApi::class) @Composable fun RoiSelectCoinsScreen</ID>
     <ID>LongMethod:RsiSettingsScreen.kt:@Composable fun RsiSettingsScreen</ID>
     <ID>LongMethod:SectorsSelectorPage.kt:@Composable fun SectorsSelectorScreen</ID>
-    <ID>LongMethod:SecureSendConfigSheet.kt:@Composable private fun SecureSendConfigScreen</ID>
     <ID>LongMethod:SecuritySettingsPage.kt:@Composable private fun SecurityCenterScreen</ID>
     <ID>LongMethod:SelectBackupItemsScreen.kt:@Composable fun SelectBackupItemsScreen</ID>
     <ID>LongMethod:SelectBlockchainsPage.kt:@Composable private fun SelectBlockchainsScreen</ID>
@@ -616,7 +614,6 @@
     <ID>LongMethod:TransactionInfoPage.kt:@Composable fun TransactionInfoSection</ID>
     <ID>LongMethod:TransactionInfoViewItemFactory.kt:TransactionInfoViewItemFactory$fun getViewItemSections: List&lt;List&lt;TransactionInfoViewItem&gt;&gt;</ID>
     <ID>LongMethod:TransactionSpeedUpCancelPage.kt:@Composable private fun TransactionSpeedUpCancelScreen</ID>
-    <ID>LongMethod:TransactionViewItemFactory.kt:TransactionViewItemFactory$fun convertToViewItem: TransactionViewItem</ID>
     <ID>LongMethod:TransactionViewItemFactory.kt:TransactionViewItemFactory$private fun convertToViewItem: TransactionViewItem</ID>
     <ID>LongMethod:TransactionViewItemFactory.kt:TransactionViewItemFactory$private fun createViewItemFromTonTransactionRecord: TransactionViewItem</ID>
     <ID>LongMethod:TransactionViewItemFactoryHelper.kt:TransactionViewItemFactoryHelper$fun getStatusSectionItems: List&lt;TransactionInfoViewItem&gt;</ID>
@@ -1165,7 +1162,6 @@
     <ID>ReturnCount:AddXrpTokenBlockchainService.kt:AddXrpTokenBlockchainService$private fun parse: Parsed?</ID>
     <ID>ReturnCount:AddXrpTokenBlockchainService.kt:AddXrpTokenBlockchainService$private fun toLedgerCurrency: String?</ID>
     <ID>ReturnCount:AddZcashEndpointViewModel.kt:AddZcashEndpointViewModel$private fun normalizeUrl: String</ID>
-    <ID>ReturnCount:AddressChecker.kt:BlacklistAddressChecker$override suspend fun isClear: Boolean</ID>
     <ID>ReturnCount:AddressExtractor.kt:AddressExtractor$fun extractAddressFromUri: String</ID>
     <ID>ReturnCount:AddressUriParser.kt:AddressUriParser$override fun parse: AddressUriResult</ID>
     <ID>ReturnCount:AddressUriParser.kt:AddressUriParser$private fun fullAddress: String</ID>
@@ -1366,7 +1362,6 @@
     <ID>SwallowedException:DAppServiceWalletConnect.kt:DAppServiceWalletConnect$e: Exception</ID>
     <ID>SwallowedException:DatabaseConverters.kt:DatabaseConverters$e: Exception</ID>
     <ID>SwallowedException:EarnViewModel.kt:MarketEarnViewModel$e: CancellationException</ID>
-    <ID>SwallowedException:Eip20AddressValidator.kt:Eip20AddressValidator$e: Throwable</ID>
     <ID>SwallowedException:Eip712TypedData.kt:Eip712Parser$e: Exception</ID>
     <ID>SwallowedException:EncryptDecryptManager.kt:EncryptDecryptManager.Companion$e: Exception</ID>
     <ID>SwallowedException:EtfViewModel.kt:EtfViewModel$e: CancellationException</ID>
@@ -1507,7 +1502,6 @@
     <ID>ThrowsCount:BitcoinAdapter.kt:BitcoinAdapter.Companion$fun firstAddress: String</ID>
     <ID>ThrowsCount:CrossPayManager.kt:CrossPayManager$suspend fun commit: CrossPayOrder</ID>
     <ID>ThrowsCount:CrossPayManager.kt:CrossPayManager$suspend fun preview: CrossPayPreview</ID>
-    <ID>ThrowsCount:Eip20AddressValidator.kt:Eip20AddressValidator$suspend fun isClear: Boolean</ID>
     <ID>ThrowsCount:KeyStoreManager.kt:KeyStoreManager$override fun validateKeyStore</ID>
     <ID>ThrowsCount:LitecoinAdapter.kt:LitecoinAdapter.Companion$fun firstAddress : String</ID>
     <ID>ThrowsCount:MainActivityViewModel.kt:MainActivityViewModel$fun validate</ID>
@@ -1527,7 +1521,6 @@
     <ID>ThrowsCount:ThorChainDepositRoute.kt:ThorChainDepositRoute$fun requireEvmCalldata</ID>
     <ID>ThrowsCount:ThorChainDepositRoute.kt:ThorChainDepositRoute$fun settlementTransfer: SettlementTransfer</ID>
     <ID>ThrowsCount:ThorChainDepositRoute.kt:ThorChainDepositRoute$fun shieldedMemoDeposit: ShieldedMemoDeposit</ID>
-    <ID>ThrowsCount:Trc20AddressValidator.kt:Trc20AddressValidator$suspend fun isClear: Boolean</ID>
     <ID>ThrowsCount:USwapProvider.kt:USwapProvider$override suspend fun commit: SwapCommitment</ID>
     <ID>ThrowsCount:USwapProvider.kt:USwapProvider$override suspend fun fetchFinalQuote: SwapFinalQuote</ID>
     <ID>ThrowsCount:USwapProvider.kt:USwapProvider$override suspend fun fetchQuotes: List&lt;SwapQuote&gt;</ID>
@@ -1608,7 +1601,6 @@
     <ID>TooGenericExceptionCaught:DatabaseConverters.kt:DatabaseConverters$e: Exception</ID>
     <ID>TooGenericExceptionCaught:EarnViewModel.kt:MarketEarnViewModel$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:Eip1559GasPriceService.kt:Eip1559GasPriceService$error: Throwable</ID>
-    <ID>TooGenericExceptionCaught:Eip20AddressValidator.kt:Eip20AddressValidator$e: Throwable</ID>
     <ID>TooGenericExceptionCaught:Eip20ApproveConfirmPage.kt:t: Throwable</ID>
     <ID>TooGenericExceptionCaught:Eip20RevokeConfirmPage.kt:t: Throwable</ID>
     <ID>TooGenericExceptionCaught:Eip712TypedData.kt:Eip712Parser$e: Exception</ID>
@@ -1872,7 +1864,6 @@
     <ID>TooManyFunctions:StellarChainPlugin.kt:StellarChainPlugin : ChainPlugin</ID>
     <ID>TooManyFunctions:SubscriptionServiceGooglePlay.kt:SubscriptionServiceGooglePlay : SubscriptionServicePurchasesUpdatedListener</ID>
     <ID>TooManyFunctions:SwapConfirmViewModel.kt:SwapConfirmViewModel : ViewModelUiState</ID>
-    <ID>TooManyFunctions:SwapInfoPage.kt:io.horizontalsystems.walletkit.modules.multiswap.history.SwapInfoPage.kt</ID>
     <ID>TooManyFunctions:SwapPage.kt:io.horizontalsystems.walletkit.modules.multiswap.SwapPage.kt</ID>
     <ID>TooManyFunctions:SwapQuoteService.kt:SwapQuoteService : Clearable</ID>
     <ID>TooManyFunctions:SwapRecordDao.kt:SwapRecordDao</ID>
@@ -2078,7 +2069,6 @@
     <ID>ViewModelInjection:RestorePrivateKeyScreen.kt:val viewModel = viewModel&lt;RestorePrivateKeyViewModel&gt;(factory = RestorePrivateKeyModule.Factory())</ID>
     <ID>ViewModelInjection:RoiSelectCoinsPage.kt:val viewModel = viewModel&lt;RoiSelectCoinsViewModel&gt;(factory = RoiSelectCoinsViewModel.Factory())</ID>
     <ID>ViewModelInjection:RsiSettingsScreen.kt:val viewModel = viewModel&lt;RsiSettingViewModel&gt;( factory = RsiSettingViewModel.Factory(indicatorSetting) )</ID>
-    <ID>ViewModelInjection:SecureSendConfigSheet.kt:val viewModel = viewModel&lt;SecureSendConfigViewModel&gt;(factory = SecureSendConfigModule.Factory())</ID>
     <ID>ViewModelInjection:SelectBackupItemsScreen.kt:val viewModel = viewModel&lt;SelectBackupItemsViewModel&gt;(factory = SelectBackupItemsViewModel.Factory())</ID>
     <ID>ViewModelInjection:SelectBlockchainsPage.kt:val viewModel = viewModel&lt;SelectBlockchainsViewModel&gt;( factory = SelectBlockchainsModule.Factory( accountType, accountName ) )</ID>
     <ID>ViewModelInjection:SelectContactPage.kt:val viewModel = viewModel&lt;SelectContactViewModel&gt;( initializer = SelectContactViewModel.init( input?.selected, input?.blockchainType ) )</ID>

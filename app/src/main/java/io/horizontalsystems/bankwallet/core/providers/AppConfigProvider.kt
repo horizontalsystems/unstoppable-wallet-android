@@ -162,14 +162,6 @@ class AppConfigProvider(localStorage: ILocalStorage) : IAppConfigProvider {
         "USDT", "USDC", "USDD", "DAI", "BUSD", "EURS", "BSC-USD",
     )
 
-    override val chainalysisBaseUrl = BuildConfig.CHAINALYSIS_BASE_URL
-
-    override val chainalysisApiKey = BuildConfig.CHAINALYSIS_API_KEY
-
-    override val hashDitBaseUrl = BuildConfig.HASH_DIT_BASE_URL
-
-    override val hashDitApiKey = BuildConfig.HASH_DIT_API_KEY
-
     override val uswapApiBaseUrl = BuildConfig.USWAP_API_BASE_URL
 
     override val uswapApiKey = BuildConfig.USWAP_API_KEY

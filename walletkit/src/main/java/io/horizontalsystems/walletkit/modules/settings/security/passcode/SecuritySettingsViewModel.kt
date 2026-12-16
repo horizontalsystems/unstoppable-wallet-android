@@ -5,13 +5,11 @@ import io.horizontalsystems.walletkit.IPinComponent
 import io.horizontalsystems.walletkit.ISystemInfoManager
 import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.walletkit.core.ViewModelUiState
-import io.horizontalsystems.walletkit.core.address.AddressCheckType
 import io.horizontalsystems.walletkit.core.managers.BalanceHiddenManager
 import io.horizontalsystems.walletkit.core.managers.PaidActionSettingsManager
 import io.horizontalsystems.walletkit.core.managers.SpamManager
 import io.horizontalsystems.walletkit.modules.settings.security.autolock.AutoLockInterval
 import io.horizontalsystems.subscriptions.core.IPaidAction
-import io.horizontalsystems.subscriptions.core.SecureSend
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
@@ -61,15 +59,8 @@ class SecuritySettingsViewModel(
     }
 
     private fun refreshDefenseSystemActions() {
-        val enabledPaidActions = localStorage.enabledPaidActions
-        val anyDetectionEnabled = AddressCheckType.entries.any { it.name in enabledPaidActions }
-
         defenseSystemActions = paidActionSettingsManager.toggleableActions.map { action ->
-            val enabled = when (action) {
-                SecureSend -> anyDetectionEnabled
-                else -> paidActionSettingsManager.isActionEnabled(action)
-            }
-            DefenseSystemAction(action, enabled)
+            DefenseSystemAction(action, paidActionSettingsManager.isActionEnabled(action))
         }
 
         emitState()

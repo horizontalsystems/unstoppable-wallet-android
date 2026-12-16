@@ -4,6 +4,7 @@ import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.subscriptions.core.IPaidAction
 import io.horizontalsystems.subscriptions.core.ScamProtection
 import io.horizontalsystems.subscriptions.core.SecureSend
+import io.horizontalsystems.walletkit.core.address.AddressCheckType
 import io.horizontalsystems.subscriptions.core.SwapProtection
 import kotlinx.coroutines.flow.StateFlow
 
@@ -35,5 +36,14 @@ class PaidActionSettingsManager(
     }
 
     private val IPaidAction.key: String
-        get() = this::class.simpleName ?: toString()
+        get() = paidActionKey(this)
+}
+
+/**
+ * The name an action's switch is stored under. Secure Send is the Phishing Check and nothing
+ * else, so its switch is the one the Enter Address screen reads for that check.
+ */
+internal fun paidActionKey(action: IPaidAction): String = when (action) {
+    SecureSend -> AddressCheckType.Phishing.name
+    else -> action::class.simpleName ?: action.toString()
 }

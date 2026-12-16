@@ -1,13 +1,11 @@
 package io.horizontalsystems.walletkit.modules.send
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.components.ButtonStyle
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
@@ -15,73 +13,61 @@ import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.LocalResultEventBus
-import io.horizontalsystems.walletkit.ui.compose.components.TextImportantError
-import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
-import io.horizontalsystems.walletkit.ui.extensions.BottomSheetHeader
 import io.horizontalsystems.walletkit.ui.extensions.HSBottomSheet
+import io.horizontalsystems.walletkit.uiv3.TestTags
+import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetBody
+import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetHeaderV3
+import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetTextBlock
 import kotlinx.serialization.Serializable
+import io.horizontalsystems.designkit.R as DesignR
 
+/**
+ * The warning before funds go to a recipient the Phishing Check flagged. Changing the address
+ * closes the sheet; continuing leaves it for the caller, which decides what stays on the stack
+ * under the confirmation.
+ */
 @Serializable
-data class AddressRiskySheet(val input: Input) : HSBottomSheet() {
-
+data object AddressRiskySheet : HSBottomSheet() {
     @Composable
     override fun GetContent(navigation: HSNavigation) {
         val resultEventBus = LocalResultEventBus.current
-        RiskyAddressAlertView(
-            alertText = input.alertText,
-            onCloseClick = {
-                navigation.removeLastOrNull()
+
+        BottomSheetBody(
+            buttons = {
+                HSButton(
+                    title = stringResource(R.string.Send_PhishingAddress_ChangeAddress),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag(TestTags.ADDRESS_RISKY_CHANGE),
+                    variant = ButtonVariant.Secondary,
+                    onClick = {
+                        resultEventBus.sendResult(Result(canContinue = false))
+                        navigation.removeLastOrNull()
+                    }
+                )
+                HSButton(
+                    title = stringResource(R.string.Button_ContinueAnyway),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag(TestTags.ADDRESS_RISKY_CONTINUE),
+                    variant = ButtonVariant.Secondary,
+                    style = ButtonStyle.Transparent,
+                    onClick = {
+                        resultEventBus.sendResult(Result(canContinue = true))
+                    }
+                )
             },
-            onContinueClick = {
-                resultEventBus.sendResult(Result(true))
-            }
+            content = {
+                BottomSheetHeaderV3(
+                    image72 = painterResource(DesignR.drawable.warning_filled_24),
+                    imageTint = ComposeAppTheme.colors.lucian,
+                    title = stringResource(R.string.Send_PhishingAddress_Title)
+                )
+                BottomSheetTextBlock(stringResource(R.string.Send_PhishingAddress_Description))
+            },
         )
     }
 
-    @Serializable
-    data class Input(val alertText: String)
-
+    /** [canContinue] is false when the user chose to change the address instead. */
     data class Result(val canContinue: Boolean)
-}
-
-@Composable
-private fun RiskyAddressAlertView(
-    alertText: String,
-    onCloseClick: () -> Unit,
-    onContinueClick: () -> Unit,
-) {
-    BottomSheetHeader(
-        iconPainter = painterResource(R.drawable.warning_24),
-        iconTint = ColorFilter.tint(ComposeAppTheme.colors.lucian),
-        title = stringResource(R.string.Send_RiskyAddress),
-        onCloseClick = onCloseClick
-    ) {
-        VSpacer(12.dp)
-        TextImportantError(
-            modifier = Modifier.padding(horizontal = 16.dp),
-            text = alertText
-        )
-        VSpacer(32.dp)
-        HSButton(
-            variant = ButtonVariant.Destructive,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-            title = stringResource(R.string.Button_ContinueAnyway),
-            onClick = {
-                onContinueClick()
-            }
-        )
-        VSpacer(12.dp)
-        HSButton(
-            variant = ButtonVariant.Secondary,
-            style = ButtonStyle.Transparent,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp),
-            title = stringResource(R.string.Button_Cancel),
-            onClick = onCloseClick
-        )
-        VSpacer(32.dp)
-    }
 }

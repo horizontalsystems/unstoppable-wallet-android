@@ -45,7 +45,6 @@ import io.horizontalsystems.walletkit.modules.pin.SetDuressPinIntroPage
 import io.horizontalsystems.walletkit.modules.settings.security.autolock.AutoLockInterval
 import io.horizontalsystems.walletkit.modules.settings.security.passcode.SecurityPasscodeSettingsModule
 import io.horizontalsystems.walletkit.modules.settings.security.passcode.SecuritySettingsViewModel
-import io.horizontalsystems.walletkit.modules.settings.security.securesend.SecureSendConfigSheet
 import io.horizontalsystems.walletkit.modules.settings.security.ui.PasscodeBlock
 import io.horizontalsystems.walletkit.modules.usersubscription.BuySubscriptionModel.descriptionStringRes
 import io.horizontalsystems.walletkit.modules.usersubscription.BuySubscriptionModel.titleStringRes
@@ -63,7 +62,10 @@ import io.horizontalsystems.walletkit.uiv3.components.cell.hs
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuGroup
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuItemX
 import io.horizontalsystems.walletkit.uiv3.components.section.SectionHeader
+import io.horizontalsystems.subscriptions.core.IPaidAction
+import io.horizontalsystems.subscriptions.core.ScamProtection
 import io.horizontalsystems.subscriptions.core.SecureSend
+import io.horizontalsystems.subscriptions.core.SwapProtection
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -206,26 +208,12 @@ private fun SecurityCenterScreen(
                             },
                             right = {
                                 CellRightControlsSwitcher(
+                                    modifier = Modifier.testTag(action.testTag),
                                     checked = defenseAction.enabled,
-                                    confirmChange = {
-                                        if (action == SecureSend) {
-                                            navigation.slideFromBottom(SecureSendConfigSheet)
-                                            false
-                                        } else {
-                                            true
-                                        }
-                                    }
                                 ) {
                                     securitySettingsViewModel.setActionEnabled(action, it)
                                 }
                             },
-                            onClick = if (action == SecureSend) {
-                                {
-                                    navigation.slideFromBottom(SecureSendConfigSheet)
-                                }
-                            } else {
-                                null
-                            }
                         )
                     }
                 }
@@ -280,6 +268,7 @@ private fun SecurityCenterScreen(
                                         style = ButtonStyle.Solid,
                                         size = ButtonSize.Small,
                                         icon = painterResource(R.drawable.pen_24),
+                                        modifier = Modifier.testTag(TestTags.SECURITY_ROBBERY_PROTECTION_EDIT),
                                         contentDescription = stringResource(R.string.EditDuressPin_Title),
                                         onClick = onClick
                                     )
@@ -289,12 +278,14 @@ private fun SecurityCenterScreen(
                                         style = ButtonStyle.Solid,
                                         size = ButtonSize.Small,
                                         icon = painterResource(R.drawable.trash_24),
+                                        modifier = Modifier.testTag(TestTags.SECURITY_ROBBERY_PROTECTION_DISABLE),
                                         contentDescription = stringResource(R.string.Button_Delete),
                                         onClick = confirmDisableDuressPin
                                     )
                                 }
                             } else {
                                 HSButton(
+                                    modifier = Modifier.testTag(TestTags.SECURITY_ROBBERY_PROTECTION_ADD),
                                     variant = ButtonVariant.Secondary,
                                     style = ButtonStyle.Solid,
                                     size = ButtonSize.Small,
@@ -311,6 +302,14 @@ private fun SecurityCenterScreen(
         }
     }
 }
+
+private val IPaidAction.testTag: String
+    get() = when (this) {
+        SecureSend -> TestTags.SECURITY_SECURE_SEND
+        ScamProtection -> TestTags.SECURITY_SCAM_PROTECTION
+        SwapProtection -> TestTags.SECURITY_SWAP_PROTECTION
+        else -> throw IllegalArgumentException("Not a Defense System switch")
+    }
 
 @Composable
 fun SecurityCenterCell(

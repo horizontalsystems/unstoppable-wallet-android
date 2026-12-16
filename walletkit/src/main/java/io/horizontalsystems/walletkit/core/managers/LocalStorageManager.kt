@@ -722,16 +722,7 @@ class LocalStorageManager(
         val enabled = mutableSetOf<String>()
         if ("ScamProtection" !in disabled) enabled.add("ScamProtection")
         if ("SwapProtection" !in disabled) enabled.add("SwapProtection")
-        if ("SecureSend" in disabled) {
-            // User explicitly disabled Secure Send: all checkers OFF
-        } else {
-            // User explicitly enabled Secure Send: all checkers ON
-            enabled.addAll(listOf(
-                AddressCheckType.Phishing.name,
-                AddressCheckType.Blacklist.name,
-                AddressCheckType.Sanction.name,
-            ))
-        }
+        if ("SecureSend" !in disabled) enabled.add(AddressCheckType.Phishing.name)
         enabledPaidActions = enabled
     }
 }

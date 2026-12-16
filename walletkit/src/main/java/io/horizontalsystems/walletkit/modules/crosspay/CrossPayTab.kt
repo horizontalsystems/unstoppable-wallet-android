@@ -35,7 +35,6 @@ import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.entities.CoinValue
 import io.horizontalsystems.walletkit.modules.multiswap.SwapSelectCoinPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
@@ -92,19 +91,6 @@ fun CrossPayTabBody(
             openConfirmation()
         }
     }
-    val confirmRiskyAddress = navigation.slideFromBottomForResult<AddressRiskySheet.Result>(
-        {
-            AddressRiskySheet(
-                AddressRiskySheet.Input(
-                    alertText = Translator.getString(R.string.Send_RiskyAddress_AlertText)
-                )
-            )
-        }
-    ) {
-        // The sheet is closed first, so the confirmation returns straight to this form.
-        navigation.removeLastOrNull()
-        proceed()
-    }
 
     // The picker of the swap screen's "You Get" side: the recipient's token needs no wallet
     // of the user's. The token that pays is left out, since paying with the token sent is a
@@ -149,6 +135,17 @@ fun CrossPayTabBody(
         { SendAddressPage(checkNotNull(uiState.tokenOut), uiState.address?.hex) }
     ) {
         viewModel.onSelectRecipient(SendRecipient(it.address, it.risky, it.owner))
+    }
+    val confirmRiskyAddress = navigation.slideFromBottomForResult<AddressRiskySheet.Result>(
+        { AddressRiskySheet }
+    ) {
+        if (it.canContinue) {
+            // The sheet is closed first, so the confirmation returns straight to this form.
+            navigation.removeLastOrNull()
+            proceed()
+        } else {
+            openAddress()
+        }
     }
 
     Column(modifier = Modifier.fillMaxSize()) {

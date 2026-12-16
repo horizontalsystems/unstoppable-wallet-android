@@ -544,29 +544,13 @@
 
     <string name="Send_Address_NoSavedAddresses">No saved addresses</string>
     <string name="Send_Address_Error_InvalidAddress">Invalid Address</string>
-    <string name="Send_Address_Error_Detected">Detected</string>
-    <string name="Send_Address_Error_Clear">Clear</string>
     <string name="Send_Address_PhishingCheck">Phishing Check</string>
-    <string name="Send_Address_BlacklistCheck">Blacklist Check</string>
-    <string name="Send_Address_SanctionCheck">Sanctions Check</string>
-    <string name="SecureSend_Config_Subtitle">Choose security checks.</string>
-    <string name="SecureSend_Config_PhishingCheckDescription">Detects suspicious addresses before confirming the transfer.</string>
-    <string name="SecureSend_Config_BlacklistCheckDescription">Checks the address against fraud and high-risk databases.</string>
-    <string name="SecureSend_Config_SanctionCheckDescription">Verifies whether the address is subject to sanctions restrictions.</string>
-    <string name="SecureSend_Config_Disabled">Disabled</string>
-    <string name="Send_Address_ErrorMessage_PhishingDetected">Phishing Address Detected</string>
-    <string name="Send_Address_ErrorMessage_BlacklistDetected">Blacklisted Address</string>
-    <string name="Send_Address_ErrorMessage_SanctionDetected">Sanctioned Address</string>
-    <string name="Send_Address_ErrorMessage_PhishingDetected_Description">The address you entered may be fraudulent. Scammers often alter the first and last characters. Verify the full address carefully before proceeding to avoid loss.</string>
-    <string name="Send_Address_ErrorMessage_BlacklistDetected_Description">The address you entered is flagged as blacklisted. Transactions to this address could lead to loss or other risks. Please verify the recipient\'s details before proceeding.</string>
-    <string name="Send_Address_ErrorMessage_SanctionDetected_Description">The address you entered is flagged as sanctioned. Transactions to this address could lead to loss or other risks. Please verify the recipient\'s details before proceeding.</string>
+    <string name="Send_Address_ErrorMessage_PhishingDetected">Phishing Detected!</string>
     <string name="AddressEnter_NeedSubscription_Title">Attention</string>
     <string name="AddressEnter_NeedSubscription_Content">Secure Send is off. Your transfer may go to a risky address and funds can be lost.</string>
     <string name="AddressEnter_Safe_Title">Safe</string>
     <string name="AddressEnter_Safe_Content">Address checked. No phishing, blacklist, or sanctions found. It\'s safe to use.</string>
 
-    <string name="Send_RiskyAddress">Risky Address</string>
-    <string name="Send_RiskyAddress_AlertText">You are about to send funds to a high-risk address. Proceeding may result in loss of funds or other security risks. By continuing, you accept the potential dangers. Are you sure you want to proceed?</string>
 
     <string name="Send_Success">\u2713 Sent</string>
 
@@ -1280,7 +1264,6 @@
     <string name="Premium_UpgradeFeature_AdvancedSearch">Advanced Search</string>
     <string name="Premium_UpgradeFeature_TradeSignals">Trade Signals</string>
     <string name="Premium_UpgradeFeature_RobberyProtection">Robbery Protection</string>
-    <string name="Premium_UpgradeFeature_SecureSend">Secure Send</string>
     <string name="Premium_UpgradeFeature_ScamProtection">Scam Protection</string>
     <string name="Premium_UpgradeFeature_PrioritySupport">Priority Support</string>
     <string name="Premium_UpgradeFeature_SwapProtection">Swap Protection</string>
@@ -1288,7 +1271,6 @@
     <string name="Premium_UpgradeFeature_AdvancedSearch_Description">Filter tokens to narrow your search.</string>
     <string name="Premium_UpgradeFeature_TradeSignals_Description">Get alerts for trading signals.</string>
     <string name="Premium_UpgradeFeature_RobberyProtection_Description">Safeguards your funds if you\'re forced to unlock the app.</string>
-    <string name="Premium_UpgradeFeature_SecureSend_Description">Prevents sending funds to risky or phishing addresses.</string>
     <string name="Premium_UpgradeFeature_ScamProtection_Description">Warns you when connecting to fake or malicious dApps.</string>
     <string name="Premium_UpgradeFeature_PrioritySupport_Description">Direct access to our support team.</string>
     <string name="Premium_UpgradeFeature_SwapProtection_Description">Prevents bots and MEV attacks during swaps.</string>
@@ -2355,4 +2337,11 @@
     <string name="Send_Max">MAX</string>
     <string name="Swap_RateUnavailable">Rate not available</string>
     <string name="Send_Address_Recents">Recents</string>
+    <string name="Send_Address_PhishingCheckInProgress">Phishing Check…</string>
+    <string name="Send_Address_NoPhishingDetected">No Phishing Detected</string>
+    <string name="Send_Address_Unknown">Unknown</string>
+    <string name="Send_PhishingAddress_Title">Phishing Address!</string>
+    <string name="Send_PhishingAddress_Description">This address has been flagged for phishing. If you continue, you risk losing your funds.</string>
+    <string name="Send_PhishingAddress_ChangeAddress">Change Address</string>
+    <string name="SettingsSecurity_PhishingCheck_Description">Checks addresses before sending on EVM, Tron, NEAR, Stellar, XRP, and Solana.</string>
 </resources>
