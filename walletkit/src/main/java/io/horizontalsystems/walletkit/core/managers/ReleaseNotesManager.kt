@@ -40,18 +40,14 @@ class ReleaseNotesManager(
 }
 
 class Version(private val value: String) : Comparable<Version> {
-    //Semantic Version: Major/Minor/Patch
+    // Major.Minor, with a third number only for a patch release: 1.0, 1.0.1, 1.1
 
     private val splitted by lazy { value.split(".").map { it.toIntOrNull() ?: 0 }.toMutableList() }
 
+    // Release notes are published under the tag of the release without a patch
+    // number, so 1.0.1 shows the notes of 1.0.
     val versionForUrl by lazy {
-        //release notes available for version with 0 as patch number
-        //e.g. 0.23.0
-        if (splitted.size >= 3) {
-            "${splitted[0]}.${splitted[1]}.0"
-        } else {
-            value
-        }
+        "${splitted.getOrElse(0) { 0 }}.${splitted.getOrElse(1) { 0 }}"
     }
 
 

@@ -25,11 +25,21 @@ class VersionTest : TestCase(){
 
     @Test
     fun testVersionForUrl(){
-        Assert.assertEquals(Version("0.22.0").versionForUrl, "0.22.0")
-        Assert.assertEquals(Version("0.22.3").versionForUrl, "0.22.0")
-        Assert.assertEquals(Version("1.22.3").versionForUrl, "1.22.0")
-        Assert.assertEquals(Version("0.22").versionForUrl, "0.22")
-        Assert.assertEquals(Version("0.22.5.3").versionForUrl, "0.22.0")
+        Assert.assertEquals("1.0", Version("1.0").versionForUrl)
+        Assert.assertEquals("1.0", Version("1.0.1").versionForUrl)
+        Assert.assertEquals("1.1", Version("1.1").versionForUrl)
+        Assert.assertEquals("1.22", Version("1.22.3").versionForUrl)
+        Assert.assertEquals("1.0", Version("1.0.0").versionForUrl)
+        Assert.assertEquals("1.0", Version("1").versionForUrl)
+        Assert.assertEquals("0.22", Version("0.22.5.3").versionForUrl)
+    }
+
+    @Test
+    fun testUpdateToTwoPartVersion() {
+        compare("1.0", "0.54.0", 1)
+        compare("1.0", "0.53.3", 1)
+        compare("1.0.1", "1.0", 0)
+        compare("1.1", "1.0.1", 1)
     }
 
     private fun compare(version1: String, version2: String, expected: Int) {
