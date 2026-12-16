@@ -823,7 +823,7 @@
     <string name="SettingsBanner_DonateFeatureFullAnalytics">Análisis de tokens en cadena y fuera de ella</string>
     <string name="SettingsBanner_DonateFeaturePrivacy">Modo de presión y seguridad adicional</string>
     <string name="SettingsBanner_DonateFeatureSignals">Protección avanzada contra phishing</string>
-    <string name="SettingsBanner_DonateFeatureAddress">Verificador de lista negra de direcciones</string>
+    <string name="SettingsBanner_DonateFeatureAddress">Comprobación de direcciones de phishing</string>
     <string name="SettingsBanner_DonateFeatureAdvanced">Búsqueda avanzada de tokens y filtros</string>
     <string name="SettingsBanner_DonateFeaturePriority">Acceso prioritario al soporte</string>
     <string name="SettingsBanner_DonateEveryBitOfSupportMatters">Cada contribución cuenta</string>

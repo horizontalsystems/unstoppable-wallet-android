@@ -1627,7 +1627,7 @@
     <string name="SettingsBanner_DonateBySupportingUnstoppableWalletYouHelpGrow">Unstoppable Wallet\'ı destekleyerek büyümemize, gelişmemize ve bağımsız kalmamıza yardımcı olursunuz.</string>
     <string name="SettingsBanner_DonateEveryBitOfSupportMatters">Her türlü destek önemlidir.</string>
     <string name="SettingsBanner_DonateExclusivelyOnFDroid">Yalnızca F-Droid\'de</string>
-    <string name="SettingsBanner_DonateFeatureAddress">Adres kara liste denetleyicisi</string>
+    <string name="SettingsBanner_DonateFeatureAddress">Oltalama adresi denetimi</string>
     <string name="SettingsBanner_DonateFeatureAdvanced">Gelişmiş varlık arama ve filtreler</string>
     <string name="SettingsBanner_DonateFeatureFullAnalytics">Token\'lar hakkında tam analiz ve veriler</string>
     <string name="SettingsBanner_DonateFeaturePriority">Desteğe öncelikli erişim</string>

@@ -823,7 +823,7 @@
     <string name="SettingsBanner_DonateFeatureFullAnalytics">Analyse complète et données sur les jetons</string>
     <string name="SettingsBanner_DonateFeaturePrivacy">Mode Confidentialité &amp; Mode Détresse</string>
     <string name="SettingsBanner_DonateFeatureSignals">Signaux pour un trading sûr</string>
-    <string name="SettingsBanner_DonateFeatureAddress">Vérificateur de liste noire d\'adresse</string>
+    <string name="SettingsBanner_DonateFeatureAddress">Contrôle des adresses d\'hameçonnage</string>
     <string name="SettingsBanner_DonateFeatureAdvanced">Recherche avancée de ressources et filtres</string>
     <string name="SettingsBanner_DonateFeaturePriority">Accès prioritaire au support</string>
     <string name="SettingsBanner_DonateEveryBitOfSupportMatters">Tous les éléments de soutien sont importants.</string>

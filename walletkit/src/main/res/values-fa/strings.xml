@@ -1365,7 +1365,7 @@
     <string name="SettingsBanner_DonateFeatureFullAnalytics">تحلیل و داده‌های کامل درباره توکن‌ها</string>
     <string name="SettingsBanner_DonateFeaturePrivacy">حالت حریم خصوصی و حالت اضطرار</string>
     <string name="SettingsBanner_DonateFeatureSignals">سیگنال‌ها برای معامله با اطمینان</string>
-    <string name="SettingsBanner_DonateFeatureAddress">بررسی فهرست سیاه آدرس‌ها</string>
+    <string name="SettingsBanner_DonateFeatureAddress">بررسی آدرس‌های فیشینگ</string>
     <string name="SettingsBanner_DonateFeatureAdvanced">جستجو و فیلترهای پیشرفته دارایی‌ها</string>
     <string name="SettingsBanner_DonateFeaturePriority">دسترسی اولویت‌دار به پشتیبانی</string>
     <string name="SettingsBanner_DonateEveryBitOfSupportMatters">هر ذره حمایت اهمیت دارد.</string>

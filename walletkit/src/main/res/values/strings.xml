@@ -1228,7 +1228,7 @@
     <string name="SettingsBanner_DonateFeatureFullAnalytics">Full analytics and data about tokens</string>
     <string name="SettingsBanner_DonateFeaturePrivacy">Privacy Mode &amp; Duress Mode</string>
     <string name="SettingsBanner_DonateFeatureSignals">Signals for confident trading</string>
-    <string name="SettingsBanner_DonateFeatureAddress">Address blacklist checker</string>
+    <string name="SettingsBanner_DonateFeatureAddress">Phishing address check</string>
     <string name="SettingsBanner_DonateFeatureAdvanced">Advanced asset search and filters</string>
     <string name="SettingsBanner_DonateFeaturePriority">Priority access to support</string>
     <string name="SettingsBanner_DonateEveryBitOfSupportMatters">Every bit of support matters.</string>

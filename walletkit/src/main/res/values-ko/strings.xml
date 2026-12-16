@@ -1629,7 +1629,7 @@
     <string name="SettingsBanner_DonateBySupportingUnstoppableWalletYouHelpGrow">Unstoppable Wallet을 지원함으로써 저희가 성장하고, 개선하며, 독립성을 유지하는 데 도움을 주실 수 있습니다.</string>
     <string name="SettingsBanner_DonateEveryBitOfSupportMatters">모든 지원이 소중합니다.</string>
     <string name="SettingsBanner_DonateExclusivelyOnFDroid">F-Droid 전용</string>
-    <string name="SettingsBanner_DonateFeatureAddress">주소 블랙리스트 검사기</string>
+    <string name="SettingsBanner_DonateFeatureAddress">피싱 주소 검사</string>
     <string name="SettingsBanner_DonateFeatureAdvanced">고급 자산 검색 및 필터</string>
     <string name="SettingsBanner_DonateFeatureFullAnalytics">토큰에 대한 전체 분석 및 데이터</string>
     <string name="SettingsBanner_DonateFeaturePriority">지원 우선 이용</string>

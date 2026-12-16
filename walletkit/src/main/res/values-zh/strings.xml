@@ -822,7 +822,7 @@
     <string name="SettingsBanner_DonateFeatureFullAnalytics">关于令牌的完整分析和数据</string>
     <string name="SettingsBanner_DonateFeaturePrivacy">隐私模式 &amp; 冒险模式</string>
     <string name="SettingsBanner_DonateFeatureSignals">充满信心的贸易信号</string>
-    <string name="SettingsBanner_DonateFeatureAddress">地址黑名单检查</string>
+    <string name="SettingsBanner_DonateFeatureAddress">钓鱼地址检查</string>
     <string name="SettingsBanner_DonateFeatureAdvanced">高级资产搜索和过滤器</string>
     <string name="SettingsBanner_DonateFeaturePriority">优先获得支助</string>
     <string name="SettingsBanner_DonateEveryBitOfSupportMatters">每一点支持都很重要。</string>

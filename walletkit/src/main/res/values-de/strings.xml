@@ -823,7 +823,7 @@
     <string name="SettingsBanner_DonateFeatureFullAnalytics">Vollständige Analyse und Daten über Tokens</string>
     <string name="SettingsBanner_DonateFeaturePrivacy">Datenschutzmodus &amp; Duress Modus</string>
     <string name="SettingsBanner_DonateFeatureSignals">Signale für selbstbewussten Handel</string>
-    <string name="SettingsBanner_DonateFeatureAddress">Adress-Sperrlisten-Checker</string>
+    <string name="SettingsBanner_DonateFeatureAddress">Prüfung auf Phishing-Adressen</string>
     <string name="SettingsBanner_DonateFeatureAdvanced">Erweiterte Asset-Suche und Filter</string>
     <string name="SettingsBanner_DonateFeaturePriority">Vorrangiger Zugang zum Support</string>
     <string name="SettingsBanner_DonateEveryBitOfSupportMatters">Jedes Stück Unterstützung ist wichtig.</string>
