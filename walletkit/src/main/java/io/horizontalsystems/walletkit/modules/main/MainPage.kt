@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -192,6 +193,8 @@ private fun MainScreen(
                 .padding(barPadding)
                 .consumeWindowInsets(barPadding)
         ) {
+            // Each tab finds its scroll positions again when it comes back.
+            val tabStates = rememberSaveableStateHolder()
             Crossfade(
                 targetState = uiState.selectedTabItem,
                 // snapTabSwitch arrives in the same UiState emission as the tab itself, so a
@@ -200,18 +203,20 @@ private fun MainScreen(
                 // belt-and-braces: snapping while locked is always safe.
                 animationSpec = if (uiState.snapTabSwitch || isLocked) snap() else tween()
             ) { navItem ->
-                when (navItem) {
-                    MainNavigation.Market -> MarketScreen(navigation)
-                    MainNavigation.Balance -> BalanceScreen(navigation)
-                    MainNavigation.Swap -> SwapScreen(
-                        navigation = navigation,
-                        parentScreenContentKey = parentScreenContentKey,
-                        onClickClose = null,
-                        closeAfterSwap = false,
-                        autofocus = false
-                    )
+                tabStates.SaveableStateProvider(navItem) {
+                    when (navItem) {
+                        MainNavigation.Market -> MarketScreen(navigation)
+                        MainNavigation.Balance -> BalanceScreen(navigation)
+                        MainNavigation.Swap -> SwapScreen(
+                            navigation = navigation,
+                            parentScreenContentKey = parentScreenContentKey,
+                            onClickClose = null,
+                            closeAfterSwap = false,
+                            autofocus = false
+                        )
 
-                    MainNavigation.Settings -> SettingsScreen(navigation)
+                        MainNavigation.Settings -> SettingsScreen(navigation)
+                    }
                 }
             }
         }
