@@ -19,7 +19,7 @@
     <string name="Button_Enable">활성화</string>
     <string name="Button_Disable">비활성화</string>
     <string name="Button_ScanQr">QR</string>
-    <string name="Button_Close">가까운, 닫힌</string>
+    <string name="Button_Close">닫기</string>
     <string name="Button_Ok">확인</string>
     <string name="Button_Activate">활성화</string>
     <string name="Button_Later">나중에</string>
@@ -47,7 +47,7 @@
     <string name="Button_Browser">자동</string>
     <string name="Button_Delete">삭제</string>
     <string name="Button_LearnMore">자세히 보기</string>
-    <string name="Button_Sign">가입</string>
+    <string name="Button_Sign">서명</string>
     <string name="Button_TryAgain">다시 시도하십시오.</string>
     <string name="Button_Share">공유</string>
     <string name="Button_Apply">적용</string>
@@ -58,7 +58,7 @@
     <string name="Button_Approve">승인</string>
     <string name="Button_ViewMyAddress">내 주소 보기</string>
     <string name="Attention_Title">주목</string>
-    <string name="Error_OutOfRange">%1$s 이하나 %2$s 이상이어야 합니다.</string>
+    <string name="Error_OutOfRange">%1$s보다 작거나 %2$s보다 클 수 없습니다.</string>
     <string name="Error_NotInteger">잘못된 정수 숫자</string>
     <string name="Error_AssetNotEnabled">수신자가 %s 기능을 활성화하지 않아 해당 자산을 받을 수 없습니다.</string>
     <string name="Error">오류</string>
@@ -69,7 +69,7 @@
     <string name="Keyboard">키보드</string>
     <string name="AccountRecovery_Note">참고</string>
     <string name="AccountRecovery_MigrationRecommended">이 지갑은 비밀 단어 목록 및/또는 암호 문구에 비표준 문자를 사용하는 것 같습니다. 잔액이나 거래 내역이 보이지 않으면 아래에서 자세한 내용을 읽어보세요.\n\n더 많은 정보를 얻으려면 클릭하십시오</string>
-    <string name="AccountRecovery_MigrationRequired">비표준 호환 지갑입니다. 자세한 내용은 아래를 참조하십시오.\n\n더 많은 정보를 얻으려면 클릭하십시오</string>
+    <string name="AccountRecovery_MigrationRequired">비표준 지갑입니다. 자금 손실 위험을 피하려면 표준 지갑으로 마이그레이션하세요. \n\n더 많은 정보를 얻으려면 클릭하세요</string>
     <!--Rooted Device-->
     <string name="RootedDevice_Button_Understand">이해합니다</string>
     <!--Welcome-->
@@ -85,7 +85,7 @@
     <string name="CreateWallet_Error_EmptyPassphrase">암호 문구는 필수 입력 사항입니다</string>
     <string name="CreateWallet_Error_PassphraseForbiddenSymbols">지원되는 기호만 사용하세요:  <![CDATA[A-Z a-z 0-9 \' " ` & / ? ! : ; . , ~ * $ = + - [ ](){} <> \ _ # @ | % ]]></string>
     <string name="CreateWallet_Error_InvalidConfirmation">암호 확인이 일치하지 않습니다</string>
-    <string name="CreateWallet_PassphraseDescription">암호는 지갑에 대한 추가 보안 계층을 추가합니다. 이러한 지갑을 복원하려면 사용자는 니모닉과 암호가 모두 필요했습니다.\n\n암호는 또한 사용자가 하나의 니모닉을 사용하지만 다른 암호를 사용하여 여러 코인 지갑을 쉽게 가질 수 있도록 합니다.</string>
+    <string name="CreateWallet_PassphraseDescription">패스프레이즈는 지갑에 추가 보안 계층을 제공합니다. 패스프레이즈로 보호된 지갑을 복원하려면 복구 문구와 패스프레이즈를 모두 입력해야 합니다.\n\n또한 패스프레이즈를 사용하면 같은 복구 문구에 서로 다른 패스프레이즈를 적용하여 독립적인 멀티 코인 지갑을 여러 개 만들 수 있습니다.</string>
     <!--Languages-->
     <string name="Language_English">영어</string>
     <string name="Language_Japanese">일본어</string>
@@ -107,20 +107,20 @@
     <string name="Restore_Error_MnemonicWordCount">복구 문구는 최소 12개의 단어를 포함해야 합니다.</string>
     <string name="Restore_Error_EmptyPassphrase">암호 문구는 필수 입력 사항입니다</string>
     <string name="Restore_InvalidChecksum">유효하지 않은 체크섬</string>
-    <string name="Restore_PassphraseDescription">이 연상 부호를 만들 때 사용한 암호 문구 입력.</string>
+    <string name="Restore_PassphraseDescription">패스프레이즈를 사용했다면 여기에 입력하세요. 다른 패스프레이즈를 입력하면 새 지갑이 생성됩니다.</string>
     <string name="Restore_Title">블록체인 선택</string>
     <string name="Restore_By">으로</string>
     <string name="Restore_RestoreBy">으로</string>
     <string name="Restore_RecoveryPhrase">복구 문구</string>
-    <string name="Restore_PrivateKey">개인 암호</string>
+    <string name="Restore_PrivateKey">개인 키</string>
     <string name="Restore_PrivateKeyHint">EVM 개인 키, BIP32 Root Key 또는 Account Extended Private Key 입력</string>
     <string name="Restore_PhraseHint">12, 15, 18, 21 또는 24단어 입력</string>
     <string name="Restore_NonStandardRestore">비표준 복원</string>
     <string name="Restore_NonStandard_Description">이 페이지는 비표준 지갑을 가지고 있는 Unstoppable 사용자를 위한 특별한 지갑 복원 메커니즘을 제공합니다. 일반적으로 이러한 지갑은 Unstoppable 버전 0.27 - 0.28에서 영어가 아닌 니모닉 단어 목록 및/또는 지갑 암호의 특수 문자(예: 분음 부호)를 사용하여 생성되었을 수 있습니다.\n\n영향을 받는 사용자인 경우 버전 0.29로 업데이트하면 지갑 잔액이 0으로 표시됩니다. 이 페이지에서는 비표준 지갑에 대한 액세스를 복원할 수 있습니다. 복원되면 새 지갑(표준 준수)을 만들고 그곳으로 자금을 옮기는 것이 좋습니다.</string>
     <string name="Restore_Bip_Recommended">(평균)</string>
-    <string name="Restore_PrivateKey_InvalidKey">잘못된 암호입니다</string>
+    <string name="Restore_PrivateKey_InvalidKey">유효하지 않은 키입니다</string>
     <string name="SelectContacts_All">모든</string>
-    <string name="Restore_BirthdayHeight">생일 신장</string>
+    <string name="Restore_BirthdayHeight">지갑 생성 블록 높이</string>
     <string name="Restore_ZCash_Birthday_Hint">000000000(선택 사항)</string>
     <string name="Restore_ZCash_RestoreAsNew">새 것으로 복원</string>
     <!--Backup-->
@@ -273,7 +273,7 @@
     <string name="Market_Filter_TimePeriod_5Y">5 년</string>
     <string name="Market_Sorting_Manual">수동</string>
     <string name="Market_Sorting_Gainers">이득자</string>
-    <string name="Market_Sorting_Losers">해자</string>
+    <string name="Market_Sorting_Losers">하락자</string>
     <string name="Market_Sorting_HighestCap">가장 높은 시가총액</string>
     <string name="Market_Sorting_LowestCap">가장 낮은 시가총액</string>
     <string name="Market_Filters_Select">%d 선택</string>
@@ -359,7 +359,7 @@
     <string name="Send_Confirmation_Mint">민트</string>
     <string name="Send_Confirmation_Burn">번</string>
     <string name="Send_Confirmation_To">에게</string>
-    <string name="Send_Confirmation_Own">아군</string>
+    <string name="Send_Confirmation_Own">본인</string>
     <string name="Send_Confirmation_Method">메소드</string>
     <string name="Send_Confirmation_Send_Button">전송</string>
     <string name="Send_Confirmation_Action">작업</string>
@@ -402,7 +402,7 @@
     <string name="SendEvmSettings_Title">고급의</string>
     <string name="SendEvmSettings_Nonce">트랜잭션 Nonce</string>
     <string name="SendEvmSettings_Nonce_Info">Nonce(논스)는 사용자 지갑 내에서 거래마다 고유한 정수값입니다. 보통 각 제출된 거래마다 증가하며 변경할 필요가 없습니다. 고급 사용자는 새 거래가 충분히 높은 수수료로 설정되어 이전 거래가 대신 확인되지 않도록 하기 위해 보류 중인 거래의 논스 값을 설정할 수 있습니다. (예를 들어, 거래 확인을 가속화하거나 거래 매개변수를 완전히 변경하려는 경우). 여러 보류 중인 거래가 동일한 논스를 가지면 일반적으로 가장 높은 수수료를 가진 거래만 확인됩니다.</string>
-    <string name="SendEvmSettings_SlippageTolerance">토큰 범위 설정</string>
+    <string name="SendEvmSettings_SlippageTolerance">슬리피지 허용 오차</string>
     <string name="SendEvmSettings_Error_NonceUsed_Title">중고 Nonce</string>
     <string name="SendEvmSettings_Error_NonceUsed">이 nonce를 사용하여 실행된 트랜잭션이 이미 존재합니다.</string>
     <!-- Fee Settings -->
@@ -461,7 +461,7 @@
     <string name="WalletConnect_SendTransactionRequest_ButtonSend">전송</string>
     <string name="WalletConnect_SignMessageRequest_Title">서명 요청</string>
     <string name="WalletConnect_Error_NoWallet">WalletConnect를 사용하려면 먼저 지갑을 생성하거나 가져와야 합니다</string>
-    <string name="WalletConnect_Error_NeedBackup">휴대전화 분실, 도난, 파손 등의 경우 지갑을 복구할 수 있도록 복구 문구 및 관련 비밀번호의 백업 사본을 만드십시오.</string>
+    <string name="WalletConnect_Error_NeedBackup">복구 문구와 관련 패스프레이즈의 백업을 만드세요. 휴대전화를 분실하거나 도난당하거나 파손된 경우 이를 사용해 지갑을 복원할 수 있습니다.</string>
     <string name="WalletConnect_Error_UnsupportedChainId">지원되지 않는 블록체인입니다</string>
     <string name="WalletConnect_Error_NoSuitableAccount">적합한 계정이 없습니다.</string>
     <string name="WalletConnect_Error_NoSuitableEvmKit">적합한 evm 키트가 없습니다.</string>
@@ -531,21 +531,21 @@
     <string name="Swap_SelectTokenIn">토큰 인 선택</string>
     <string name="Swap_SelectTokenOut">토큰 아웃 선택</string>
     <string name="Swap_EnterAmount">금액 입력</string>
-    <string name="Swap_Revoke">취소</string>
+    <string name="Swap_Revoke">철회</string>
     <string name="Swap_Revoking">철회...</string>
     <string name="Swap_Approve">승인</string>
     <string name="Swap_Approving">승인 중</string>
     <string name="Swap_Swapping">스와핑</string>
     <string name="Swap_Quoting">견적</string>
     <string name="Swap_Providers">경로</string>
-    <string name="Swap_AmountMin">(분)</string>
+    <string name="Swap_AmountMin">(최소)</string>
     <string name="Swap_AmountMax">(최대)</string>
     <string name="Swap_YouPay">지불하기</string>
     <string name="Swap_YouGet">얻기</string>
     <string name="Swap_Confirm_Title">확인</string>
     <!-- Swap Settings -->
-    <string name="SwapSettings_SlippageTitle">토큰 범위 설정</string>
-    <string name="SwapSettings_RecipientAddressTitle">귀하의 거래가 이 시간 이상 보류되면 원상 복귀됩니다</string>
+    <string name="SwapSettings_SlippageTitle">슬리피지 허용 오차</string>
+    <string name="SwapSettings_RecipientAddressTitle">수신자 주소</string>
     <string name="SwapSettings_Apply">적용</string>
     <string name="SwapSettings_Error_SlippageZero">올바르지 않은 슬립</string>
     <string name="SwapSettings_Error_SlippageTooLow">귀하의 거래가 실패할 것 같습니다.</string>
@@ -560,9 +560,9 @@
     <string name="SwapInfo_StatusSwapping">스왑</string>
     <string name="SwapInfo_StatusReceive">%s 수신</string>
     <!--Approve-->
-    <string name="Approve_RevokeAndApproveInfo">%s을(를) 교환하거나 새 금액을 취소하고 승인해야 합니다.</string>
+    <string name="Approve_RevokeAndApproveInfo">%s을(를) 교환할 수 있습니다. 그렇지 않으면 기존 승인을 철회하고 새 금액을 승인해야 합니다.</string>
     <string name="Approve_Spender">스펜더</string>
-    <string name="Approve_YouRevoke">당신은 취소</string>
+    <string name="Approve_YouRevoke">철회 금액</string>
     <!--Swap Unlock Access-->
     <string name="Swap_Approve_PageTitle">승인</string>
     <string name="Swap_Approve_Info">스마트 계약에 토큰 거래 권한을 부여하여 지정된 허용 금액을 설정합니다. 귀하의 잔액에 영향을 주지 않지만 승인을 위한 소액 수수료가 발생합니다. \n\n미래 거래를 위해 미리 더 높은 금액을 승인하는 것은 요청에 따른 승인보다 비용 효율적입니다.</string>
@@ -654,7 +654,7 @@
     <string name="TransactionInfoOptions_SpeedUp_Button">재전송</string>
     <string name="TransactionInfoOptions_Cancel_Title">취소</string>
     <string name="TransactionInfoOptions_Cancel_Button">트랜잭션 취소</string>
-    <string name="TransactionInfoOptions_Warning_TransactionInBlock">이미 차단된 거래</string>
+    <string name="TransactionInfoOptions_Warning_TransactionInBlock">이미 블록에 포함된 거래</string>
     <string name="TransactionInfoOptions_Rbf_ReplacedTransactions">대체된 거래</string>
     <string name="TransactionInfoOptions_Rbf_FeeTitle">수수료 (Sat)</string>
     <string name="TransactionInfoOptions_Rbf_FeeTooLow">수수료가 너무 낮음</string>
@@ -695,7 +695,7 @@
     <string name="Settings_JoinUnstoppables">Be Unstoppable</string>
     <string name="Settings_Donate">후원하기</string>
     <string name="Settings_DonateToken">기부하기 %s</string>
-    <string name="Settings_Donate_Addresses">구애</string>
+    <string name="Settings_Donate_Addresses">주소</string>
     <string name="SettingsSecurity_AutoLock_Immediate">즉시</string>
     <string name="SettingsSecurity_AutoLock_After1Min">1분</string>
     <string name="SettingsSecurity_AutoLock_After5Min">5분</string>
@@ -729,7 +729,7 @@
     <string name="Premium_UpgradeFeature_TradeSignals_Description">트레이딩 시그널 알림을 받아보세요.</string>
     <string name="Premium_UpgradeFeature_RobberyProtection_Description">물리적 위협 상황에서 스마트 자금 보안</string>
     <string name="Premium_UpgradeFeature_SecureSend_Description">사기 및 피싱 공격에 대한 효과적인 자동 보호</string>
-    <string name="Premium_UpgradeFeature_ScamProtection_Description">암호화폐 거래의 합법성 보장</string>
+    <string name="Premium_UpgradeFeature_ScamProtection_Description">가짜 또는 악성 dApp에 연결하려 할 때 경고합니다.</string>
     <string name="Premium_UpgradeFeature_PrioritySupport_Description">지갑 팀에 접근하여 신속한 기술 지원을 받으세요.</string>
     <string name="Premium_UpgradeFeature_SwapProtection_Description">스왑 중 봇이 자금을 탈취하지 못하도록 차단합니다.</string>
     <string name="Premium_DefenseSystem">방어 시스템</string>
@@ -763,7 +763,7 @@
     <string name="BackupManager_Restore">복구</string>
     <string name="BackupManager_BackupFileContents">백업 파일의 내용 목록</string>
     <string name="BackupManager_MergeTitle">주의!</string>
-    <string name="BackupManager_MergeButton">위젯 변경</string>
+    <string name="BackupManager_MergeButton">교체</string>
     <string name="BackupManager_MergeDescription">저장된 연락처가 백업의 데이터로 대체됩니다.</string>
     <string name="BackupManager_BackupRequired">백업이 필요합니다</string>
     <string name="BackupManager_WatchWallets">관찰 주소</string>
@@ -800,8 +800,8 @@
     <string name="SettingsSecurity_SortingShuffleDescription">랜덤 인덱싱</string>
     <string name="SettingsSecurity_SortingBip69">Deterministic Bip69</string>
     <string name="SettingsSecurity_SortingBip69Description">사전 색인 작성</string>
-    <string name="SettingsSecurity_SyncModeBlockchairDescription">빠르고 비공개, 중앙집중화</string>
-    <string name="SettingsSecurity_SyncModeHybridDescription">API + Blockchain</string>
+    <string name="SettingsSecurity_SyncModeBlockchairDescription">매우 빠름</string>
+    <string name="SettingsSecurity_SyncModeHybridDescription">빠름</string>
     <string name="SettingsSecurity_SyncModeBlockchain">블록체인으로 필터링</string>
     <string name="SettingsSecurity_SyncModeBlockchainDescription">느리지만 개인 정보 보호</string>
     <string name="SetDuressPin_Description">강압 모드용 비밀번호를 설정하세요</string>
@@ -894,9 +894,9 @@
     <string name="ManageAccount_BackupRequired_Title">백업이 필요합니다</string>
     <string name="ManageAccount_BackupRequired_Description">%2$s를 받기 전에 %1$s를 백업해야 합니다.</string>
     <string name="ManageAccount_Delete_ConfirmationRemove">장치에서 이 지갑을 삭제합니다.</string>
-    <string name="ManageAccount_Delete_ConfirmationLose">이 지갑의 개인 암호를 백업하지 않으면 귀하께서는 자금 접근을 하지 못합니다.</string>
+    <string name="ManageAccount_Delete_ConfirmationLose">이 지갑의 개인 키를 백업하지 않았다면 자금에 접근할 수 없게 됩니다.</string>
     <string name="ManageAccount_MigrationRequired_Title">마이그레이션 필요함</string>
-    <string name="ManageAccount_BirthdayHeight">생일 높이 %s</string>
+    <string name="ManageAccount_BirthdayHeight">%s 지갑 생성 블록 높이</string>
     <string name="ManageAccount_NWords">%s 단어</string>
     <string name="ManageAccount_NWordsWithPassphrase">암호 문구로 이루어진 %s 단어</string>
     <string name="ManageAccount_SwitchWallet_Title">지갑 변경</string>
@@ -1046,14 +1046,14 @@
     <string name="ExtendedKey_TapToShowPrivateKey">개인 키 보기</string>
     <string name="ExtendedKey_AccountInfo">할 일</string>
     <!-- Private Keys -->
-    <string name="PrivateKeys_Title">개인 암호</string>
+    <string name="PrivateKeys_Title">개인 키</string>
     <string name="PrivateKeys_EvmPrivateKey">EVM 개인 키</string>
     <string name="PrivateKeys_EvmPrivateKeyDescription">이 지갑은 EVM 기반 네트워크(예: Ethereum, BNB Smart Chain, Polygon, Avalanche)의 자산에 대한 완전한 제어 권한을 부여합니다.</string>
     <string name="PrivateKeys_StellarSecretKey">Stellar 비밀 키</string>
     <string name="PrivateKeys_StellarSecretKeyDescription">이 지갑은 Stellar 네트워크 자산에 대한 완전한 제어 권한을 부여합니다.</string>
     <string name="PrivateKeys_Bip32RootKeyDescription">지갑의 마스터 개인 키. 파생된 모든 계정과 자산에 대한 완전한 제어 권한을 부여합니다.</string>
     <string name="PrivateKeys_AccountExtendedPrivateKeyDescription">이 지갑은 Bitcoin 및 기타 UTXO 기반 자산(예: Litecoin, Bitcoin Cash, Dash)에 대한 완전한 제어 권한을 부여합니다.</string>
-    <string name="PrivateKeys_NeverShareWarning">복구 문구를 누구와도 공유하지 마십시오. Unstoppable 팀은 복구 문구를 요구하지 않습니다.</string>
+    <string name="PrivateKeys_NeverShareWarning">이 키를 누구와도 공유하지 마세요. Unstoppable Wallet 지원팀은 절대 이 키를 요구하지 않습니다.</string>
     <string name="PrivateKeys_MoneroPrivateKey">Monero 개인 키</string>
     <string name="PrivateKeys_MoneroPrivateKeyDescription">이 지갑은 Monero(XMR) 자산에 대한 완전한 제어 권한을 부여하며, 자금 사용 권한도 포함됩니다.</string>
     <string name="MoneroKeyType">유형</string>
@@ -1302,7 +1302,7 @@
     <string name="TechnicalAdvice_EmaBelow">아래</string>
     <string name="TechnicalAdvice_EmaGrowth">성장</string>
     <string name="TechnicalAdvice_EmaDecrease">감소</string>
-    <string name="TechnicalAdvice_EmaAdvice">EMA 200. 전반적인 센티먼트와 트렌드를 결정합니다. 자산의 일일 가격은 EMA(%1$s)에 %2$s 위치합니다. 이는 전반적으로 자산이 %3$s으로 설정되어 있음을 의미합니다.</string>
+    <string name="TechnicalAdvice_EmaAdvice">EMA 200. 전반적인 심리와 추세를 결정합니다. 자산의 일일 가격은 EMA보다 %1$s에 있습니다 (%2$s). 이는 전반적으로 자산이 %3$s 추세임을 의미합니다.</string>
     <string name="TechnicalAdvice_MacdPositive">위</string>
     <string name="TechnicalAdvice_MacdNegative">아래</string>
     <string name="TechnicalAdvice_MacdAdvice">MACD. 평균 가격 변화를 고려하여 추세의 강도를 평가합니다. 히스토그램의 일일 값은 %1$s입니다 (%2$s). 전반적으로 자산의 가격이 %3$s 움직일 수 있습니다.</string>
@@ -1320,7 +1320,7 @@
     <string name="Detectors_IssuesCount">문제점 %d</string>
     <!--Rate list-->
     <string name="RateList_TopGainers">이득자</string>
-    <string name="RateList_TopLosers">해자</string>
+    <string name="RateList_TopLosers">하락자</string>
     <string name="Market_DaysAgo">%d일 전에</string>
     <string name="Market_HoursAgo">%d시간 전에</string>
     <string name="Market_MinutesAgo">%d분 전에</string>
@@ -1344,7 +1344,7 @@
     <string name="Alert_DeviceIsRootedWarning">Unstoppable 팀은 루트 없는 (탈옥 없는) 전화에서만 앱을 실행할 것을 권장드립니다./n/n루트 장치를 사용할 때 앱은 더 이상 악성 소프트웨어로부터 암호 화폐의 안전을 보장할 수 없습니다.</string>
     <!--OS Pin-->
     <string name="OSPin_Confirm_Title">휴대폰 PIN 번호</string>
-    <string name="OSPin_Confirm_Desciption">이 앱을 사용하시려면 휴대 전화에 비밀번호 (잠금 화면) 이 활성화 되어야 합니다. \n\n안드로이드 설정에서 활성화 하도록 설정 할 수 있습니다.\n\nOS 수준에서 PIN 번호를 비활성화 하시게 되면 안전한 저장에 대한 보안 조치로 인해 이전에 저장된 데이터가 유효하지 않게 되는 것을 명심하세요. 귀하께서는 지갑으로 돌아가시려면 지갑 암호를 복원해야 합니다.</string>
+    <string name="OSPin_Confirm_Desciption">이 앱을 사용하시려면 휴대 전화에 비밀번호 (잠금 화면) 이 활성화 되어야 합니다. \n\n안드로이드 설정에서 활성화 하도록 설정 할 수 있습니다.\n\nOS 수준에서 PIN 번호를 비활성화 하시게 되면 안전한 저장에 대한 보안 조치로 인해 이전에 저장된 데이터가 유효하지 않게 되는 것을 명심하세요. 지갑으로 돌아가려면 지갑 키를 복원해야 합니다.</string>
     <string name="OSPin_Prompt_Desciption">이 앱은 앱 자체가 아닌 안드로이드의 안전한 저장소에 지갑의 중요한 데이터를 유지하려면 휴대 전화의 PIN 번호가 필요합니다.</string>
     <!--Unlock-->
     <string name="Unlock_Passcode">비밀번호</string>
@@ -1372,14 +1372,14 @@
     <string name="Contacts_Backup">백업 연락처</string>
     <string name="Contacts_Restore">연락처 복원</string>
     <string name="Contacts_Restore_Warning">이 작업은 연락처를 완전히 덮어쓰고 기존 연락처 목록을 삭제합니다. 연락처 목록을 바꾸시겠습니까?</string>
-    <string name="Contacts_AddressesCount">구애: %s</string>
+    <string name="Contacts_AddressesCount">주소: %s</string>
     <string name="Contacts_NewContact">새로운 연락처</string>
     <string name="Contacts_AddNewContact">새 연락처 추가</string>
     <string name="Contacts_NameHint">이름</string>
     <string name="Contacts_AddAddress">주소 추가</string>
     <string name="Contacts_AddAddress_NewContact">새 연락처 등록</string>
     <string name="Contacts_AddAddress_ExistingContact">기존 연락처에 추가</string>
-    <string name="Contacts_AddAddress_Replace">위젯 변경</string>
+    <string name="Contacts_AddAddress_Replace">교체</string>
     <string name="Contacts_AddAddress_ReplaceWarning">선택된 연락처는 이미 %1$s에 주소가 있습니다. 이 작업은 %2$s 주소를 %3$s로 대체합니다?</string>
     <string name="Contacts_AddressHint">주소 또는 도메인</string>
     <string name="Contacts_DeleteContact">연락처 삭제</string>
@@ -1490,7 +1490,7 @@
     <string name="BirthdayDatePicker_Title">날짜 선택</string>
     <string name="BirthdayHeight_Description">블록 높이를 변경하거나 대략적인 날짜를 선택하여 트랜잭션 기록을 다시 스캔할 수 있습니다.</string>
     <string name="BirthdayHeight_Rescan">재스캔</string>
-    <string name="BirthdayHeight_RestoreDescription">더 빠른 동기화를 위해 지갑의 생일 키를 입력하세요.</string>
+    <string name="BirthdayHeight_RestoreDescription">지갑은 기본 시작 지점부터 복원됩니다. 블록 높이를 변경하거나 대략적인 지갑 생성 날짜를 선택할 수 있습니다.</string>
     <string name="Button_CopyError">오류 복사</string>
     <string name="Button_UnderstandAndContinue">이해했으며 계속합니다</string>
     <string name="Button_View">보기</string>

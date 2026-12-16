@@ -50,7 +50,7 @@
     <string name="Passphrase">عبارت عبور</string>
     <string name="ConfirmPassphrase">تاييد</string>
     <string name="CreateWallet_N_Words">%s کلمه</string>
-    <string name="CreateWallet_Error_EmptyPassphrase">رمز عبور نمی تواند خالی باشد</string>
+    <string name="CreateWallet_Error_EmptyPassphrase">عبارت عبور نمی‌تواند خالی باشد</string>
     <string name="CreateWallet_Error_InvalidConfirmation">تأیید عبارت عبور مطابقت ندارد</string>
     <!--Languages-->
     <string name="Language_English">انگلیسی</string>
@@ -69,7 +69,7 @@
     <string name="RateApp_Button_NotNow">الان نه</string>
     <!--Restore-->
     <string name="Restore_Error_MnemonicWordCount">عبارت بازیابی باید حداقل 12 کلمه داشته باشد.</string>
-    <string name="Restore_Error_EmptyPassphrase">رمز عبور نمی تواند خالی باشد</string>
+    <string name="Restore_Error_EmptyPassphrase">عبارت عبور نمی‌تواند خالی باشد</string>
     <string name="Restore_InvalidChecksum">Checksum نامعتبر است</string>
     <string name="Restore_Title">انتخاب زنجیره های بلوکی</string>
     <string name="Restore_By">By</string>
@@ -213,7 +213,7 @@
     <string name="SwapSettings_Error_SlippageTooLow">تراکنش شما احتمالاً ناموفق است.</string>
     <string name="SwapSettings_Error_SlippageTooHigh">تحمل لغزش نمی تواند بیشتر باشد از %s%%</string>
     <string name="SwapSettings_Error_InvalidAddress">آدرس نامعتبر</string>
-    <string name="SwapSettings_Warning_UnusualSlippage">معامله شما می تواند پیشرو باشد</string>
+    <string name="SwapSettings_Warning_UnusualSlippage">معامله شما ممکن است هدف فرانت‌ران (front-running) قرار گیرد</string>
     <!-- Swap Confirmation -->
     <string name="Activate_InsufficientBalance_Title">موجودی ناکافی</string>
     <!-- Swap History -->
@@ -294,7 +294,7 @@
     <string name="SettingsCurrency_Title">ارز مرجع</string>
     <string name="SettingsCurrency_Other">غیره</string>
     <string name="SettingsCurrency_DisclaimerTitle">سلب مسئولیت</string>
-    <string name="SettingsCurrency_DisclaimerText">The exchange rate data provided by a third party service Coingecko.com\n\nUnstoppable wallet app doesn\'t guarantee these values are always correct and match market data. The chance for inconsistency is higher if you select any base currency other than %s.</string>
+    <string name="SettingsCurrency_DisclaimerText">داده‌های نرخ تبدیل توسط یک سرویس شخص ثالث - CoinGecko.com - ارائه می‌شود.\n\nاپلیکیشن کیف پول Unstoppable تضمین نمی‌کند که این مقادیر همیشه درست باشند و با داده‌های بازار مطابقت داشته باشند. اگر ارز پایه‌ای غیر از %s انتخاب کنید، احتمال ناهماهنگی بیشتر است.</string>
     <!--Settings-->
     <string name="Settings_Title">تنظيمات</string>
     <string name="Settings_BaseCurrency">ارز مرجع</string>
@@ -459,7 +459,7 @@
     <string name="WidgetList_Config_Title">انتخاب نوع</string>
     <!--Alert-->
     <string name="Alert_KeysInvalidatedTitle">خطای کلید اصلی اندروید</string>
-    <string name="Alert_KeysInvalidatedDescription">داده رمزگذاری شده که کیف پول شما را نگه داشته است اخیراً باطل نشده است زیرا صفحه قفل اندروید شما تغییر کرده است</string>
+    <string name="Alert_KeysInvalidatedDescription">داده رمزگذاری‌شده‌ای که کیف پول شما را نگه می‌داشت اخیراً باطل شد، زیرا قفل صفحه اندروید شما تغییر کرده است</string>
     <string name="Alert_TitleWarning">هشدار</string>
     <!--OS Pin-->
     <string name="OSPin_Confirm_Title">كد تلفن</string>
@@ -705,7 +705,7 @@
     <string name="WalletConnect_Verify_Mismatch">این درخواست از %s می‌آید که با سایتی که ادعا می‌کند منطبق نیست. این یک تکنیک فیشینگ رایج است.</string>
     <string name="WalletConnect_Verify_Mismatch_NoOrigin">این درخواست از سایتی متفاوت می‌آید تا سایتی که ادعا می‌کند. این یک تکنیک فیشینگ رایج است.</string>
     <string name="WalletConnect_Verify_Scam_Title">کلاهبرداری شناخته شده!</string>
-    <string name="WalletConnect_Verify_Scam">این سایت در فهرست دامنه‌های مخرب شناخته شدگی است. اتصال بسیار احتمال دارد که هزینه‌ای برای شما داشته باشد.</string>
+    <string name="WalletConnect_Verify_Scam">این سایت در فهرست دامنه‌های مخرب شناخته‌شده قرار دارد. اتصال به آن به احتمال بسیار زیاد باعث از دست رفتن دارایی‌های شما می‌شود.</string>
     <string name="WalletConnect_Verify_Unknown_Title">سایت تایید نشده</string>
     <string name="WalletConnect_Verify_Unknown">هویت این سایت نتوانست تایید شود. آدرس را به دقت بررسی کنید قبل از اتصال.</string>
     <string name="WalletConnect_TypedData_Contract">قرارداد</string>
@@ -1193,7 +1193,7 @@
     <string name="TonConnect_ChooseWallet">انتخاب کیف پول</string>
     <string name="WalletConnect_SendTransactionRequest_Title">ارسال تراکنش</string>
     <string name="WalletConnect_Error_NoWallet">پیش از استفاده از WalletConnect باید یک کیف پول بسازید یا وارد کنید</string>
-    <string name="WalletConnect_Error_NeedBackup">از عبارت بازیابی و رمز عبور مرتبط با آن پشتیبان تهیه کنید. با این‌ها می‌توانید در صورت گم شدن، سرقت یا آسیب دیدن گوشی، کیف پول خود را بازیابی کنید.</string>
+    <string name="WalletConnect_Error_NeedBackup">از عبارت بازیابی و عبارت عبور مرتبط با آن پشتیبان تهیه کنید. با این‌ها می‌توانید در صورت گم شدن، سرقت یا آسیب دیدن گوشی، کیف پول خود را بازیابی کنید.</string>
     <string name="WalletConnect_Error_UnsupportedChainId">بلاکچین پشتیبانی‌نشده</string>
     <string name="WalletConnect_Error_UnsupportedChains">زنجیره‌های پشتیبانی‌نشده: %s</string>
     <string name="WalletConnect_Error_UnsupportedMethods">متدهای پشتیبانی‌نشده: %s</string>

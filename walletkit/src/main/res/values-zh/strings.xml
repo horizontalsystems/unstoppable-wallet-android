@@ -72,7 +72,7 @@
     <string name="Keyboard">键盘</string>
     <string name="AccountRecovery_Note">备注</string>
     <string name="AccountRecovery_MigrationRecommended">这个钱包似乎在其密码列表和/或密码短语中使用了非标准字符。 如果您没有看到余额或交易，请阅读下面的详细信息。\n\n点击获取更多信息</string>
-    <string name="AccountRecovery_MigrationRequired">这是一个不符合标准的钱包。 详情请阅读下文。\n\n点击获取更多信息</string>
+    <string name="AccountRecovery_MigrationRequired">这是一个非标准钱包。请迁移到标准钱包，以避免资金损失的风险。\n\n点击获取更多信息</string>
     <!--Rooted Device-->
     <string name="RootedDevice_Button_Understand">我理解</string>
     <!--Welcome-->
@@ -80,15 +80,15 @@
     <string name="CreateWallet_Advanced_Title">高级</string>
     <string name="CreateWallet_Mnemonic">恢复码</string>
     <string name="CreateWallet_Wordlist">字符列表</string>
-    <string name="Passphrase">密码</string>
+    <string name="Passphrase">密码短语</string>
     <string name="Password">密码</string>
     <string name="ConfirmPassphrase">确认</string>
     <string name="CreateWallet_N_WordsRecommended">%s 个单词(推荐)</string>
     <string name="CreateWallet_N_Words">%s 个单词</string>
-    <string name="CreateWallet_Error_EmptyPassphrase">助记词不能为空</string>
+    <string name="CreateWallet_Error_EmptyPassphrase">密码短语不能为空</string>
     <string name="CreateWallet_Error_PassphraseForbiddenSymbols">请只使用支持的符号： <![CDATA[A-Z a-z 0-9 \' " & / ? ！: ; 。 ，~ * $ = + - [ ](){} <> \ _ # @ | % ]]></string>
     <string name="CreateWallet_Error_InvalidConfirmation">确认密码不匹配</string>
-    <string name="CreateWallet_PassphraseDescription">密码为钱包提供了额外的一层安全保护。 hen 恢复受密码保护的钱包，用户必须同时提供恢复短语和密码。\n\n密码还允许用户只要使用不同的密码，就可以从同一个mnemonic创建多个独立的多币钱包。</string>
+    <string name="CreateWallet_PassphraseDescription">密码短语为钱包提供额外一层安全保护。恢复受密码短语保护的钱包时，用户必须同时提供恢复短语和密码短语。\n\n密码短语还允许用户仅通过使用不同的密码短语，就能从同一恢复短语创建多个独立的多币种钱包。</string>
     <!--Languages-->
     <string name="Language_English">汉语</string>
     <string name="Language_Japanese">日语</string>
@@ -112,9 +112,9 @@
     <!--Restore-->
     <string name="Restore_Advanced_Title">高级</string>
     <string name="Restore_Error_MnemonicWordCount">恢复码必须至少包含 12 个单词。</string>
-    <string name="Restore_Error_EmptyPassphrase">助记词不能为空</string>
+    <string name="Restore_Error_EmptyPassphrase">密码短语不能为空</string>
     <string name="Restore_InvalidChecksum">校验和无效</string>
-    <string name="Restore_PassphraseDescription">输入您在创建此助记词时使用的密码.</string>
+    <string name="Restore_PassphraseDescription">如果您使用了密码短语，请在此输入。使用不同的密码短语将创建一个新钱包。</string>
     <string name="Restore_Title">选择区块链</string>
     <string name="Restore_By">由</string>
     <string name="Restore_RestoreBy">由</string>
@@ -352,7 +352,7 @@
     <string name="Balance_Receive_SubaddressesTransactions">交易: %s</string>
     <string name="Balance_Zcash_UnshieldedBalanceDetected_Info_Title">检测到透明ZEC</string>
     <string name="Balance_Zcash_UnshieldedBalance_Info_Title">透明金额</string>
-    <string name="Balance_Zcash_UnshieldedBalance_Info_Description">现在我们的钱包无法使用透明平衡，但这笔钱可以由其他钱包使用 t-address 支持使用</string>
+    <string name="Balance_Zcash_UnshieldedBalance_Info_Description">您在透明地址中持有 ZEC 余额。要在 Unstoppable 中使用，必须将其屏蔽（shield）以实现完全隐私。</string>
     <string name="Balance_Zcash_Transparent">透明的</string>
     <string name="Balance_Zcash_TransparentDescription">用于从不支持受保护地址的交易所或服务接收资金。</string>
     <!--Send-->
@@ -424,7 +424,7 @@
     <string name="Send_Sending">正在发送</string>
     <string name="Send_UnexpectedError">意外错误</string>
     <string name="Send_UnexpectedError_Description">发送您的交易时出了错。请重试或复制错误代码并联系支持者。</string>
-    <string name="Send_Warning_LowFee">警告！有被骗的风险</string>
+    <string name="Send_Warning_LowFee">警告！交易有被卡住的风险</string>
     <string name="Send_Error_LowFee">手续费错误</string>
     <string name="Send_Error_LowFee_Description">费用率太低。</string>
     <string name="Send_Warning_LowFee_Description">交易可能被卡或失败</string>
@@ -436,7 +436,7 @@
     <string name="SendEvmSettings_Nonce">交易nonce</string>
     <string name="SendEvmSettings_EditFee">编辑费用</string>
     <string name="SendEvmSettings_Nonce_Info">Nonce是用于用户钱包内的交易的一个唯一的整数值。它通常随着每一个提交的交易而增加且不需要更改。高级用户可以将其设置为等于一个待定交易的nonce，以便取消和取代该交易，只要新的交易具备足够高的费用来防止旧的交易得到确认即可（例如，他们可能需要加快其确认，或者完全更改交易参数）。当多个待定交易具有相同的nonce时，只有一个会得到确认，通常是具有最高费用的那一个。</string>
-    <string name="SendEvmSettings_SlippageTolerance">无效滑点</string>
+    <string name="SendEvmSettings_SlippageTolerance">滑点容忍度</string>
     <string name="SendEvmSettings_SlippageTolerance_Info">您交换的最高可接受价格偏差。超过这个限制交易将被恢复。</string>
     <string name="SendEvmSettings_Error_NonceUsed_Title">已用nonce</string>
     <string name="SendEvmSettings_Error_NonceUsed">使用此nonce执行的交易已存在。</string>
@@ -622,7 +622,7 @@
     <string name="SwapConfirm_MevDescription">开启保护，保护您的交换，避免丢失机器人的价值。</string>
     <string name="SwapError_FailedToFetchQuote">获取报价失败。</string>
     <!-- Swap Settings -->
-    <string name="SwapSettings_SlippageTitle">无效滑点</string>
+    <string name="SwapSettings_SlippageTitle">滑点容忍度</string>
     <string name="SwapSettings_RecipientAddressTitle">接收人地址</string>
     <string name="SwapSettings_Apply">应用</string>
     <string name="SwapSettings_Error_SlippageZero">没有滑点</string>
@@ -836,7 +836,7 @@
     <string name="SettingsBanner_DonateExclusivelyOnFDroid">仅在 F-Droid 上</string>
     <string name="SettingsBanner_DonateUnstoppableWalletGivesYouAdvancedFeatures">不可阻挡的钱包给你高级功能—没有订阅，没有限制：</string>
     <string name="SettingsBanner_DonateFeatureFullAnalytics">关于令牌的完整分析和数据</string>
-    <string name="SettingsBanner_DonateFeaturePrivacy">隐私模式 &amp; 冒险模式</string>
+    <string name="SettingsBanner_DonateFeaturePrivacy">隐私模式 &amp; 胁迫模式</string>
     <string name="SettingsBanner_DonateFeatureSignals">充满信心的贸易信号</string>
     <string name="SettingsBanner_DonateFeatureAddress">地址黑名单检查</string>
     <string name="SettingsBanner_DonateFeatureAdvanced">高级资产搜索和过滤器</string>
@@ -863,16 +863,16 @@
     <string name="Premium_OnePurchaseUnlocksAllPremium">一次购买将解锁所有高级功能。</string>
     <string name="Premium_UpgradeFeature_AdvancedSearch">進階搜尋</string>
     <string name="Premium_UpgradeFeature_TradeSignals">信號與趨勢</string>
-    <string name="Premium_UpgradeFeature_RobberyProtection">脅迫模式</string>
-    <string name="Premium_UpgradeFeature_SecureSend">詐騙防護</string>
+    <string name="Premium_UpgradeFeature_RobberyProtection">抢劫保护</string>
+    <string name="Premium_UpgradeFeature_SecureSend">安全发送</string>
     <string name="Premium_UpgradeFeature_ScamProtection">Scam 保护</string>
     <string name="Premium_UpgradeFeature_PrioritySupport">VIP 支持</string>
     <string name="Premium_UpgradeFeature_SwapProtection">交换保护</string>
     <string name="Premium_UpgradeFeature_AdvancedSearch_Description">篩選代幣以縮小搜尋範圍。</string>
     <string name="Premium_UpgradeFeature_TradeSignals_Description">接收交易訊號提醒。</string>
-    <string name="Premium_UpgradeFeature_RobberyProtection_Description">面對實體威脅時的智能資金安全保障</string>
-    <string name="Premium_UpgradeFeature_SecureSend_Description">有效自動防護詐騙和釣魚攻擊</string>
-    <string name="Premium_UpgradeFeature_ScamProtection_Description">確保您的加密貨幣操作合法性</string>
+    <string name="Premium_UpgradeFeature_RobberyProtection_Description">在您被迫解锁应用的情况下保护您的资金安全。</string>
+    <string name="Premium_UpgradeFeature_SecureSend_Description">防止将资金发送至高风险或钓鱼地址。</string>
+    <string name="Premium_UpgradeFeature_ScamProtection_Description">在连接到虚假或恶意 dApps 时向您发出警告。</string>
     <string name="Premium_UpgradeFeature_PrioritySupport_Description">直接聯繫錢包團隊獲取快速技術支援。</string>
     <string name="Premium_UpgradeFeature_SwapProtection_Description">阻止机器人在兑换过程中窃取资产。</string>
     <string name="Premium_DefenseSystem">防御系统</string>
@@ -928,7 +928,7 @@
     <string name="BackupManager_AppSettingsTitle">应用设置</string>
     <string name="BackupManager_AppSettingsDescription">语言、 货币、 外观 ...</string>
     <!-- Privacy  -->
-    <string name="Privacy_Information">不可阻挡的不是\n无法收集个人数据，例如您的余额或钱包地址。我们只使用匿名数据来改进应用程序。</string>
+    <string name="Privacy_Information">Unstoppable 不会收集您的余额或钱包地址等个人数据。我们仅使用匿名数据来改进应用。</string>
     <string name="ShareUiData">共享界面数据</string>
     <string name="ShareUiDataDescription">此设置允许您关闭分析并保持您的活动完全隐私。</string>
     <!-- Security Center -->
@@ -953,7 +953,7 @@
         \n\n广播时即时显示为挂起的交易(粉刷同步) 但隐私和对节点的依赖性较低)。
         \n\n\n Off -&gt; 交易仅在网络确认后显示(较慢) 但更加安全和更加私人)。</string>
     <string name="MoneroNodeSettings_Trusted">信任的</string>
-    <string name="MoneroNodeSettings_Description">选择节点不可阻止应用应用于同步钱包(s)。</string>
+    <string name="MoneroNodeSettings_Description">选择 Unstoppable 应用用于同步钱包的节点。</string>
     <!--Btc Blockchain Settings -->
     <string name="BtcBlockchainSettings_RestoreSourceChangeWarning">在更改源后，钱包将必须重新同步自己。</string>
     <string name="BtcBlockchainSettings_RestoreSourceSettingsDescription">通过交易为恢复钱包选择数据源。</string>
@@ -972,26 +972,26 @@
     <string name="SettingsSecurity_SortingBip69">BIP69</string>
     <string name="SettingsSecurity_SortingBip69Description">词典索引</string>
     <string name="SettingsSecurity_SyncModeBlockchair">Blockchair API</string>
-    <string name="SettingsSecurity_SyncModeBlockchairDescription">快速、私密、中心化</string>
-    <string name="SettingsSecurity_SyncModeHybridDescription">API + Blockchain</string>
+    <string name="SettingsSecurity_SyncModeBlockchairDescription">非常快</string>
+    <string name="SettingsSecurity_SyncModeHybridDescription">快</string>
     <string name="SettingsSecurity_SyncModeBlockchain">按区块链过滤</string>
     <string name="SettingsSecurity_SyncModeBlockchainDescription">慢，私密.</string>
     <string name="SettingsSecurity_HideSuspiciousTxs">隐藏可疑Txs</string>
     <string name="SettingsSecurity_HideSuspiciousTxs_Description">隐藏经常用于钓鱼攻击的可疑小规模转帐。</string>
     <string name="SetDuressPin_Description">设置脅迫模式密码</string>
-    <string name="EditDuressPin_Title">编辑货币密码</string>
-    <string name="EditDuressPin_Description">输入新的密码来复位模式</string>
-    <string name="DuressPin_Title">服用模式</string>
+    <string name="EditDuressPin_Title">编辑胁迫密码</string>
+    <string name="EditDuressPin_Description">输入胁迫模式的新密码</string>
+    <string name="DuressPin_Title">胁迫模式</string>
     <string name="DuressPin_Description">此模式允许用户设置多个应用解锁密码，每个密码仅显示指定的钱包。在受到胁迫或威胁的情况下，可通过使用特定密码保护选定钱包的安全。</string>
     <string name="DuressPin_Notes">注意事项</string>
     <string name="DuressPin_Notes_Biometrics_Title">生物认证</string>
-    <string name="DuressPin_Notes_Biometrics_Description">生物鉴别认证功能可以解锁时尚模式。您可以禁用生物鉴别认证以方便。</string>
+    <string name="DuressPin_Notes_Biometrics_Description">生物识别认证功能可以解锁胁迫模式。您可以为方便而禁用生物识别认证。</string>
     <string name="DuressPin_Notes_PasscodeDisabling_Title">密码已禁用</string>
-    <string name="DuressPin_Notes_PasscodeDisabling_Description">在主模式下禁用密码将自动重置压力模式。</string>
+    <string name="DuressPin_Notes_PasscodeDisabling_Description">在主模式下禁用密码将自动重置胁迫模式。</string>
     <string name="DuressPin_Notes_PasscodeChange_Title">密码更改</string>
-    <string name="DuressPin_Notes_PasscodeChange_Description">更改时尚模式中的密码也会更改当前模式下的密码。</string>
+    <string name="DuressPin_Notes_PasscodeChange_Description">在胁迫模式中更改密码，也会更改该模式当前的密码。</string>
     <string name="DuressPinSelectAccounts_Title">选择钱包</string>
-    <string name="DuressPinSelectAccounts_Description">选择将显示在时尚模式中的钱包。</string>
+    <string name="DuressPinSelectAccounts_Description">选择将在胁迫模式中显示的钱包。</string>
     <string name="DuressPinSelectAccounts_SectionWallets_Title">战利品</string>
     <string name="DuressPinSelectAccounts_SectionWatchWallets_Title">观看战利品</string>
     <!--Setting_Tell Friends-->
@@ -1077,7 +1077,7 @@
     <string name="ManageAccount_MigrationRequired_Title">需要迁移</string>
     <string name="ManageAccount_BirthdayHeight">%s 生日高度</string>
     <string name="ManageAccount_NWords">%s 个单词</string>
-    <string name="ManageAccount_NWordsWithPassphrase">%s 个单词的密码</string>
+    <string name="ManageAccount_NWordsWithPassphrase">%s 个单词（含密码短语）</string>
     <string name="ManageAccount_SwitchWallet_Title">切换钱包</string>
     <string name="ManageAccount_Wallets">钱包</string>
     <string name="ManageAccount_WatchAddresses">观察地址</string>
@@ -1189,7 +1189,7 @@
     <string name="Balance_Receive_BackupRequired_Description">您需要备份 %1$s</string>
     <!--Network Settings-->
     <!-- Show Key -->
-    <string name="ShowKey_Passphrase">密码</string>
+    <string name="ShowKey_Passphrase">密码短语</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Text">作为一项安全措施，我们建议不要复制私钥。</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Proceed">我将冒险使用此操作</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Cancel">不复制</string>
@@ -1238,13 +1238,13 @@
     <string name="PrivateKeys_Bip32RootKeyDescription">钱包的主密钥对所有衍生账户和资产都具有完全控制权。</string>
     <string name="PrivateKeys_AccountExtendedPrivateKey">账户扩展私钥</string>
     <string name="PrivateKeys_AccountExtendedPrivateKeyDescription">在这个钱包中授予对比特币和其他基于 UTXO的资产的完全控制权(例如Litecoin、比特币Cash、Dash)。</string>
-    <string name="PrivateKeys_NeverShareWarning">永远不会与任何人分享您的恢复短语。无法阻止的团队将永远不会要求您的恢复短语。</string>
-    <string name="PrivateKeys_MoneroPrivateKey">单声道私钥</string>
+    <string name="PrivateKeys_NeverShareWarning">切勿与任何人分享此密钥。Unstoppable 钱包支持团队绝不会向您索要它。</string>
+    <string name="PrivateKeys_MoneroPrivateKey">Monero 私钥</string>
     <string name="PrivateKeys_MoneroPrivateKeyDescription">对这个钱包内的Monero (XMR)资产给予完全控制，包括使用资金的能力。</string>
     <string name="MoneroKeyType">类型</string>
     <string name="MoneroKeyType_Spend">支出</string>
     <string name="MoneroKeyType_View">查看</string>
-    <string name="MoneroKeyType_Private">单声道私钥</string>
+    <string name="MoneroKeyType_Private">Monero 私钥</string>
     <string name="MoneroKeyType_Public">Monero 公钥</string>
     <!-- Public Keys -->
     <string name="PublicKeys_Title">公钥</string>
@@ -1269,7 +1269,7 @@
     <!-- Enable Token -->
     <!-- Add Token -->
     <string name="AddToken_Title">添加代币</string>
-    <string name="AddToken_CoinName">代币图片</string>
+    <string name="AddToken_CoinName">代币名称</string>
     <string name="AddToken_CoinCode">代币代码</string>
     <string name="AddToken_Decimals">小数</string>
     <string name="AddToken_AddressOrSymbol">智能合约地址</string>
@@ -1365,7 +1365,7 @@
     <string name="CoinPage_OscillatorsSettings">震荡指标</string>
     <string name="CoinPage_EmaSettingsDescription">在技术分析中，EMA、SMA和WMA正在移动平均值：\n\nEMA强调最近的价格以便更快的反应。\n一般趋势视图的SMA平均价格数据。\nWMA 通过线性加权最近数据平衡敏感度和噪声减少.</string>
     <string name="CoinPage_RsiSettingsDescription">相对力量指数（RSI）是一种衡量价格速度和变化的动力，能够识别出已经购买(超过70)或出售过量(低于30)市场条件。 它还能够通过差异发现价格逆转。</string>
-    <string name="CoinPage_MacdSettingsDescription">移动平均趋同差(MACD)是一个动态指标，它追踪两种证券价格的环境管理协议之间的关系。 它表明当MACD线(12期间EMA 减26期EMA)跨越9期EMA时即信号线时有机会购买或出售。</string>
+    <string name="CoinPage_MacdSettingsDescription">移动平均线趋同/背离指标（MACD）是一种动量指标，用于追踪证券价格的两条 EMA 之间的关系。当 MACD 线（12 周期 EMA 减去 26 周期 EMA）穿越 9 周期 EMA（即信号线）时，会提示买入或卖出机会。</string>
     <string name="CoinPage_Type">类型</string>
     <string name="CoinPage_Period">句号</string>
     <string name="CoinPage_RsiLength">RSI 长度</string>
@@ -1483,8 +1483,8 @@
     <string name="CoinAnalytics_CountItems">%d条新闻</string>
     <string name="TechnicalAdvice_Title">技术指标</string>
     <string name="TechnicalAdvice_IndicatorsDisclaimer">请记住始终要进行风险管理，并注意这不是财务建议</string>
-    <string name="TechnicalAdvice_OverBought">已购买过期的</string>
-    <string name="TechnicalAdvice_OverSold">超价</string>
+    <string name="TechnicalAdvice_OverBought">超买</string>
+    <string name="TechnicalAdvice_OverSold">超卖</string>
     <string name="TechnicalAdvice_Down">向下</string>
     <string name="TechnicalAdvice_Up">上</string>
     <string name="TechnicalAdvice_OverMain">资产的行动是有风险的。</string>
@@ -1503,7 +1503,7 @@
     <string name="TechnicalAdvice_EmaBelow">下面</string>
     <string name="TechnicalAdvice_EmaGrowth">发展</string>
     <string name="TechnicalAdvice_EmaDecrease">减少</string>
-    <string name="TechnicalAdvice_EmaAdvice">EMA 200。确定总体情绪和趋势。资产的日价格位于 EMA (%1$s) %2$s。这意味着全球资产已设定为 %3$s。</string>
+    <string name="TechnicalAdvice_EmaAdvice">EMA 200。确定总体情绪和趋势。资产的日价格位于 EMA %1$s（%2$s）。这意味着从全局来看，该资产趋于%3$s。</string>
     <string name="TechnicalAdvice_MacdPositive">以上</string>
     <string name="TechnicalAdvice_MacdNegative">下面</string>
     <string name="TechnicalAdvice_MacdAdvice">MACD。考虑平均价格变动来评估趋势的强度。直方图的每日值为%1$s(%2$s）。该资产的价格全球可能会移动%3$s。</string>
@@ -1609,7 +1609,7 @@
     <string name="BackupManager_CountWallets">%d 个钱包</string>
     <string name="AddZanoNode_AddNode">添加节点</string>
     <string name="AddZanoNode_NodeUrl">节点 URL</string>
-    <string name="ZanoNodeSettings_Description">选择 Unstoppable 应用应使用的节点来同步钱包。</string>
+    <string name="ZanoNodeSettings_Description">选择 Unstoppable 应用用于同步钱包的节点。</string>
     <string name="ZanoNodeSettings_AutoSelectDescription">当所选节点不可用时切换到其他节点</string>
     <string name="LocalBackup_ProtectBackup">保护备份</string>
     <string name="LocalBackup_ProtectBackupDescription">创建密码以保护您的备份文件。</string>

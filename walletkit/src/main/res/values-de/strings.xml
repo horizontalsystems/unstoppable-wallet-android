@@ -49,7 +49,7 @@
     <string name="Button_Browser">Browser</string>
     <string name="Button_Delete">Löschen</string>
     <string name="Button_LearnMore">Mehr erfahren</string>
-    <string name="Button_Sign">Schild</string>
+    <string name="Button_Sign">Signieren</string>
     <string name="Button_TryAgain">Erneut versuchen</string>
     <string name="Button_Share">Teilen</string>
     <string name="Button_Apply">Anwenden</string>
@@ -68,11 +68,11 @@
     <string name="NotAvailable">n/a</string>
     <string name="Any">Alle</string>
     <string name="SyncError">Sync-Fehler. Versuchen Sie es erneut</string>
-    <string name="Search_NotFounded">Nicht gegründet</string>
+    <string name="Search_NotFounded">Keine Ergebnisse gefunden</string>
     <string name="Keyboard">Keyboard</string>
     <string name="AccountRecovery_Note">Notiz</string>
     <string name="AccountRecovery_MigrationRecommended">Diese Brieftasche scheint ein nicht-Standard-Zeichen in ihrer Wiederherstellungsphrase und/oder einer Passphrase zu verwenden. Wenn Sie kein Guthaben oder keine Transaktionen sehen, lesen Sie bitte unten für Details.\n\nKLICKEN SIE ZUM ERHALTEN MEHR INFO</string>
-    <string name="AccountRecovery_MigrationRequired">Dies ist eine nicht standardmäßige Wallet. \n\nKLICKEN SIE MEHR INFO</string>
+    <string name="AccountRecovery_MigrationRequired">Dies ist keine Standard-Wallet. Bitte migrieren Sie zu einer Standard-Wallet, um das Risiko eines Guthabenverlusts zu vermeiden. \n\nFÜR MEHR INFOS KLICKEN</string>
     <!--Rooted Device-->
     <string name="RootedDevice_Button_Understand">Ich verstehe</string>
     <!--Welcome-->
@@ -80,7 +80,7 @@
     <string name="CreateWallet_Advanced_Title">Erweitert</string>
     <string name="CreateWallet_Mnemonic">Wiederherstellungssatz</string>
     <string name="CreateWallet_Wordlist">Wortliste</string>
-    <string name="Passphrase">Passwort</string>
+    <string name="Passphrase">Passphrase</string>
     <string name="Password">Passwort</string>
     <string name="ConfirmPassphrase">Bestätigen</string>
     <string name="CreateWallet_N_WordsRecommended">%s Wörter (empfohlen)</string>
@@ -124,7 +124,7 @@
     <string name="Restore_PrivateKeyHint">Geben Sie EVM Private Key, BIP32 Root Key, Stellar Secret Key oder Account Extended Private Key ein</string>
     <string name="Restore_PhraseHint">Wiederherstellungsphrase eingeben</string>
     <string name="Restore_NonStandardRestore">Non-Standard Import</string>
-    <string name="Restore_NonStandard_Description">Diese Seite bietet unaufhaltsamen Benutzern einen speziellen Wallet-Wiederherstellungsmechanismus für unaufhaltsame Brieftaschen an. Solche Brieftaschen könnten in Version 0 unaufhaltsam erstellt worden sein. 7 - 0.28 unter Verwendung einer nicht-englischen Wiederherstellungsphrase und/oder eines Sonderzeichens in der Brieftasche Passphrase (d.h. diakritisches Symbol).\n\nWenn Sie ein betroffener Benutzer sind, wird Ihr Wallet-Guthaben in Version 0.29 oder höher 0 angezeigt. Auf dieser Seite können Sie den Zugriff auf Ihre nicht standardmäßige Brieftasche wiederherstellen. Nach der Wiederherstellung empfehlen wir, eine neue Wallet zu erstellen (die standardkonform ist) und Geld dorthin zu verschieben.</string>
+    <string name="Restore_NonStandard_Description">Diese Seite bietet Unstoppable-Nutzern mit einer nicht standardmäßigen Wallet einen speziellen Wiederherstellungsmechanismus. Solche Wallets wurden möglicherweise in Unstoppable Version 0.27 - 0.28 mit einer nicht englischen Wiederherstellungsphrase und/oder einem Sonderzeichen in der Passphrase der Wallet (z. B. einem diakritischen Zeichen) erstellt.\n\nWenn Sie davon betroffen sind, wird Ihr Guthaben nach der Wiederherstellung einer solchen Wallet in Version 0.29 oder höher als 0 angezeigt. Auf dieser Seite können Sie den Zugriff auf Ihre nicht standardmäßige Wallet wiederherstellen. Nach der Wiederherstellung empfehlen wir, eine neue Wallet zu erstellen (die dem Standard entspricht) und Ihr Guthaben dorthin zu verschieben.</string>
     <string name="Restore_Bip_Recommended">(empfohlen)</string>
     <string name="Restore_PrivateKey_InvalidKey">Ungültiger Schlüssel</string>
     <string name="SelectContacts_All">Alle</string>
@@ -172,7 +172,7 @@
     <string name="Market_Signal_Buy_Description">Wahrscheinlich steigen die Preise in naher Zukunft.</string>
     <string name="Market_Signal_Neutral_Descripion">Kein klarer Trend, der Markt befindet sich im Gleichgewicht.</string>
     <string name="Market_Signal_Sell_Description">Wahrscheinlich sinken die Preise in naher Zukunft.</string>
-    <string name="Market_Signal_StrongSell_Description">Die hohe Wahrscheinlichkeit des Preises sinkt.</string>
+    <string name="Market_Signal_StrongSell_Description">Hohe Wahrscheinlichkeit eines Preisrückgangs.</string>
     <string name="Market_Signal_Risky_Description">Ein erhöhtes Risikoniveau erfordert Vorsicht.</string>
     <string name="Market_Signal_Warning">Denken Sie immer daran, das Risikomanagement anzuwenden und beachten Sie, dass dies keine finanzielle Beratung ist.</string>
     <string name="Market_Signal_TurnOn">Einschalten</string>
@@ -191,7 +191,7 @@
     <string name="MarketGlobalMetrics_Volume">Lautstärke</string>
     <string name="MarketGlobalMetrics_VolumeShort">24h Vol.</string>
     <string name="MarketGlobalMetrics_TvlInDefi">TVL</string>
-    <string name="MarketGlobalMetrics_EtfInflow">Ed</string>
+    <string name="MarketGlobalMetrics_EtfInflow">ETF</string>
     <string name="MarketGlobalMetrics_TotalMarketCapDescription">Gesamtmarktwert aller Kryptowährungen</string>
     <string name="MarketGlobalMetrics_VolumeDescription">Das 24h Handelsvolumen des Krypto-Marktes</string>
     <string name="MarketGlobalMetrics_TvlInDefiDescription">Gesamtwert gesperrt (TVL) in DeFi</string>
@@ -342,9 +342,9 @@
     <string name="Balance_Receive_WatchAddressAlert">Diese Adresse ist die Adresse des beobachteten Kontos</string>
     <string name="Balance_Receive_UsedAddresses">Verwendete Adressen</string>
     <string name="Balance_Receive_UsedAddressesDescriptoin">%s Adressen ändern sich aus Gründen der Privatsphäre und der Sicherheit. Unten finden Sie eine Liste der verwendeten Adressen in dieser Wallet.</string>
-    <string name="Balance_Receive_ReceiveAddresses">Adressen erhalten</string>
+    <string name="Balance_Receive_ReceiveAddresses">Empfangsadressen</string>
     <string name="Balance_ReceiveAddress">Empfangsadresse</string>
-    <string name="Balance_Receive_ChangeAddresses">Adressen ändern</string>
+    <string name="Balance_Receive_ChangeAddresses">Wechselgeldadressen</string>
     <string name="Balance_ReceiveHint_Search">Suchen</string>
     <string name="Balance_Receive_ActivationRequired">Um eine Adresse zu erhalten, müssen Sie den Token aktivieren. Dies wird vom Stellar-Netzwerk benötigt.</string>
     <string name="Balance_Receive_Trustline">Trustline</string>
@@ -353,7 +353,7 @@
     <string name="Balance_Receive_SubaddressesTransactions">Transaktionen: %s</string>
     <string name="Balance_Zcash_UnshieldedBalanceDetected_Info_Title">Transparente ZEC erkannt</string>
     <string name="Balance_Zcash_UnshieldedBalance_Info_Title">Transparenter Betrag</string>
-    <string name="Balance_Zcash_UnshieldedBalance_Info_Description">Transparentes Guthaben kann momentan in unserer Brieftasche nicht verwendet werden. Dieses Geld kann jedoch von anderen Brieftaschen mit t-address Unterstützung ausgegeben werden</string>
+    <string name="Balance_Zcash_UnshieldedBalance_Info_Description">Sie besitzen ein ZEC-Guthaben auf einer transparenten Adresse. Um es in Unstoppable zu verwenden, muss es für vollständige Privatsphäre abgeschirmt werden.</string>
     <string name="Balance_Zcash_Transparent">Transparent</string>
     <string name="Balance_Zcash_TransparentDescription">Verwenden Sie für den Empfang von Börsen oder Diensten, die keine geschützten Adressen unterstützen.</string>
     <!--Send-->
@@ -375,7 +375,7 @@
     <string name="Send_Confirmation_Title">Bestätigen</string>
     <string name="Send_Confirmation_YouSend">Sie senden</string>
     <string name="Send_Confirmation_YouReceive">Sie erhalten</string>
-    <string name="Send_Confirmation_Mint">Minze</string>
+    <string name="Send_Confirmation_Mint">Prägen</string>
     <string name="Send_Confirmation_Burn">Verbrennen</string>
     <string name="Send_Confirmation_To">An</string>
     <string name="Send_Confirmation_Own">Eigene</string>
@@ -384,7 +384,7 @@
     <string name="Send_Confirmation_Action">Aktion</string>
     <string name="Send_Address_Error_InvalidAddress">Ungültige Adresse</string>
     <string name="Send_Address_Error_Detected">Erkannt</string>
-    <string name="Send_Address_Error_Clear">Leeren</string>
+    <string name="Send_Address_Error_Clear">Sauber</string>
     <string name="Send_Address_PhishingCheck">Phishing-Prüfung</string>
     <string name="Send_Address_BlacklistCheck">Blacklist Check</string>
     <string name="Send_Address_SanctionCheck">Sanktionsüberprüfung</string>
@@ -395,7 +395,7 @@
     <string name="SecureSend_Config_Disabled">Deaktiviert</string>
     <string name="Send_Address_ErrorMessage_PhishingDetected">Phishing-Adresse erkannt!</string>
     <string name="Send_Address_ErrorMessage_BlacklistDetected">Gesperrte Adresse erkannt!</string>
-    <string name="Send_Address_ErrorMessage_SanctionDetected">Gesankte Adresse erkannt!</string>
+    <string name="Send_Address_ErrorMessage_SanctionDetected">Sanktionierte Adresse!</string>
     <string name="Send_Address_ErrorMessage_PhishingDetected_Description">Die eingegebene Adresse kann betrügerisch sein. Scammer ändern oft die ersten und letzten Zeichen. Überprüfen Sie die vollständige Adresse, bevor Sie fortfahren, um Verluste zu vermeiden.</string>
     <string name="Send_Address_ErrorMessage_BlacklistDetected_Description">Die eingegebene Adresse wird als schwarze Liste markiert. Transaktionen an diese Adresse können zu Verlusten oder anderen Risiken führen. Bitte überprüfen Sie die Angaben des Empfängers, bevor Sie fortfahren.</string>
     <string name="Send_Address_ErrorMessage_SanctionDetected_Description">Die Adresse, die Sie eingegeben haben, wird als unter Sanktionen markiert. Transaktionen an diese Adresse können zu Verlusten oder anderen Risiken führen. Bitte überprüfen Sie die Angaben des Empfängers bevor Sie fortfahren.</string>
@@ -481,7 +481,7 @@
     <string name="Tron_TokenPage_AddressNotActivated">Nicht aktiviert</string>
     <string name="Tron_TokenPage_AddressNotActive_Title">Konto nicht aktiv</string>
     <string name="Tron_TokenPage_TransactionWillAppearAfterActivation">Transaktionen werden nach der Aktivierung angezeigt</string>
-    <string name="Tron_TokenPage_AddressNotActive_Info">Neue TRON Wallets erfordern eine Anzahlung von mindestens 1 TRX, um aktiv zu werden. Inaktive Brieftaschen können Token halten und empfangen, werden aber erst nach Aktivierung korrigiert.</string>
+    <string name="Tron_TokenPage_AddressNotActive_Info">TRON erfordert mindestens 1 TRX zur Aktivierung. Bis die Wallet aktiviert ist, können Token empfangen werden, die Salden werden jedoch möglicherweise nicht angezeigt.</string>
     <!--TonConnect-->
     <string name="TonConnect_NewConnect">Neue Verbindung</string>
     <string name="TonConnect_Error_InvalidUrl">Ungültige URL Adresse</string>
@@ -556,7 +556,7 @@
     <string name="EthereumTransaction_Error_InsufficientLiquidity_Title">Unzureichende Liquidität</string>
     <string name="EthereumTransaction_Error_InsufficientLiquidity">Wahrscheinlich ist nicht genug Liquidität verfügbar, um diesen Handel zu verarbeiten. Versuchen Sie, den Betrag zu senken.</string>
     <string name="EthereumTransaction_Error_CannotEstimate_Title">Schätzungsfehler</string>
-    <string name="EthereumTransaction_Error_CannotEstimate">Überprüfen Sie das Guthaben, um sicherzustellen, dass es genügend %s gibt, um die Gebühr zu decken. Oder versuchen Sie den Preis zu erhöhen und versuchen Sie es erneut. Wird automatisch in 3 Sek… wiederholen</string>
+    <string name="EthereumTransaction_Error_CannotEstimate">Prüfen Sie Ihr Guthaben, um sicherzustellen, dass genügend %s zur Deckung der Gebühr vorhanden ist. Oder erhöhen Sie die Slippage-Toleranz und versuchen Sie es erneut. Automatische Wiederholung in 3 Sek…</string>
     <string name="EthereumTransaction_Warning_CoinNeededForFee">Ziehen Sie in Erwägung, einige %s auf dem Saldo zu belassen, um für zukünftige Transaktionen bezahlen zu können.</string>
     <string name="EthereumTransaction_Error_ExecutionReverted">Unerwarteter Fehler: %s</string>
     <!--Swap-->
@@ -602,7 +602,7 @@
     <string name="Swap_Approve">Bestätigen</string>
     <string name="Swap_Approving">Genehmigung</string>
     <string name="Swap_Swapping">Swapping</string>
-    <string name="Swap_Quoting">Zitieren</string>
+    <string name="Swap_Quoting">Angebot wird abgerufen</string>
     <string name="Swap_Providers">Routen</string>
     <string name="Swap_AmountMin">(min)</string>
     <string name="Swap_AmountMax">(max.)</string>
@@ -617,7 +617,7 @@
     <string name="SwapDefense_PriceImpact_Forbidden_Title">Ungünstiger Preis!</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Description">Dieser Swap würde aufgrund sehr geringer Liquidität zu einem großen Verlust führen (-%s%%).</string>
     <string name="SwapDefense_Safe_Title">Geschützt</string>
-    <string name="SwapDefense_Safe_Description">Ich bremse Bots daran, Wert in deinem Swap.</string>
+    <string name="SwapDefense_Safe_Description">Ich hindere Bots daran, bei deinem Swap Wert abzuschöpfen.</string>
     <string name="SwapConfirm_SwapProtection">Swap-Schutz</string>
     <string name="SwapConfirm_Mev">MEV</string>
     <string name="SwapConfirm_MevDescription">Schalten Sie den Schutz ein, um Ihren Swap-Wert zu sichern und vermeiden Sie den Verlust von Wert an Bots.</string>
@@ -631,7 +631,7 @@
     <string name="SwapSettings_Error_SlippageTooHigh">Slippage Toleranz darf nicht mehr als %s%% sein</string>
     <string name="SwapSettings_Error_InvalidAddress">Ungültige Adresse</string>
     <string name="SwapSettings_Error_InvalidBlockchainAddress">Ungültige %s Adresse</string>
-    <string name="SwapSettings_Warning_UnusualSlippage">Ihre Transaktion könnte Frontrun sein</string>
+    <string name="SwapSettings_Warning_UnusualSlippage">Ihre Transaktion könnte durch Frontrunning ausgenutzt werden</string>
     <string name="SwapSort_BestRate">Bester Kurs</string>
     <string name="SwapSort_BestTime">Schnellste</string>
     <string name="RiskLevel_ProviderRiskLevel">Routen-Bewertung</string>
@@ -659,13 +659,13 @@
     <string name="SwapInfo_StatusFailed">Fehler</string>
     <string name="Button_View">Ansicht</string>
     <!--Approve-->
-    <string name="Approve_RevokeAndApproveInfo">Du kannst %sumtauschen oder den neuen Betrag widerrufen und genehmigen</string>
-    <string name="Approve_Spender">Spender</string>
+    <string name="Approve_RevokeAndApproveInfo">Sie können %s tauschen. Andernfalls müssen Sie die Freigabe widerrufen und den neuen Betrag genehmigen</string>
+    <string name="Approve_Spender">Ausgabeberechtigter</string>
     <string name="Approve_YouRevoke">Du widerrufen</string>
     <string name="Approve_Allowance">Zulassungsbetrag</string>
     <!--Swap Unlock Access-->
     <string name="Swap_Approve_PageTitle">Bestätigen</string>
-    <string name="Swap_Approve_Info">Erteilen Sie in Ihrem Namen die Erlaubnis zu einem intelligenten Vertrag für den Token-Handel, der den zulässigen Betrag angibt. Kein Einfluss auf Ihr Guthaben, sondern erhebt eine geringe Zulassungsgebühr.\n\nVorabgenehmigung eines höheren Betrags für zukünftige Geschäfte ist kosteneffektiv im Vergleich zu On-Demand-Zulassungen.</string>
+    <string name="Swap_Approve_Info">Erteilen Sie einem Smart Contract die Berechtigung, in Ihrem Namen mit Token zu handeln, und legen Sie den erlaubten Betrag fest. Ihr Guthaben ändert sich dadurch nicht, für die Genehmigung fällt jedoch eine geringe Gebühr an.\n\nEs ist kostengünstiger, vorab einen höheren Betrag für künftige Trades zu genehmigen, als jedes Mal einzeln.</string>
     <string name="Swap_Approve_Unlimited">Unbegrenzt</string>
     <!--Uniswap Info -->
     <string name="SwapInfo_PriceImpactTitle">Preisauswirkungen</string>
@@ -682,7 +682,7 @@
     <string name="Transactions_Processing">In Bearbeitung</string>
     <string name="Transactions_Send">Gesendet</string>
     <string name="Transactions_Burn">Verbrannt</string>
-    <string name="Transactions_Mint">Gestrankt</string>
+    <string name="Transactions_Mint">Geprägt</string>
     <string name="Transactions_Approve">Genehmigt</string>
     <string name="Transactions_Swap">Tauschte</string>
     <string name="Transactions_Failed">Fehler</string>
@@ -731,7 +731,7 @@
     <string name="TransactionInfo_ContactName">Kontaktname</string>
     <string name="TransactionInfo_To">An</string>
     <string name="TransactionInfo_From">Von</string>
-    <string name="TransactionInfo_Spender">Spender</string>
+    <string name="TransactionInfo_Spender">Ausgabeberechtigter</string>
     <string name="TransactionInfo_LockedUntil">Gesperrt bis %s</string>
     <string name="TransactionInfo_UnlockedAt">Freigeschaltet ab %s</string>
     <string name="TransactionInfo_RecipientHash">Empfänger</string>
@@ -745,7 +745,7 @@
     <string name="TransactionInfo_YouGot">Du hast</string>
     <string name="TransactionInfo_YouSent">Du hast gesendet</string>
     <string name="TransactionInfo_Received">Erhalten</string>
-    <string name="TransactionInfo_Minted">Gestrankt</string>
+    <string name="TransactionInfo_Minted">Geprägt</string>
     <string name="TransactionInfo_Sent">Gesendet</string>
     <string name="TransactionInfo_Approved">Genehmigt</string>
     <string name="TransactionInfo_SpeedUp">Beschleunigen</string>
@@ -871,9 +871,9 @@
     <string name="Premium_UpgradeFeature_SwapProtection">Swap-Schutz</string>
     <string name="Premium_UpgradeFeature_AdvancedSearch_Description">Filtern Sie Token, um Ihre Suche einzugrenzen.</string>
     <string name="Premium_UpgradeFeature_TradeSignals_Description">Erhalten Sie Benachrichtigungen zu Handelssignalen.</string>
-    <string name="Premium_UpgradeFeature_RobberyProtection_Description">Smart Fondssicherheit bei physischen Bedrohungen</string>
+    <string name="Premium_UpgradeFeature_RobberyProtection_Description">Schützt Ihre Gelder, falls Sie gezwungen werden, die App zu entsperren.</string>
     <string name="Premium_UpgradeFeature_SecureSend_Description">Effektiver Auto-Schutz gegen Betrug und Phishing-Angriffe</string>
-    <string name="Premium_UpgradeFeature_ScamProtection_Description">Garantie der Rechtmäßigkeit für Ihre Kryptooperationen</string>
+    <string name="Premium_UpgradeFeature_ScamProtection_Description">Warnt Sie beim Verbinden mit gefälschten oder bösartigen dApps.</string>
     <string name="Premium_UpgradeFeature_PrioritySupport_Description">Zugang zum Brieftaschen-Team für schnellen technischen Support.</string>
     <string name="Premium_UpgradeFeature_SwapProtection_Description">Verhindert, dass Bots bei Swaps Gelder stehlen.</string>
     <string name="Premium_DefenseSystem">Abwehrsystem</string>
@@ -897,8 +897,8 @@
     <string name="Appearance_HideBalanceTabButtons_Tip">Die Schaltflächen Senden, Erhalten und Tausch im Saldo ausblenden.</string>
     <string name="Appearance_AmountRounding">Betrag Rundung</string>
     <string name="Appearance_AmountRounding_Tip">Saldobeträge zur besseren Lesbarkeit runden.</string>
-    <string name="Appearance_BalanceAutoHide">Balance Tab</string>
-    <string name="Appearance_BalanceAutoHide_Description">Verstecken Sie die Sende, Empfangs- und Swap-Schaltflächen aus der Registerkarte Guthaben.</string>
+    <string name="Appearance_BalanceAutoHide">Guthaben automatisch ausblenden</string>
+    <string name="Appearance_BalanceAutoHide_Description">Blendet das Guthaben bei jedem Öffnen der App automatisch aus.</string>
     <string name="Appearance_PriceChangeInterval">Preisänderung %</string>
     <string name="Appearance_PriceChangeInterval_Tip">Zeitraum für die Anzeige der Preisänderung wählen.</string>
     <string name="Appearance_RecentlySent">Zuletzt gesendet</string>
@@ -923,7 +923,7 @@
     <string name="BackupManager_MergeButton">Ersetzen</string>
     <string name="BackupManager_MergeDescription">Gespeicherte Kontakte werden durch Daten aus der Sicherung ersetzt.</string>
     <string name="BackupManager_BackupRequired">Sicherung erforderlich</string>
-    <string name="BackupManager_WatchWallets">Wallets beobachten</string>
+    <string name="BackupManager_WatchWallets">Watch-Wallets</string>
     <string name="BackupManager_Watchlist">Favoriten</string>
     <string name="BackupManager_CustomRpc">Eigener RPC</string>
     <string name="BackupManager_AppSettingsTitle">App-Einstellungen</string>
@@ -954,10 +954,10 @@
         \n\nAuf → Transaktionen erscheinen sofort als ausstehend beim Broadcasten (schneller synchronisieren, aber weniger Privatsphäre und Abhängigkeit vom Knoten).
         \n\n\n Aus → Transaktionen werden nur nach Bestätigung aus dem Netzwerk angezeigt (langsamer, aber sicherer und privat).</string>
     <string name="MoneroNodeSettings_Trusted">Vertrauen</string>
-    <string name="MoneroNodeSettings_Description">Wählen Sie den Knoten Nicht stoppbare App zur Synchronisierung von Brieftasche(n).</string>
+    <string name="MoneroNodeSettings_Description">Wählen Sie den Knoten aus, den die Unstoppable-App zur Synchronisierung der Wallet(s) verwenden soll.</string>
     <!--Btc Blockchain Settings -->
     <string name="BtcBlockchainSettings_RestoreSourceChangeWarning">Nach dem Ändern der Quelle muss die Brieftasche sich selbst synchronisieren.</string>
-    <string name="BtcBlockchainSettings_RestoreSourceSettingsDescription">Wählen Sie die Quell-Nicht stoppbare App zur Synchronisierung von Brieftasche(n).</string>
+    <string name="BtcBlockchainSettings_RestoreSourceSettingsDescription">Wählen Sie die Quelle, die die Unstoppable-App zur Synchronisierung der Wallet(s) verwenden soll.</string>
     <string name="BtcBlockchainSettings_InputsOutputs">Inputs/Outputs</string>
     <!--Info screen-->
     <string name="Info_Title">Info</string>
@@ -994,7 +994,7 @@
     <string name="DuressPinSelectAccounts_Title">Wallets auswählen</string>
     <string name="DuressPinSelectAccounts_Description">Wählen Sie die Wallets, die im Duress-Modus angezeigt werden.</string>
     <string name="DuressPinSelectAccounts_SectionWallets_Title">WALLETE</string>
-    <string name="DuressPinSelectAccounts_SectionWatchWallets_Title">WALLETTE WALLETZEN</string>
+    <string name="DuressPinSelectAccounts_SectionWatchWallets_Title">WATCH-WALLETS</string>
     <!--Setting_Tell Friends-->
     <string name="SettingsShare_Title">Teilen</string>
     <string name="SettingsShare_Text">Unaufhaltsam sein</string>
@@ -1083,10 +1083,10 @@
     <string name="ManageAccount_MigrationRequired_Title">Migration erforderlich</string>
     <string name="ManageAccount_BirthdayHeight">%s Geburtstagshöhe</string>
     <string name="ManageAccount_NWords">%s Wörter</string>
-    <string name="ManageAccount_NWordsWithPassphrase">%s Wörter mit Passwort</string>
+    <string name="ManageAccount_NWordsWithPassphrase">%s Wörter mit Passphrase</string>
     <string name="ManageAccount_SwitchWallet_Title">Wallet wechseln</string>
     <string name="ManageAccount_Wallets">Wallets</string>
-    <string name="ManageAccount_WatchAddresses">Wallets beobachten</string>
+    <string name="ManageAccount_WatchAddresses">Watch-Wallets</string>
     <string name="ManageAccount_DeleteWarning">Möchten Sie die Beobachtung dieser Wallet-Adresse beenden?</string>
 
     <string-array name="wallet_names">
@@ -1195,7 +1195,7 @@
     <string name="Balance_Receive_BackupRequired_Description">Sie müssen %1$s sichern</string>
     <!--Network Settings-->
     <!-- Show Key -->
-    <string name="ShowKey_Passphrase">Passwort</string>
+    <string name="ShowKey_Passphrase">Passphrase</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Text">Als Sicherheitsmaßnahme empfehlen wir, keine Kopieraktion auf den privaten Schlüssel zu verwenden.</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Proceed">Ich werde es riskieren</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Cancel">Nicht kopieren</string>
@@ -1214,10 +1214,10 @@
     <string name="LocalBackup_DontForgetPasswordWarning">Dieses Passwort wird verwendet, um die Sicherungsdatei Ihrer Brieftasche zu verschlüsseln. Es kann nicht wiederhergestellt oder zurückgesetzt werden, wenn es verloren geht oder vergessen wird.</string>
     <string name="LocalBackup_ProtextBackupWithPasswordInfo">Passwort für das Entsperren festlegen. Sie muss aus mindestens 8 Zeichen bestehen und mindestens einen Kleinbuchstaben, Großbuchstaben, Zahl und Sonderzeichen enthalten.</string>
     <string name="LocalBackup_TermsWarningText">Speichergeräte, z.B. Festplatten, USB-Laufwerke , Speicher auf Smartphone usw. sind alle anfällig für Verluste aufgrund von physischen Schäden, Diebstahl oder anderen unvorhergesehenen Umständen.</string>
-    <string name="LocalBackup_Term1">Ich verstehe, dass Diebstahl oder Beschädigung eines Sicherungsgeräts zum Verlust eines Sicherungskopfes an eine entsprechende Brieftasche führen wird.</string>
+    <string name="LocalBackup_Term1">Ich verstehe, dass Diebstahl oder Beschädigung eines Sicherungsgeräts zum Verlust der Sicherung der entsprechenden Wallet führt.</string>
     <!-- Recovery Phrase -->
     <string name="RecoveryPhrase_Title">Wiederherstellungssatz</string>
-    <string name="RecoveryPhrase_Description">Schreiben Sie diese Wörter in der Reihenfolge und bewahren Sie sie sicher.</string>
+    <string name="RecoveryPhrase_Description">Schreiben Sie diese Wörter in der richtigen Reihenfolge auf und bewahren Sie sie sicher auf.</string>
     <string name="RecoveryPhrase_ShowPhrase">Tippen, um Wiederherstellungsphrase anzuzeigen</string>
     <string name="RecoveryPhrase_Verify">Überprüfen</string>
     <string name="RecoveryPhrase_CopyWarning_Title">Kopierrisiko</string>
@@ -1244,13 +1244,13 @@
     <string name="PrivateKeys_Bip32RootKeyDescription">Der private Hauptschlüssel der Brieftaste. Gewährt volle Kontrolle über alle abgeleiteten Konten und Assets.</string>
     <string name="PrivateKeys_AccountExtendedPrivateKey">Konto Erweiterter privater Schlüssel</string>
     <string name="PrivateKeys_AccountExtendedPrivateKeyDescription">Gewährt die volle Kontrolle über Bitcoin und andere auf UTXO basierende Assets (z.B. Litecoin, Bitcoin Cash, Dash) innerhalb dieser Wallet.</string>
-    <string name="PrivateKeys_NeverShareWarning">Teilen Sie diesen Schlüssel niemals mit niemandem. Das unaufhaltsame Wallet-Support-Team wird ihn niemals anfordern.</string>
-    <string name="PrivateKeys_MoneroPrivateKey">Monero Privatschlüssel</string>
+    <string name="PrivateKeys_NeverShareWarning">Geben Sie diesen Schlüssel niemals an Dritte weiter. Das Support-Team von Unstoppable Wallet wird Sie niemals danach fragen.</string>
+    <string name="PrivateKeys_MoneroPrivateKey">Private Monero-Schlüssel</string>
     <string name="PrivateKeys_MoneroPrivateKeyDescription">Gewährt die volle Kontrolle über Monero (XMR) Vermögenswerte innerhalb dieser Brieftasche einschließlich der Möglichkeit, Gelder auszugeben.</string>
     <string name="MoneroKeyType">Typ</string>
     <string name="MoneroKeyType_Spend">Ausgeben</string>
     <string name="MoneroKeyType_View">Ansicht</string>
-    <string name="MoneroKeyType_Private">Monero Privatschlüssel</string>
+    <string name="MoneroKeyType_Private">Private Monero-Schlüssel</string>
     <string name="MoneroKeyType_Public">Monero Öffentliche Schlüssel</string>
     <!-- Public Keys -->
     <string name="PublicKeys_Title">Öffentliche Schlüssel</string>
@@ -1500,7 +1500,7 @@
     <string name="TechnicalAdvice_OverAdvice"> Es könnte eine starke %s-Bewegung geben, daher ist es besser, auf den Vermögenspreis zu warten, um zum Kanal zurückzukehren.</string>
     <string name="TechnicalAdvice_StrongIndicators">das Asset war %s, aber jetzt ist es wieder zum Kanal Bollinger Band zurückgekehrt. Dies zeigt eine mögliche Trendumkehrung.</string>
     <string name="TechnicalAdvice_StrongRsi">Inzwischen ist der RSI %1$s, was immer noch bedeutet, dass es %2$s.</string>
-    <string name="TechnicalAdvice_StrongAdvice">Dies könnte ein sehr starkes Signal für den Markteintritt sein. Bitte beachte, dass es nach der Rückkehr zum Kanal mehrere Versuche von %snach der Abwärtsbewegung geben kann Vergessen Sie also nicht das Risikomanagement.</string>
+    <string name="TechnicalAdvice_StrongAdvice">Dies könnte ein sehr starkes Signal für den Markteintritt sein. Bitte beachten Sie, dass es nach der Rückkehr in den Kanal mehrere Versuche einer Bewegung %s geben kann. Vergessen Sie also nicht das Risikomanagement.</string>
     <string name="TechnicalAdvice_StableRsi">Unterdessen ist der RSI %s, was auch eine Trendumkehr zeigt (RSI hat die Grenze bei 70\%% überschritten).</string>
     <string name="TechnicalAdvice_NeutralIndicators">Das Asset lag in der überkauften/überverkauften Zone, aber im Moment ist der Preis wieder an den Kanal Bollinger Band in der neutralen Zone zurückgekehrt. Der RSI ist %s bestätigt auch das Fehlen eines starken Trends, so dass sich der Vermögenspreis insgesamt in Richtung Mittelwert bewegt und eine weitere Bewegung in jede Richtung möglich ist.</string>
     <string name="TechnicalAdvice_NeutralAdvice">Im Allgemeinen bewegt sich der Vermögenspreis in Richtung Mittelwert und eine weitere Bewegung ist in jede Richtung möglich.</string>
@@ -2004,6 +2004,6 @@
     <string name="CrossPay_PayWith">Bezahlen mit</string>
     <string name="CrossPay_BuyToSend">Kaufen zum Senden</string>
     <string name="CrossPay_SelectToken">Token auswählen</string>
-    <string name="CrossPay_Quoting">Angebot wird abgerufen...</string>
+    <string name="CrossPay_Quoting">Angebot wird abgerufen…</string>
     <string name="Send_Address_Recents">Zuletzt</string>
 </resources>

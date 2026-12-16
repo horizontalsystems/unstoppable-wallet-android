@@ -27,7 +27,7 @@
     <string name="Button_Later">Plus tard</string>
     <string name="Button_Done">Fait</string>
     <string name="Button_Retry">Réessayer</string>
-    <string name="Button_Change">Changement</string>
+    <string name="Button_Change">Changer</string>
     <string name="Button_Add">Ajouter</string>
     <string name="Button_Confirm">Valider</string>
     <string name="Button_Refresh">Rafraîchir</string>
@@ -145,8 +145,8 @@
     <string name="Market_All">Tous</string>
     <string name="Market_Search_Sections_RecentTitle">RÉCENTE</string>
     <string name="Market_Search_Sections_PopularTitle">POPULAIRE</string>
-    <string name="Market_Field_HighestCap">Casquette la plus haute</string>
-    <string name="Market_Field_LowestCap">Casquette la plus basse</string>
+    <string name="Market_Field_HighestCap">Plus haute capitalisation</string>
+    <string name="Market_Field_LowestCap">Plus basse capitalisation</string>
     <string name="Market_Field_HighestVolume">Volume le plus élevé</string>
     <string name="Market_Field_LowestVolume">Volume le plus bas</string>
     <string name="Market_Sort_PopupTitle">Trier par</string>
@@ -162,12 +162,12 @@
     <string name="Market_Tab_Watchlist">Favoris</string>
     <string name="Market_Tab_Earn">Gagnez des gains</string>
     <string name="Market_Tab_Watchlist_EmptyList">Vos favoris sont vides.</string>
-    <string name="Market_Category_TopCoins">Meilleurs crédits</string>
+    <string name="Market_Category_TopCoins">Top des cryptomonnaies</string>
     <string name="Market_Signals">Signaux</string>
     <string name="Market_Volume">Volume</string>
     <string name="Market_MarketCap">Plafond du Marché</string>
     <string name="Market_TVL">TVL</string>
-    <string name="Market_Signal_Description">Les signaux ci-dessous sont basés sur les indicateurs techniques de prix de Bollinger Bands et RSI à partir d\'environ 10 %. les 30 derniers jours. Ces signaux sont algorithmiques et peuvent changer fréquemment.</string>
+    <string name="Market_Signal_Description">Les signaux ci-dessous sont basés sur les indicateurs techniques de prix Bollinger Bands et RSI sur environ les 30 derniers jours. Ces signaux sont algorithmiques et peuvent changer fréquemment.</string>
     <string name="Market_Signal_StrongBuy_Description">Une forte confiance dans la hausse des prix.</string>
     <string name="Market_Signal_Buy_Description">Probablement une augmentation des prix dans un avenir proche.</string>
     <string name="Market_Signal_Neutral_Descripion">Pas de tendance claire, le marché est en équilibre.</string>
@@ -222,9 +222,9 @@
     <string name="Market_PriceChange_24H">24h</string>
     <string name="Market_PriceChange_Utc">minuit UTC</string>
     <string name="Market_Filter_Blockchains">Chaînes de blocs</string>
-    <string name="Market_Filter_OutperformedBtc">BTC non exécutés</string>
-    <string name="Market_Filter_OutperformedEth">ETH dépassé</string>
-    <string name="Market_Filter_OutperformedBnb">BNB non exécuté</string>
+    <string name="Market_Filter_OutperformedBtc">A surpassé BTC</string>
+    <string name="Market_Filter_OutperformedEth">A surpassé ETH</string>
+    <string name="Market_Filter_OutperformedBnb">A surpassé BNB</string>
     <string name="Market_Filter_OutperformedGold">Or dépassé</string>
     <string name="Market_Filter_OutperformedSnp">S&amp;P 500 dépassé</string>
     <string name="Market_Filter_PriceCloseTo">Prix proche de</string>
@@ -290,8 +290,8 @@
     <string name="Market_Sorting_Manual">Manuelle</string>
     <string name="Market_Sorting_Gainers">Gagnants</string>
     <string name="Market_Sorting_Losers">Les perdants</string>
-    <string name="Market_Sorting_HighestCap">Casquette la plus haute</string>
-    <string name="Market_Sorting_LowestCap">Casquette la plus basse</string>
+    <string name="Market_Sorting_HighestCap">Plus haute capitalisation</string>
+    <string name="Market_Sorting_LowestCap">Plus basse capitalisation</string>
     <string name="Market_Filters_Select">Sélectionnez %d</string>
     <!--Vaults-->
     <string name="Market_Vaults_Sorting_APY">Meilleur APY</string>
@@ -306,7 +306,7 @@
     <string name="Market_Vaults_Vault_Network">Réseau</string>
     <string name="Market_Vaults_Vault_Protocol">Protocol</string>
     <string name="Market_Vaults_Vault_UnderlyingToken">Jeton sous-jacent</string>
-    <string name="Market_Vaults_Vault_Holders">Titres</string>
+    <string name="Market_Vaults_Vault_Holders">Détenteurs</string>
     <string name="Market_Vaults_ChartTvl">TVL</string>
     <!--Coin Markets-->
     <!--TVL Rank-->
@@ -344,7 +344,7 @@
     <string name="Balance_Receive_UsedAddressesDescriptoin">%s adresse des changements pour la confidentialité et la sécurité. Ci-dessous une liste d\'adresses utilisées dans ce portefeuille.</string>
     <string name="Balance_Receive_ReceiveAddresses">Recevoir des adresses</string>
     <string name="Balance_ReceiveAddress">Adresse de réception</string>
-    <string name="Balance_Receive_ChangeAddresses">Modifier les adresses</string>
+    <string name="Balance_Receive_ChangeAddresses">Adresses de monnaie rendue</string>
     <string name="Balance_ReceiveHint_Search">Chercher</string>
     <string name="Balance_Receive_ActivationRequired">Pour recevoir une adresse, vous devez activer le jeton. Ceci est requis par le réseau Stellar.</string>
     <string name="Balance_Receive_Trustline">Ligne de confiance</string>
@@ -375,7 +375,7 @@
     <string name="Send_Confirmation_Title">Confirmer l\'envoi</string>
     <string name="Send_Confirmation_YouSend">Vous envoyez</string>
     <string name="Send_Confirmation_YouReceive">Vous recevez</string>
-    <string name="Send_Confirmation_Mint">Médicaments</string>
+    <string name="Send_Confirmation_Mint">Émission (mint)</string>
     <string name="Send_Confirmation_Burn">Brûlure</string>
     <string name="Send_Confirmation_To">À</string>
     <string name="Send_Confirmation_Own">Propre</string>
@@ -384,7 +384,7 @@
     <string name="Send_Confirmation_Action">Action</string>
     <string name="Send_Address_Error_InvalidAddress">Adresse invalide</string>
     <string name="Send_Address_Error_Detected">Détecté</string>
-    <string name="Send_Address_Error_Clear">Nettoyer</string>
+    <string name="Send_Address_Error_Clear">Aucun risque</string>
     <string name="Send_Address_PhishingCheck">Contrôle de l\'hameçonnage</string>
     <string name="Send_Address_BlacklistCheck">Blacklist Check</string>
     <string name="Send_Address_SanctionCheck">Contrôle des sanctions</string>
@@ -396,7 +396,7 @@
     <string name="Send_Address_ErrorMessage_PhishingDetected">Adresse d\'hameçonnage détectée !</string>
     <string name="Send_Address_ErrorMessage_BlacklistDetected">Adresse sur liste noire</string>
     <string name="Send_Address_ErrorMessage_SanctionDetected">Adresse sanctionnée</string>
-    <string name="Send_Address_ErrorMessage_PhishingDetected_Description">L\'adresse que vous avez saisie peut être frauduleuse. Les fraudeurs modifient souvent les premiers et les derniers caractères. Vérifiez soigneusement l\'adresse complète avant de procéder à la perte.</string>
+    <string name="Send_Address_ErrorMessage_PhishingDetected_Description">L\'adresse que vous avez saisie pourrait être frauduleuse. Les escrocs modifient souvent les premiers et derniers caractères. Vérifiez soigneusement l\'adresse complète avant de continuer pour éviter toute perte.</string>
     <string name="Send_Address_ErrorMessage_BlacklistDetected_Description">L\'adresse que vous avez saisie est marquée comme étant sur la liste noire. Les transactions à cette adresse peuvent entraîner des pertes ou d\'autres risques. Veuillez vérifier les coordonnées du destinataire avant de continuer.</string>
     <string name="Send_Address_ErrorMessage_SanctionDetected_Description">L\'adresse que vous avez saisie est marquée comme sanctionnée. Les transactions à cette adresse peuvent entraîner des pertes ou d\'autres risques. Veuillez vérifier les coordonnées du destinataire avant de continuer.</string>
     <string name="AddressEnter_NeedSubscription_Title">Attention !</string>
@@ -611,7 +611,7 @@
     <string name="Swap_ConfirmApprove_Title">Confirmer l\'approbation</string>
     <string name="Swap_ConfirmRevoke_Title">Confirmer la révocation</string>
     <string name="Swap_Confirm_Title">Confirmer l\'échange</string>
-    <string name="Swap_SlippageDescription">La variation de prix maximale que vous acceptez pour cet échange. Si le prix dépasse cette limite, l\'échange n\'est pas effectué et les fonds sont restitués, déduction faite des frais de réseau.</string>
+    <string name="Swap_SlippageDescription">La variation de prix maximale que vous acceptez pour ce swap. Si le prix dépasse cette limite, le swap n\'est pas effectué et les fonds sont restitués, déduction faite des frais de réseau.</string>
     <string name="SwapDefense_PriceImpact_High_Title">Trop cher !</string>
     <string name="SwapDefense_PriceImpact_High_Description">Vous perdrez une grande partie de vos fonds (-%s%%) sur cet échange.</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Title">Prix défavorable !</string>
@@ -660,12 +660,12 @@
     <string name="Button_View">Voir</string>
     <!--Approve-->
     <string name="Approve_RevokeAndApproveInfo">Vous pouvez échanger %s, ou vous devez révoquer et approuver le nouveau montant</string>
-    <string name="Approve_Spender">Dépendant</string>
+    <string name="Approve_Spender">Adresse autorisée</string>
     <string name="Approve_YouRevoke">Vous révoquez</string>
-    <string name="Approve_Allowance">Montant de l\'indemnité</string>
+    <string name="Approve_Allowance">Montant autorisé</string>
     <!--Swap Unlock Access-->
     <string name="Swap_Approve_PageTitle">Approuver</string>
-    <string name="Swap_Approve_Info">Accorder l\'autorisation à un contrat intelligent pour le trading de jetons en votre nom, en spécifiant le montant autorisé. Pas d\'effet sur votre solde, mais des frais d\'approbation sont réduits.\n\nPré-approbation d\'un montant plus élevé pour les transactions futures est rentable par rapport aux approbations à la demande.</string>
+    <string name="Swap_Approve_Info">Accorder l\'autorisation à un contrat intelligent pour effectuer des échanges de tokens en votre nom, en spécifiant le montant autorisé. Cela n\'affecte pas votre solde, mais entraîne de petits frais pour l\'approbation.\n\nPréapprouver un montant plus élevé pour les transactions futures est plus rentable que d\'approuver à la demande.</string>
     <string name="Swap_Approve_Unlimited">Illimité</string>
     <!--Uniswap Info -->
     <string name="SwapInfo_PriceImpactTitle">Impact du prix</string>
@@ -731,7 +731,7 @@
     <string name="TransactionInfo_ContactName">Nom du contact</string>
     <string name="TransactionInfo_To">À</string>
     <string name="TransactionInfo_From">A partir de</string>
-    <string name="TransactionInfo_Spender">Dépendant</string>
+    <string name="TransactionInfo_Spender">Adresse autorisée</string>
     <string name="TransactionInfo_LockedUntil">Verrouillé jusqu\'à %s</string>
     <string name="TransactionInfo_UnlockedAt">Déverrouillé à %s</string>
     <string name="TransactionInfo_RecipientHash">Destinataire</string>
@@ -873,7 +873,7 @@
     <string name="Premium_UpgradeFeature_TradeSignals_Description">Recevez des alertes sur les signaux de trading.</string>
     <string name="Premium_UpgradeFeature_RobberyProtection_Description">Sécurité intelligente des fonds lors de menaces physiques</string>
     <string name="Premium_UpgradeFeature_SecureSend_Description">Protection automatique efficace contre les arnaques et attaques de phishing</string>
-    <string name="Premium_UpgradeFeature_ScamProtection_Description">Garantie de légalité pour vos opérations crypto</string>
+    <string name="Premium_UpgradeFeature_ScamProtection_Description">Vous avertit lors de la connexion à des dApps fausses ou malveillantes.</string>
     <string name="Premium_UpgradeFeature_PrioritySupport_Description">Accès à l\'équipe du portefeuille pour un support technique rapide.</string>
     <string name="Premium_UpgradeFeature_SwapProtection_Description">Bloque les bots lors des échanges.</string>
     <string name="Premium_DefenseSystem">Système de défense</string>
@@ -973,8 +973,8 @@
     <string name="SettingsSecurity_SortingBip69">BIP69</string>
     <string name="SettingsSecurity_SortingBip69Description">Indexation lexicographique</string>
     <string name="SettingsSecurity_SyncModeBlockchair">Blockchair API</string>
-    <string name="SettingsSecurity_SyncModeBlockchairDescription">Rapide, Privé, Centralisé</string>
-    <string name="SettingsSecurity_SyncModeHybridDescription">API + Blockchain</string>
+    <string name="SettingsSecurity_SyncModeBlockchairDescription">Très rapide</string>
+    <string name="SettingsSecurity_SyncModeHybridDescription">Rapide</string>
     <string name="SettingsSecurity_SyncModeBlockchain">Blockchain</string>
     <string name="SettingsSecurity_SyncModeBlockchainDescription">Ralentissement, privé.</string>
     <string name="SettingsSecurity_HideSuspiciousTxs">Cacher les Txs suspects</string>
@@ -1050,7 +1050,7 @@
     <!-- Import Wallet -->
     <string name="ImportWallet_BackupFile">À partir du fichier</string>
     <string name="ImportWallet_BackupFile_Description">Sauvegarde sur votre appareil</string>
-    <string name="ImportWallet_RecoveryPhrase">Voir la phase de récupération</string>
+    <string name="ImportWallet_RecoveryPhrase">depuis une phrase de récupération</string>
     <string name="ImportWallet_RecoveryPhrase_Description">Récupération par suite de mots</string>
     <string name="ImportWallet_WarningInvalidJson">Fichier Json invalide</string>
     <string name="ImportWallet_WarningInvalidJsonDescription">Ce fichier n\'est pas une sauvegarde valide du portefeuille, ou bien il a été corrompu et ne peut pas être restauré.</string>
@@ -1062,7 +1062,7 @@
     <string name="ImportBackupFile_BackupPassword">Mot de passe de sauvegarde</string>
     <string name="WatchWallet">Regarder le portefeuille</string>
     <string name="Watch_Address_Hint">Collez votre adresse (EVM, Tron, TON, Stellar, XRP, NEAR, Monero, BTC, LTC, BCH, Dash) ou XPUB / Zcash UFVK</string>
-    <string name="Watch_ViewKey">Clé privée</string>
+    <string name="Watch_ViewKey">Clé de visualisation privée</string>
     <string name="Watch_Select_Blockchains">Choisir les Blockchains</string>
     <string name="Watch_Select_Coins">Crypto Monnaie</string>
     <string name="Watch_Error_InvalidAddressFormat">Le format de l\'adresse n\'est pas pris en charge</string>
@@ -1241,7 +1241,7 @@
     <string name="PrivateKeys_Bip32RootKeyDescription">La clé privée maîtresse du portefeuille. Donne un contrôle total sur tous les comptes et actifs dérivés.</string>
     <string name="PrivateKeys_AccountExtendedPrivateKey">Clé privée étendue du compte</string>
     <string name="PrivateKeys_AccountExtendedPrivateKeyDescription">Donne un contrôle total sur Bitcoin et d\'autres actifs basés sur UTXO (par exemple, Litecoin, Bitcoin Cash, Dash) dans ce portefeuille.</string>
-    <string name="PrivateKeys_NeverShareWarning">Ne partagez jamais votre phrase de récupération avec quiconque. Une équipe imparable ne demandera jamais votre phrase de récupération.</string>
+    <string name="PrivateKeys_NeverShareWarning">Ne partagez jamais cette clé avec qui que ce soit. L\'équipe de support d\'Unstoppable Wallet ne vous la demandera jamais.</string>
     <string name="PrivateKeys_MoneroPrivateKey">Clés privées Monero</string>
     <string name="PrivateKeys_MoneroPrivateKeyDescription">Donne un contrôle total sur les actifs Monero (XMR) dans ce portefeuille, y compris la possibilité de dépenser des fonds.</string>
     <string name="MoneroKeyType">Type de texte</string>
@@ -1308,7 +1308,7 @@
     <string name="CoinPage_TimeDuration_TwoWeeks">2S</string>
     <string name="CoinPage_TimeDuration_Month3">3M</string>
     <string name="CoinPage_TimeDuration_HalfYear">6Mo</string>
-    <string name="CoinPage_TimeDuration_Year">1J</string>
+    <string name="CoinPage_TimeDuration_Year">1A</string>
     <string name="CoinPage_TimeDuration_Year2">2A</string>
     <string name="CoinPage_TimeDuration_Year5">5A</string>
     <string name="CoinPage_TimeDuration_All">Tous</string>
@@ -1367,8 +1367,8 @@
     <string name="CoinPage_MovingAverages">Moyennes mobiles</string>
     <string name="CoinPage_OscillatorsSettings">Oscillateurs</string>
     <string name="CoinPage_EmaSettingsDescription">L\'EMA, SMA et WMA sont des moyennes mobiles utilisées dans l\'analyse technique :\n\nEMA souligne les prix récents pour des réactions plus rapides.\nSMA affiche en moyenne les données de prix pour une vue de tendance générale.\nWMA balance la sensibilité et la réduction du bruit en pondération linéaire des données récentes.</string>
-    <string name="CoinPage_RsiSettingsDescription">L\'indice de force relative (indice de force relative) est un oscillateur d\'élan qui mesure la vitesse et le changement des prix, l\'identification des surachetés (au-dessus de 70) ou les surachats (sous les 30 conditions du marché). Il peut également détecter des retours de prix par des divergences.</string>
-    <string name="CoinPage_MacdSettingsDescription">Le MACD (Moving Average Average Convergence Divergence MACD) est un indicateur d\'élan qui suit la relation entre deux EMA du prix d\'un titre. Il signale l\'achat ou la vente d\'opportunités lorsque la ligne MACD (EMA moins 12 périodes de l\'EMA) traverse l\'EMA de 9 périodes, connue sous le nom de ligne de signal.</string>
+    <string name="CoinPage_RsiSettingsDescription">L\'indice de force relative (RSI) est un oscillateur de momentum qui mesure la vitesse et l\'ampleur des variations de prix, identifiant les conditions de marché de surachat (au-dessus de 70) ou de survente (en dessous de 30). Il peut également détecter des retournements de prix grâce aux divergences.</string>
+    <string name="CoinPage_MacdSettingsDescription">La convergence et divergence des moyennes mobiles (MACD) est un indicateur de momentum qui suit la relation entre deux EMA du prix d\'un titre. Elle signale des opportunités d\'achat ou de vente lorsque la ligne MACD (EMA sur 12 périodes moins EMA sur 26 périodes) croise l\'EMA sur 9 périodes, appelée ligne de signal.</string>
     <string name="CoinPage_Type">Type de texte</string>
     <string name="CoinPage_Period">Période</string>
     <string name="CoinPage_RsiLength">Longueur RSI</string>
@@ -1389,8 +1389,8 @@
     <string name="CoinAnalytics_CexVolume_Info2">Graphique montrant la variation du volume quotidien de trading du jeton sur les principales plateformes d\'échange centralisées sur une période d\'un an.</string>
     <string name="CoinAnalytics_CexVolume_Info3">Classement du jeton en fonction du volume de négociation sur les principales bourses centralisées au cours d\'une période de 30 jours.</string>
     <string name="CoinAnalytics_CexVolume_Info4">Liste de tous les jetons classés en fonction du volume de négociation sur les bourses centralisées au cours des intervalles de 24H, 7D et 1M</string>
-    <string name="CoinAnalytics_DexVolume_Info1">Total trading volume for the token on leading decentralized exchanges over a 30-day period.</string>
-    <string name="CoinAnalytics_DexVolume_Info2">Votre demande a été traduite en français comme demandé. Si vous avez besoin d\'autres traductions ou d\'informations supplémentaires, n\'hésitez pas à demander.</string>
+    <string name="CoinAnalytics_DexVolume_Info1">Volume total de trading du token sur les principales plateformes d\'échange décentralisées au cours d\'une période de 30 jours.</string>
+    <string name="CoinAnalytics_DexVolume_Info2">Graphique montrant la variation du volume quotidien de trading du token sur les principales plateformes d\'échange décentralisées sur une période d\'un an.</string>
     <string name="CoinAnalytics_DexVolume_Info3">Classement du jeton en fonction du volume de négociation sur les principales bourses décentralisées au cours d\'une période de 30 jours.</string>
     <string name="CoinAnalytics_DexVolume_Info4">Liste de tous les jetons classés en fonction du volume de négociation sur les bourses décentralisées sur des intervalles de 24H / 7D / 1M.</string>
     <string name="CoinAnalytics_DexVolume_TrackedDexes">DEXes qui sont suivis :</string>
@@ -1431,7 +1431,7 @@
     <string name="CoinAnalytics_ActiveAddressesRank_Description">Tokens classés par nombre d\'adresses uniques effectuant des transactions avec le token.</string>
     <string name="CoinAnalytics_TransactionCount">Nombre de transactions</string>
     <string name="CoinAnalytics_TransactionCountRank">Classement par nombre de tr.</string>
-    <string name="CoinAnalytics_Holders">Titres</string>
+    <string name="CoinAnalytics_Holders">Détenteurs</string>
     <string name="CoinAnalytics_ProjectTvl">Projet TVL</string>
     <string name="CoinAnalytics_ProjectTvl_FullTitle">Projet TVL (valeur totale verrouillée)</string>
     <string name="CoinAnalytics_TvlRatio">Ratio M.Cap / TVL</string>
@@ -1488,8 +1488,8 @@
     <string name="TechnicalAdvice_IndicatorsDisclaimer">N\'oubliez pas de toujours appliquer la gestion des risques et de noter qu\'il ne s\'agit pas de conseils financiers.</string>
     <string name="TechnicalAdvice_OverBought">suracheté</string>
     <string name="TechnicalAdvice_OverSold">sursoldé</string>
-    <string name="TechnicalAdvice_Down">moins</string>
-    <string name="TechnicalAdvice_Up">plus</string>
+    <string name="TechnicalAdvice_Down">à la baisse</string>
+    <string name="TechnicalAdvice_Up">à la hausse</string>
     <string name="TechnicalAdvice_OverMain">Les actions liées à l\'actif comportent des risques.</string>
     <string name="TechnicalAdvice_OverIndicators_SignalDate">À partir du %s</string>
     <string name="TechnicalAdvice_OverIndicators">L\'actif est en dehors du canal de bandes de Bollinger et %s.</string>
@@ -1678,7 +1678,7 @@
     <string name="CreateWallet_AdvancedOptions">Options Avancées</string>
     <string name="CreateWallet_PassphraseOptional">Phrase secrète (optionnel)</string>
     <string name="CreateWallet_PassphraseShortDescription">Ajoute une protection supplémentaire à votre wallet. Requise avec votre phrase de récupération pour restaurer l\'accès.</string>
-    <string name="ImportWallet_Button_Understood">Unified</string>
+    <string name="ImportWallet_Button_Understood">Compris</string>
     <string name="ImportWallet_Passkey">Depuis Passkey</string>
     <string name="ImportWallet_PrivateKey">depuis une Clé Privée</string>
     <string name="ImportWallet_PrivateKey_Description">Importer avec une clé privée</string>
