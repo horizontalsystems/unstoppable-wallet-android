@@ -46,7 +46,7 @@
     <string name="Button_Browser">Tarayıcı</string>
     <string name="Button_Delete">Sil</string>
     <string name="Button_LearnMore">Daha fazla bilgi edin</string>
-    <string name="Button_Sign">kaydol</string>
+    <string name="Button_Sign">İmzala</string>
     <string name="Button_TryAgain">Tekrar deneyin</string>
     <string name="Button_Share">Paylaş</string>
     <string name="Button_Apply">Uygula</string>
@@ -61,7 +61,7 @@
     <string name="Keyboard">Klavye</string>
     <string name="AccountRecovery_Note">Not</string>
     <string name="AccountRecovery_MigrationRecommended">Bu cüzdan, gizli sözcükler listesinde ve/veya bir şifrede standart olmayan bir karakter kullanıyor gibi görünüyor. Bir bakiye veya işlem göremiyorsanız lütfen bilgi için aşağıya bakınız.\n\nDAHA FAZLA BİLGİ ALMAK İÇİN TIKLAYINIZ</string>
-    <string name="AccountRecovery_MigrationRequired">Bu standart olmayan bir cüzdandır. \n\nDAHA FAZLA BİLGİ ALMAK İÇİN TIKLAYIN</string>
+    <string name="AccountRecovery_MigrationRequired">Bu standart olmayan bir cüzdandır. Fon kaybı riskini önlemek için lütfen standart bir cüzdana geçin. \n\nDAHA FAZLA BİLGİ ALMAK İÇİN TIKLAYIN</string>
     <!--Rooted Device-->
     <string name="RootedDevice_Button_Understand">Anlıyorum</string>
     <!--Welcome-->
@@ -252,7 +252,7 @@
     <string name="Balance_Receive_WatchAddressAlert">Bu adres izlenen hesabın adresidir</string>
     <string name="Balance_Receive_UsedAddresses">Kullanılan Adresler</string>
     <string name="Balance_Receive_UsedAddressesDescriptoin">%s adresi gizlilik ve güvenlik nedeniyle değişiyor. Bu cüzdanın kullanılan adreslerinin bir listesi aşağıda verilmiştir.</string>
-    <string name="Balance_Receive_ReceiveAddresses">Alıcının adresi</string>
+    <string name="Balance_Receive_ReceiveAddresses">Alım Adresleri</string>
     <string name="Balance_Receive_ChangeAddresses">Değişiklik Adresleri</string>
     <string name="Balance_ReceiveHint_Search">Ara</string>
     <!--Send-->
@@ -436,7 +436,7 @@
     <string name="SwapSettings_Error_SlippageTooHigh">Slipaj Toleransı %s%% üzerinde olamaz</string>
     <string name="SwapSettings_Error_InvalidAddress">Geçersiz adres</string>
     <string name="SwapSettings_Error_InvalidBlockchainAddress">Geçersiz %s adres</string>
-    <string name="SwapSettings_Warning_UnusualSlippage">İşleminiz varlık fiyatını etkileyebilir</string>
+    <string name="SwapSettings_Warning_UnusualSlippage">İşleminizin önüne geçilebilir (front-running)</string>
     <!-- Swap Confirmation -->
     <string name="Activate_InsufficientBalance_Title">Yetersiz Bakiye</string>
     <!-- Swap History -->
@@ -670,8 +670,8 @@
     <string name="SettingsSecurity_SortingShuffleDescription">Rastgele Dizinleme</string>
     <string name="SettingsSecurity_SortingBip69">BIP69</string>
     <string name="SettingsSecurity_SortingBip69Description">Lexicographical Dizinleme</string>
-    <string name="SettingsSecurity_SyncModeBlockchairDescription">Hızlı, Özel, Merkezileştirilmiş</string>
-    <string name="SettingsSecurity_SyncModeHybridDescription">API + Blockchain</string>
+    <string name="SettingsSecurity_SyncModeBlockchairDescription">Çok Hızlı</string>
+    <string name="SettingsSecurity_SyncModeHybridDescription">Hızlı</string>
     <string name="SettingsSecurity_SyncModeBlockchain">Blok zincirine göre filtrele</string>
     <string name="SettingsSecurity_SyncModeBlockchainDescription">Yavaş, Özel.</string>
     <string name="SetDuressPin_Description">Tehdit Modu için bir şifre belirleyin</string>
@@ -765,7 +765,7 @@
     <string name="ManageAccount_LocalBackup">Yerel Yedekleme</string>
     <string name="ManageAccount_Unlink">Cüzdanın bağlantısını kaldır</string>
     <string name="ManageAccount_BackupRequired_Title">Yedekleme Gerekli</string>
-    <string name="ManageAccount_BackupRequired_Description">%1$s almadan önce %2$s anahtarlarınızı yedeklemeniz gerekiyor.</string>
+    <string name="ManageAccount_BackupRequired_Description">%2$s almadan önce %1$s yedeğini almanız gerekiyor.</string>
     <string name="ManageAccount_Delete_ConfirmationRemove">Bu işlem Cüzdanını bu cihazdan kaldıracak.</string>
     <string name="ManageAccount_Delete_ConfirmationLose">Bu cüzdanın özel anahtarını yedeklemediyseniz, fonlarınıza erişiminizi kaybedersiniz.</string>
     <string name="ManageAccount_MigrationRequired_Title">Taşıma Gerekli</string>
@@ -919,7 +919,7 @@
     <!-- Private Keys -->
     <string name="PrivateKeys_Title">Gizli Anahtar</string>
     <string name="PrivateKeys_EvmPrivateKey">EVM Özel anahtar</string>
-    <string name="PrivateKeys_NeverShareWarning">Kurtarma ifadenizi asla kimseyle paylaşmayın. Unstoppable ekip asla kurtarma ifadenizi istemez.</string>
+    <string name="PrivateKeys_NeverShareWarning">Bu anahtarı asla kimseyle paylaşmayın. Unstoppable Wallet destek ekibi bunu sizden asla istemez.</string>
     <!-- Public Keys -->
     <string name="PublicKeys_Title">Genel Anahtarlar</string>
     <string name="PublicKeys_EvmAddress">EVM Adresi</string>
@@ -1444,13 +1444,13 @@
     <string name="Premium_UpgradeFeature_ScamProtection">Dolandırıcılık Koruması</string>
     <string name="Premium_UpgradeFeature_SwapProtection">Swap Protection</string>
     <string name="PrivateKeys_AccountExtendedPrivateKey">Account Extended Private Key</string>
-    <string name="PrivateKeys_AccountExtendedPrivateKeyDescription">Bu cüzdan, Bitcoin ve diğer UTXO tabanlı varlıklar (örn. Litecoin, Bitcoin Cash, Dash) üzerinde tam kontrol sağlar.</string>
+    <string name="PrivateKeys_AccountExtendedPrivateKeyDescription">Bu cüzdanda, Bitcoin ve diğer UTXO tabanlı varlıklar (örn. Litecoin, Bitcoin Cash, Dash) üzerinde tam kontrol sağlar.</string>
     <string name="PrivateKeys_Bip32RootKeyDescription">Cüzdanın ana özel anahtarı. Türev tüm hesaplar ve varlıklar üzerinde tam kontrol sağlar.</string>
-    <string name="PrivateKeys_EvmPrivateKeyDescription">Bu cüzdan, EVM tabanlı ağlardaki (ör. Ethereum, BNB Smart Chain, Polygon, Avalanche) varlıklar üzerinde tam kontrol sağlar.</string>
+    <string name="PrivateKeys_EvmPrivateKeyDescription">Bu cüzdanda, EVM tabanlı ağlardaki (ör. Ethereum, BNB Smart Chain, Polygon, Avalanche) varlıklar üzerinde tam kontrol sağlar.</string>
     <string name="PrivateKeys_MoneroPrivateKey">Monero Özel Anahtarları</string>
-    <string name="PrivateKeys_MoneroPrivateKeyDescription">Bu cüzdan, Monero (XMR) varlıkları üzerinde tam kontrol sağlar; fon harcama yetkisi dâhil.</string>
+    <string name="PrivateKeys_MoneroPrivateKeyDescription">Bu cüzdandaki Monero (XMR) varlıkları üzerinde, fon harcama yetkisi dâhil tam kontrol sağlar.</string>
     <string name="PrivateKeys_StellarSecretKey">Stellar Gizli Anahtarı</string>
-    <string name="PrivateKeys_StellarSecretKeyDescription">Bu cüzdan, Stellar ağındaki varlıklar üzerinde tam kontrol sağlar.</string>
+    <string name="PrivateKeys_StellarSecretKeyDescription">Bu cüzdanda, Stellar ağındaki varlıklar üzerinde tam kontrol sağlar.</string>
     <string name="PrivateKeys_TronPrivateKey">Tron Özel Anahtarı</string>
     <string name="PublicKeys_MoneroPublicKey">Monero Genel Anahtarları</string>
     <string name="PublicKeys_MoneroPublicKeyDescription">Monero (XMR) varlıkları içeren cüzdanların yalnızca okuma modunda izlenmesine izin verir; harcama erişimi sağlamaz.</string>

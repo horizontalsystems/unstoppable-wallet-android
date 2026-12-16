@@ -72,7 +72,7 @@
     <string name="Keyboard">Teclado</string>
     <string name="AccountRecovery_Note">Observação</string>
     <string name="AccountRecovery_MigrationRecommended">Esta carteira parece usar um caractere não padrão em sua frase de recuperação e/ou senha. Se você não vir um saldo ou transações, leia abaixo para obter detalhes.\n\nCLIQUE PARA OBTER MAIS INFORMAÇÕES</string>
-    <string name="AccountRecovery_MigrationRequired">Esta é uma carteira não padrão. \n\nCLIQUE PARA OBTER MAIS INFORMAÇÕES</string>
+    <string name="AccountRecovery_MigrationRequired">Esta é uma carteira não padrão. Migre para uma carteira padrão para evitar o risco de perda de fundos. \n\nCLIQUE PARA OBTER MAIS INFORMAÇÕES</string>
     <!--Rooted Device-->
     <string name="RootedDevice_Button_Understand">Estou ciente</string>
     <!--Welcome-->
@@ -80,7 +80,7 @@
     <string name="CreateWallet_Advanced_Title">Avançado</string>
     <string name="CreateWallet_Mnemonic">Frase de Recuperação</string>
     <string name="CreateWallet_Wordlist">Listas de palavras</string>
-    <string name="Passphrase">Senha</string>
+    <string name="Passphrase">Frase-senha</string>
     <string name="Password">Senha</string>
     <string name="ConfirmPassphrase">Confirmar</string>
     <string name="CreateWallet_N_WordsRecommended">%s palavras (recomendado)</string>
@@ -88,7 +88,7 @@
     <string name="CreateWallet_Error_EmptyPassphrase">A senha não pode estar vazia</string>
     <string name="CreateWallet_Error_PassphraseForbiddenSymbols">Por favor, use apenas símbolos suportados: <![CDATA[A-Z a-z 0-9 \' " ` & / ? : ; . , ~ * $ = + - [ ](){} <> \ _ # @ £% ]]></string>
     <string name="CreateWallet_Error_InvalidConfirmation">Confirmação da senha não coincide</string>
-    <string name="CreateWallet_PassphraseDescription">As frases-chave fornecem uma camada adicional de segurança para carteiras. hen restaura uma carteira protegida por uma frase-senha, o usuário deve fornecer tanto a frase de recuperação quanto a senha.\n\nAs frases secretas também permitem que os usuários criem várias carteiras multi-coin independentes da mesma mnemônica, simplesmente usando senhas diferentes.</string>
+    <string name="CreateWallet_PassphraseDescription">As frases-senha fornecem uma camada adicional de segurança para as carteiras. Ao restaurar uma carteira protegida por uma frase-senha, o usuário deve fornecer tanto a frase de recuperação quanto a frase-senha.\n\nAs frases-senha também permitem que os usuários criem várias carteiras multimoedas independentes a partir da mesma frase mnemônica, simplesmente usando frases-senha diferentes.</string>
     <!--Languages-->
     <string name="Language_English">Inglês</string>
     <string name="Language_Japanese">Japonês</string>
@@ -353,7 +353,7 @@
     <string name="Balance_Receive_SubaddressesTransactions">Transações: %s</string>
     <string name="Balance_Zcash_UnshieldedBalanceDetected_Info_Title">ZEC transparente detectado</string>
     <string name="Balance_Zcash_UnshieldedBalance_Info_Title">Valor transparente</string>
-    <string name="Balance_Zcash_UnshieldedBalance_Info_Description">O saldo transparente não pode ser usado em nossa carteira por enquanto. Mas este dinheiro pode ser gasto por outras carteiras com suporte a endereços.</string>
+    <string name="Balance_Zcash_UnshieldedBalance_Info_Description">Você possui um saldo de ZEC em um endereço transparente. Para usá-lo no Unstoppable, é necessário blindá-lo (shield) para garantir total privacidade.</string>
     <string name="Balance_Zcash_Transparent">Transparente</string>
     <string name="Balance_Zcash_TransparentDescription">Use para receber de exchanges ou serviços que não suportam endereços blindados.</string>
     <!--Send-->
@@ -375,7 +375,7 @@
     <string name="Send_Confirmation_Title">Confirmar</string>
     <string name="Send_Confirmation_YouSend">Enviar</string>
     <string name="Send_Confirmation_YouReceive">Você Recebe</string>
-    <string name="Send_Confirmation_Mint">Hortelã</string>
+    <string name="Send_Confirmation_Mint">Emitir</string>
     <string name="Send_Confirmation_Burn">Queimar</string>
     <string name="Send_Confirmation_To">Para</string>
     <string name="Send_Confirmation_Own">Próprio</string>
@@ -443,9 +443,7 @@
     <string name="FeeSettings_Overpricing_Title">Taxa Muito Alta</string>
     <string name="FeeSettings_Overpricing">A taxa de transação definida é maior que o necessário para processar esta transação agora.</string>
     <string name="FeeSettings_FeeRate">Taxa de Taxa (SAT/BYTE)</string>
-    <string name="FeeSettings_FeeRate_Info">Ao enviar uma transação, você deve pagar uma taxa de rede. Quanto maior for a rede, maior será a tarifa.
-        \n\nCarteira Imparável sugere uma taxa ideal para ajudar a sua transação a ser confirmada em um período razoável. Você pode aumentar ou diminuir este valor.
-        \n\nDefinir a taxa muito baixa pode fazer com que sua transação permaneça pendente por um longo tempo ou até mesmo seja rejeitada. Para uma confirmação mais rápida, use uma taxa maior.</string>
+    <string name="FeeSettings_FeeRate_Info">Ao enviar uma transação, você deve pagar uma taxa de rede. Quanto mais ocupada estiver a rede, maior será a taxa. \n\nA Unstoppable Wallet sugere uma taxa ideal para ajudar a sua transação a ser confirmada em um período razoável. Você pode aumentar ou diminuir este valor. \n\nDefinir a taxa muito baixa pode fazer com que sua transação permaneça pendente por um longo tempo ou até mesmo seja rejeitada. Para uma confirmação mais rápida, use uma taxa maior.</string>
     <!--Fee Info -->
     <string name="FeeInfo_Title">Velocidade da Transação</string>
     <string name="FeeInfo_Description">Tanto as blockchains do Bitcoin e Ethereum exigem que os usuários paguem taxas de rede quando enviam transações. As taxas são mais elevadas quando se realizam muitas transações na rede e mais baixas quando a cadeia de bloqueio está menos ocupada.</string>
@@ -485,7 +483,7 @@
     <string name="WalletConnect_SendTransactionRequest_ButtonSend">Enviar</string>
     <string name="WalletConnect_SignMessageRequest_Title">Solicitação de assinatura</string>
     <string name="WalletConnect_Error_NoWallet">Você precisa criar ou importar uma carteira antes de usar o WalletConnect</string>
-    <string name="WalletConnect_Error_NeedBackup">Crie um backup da sua frase de recuperação e a senha associada. Isso permitirá que você restaure sua carteira se seu telefone for perdido, roubado ou danificado.</string>
+    <string name="WalletConnect_Error_NeedBackup">Crie um backup da sua frase de recuperação e da frase-senha associada. Isso permitirá que você restaure sua carteira se seu telefone for perdido, roubado ou danificado.</string>
     <string name="WalletConnect_Error_UnsupportedChainId">Unsupported chain id</string>
     <string name="WalletConnect_Error_NoSuitableAccount">Sem conta adequada</string>
     <string name="WalletConnect_Error_NoSuitableEvmKit">Nenhum kit evm adequado</string>
@@ -569,7 +567,7 @@
     <string name="Swap_EstimatedTimeDescription">Este é o tempo estimado necessário para concluir a troca e receber seus fundos. O tempo real pode ser mais curto ou mais longo dependendo das condições da rede, confirmações de transação e da rota de troca selecionada.</string>
     <string name="Swap_MinimumReceived">Valor Garantido</string>
     <string name="Swap_MinimumReceivedDescription">O valor mínimo que você receberá após a conclusão do swap. Este valor é garantido pelo provedor e não é afetado por mudanças de preço durante o processamento.</string>
-    <string name="Swap_Slippage">Corrente</string>
+    <string name="Swap_Slippage">Slippage</string>
     <string name="Swap_Recipient">Destinatário</string>
     <string name="Swap_ErrorNoProviders">Nenhuma Rota</string>
     <string name="Swap_ErrorNoQuote">Sem ofertas</string>
@@ -646,7 +644,7 @@
     <string name="Approve_RevokeAndApproveInfo">Você pode trocar %s, ou você precisa revogar e aprovar o novo valor</string>
     <string name="Approve_Spender">Gastador</string>
     <string name="Approve_YouRevoke">Você revoga</string>
-    <string name="Approve_Allowance">Valor da dedução</string>
+    <string name="Approve_Allowance">Valor da permissão</string>
     <!--Swap Unlock Access-->
     <string name="Swap_Approve_PageTitle">Aprovar</string>
     <string name="Swap_Approve_Info">Conceda permissão a um contrato inteligente para negociar tokens em seu nome, especificando a quantidade permitida. Isso não afeta seu saldo, mas incorre em uma pequena taxa para aprovação.\n\nPré-aprovar uma quantidade maior para negociações futuras é mais econômico em comparação com aprovações sob demanda.</string>
@@ -793,7 +791,7 @@
     <string name="Settings_Subscription">Assinatura</string>
     <string name="Settings_AutoLock">Auto-Bloqueio</string>
     <string name="Settings_AutoLock_Description">Bloqueia automaticamente o aplicativo após um tempo selecionado.</string>
-    <string name="Settings_JoinUnstoppables">Seja Unstoppable</string>
+    <string name="Settings_JoinUnstoppables">Junte-se aos Unstoppables</string>
     <string name="Settings_Support">SUPORTE</string>
     <string name="Settings_VipSupport">Suporte VIP</string>
     <string name="Settings_Donate">Doar</string>
@@ -813,13 +811,13 @@
     <!--Why Donate Page-->
     <string name="SettingsBanner_DonateTitle">Apoie o movimento Imparável</string>
     <string name="SettingsBanner_DonateSubtitle">Faça parte do futuro das finanças privadas</string>
-    <string name="SettingsBanner_DonateUnstoppableHasBeenFreeFromDayOne">O Wallet não parável tem sido gratuito, sem anúncios e de código aberto desde o primeiro dia — e assim permanecerá.\"</string>
+    <string name="SettingsBanner_DonateUnstoppableHasBeenFreeFromDayOne">“A Unstoppable Wallet é gratuita, sem anúncios e de código aberto desde o primeiro dia — e assim permanecerá.”</string>
     <string name="SettingsBanner_DonateByJoiningMovement">Ao aderir ao movimento Incessável, você defende finanças abertas e privadas:</string>
-    <string name="SettingsBanner_DonateUnstoppableWalletTeam">A Equipe de Carteira Iparável</string>
+    <string name="SettingsBanner_DonateUnstoppableWalletTeam">A equipe da Unstoppable Wallet</string>
     <string name="SettingsBanner_DonateYourSupportIsCommitment">Seu apoio não tem apenas a ver com desbloquear recursos — é um compromisso com a privacidade, liberdade e acesso aberto para todos.</string>
     <string name="SettingsBanner_DonateItHelpsWalletToBeAdFree">Ele ajuda a manter a carteira livre de anúncios, segura e verdadeiramente independente - para você e para centenas de milhares de pessoas que dependem dela em todo o mundo.</string>
     <string name="SettingsBanner_DonateExclusivelyOnFDroid">Exclusivamente em F-Droid</string>
-    <string name="SettingsBanner_DonateUnstoppableWalletGivesYouAdvancedFeatures">Wallet Istoppable fornece recursos avançados — sem assinatura, sem limites:</string>
+    <string name="SettingsBanner_DonateUnstoppableWalletGivesYouAdvancedFeatures">A Unstoppable Wallet oferece recursos avançados — sem assinatura, sem limites:</string>
     <string name="SettingsBanner_DonateFeatureFullAnalytics">Análise completa e dados sobre tokens</string>
     <string name="SettingsBanner_DonateFeaturePrivacy">Modo de privacidade &amp; Modo de Duress</string>
     <string name="SettingsBanner_DonateFeatureSignals">Sinais para uma negociação segura</string>
@@ -827,7 +825,7 @@
     <string name="SettingsBanner_DonateFeatureAdvanced">Busca e filtros avançados de ativos</string>
     <string name="SettingsBanner_DonateFeaturePriority">Acesso prioritário ao suporte</string>
     <string name="SettingsBanner_DonateEveryBitOfSupportMatters">Todos os apoios são importantes.</string>
-    <string name="SettingsBanner_DonateBySupportingUnstoppableWalletYouHelpGrow">Ao apoiar Carteira Iparável, você nos ajuda a crescer, melhorar e permanecer independente.</string>
+    <string name="SettingsBanner_DonateBySupportingUnstoppableWalletYouHelpGrow">Ao apoiar a Unstoppable Wallet, você nos ajuda a crescer, melhorar e permanecer independentes.</string>
     <!--Setting Subscription -->
     <string name="SettingsSubscription_Active">Ativo</string>
     <string name="SettingsSubscription_GetPremium">Obter Premium</string>
@@ -911,7 +909,7 @@
     <string name="BackupManager_AppSettingsTitle">Configurações do Aplicativo</string>
     <string name="BackupManager_AppSettingsDescription">Linguagem, Moeda, Aparência …</string>
     <!-- Privacy  -->
-    <string name="Privacy_Information">Não parável não coletar dados pessoais como seus saldos ou endereços de carteira. Usamos apenas dados anônimos para melhorar o aplicativo.</string>
+    <string name="Privacy_Information">O Unstoppable não coleta dados pessoais, como seus saldos ou endereços de carteira. Usamos apenas dados anônimos para melhorar o aplicativo.</string>
     <string name="ShareUiData">Compartilhar Dados de UI</string>
     <string name="ShareUiDataDescription">Esta configuração permite que você desative a análise e mantenha sua atividade totalmente privada.</string>
     <!-- Security Center -->
@@ -936,7 +934,7 @@
         \n\nEm → transações aparecem instantaneamente como pendentes quando a transmissão (sincronização mais rápida, mas baixa privacidade e confiança no nó).
         \n\nOff → transações são mostradas apenas após confirmações da rede (lento, mas mais seguro e mais privado).</string>
     <string name="MoneroNodeSettings_Trusted">Confiável</string>
-    <string name="MoneroNodeSettings_Description">Escolha o aplicativo \"Não\" Interparável para a sincronização de carteiras(s).</string>
+    <string name="MoneroNodeSettings_Description">Escolha o nó que o app Unstoppable deve usar para sincronizar a(s) carteira(s).</string>
     <!--Btc Blockchain Settings -->
     <string name="BtcBlockchainSettings_RestoreSourceChangeWarning">Após alterar a fonte, a carteira terá que ressincronizar.</string>
     <string name="BtcBlockchainSettings_RestoreSourceSettingsDescription">Selecione uma fonte de dados para restaurar uma carteira com transações.</string>
@@ -955,20 +953,20 @@
     <string name="SettingsSecurity_SortingBip69">Bip69 Determinístico</string>
     <string name="SettingsSecurity_SortingBip69Description">Indexação Lexicográfica</string>
     <string name="SettingsSecurity_SyncModeBlockchair">API Blockchair</string>
-    <string name="SettingsSecurity_SyncModeBlockchairDescription">Rápido, Sem Privado</string>
-    <string name="SettingsSecurity_SyncModeHybridDescription">Devagar, Sem Privado</string>
+    <string name="SettingsSecurity_SyncModeBlockchairDescription">Muito rápido</string>
+    <string name="SettingsSecurity_SyncModeHybridDescription">Rápido</string>
     <string name="SettingsSecurity_SyncModeBlockchain">Blockchain</string>
     <string name="SettingsSecurity_SyncModeBlockchainDescription">Lento, Privado.</string>
-    <string name="SettingsSecurity_HideSuspiciousTxs">Ocultar eixos suspeitos</string>
+    <string name="SettingsSecurity_HideSuspiciousTxs">Ocultar Transações Suspeitas</string>
     <string name="SettingsSecurity_HideSuspiciousTxs_Description">Esconde pequenas transferências suspeitas frequentemente usadas em ataques de phishing.</string>
     <string name="SetDuressPin_Description">Defina uma senha para o Modo de Coação</string>
     <string name="EditDuressPin_Title">Editar Senha do Modo Coação</string>
     <string name="EditDuressPin_Description">Defina uma senha para o modo de Coação</string>
-    <string name="DuressPin_Title">Modo de dureza</string>
+    <string name="DuressPin_Title">Modo de Coação</string>
     <string name="DuressPin_Description">Esta modalidade permite ao usuário configurar várias senhas de desbloqueio de aplicativos, onde uma senha desejada mostra apenas carteiras especificadas. Projetado para manter carteiras selecionadas seguras sob coação ou ameaças.</string>
     <string name="DuressPin_Notes">NOTAS</string>
     <string name="DuressPin_Notes_Biometrics_Title">Autenticação Biométrica</string>
-    <string name="DuressPin_Notes_Biometrics_Description">O recurso de Autenticação Biométrica funcionará para desbloquear o Modo Duche. Você pode desativar a Autenticação Biométrica para conveniência.</string>
+    <string name="DuressPin_Notes_Biometrics_Description">O recurso de Autenticação Biométrica funcionará para desbloquear o Modo de Coação. Você pode desativar a Autenticação Biométrica por conveniência.</string>
     <string name="DuressPin_Notes_PasscodeDisabling_Title">Desabilitação da Senha</string>
     <string name="DuressPin_Notes_PasscodeDisabling_Description">Desativar a senha no modo principal redefinirá automaticamente o Modo de Coação.</string>
     <string name="DuressPin_Notes_PasscodeChange_Title">Alteração de Senha</string>
@@ -1044,7 +1042,7 @@
     <string name="ImportBackupFile_EnterPassword">Digite a senha</string>
     <string name="ImportBackupFile_EnterPassword_Description">Digite a senha de backup para importar sua carteira.</string>
     <string name="ImportBackupFile_Error_InvalidPassword">Senha inválida</string>
-    <string name="ImportBackupFile_BackupPassword">Fazer Backup da Senha</string>
+    <string name="ImportBackupFile_BackupPassword">Senha do Backup</string>
     <string name="WatchWallet">Assistir Carteira</string>
     <string name="Watch_Address_Hint">Cole seu endereço (EVM, Tron, TON, Stellar, XRP, NEAR, Monero, BTC, LTC, BCH, Dash) ou XPUB / Zcash UFVK</string>
     <string name="Watch_ViewKey">Chave Privada de Visualização</string>
@@ -1177,8 +1175,8 @@
     <string name="Balance_Receive_BackupRequired_Description">Você precisa fazer backup de %1$s</string>
     <!--Network Settings-->
     <!-- Show Key -->
-    <string name="ShowKey_Passphrase">Senha</string>
-    <string name="ShowKey_PrivateKeyCopyWarning_Text">Como medida de segurança, recomendamos que não use a ação de copiar na frase de recuperação.</string>
+    <string name="ShowKey_Passphrase">Frase-senha</string>
+    <string name="ShowKey_PrivateKeyCopyWarning_Text">Como medida de segurança, recomendamos não usar a ação de copiar na chave privada.</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Proceed">Eu vou arriscar</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Cancel">Não Copiar</string>
     <!-- Backup Recovery Phrase -->
@@ -1226,7 +1224,7 @@
     <string name="PrivateKeys_Bip32RootKeyDescription">A chave mestra privada da carteira. Concede controle total sobre todas as contas derivadas e ativos.</string>
     <string name="PrivateKeys_AccountExtendedPrivateKey">Chave Privada Estendida da Conta</string>
     <string name="PrivateKeys_AccountExtendedPrivateKeyDescription">Concede controle total sobre Bitcoin e outros ativos UTX (por exemplo, Litecoin, Bitcoin Cash, Dash) dentro desta carteira.</string>
-    <string name="PrivateKeys_NeverShareWarning">Nunca compartilhe sua frase de recuperação com ninguém. A equipe Unstoppable nunca pedirá a sua frase de recuperação.</string>
+    <string name="PrivateKeys_NeverShareWarning">Nunca compartilhe esta chave com ninguém. A equipe de suporte da Unstoppable Wallet nunca a pedirá.</string>
     <string name="PrivateKeys_MoneroPrivateKey">Monero Chaves Privadas</string>
     <string name="PrivateKeys_MoneroPrivateKeyDescription">Concede controle total sobre os ativos Monero (XMR) nesta carteira, incluindo a capacidade de gastar fundos.</string>
     <string name="MoneroKeyType">tipo</string>
@@ -1521,7 +1519,7 @@
     <string name="BalanceSyncError_ChangableSourceErrorText">Falha ao obter dados da fonte atual. Você pode tentar novamente ou alternar para uma fonte de sincronização diferente.</string>
     <string name="BalanceSyncError_ErrorText">Falha ao buscar dados da fonte atual. Tente novamente mais tarde.</string>
     <!--Release notes-->
-    <string name="ReleaseNotes_JoinUnstoppables">JUNTE-SE EM REPARÁVEIS</string>
+    <string name="ReleaseNotes_JoinUnstoppables">JUNTE-SE AOS UNSTOPPABLES</string>
     <string name="Hud_Text_LearnMore">Coming So Soon</string>
     <string name="Hud_Text_Activate">Ativar</string>
     <!--Widget-->
@@ -1597,7 +1595,7 @@
     <string name="BackupManager_CountWallets">%d carteiras</string>
     <string name="AddZanoNode_AddNode">Adicionar nó</string>
     <string name="AddZanoNode_NodeUrl">URL do nó</string>
-    <string name="ZanoNodeSettings_Description">Escolha o nó que o aplicativo Unstoppable deve usar para sincronizar a(s) carteira(s).</string>
+    <string name="ZanoNodeSettings_Description">Escolha o nó que o app Unstoppable deve usar para sincronizar a(s) carteira(s).</string>
     <string name="ZanoNodeSettings_AutoSelectDescription">Mudar para outro nó quando o selecionado falhar</string>
     <string name="LocalBackup_ProtectBackup">Proteger backup</string>
     <string name="LocalBackup_ProtectBackupDescription">Crie uma senha para proteger seu arquivo de backup.</string>
@@ -1609,7 +1607,7 @@
     <string name="Balance_Zcash_ShieldedDescription">Use para transferências pessoais e privadas entre carteiras.</string>
     <string name="RiskLevel_Excellent_Description">Execução direta on-chain. Sem verificações de rota ou congelamentos. Reembolsos automáticos se o swap falhar.</string>
     <string name="RiskLevel_Good_Description">A rota verifica automaticamente as transações antes da conclusão. Se problemas forem detectados, o swap será rejeitado e os fundos serão reembolsados.</string>
-    <string name="RiskLevel_Fair_Description">Verificação adicional pode ser necessária para algumas transações. Se problemas forem detectados, os fundos serão reembolsados automaticamente.</string>
+    <string name="RiskLevel_Fair_Description">Verificação adicional pode ser necessária para algumas transações. Se problemas forem detectados, os fundos geralmente são reembolsados automaticamente.</string>
     <string name="SwapInfo_RequestRefund">Solicitar reembolso</string>
     <string name="SwapInfo_RequestRefundDescription">O provedor precisa dos detalhes do seu swap para processar um reembolso. Eles serão incluídos quando você entrar em contato com o provedor.</string>
     <string name="SwapInfo_SwapId">ID do Swap</string>
