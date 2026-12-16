@@ -32,6 +32,7 @@ import io.horizontalsystems.walletkit.entities.transactionrecords.evm.TransferEv
 import io.horizontalsystems.walletkit.entities.transactionrecords.evm.UnknownSwapTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.monero.MoneroIncomingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.monero.MoneroOutgoingTransactionRecord
+import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainBondTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainIncomingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaIncomingTransactionRecord
@@ -646,6 +647,35 @@ class TransactionViewItemFactory(
                 state = state,
                 spam = record.spam
             )
+
+            is ThorchainBondTransactionRecord -> {
+                val type: TransactionViewItem.Type
+                val completedSubtitle: String
+                when (record.direction) {
+                    ThorchainBondTransactionRecord.Direction.Bond -> {
+                        type = TransactionViewItem.Type.Bond
+                        completedSubtitle = Translator.getString(R.string.Transactions_Bonded)
+                    }
+
+                    ThorchainBondTransactionRecord.Direction.Unbond -> {
+                        type = TransactionViewItem.Type.Unbond
+                        completedSubtitle = Translator.getString(R.string.Transactions_Unbonded)
+                    }
+                }
+                // neutral, unsigned: bonded RUNE moves between spendable and bonded, and
+                // stays in the wallet's total either way
+                viewItem(
+                    uid = record.uid,
+                    type = type,
+                    state = state,
+                    title = coinTitle(record.value),
+                    completedSubtitle = completedSubtitle,
+                    primaryValue = ColoredValue(getCoinString(record.value, true), ColorName.Leah),
+                    secondaryValue = currencyValue?.let { getColoredValue(it, ColorName.Grey) },
+                    timestamp = record.timestamp,
+                    spam = record.spam
+                )
+            }
 
             is ThorchainIncomingTransactionRecord -> createViewItemFromIncoming(
                 uid = record.uid,

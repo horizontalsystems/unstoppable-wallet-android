@@ -22,6 +22,7 @@ import io.horizontalsystems.walletkit.entities.transactionrecords.evm.SwapTransa
 import io.horizontalsystems.walletkit.entities.transactionrecords.evm.UnknownSwapTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.monero.MoneroIncomingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.monero.MoneroOutgoingTransactionRecord
+import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainBondTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainIncomingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaIncomingTransactionRecord
@@ -182,6 +183,9 @@ class TransactionInfoService(
                 }
                 is ZanoOutgoingTransactionRecord -> {
                     listOf(tx.fee?.coinUid, tx.value.coinUid)
+                }
+                is ThorchainBondTransactionRecord -> {
+                    listOf(tx.value.coinUid)
                 }
                 is ThorchainIncomingTransactionRecord -> {
                     listOf(tx.value.coinUid)

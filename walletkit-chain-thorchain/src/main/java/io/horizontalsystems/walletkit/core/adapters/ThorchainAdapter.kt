@@ -14,6 +14,7 @@ import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.thorchainkit.models.Address
 import io.horizontalsystems.thorchainkit.models.Asset
+import io.horizontalsystems.thorchainkit.models.NodeStatus
 import io.horizontalsystems.thorchainkit.transaction.Signer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,6 +22,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
@@ -56,7 +58,7 @@ class ThorchainAdapter(
     override var balanceState: AdapterState = thorchainKit.syncState.toAdapterState()
 
     override val balanceData: BalanceData
-        get() = BalanceData(availableBalance)
+        get() = BalanceData(availableBalance, bonded = bondedBalance)
 
     override val balanceUpdatedFlow: Flow<Unit>
         get() = _balanceUpdatedFlow
@@ -76,6 +78,16 @@ class ThorchainAdapter(
                     _balanceUpdatedFlow.tryEmit(Unit)
                 }
             } catch (_: Throwable) {
+            }
+        }
+        if (bondingSupported) {
+            coroutineScope.launch {
+                try {
+                    thorchainKit.bondsFlow.collect {
+                        _balanceUpdatedFlow.tryEmit(Unit)
+                    }
+                } catch (_: Throwable) {
+                }
             }
         }
         coroutineScope.launch {
@@ -136,6 +148,57 @@ class ThorchainAdapter(
         )
     }
 
+    // Node bonding
+
+    // RUNE only, and not on Maya, which shares this adapter but bonds liquidity units
+    val bondingSupported: Boolean
+        get() = isNativeCoin && thorchainKit.network.supportsBonding
+
+    val bonds: List<ThorchainBond>
+        get() = if (bondingSupported) thorchainKit.bonds.map { it.toThorchainBond() } else emptyList()
+
+    val bondsFlow: Flow<List<ThorchainBond>>
+        get() = thorchainKit.bondsFlow.map { bonds -> bonds.map { it.toThorchainBond() } }
+
+    val bondedBalance: BigDecimal
+        get() = if (bondingSupported) thorchainKit.totalBonded.toBigDecimal().movePointLeft(thorchainKit.decimals) else BigDecimal.ZERO
+
+    // null when the address is not a node
+    suspend fun nodeInfo(nodeAddress: String): ThorchainNode? {
+        val node = thorchainKit.fetchNode(Address.fromString(nodeAddress, thorchainKit.network)) ?: return null
+
+        return ThorchainNode(
+            address = node.address,
+            status = node.status,
+            operatorFeePercent = BigDecimal(node.operatorFeeBps).movePointLeft(2),
+            canBond = node.isBondProvider(receiveAddress),
+            bonded = node.bondOf(receiveAddress).toBigDecimal().movePointLeft(thorchainKit.decimals),
+        )
+    }
+
+    suspend fun bond(nodeAddress: String, amount: BigDecimal): String {
+        return thorchainKit.bond(
+            nodeAddress = Address.fromString(nodeAddress, thorchainKit.network),
+            amount = amount.movePointRight(thorchainKit.decimals).toBigInteger(),
+            signer = signer
+        )
+    }
+
+    // amount zero returns the whole bond
+    suspend fun unbond(nodeAddress: String, amount: BigDecimal): String {
+        return thorchainKit.unbond(
+            nodeAddress = Address.fromString(nodeAddress, thorchainKit.network),
+            amount = amount.movePointRight(thorchainKit.decimals).toBigInteger(),
+            signer = signer
+        )
+    }
+
+    private fun io.horizontalsystems.thorchainkit.models.Bond.toThorchainBond() = ThorchainBond(
+        nodeAddress = nodeAddress,
+        amount = amount.toBigDecimal().movePointLeft(thorchainKit.decimals),
+        status = nodeStatus,
+    )
+
     suspend fun deposit(asset: String, amount: BigDecimal, memo: String): String {
         return thorchainKit.deposit(
             asset = Asset.fromString(asset),
@@ -145,3 +208,22 @@ class ThorchainAdapter(
         )
     }
 }
+
+// the wallet's bond on one node
+data class ThorchainBond(
+    val nodeAddress: String,
+    val amount: BigDecimal,
+    val status: NodeStatus,
+)
+
+// a node as seen from this wallet
+data class ThorchainNode(
+    val address: String,
+    val status: NodeStatus,
+    val operatorFeePercent: BigDecimal,
+    // only the operator and the bond providers it whitelisted may bond
+    val canBond: Boolean,
+    // this wallet's bond on the node, read from the node itself
+    val bonded: BigDecimal,
+)
+

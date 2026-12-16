@@ -6,6 +6,7 @@ import io.horizontalsystems.walletkit.core.managers.ThorchainKitWrapper
 import io.horizontalsystems.walletkit.core.managers.toAdapterState
 import io.horizontalsystems.walletkit.entities.LastBlockInfo
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
+import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainBondTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainIncomingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
@@ -84,6 +85,7 @@ class ThorchainTransactionsAdapter(
             val counterparty = when (record) {
                 is ThorchainIncomingTransactionRecord -> record.from
                 is ThorchainOutgoingTransactionRecord -> record.to
+                is ThorchainBondTransactionRecord -> record.nodeAddress
                 else -> null
             }
             if (!counterparty.equals(address, ignoreCase = true)) return false

@@ -40,6 +40,8 @@ class TransactionViewItemTypeTest {
         assertEquals(R.string.Transactions_Status_Swapping, Type.CrossPay.stateText(TransactionIconState.Pending))
         assertEquals(R.string.Transactions_Status_Shielding, Type.Shield.stateText(TransactionIconState.Pending))
         assertEquals(R.string.Transactions_Status_Unshielding, Type.Unshield.stateText(TransactionIconState.Pending))
+        assertEquals(R.string.Transactions_Status_Bonding, Type.Bond.stateText(TransactionIconState.Pending))
+        assertEquals(R.string.Transactions_Status_Unbonding, Type.Unbond.stateText(TransactionIconState.Pending))
         assertEquals(R.string.Transactions_Status_Pending, Type.Contract.stateText(TransactionIconState.Pending))
         assertEquals(R.string.Transactions_Status_Pending, Type.Unknown.stateText(TransactionIconState.Pending))
     }
@@ -56,6 +58,8 @@ class TransactionViewItemTypeTest {
         assertEquals(R.string.Transactions_Status_SwapFailed, Type.CrossPay.stateText(TransactionIconState.Failed))
         assertEquals(R.string.Transactions_Status_ShieldingFailed, Type.Shield.stateText(TransactionIconState.Failed))
         assertEquals(R.string.Transactions_Status_UnshieldFailed, Type.Unshield.stateText(TransactionIconState.Failed))
+        assertEquals(R.string.Transactions_Status_BondFailed, Type.Bond.stateText(TransactionIconState.Failed))
+        assertEquals(R.string.Transactions_Status_UnbondFailed, Type.Unbond.stateText(TransactionIconState.Failed))
         assertEquals(R.string.Transactions_Status_TransactionFailed, Type.Contract.stateText(TransactionIconState.Failed))
         assertEquals(R.string.Transactions_Status_TransactionFailed, Type.Unknown.stateText(TransactionIconState.Failed))
     }
@@ -72,6 +76,8 @@ class TransactionViewItemTypeTest {
         assertEquals(R.drawable.cross_filled_24, Type.CrossPay.icon)
         assertEquals(R.drawable.shield_24, Type.Shield.icon)
         assertEquals(R.drawable.shield_off_24, Type.Unshield.icon)
+        assertEquals(R.drawable.lock_24, Type.Bond.icon)
+        assertEquals(R.drawable.unlock_24, Type.Unbond.icon)
         assertEquals(R.drawable.list_24, Type.Contract.icon)
         assertEquals(R.drawable.warning_24, Type.Unknown.icon)
     }

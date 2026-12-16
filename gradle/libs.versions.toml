@@ -82,7 +82,7 @@ feeRateKit = "e8fd6a9"
 marketKit = "3b12d2e"
 solanaKit = "d5a3b0f"
 tronKit = "2118b16"
-thorchainKit = "568a089"
+thorchainKit = "7794c08"
 zcashSdk = "c611f90700"
 
 # Binance
