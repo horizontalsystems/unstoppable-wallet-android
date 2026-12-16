@@ -3,7 +3,7 @@
     <string name="Timestamp_Today">Aujourd\'hui</string>
     <string name="Timestamp_Yesterday">Hier</string>
     <string name="Duration_instant">Instantané</string>
-    <string name="Duration_Within">Dans la limite de %s</string>
+    <string name="Duration_Within">en moins de %s</string>
     <string name="Duration_Hours">%d h.</string>
     <string name="Duration_Minutes">%d min.</string>
     <string name="Duration_Seconds">%d sec.</string>
@@ -37,7 +37,7 @@
     <string name="Button_Create">Créer</string>
     <string name="Button_Advanced">Avancé</string>
     <string name="Button_Restore">Restaurer</string>
-    <string name="Button_Reset">Reset</string>
+    <string name="Button_Reset">Réinitialiser</string>
     <string name="Button_Understand">Je comprends</string>
     <string name="Button_Switch">Commuter</string>
     <string name="Button_Save">Enregistrer</string>
@@ -59,19 +59,19 @@
     <string name="Button_HideCoin">Cacher la pièce</string>
     <string name="Button_Approve">Approuver</string>
     <string name="Button_ViewMyAddress">Voir mon adresse</string>
-    <string name="Button_CopyError">Erreur de copie</string>
+    <string name="Button_CopyError">Copier l’erreur</string>
     <string name="Attention_Title">Attention</string>
     <string name="Error_OutOfRange">Ne peut pas être inférieur à %1$s ou supérieur à %2$s</string>
     <string name="Error_NotInteger">Mauvais nombre entier</string>
     <string name="Error_AssetNotEnabled">Le destinataire n\'a pas activé %s, il ne peut donc pas le recevoir.</string>
     <string name="Error">Erreur</string>
     <string name="NotAvailable">n/a</string>
-    <string name="Any">N\'importe quel</string>
+    <string name="Any">N\'importe lequel</string>
     <string name="SyncError">Erreur de synchronisation. Réessayez</string>
     <string name="Search_NotFounded">Non Trouvé</string>
-    <string name="Keyboard">Keyboard</string>
+    <string name="Keyboard">Clavier</string>
     <string name="AccountRecovery_Note">Note</string>
-    <string name="AccountRecovery_MigrationRecommended">Ce portefeuille semble utiliser un caractère non standard dans sa phrase de récupération et/ou une phrase secrète. Si vous ne voyez pas de solde ou de transactions, veuillez lire ci-dessous pour plus de détails.\n\nCLIQUEZ POUR OBTENIR PLUS D\'INFORMATIONS</string>
+    <string name="AccountRecovery_MigrationRecommended">Ce portefeuille semble utiliser un caractère non standard dans sa phrase de récupération et/ou une phrase de passe. Si vous ne voyez pas de solde ou de transactions, veuillez lire ci-dessous pour plus de détails.\n\nCLIQUEZ POUR OBTENIR PLUS D\'INFORMATIONS</string>
     <string name="AccountRecovery_MigrationRequired">Ceci est un portefeuille non standard. Veuillez migrer vers un portefeuille standard pour éviter le risque de perte de fonds. \n\nCLIQUEZ POUR OBTENIR PLUS D\'INFORMATIONS</string>
     <!--Rooted Device-->
     <string name="RootedDevice_Button_Understand">Je comprends</string>
@@ -83,12 +83,12 @@
     <string name="Passphrase">Phrase de passe</string>
     <string name="Password">Mot de passe</string>
     <string name="ConfirmPassphrase">Valider</string>
-    <string name="CreateWallet_N_WordsRecommended">Mots %s (recommandé)</string>
-    <string name="CreateWallet_N_Words">Mots %s</string>
+    <string name="CreateWallet_N_WordsRecommended">%s mots (recommandé)</string>
+    <string name="CreateWallet_N_Words">%s mots</string>
     <string name="CreateWallet_Error_EmptyPassphrase">La phrase de passe ne peut pas être vide</string>
     <string name="CreateWallet_Error_PassphraseForbiddenSymbols">Veuillez utiliser uniquement les symboles pris en charge : <![CDATA[A-Z a-z 0-9 \' " ` & / ? ! : . , ~ * $ = + - [ ](){} <> \ _ # @ | % ]]></string>
-    <string name="CreateWallet_Error_InvalidConfirmation">La confirmation de la phrase de passe ne correspond pas</string>
-    <string name="CreateWallet_PassphraseDescription">Les phrases de passe fournissent une couche supplémentaire de sécurité pour les portefeuilles. poule qui restaure un portefeuille protégé par une phrase de passe, l\'utilisateur doit fournir à la fois la phrase de récupération et la phrase de passe.\n\nLes phrases de passe permettent également aux utilisateurs de créer plusieurs portefeuilles multi-pièces indépendants à partir du même mnémonique, simplement en utilisant des phrases de passe différentes.</string>
+    <string name="CreateWallet_Error_InvalidConfirmation">La phrase de passe ne correspond pas</string>
+    <string name="CreateWallet_PassphraseDescription">Les phrases de passe fournissent une couche supplémentaire de sécurité pour les portefeuilles. Lors de la restauration d\'un portefeuille protégé par une phrase de passe, l\'utilisateur doit fournir à la fois la phrase de récupération et la phrase de passe.\n\nLes phrases de passe permettent également aux utilisateurs de créer plusieurs portefeuilles multi-pièces indépendants à partir du même mnémonique, simplement en utilisant des phrases de passe différentes.</string>
     <!--Languages-->
     <string name="Language_English">Anglais</string>
     <string name="Language_Japanese">Japonais</string>
@@ -107,7 +107,7 @@
     <string name="RateApp_Button_NotNow">Pas maintenant</string>
     <string name="Restore_SelectNetwork_Title">Sélectionner un réseau</string>
     <string name="Restore_SelectNetwork_EvmPrivateKey_Title">Réseaux EVM</string>
-    <string name="Restore_SelectNetwork_EvmPrivateKey_Subtitle">Ethereum, Arbitrum, Optimisme…</string>
+    <string name="Restore_SelectNetwork_EvmPrivateKey_Subtitle">Ethereum, Arbitrum, Optimism…</string>
     <string name="Restore_SelectNetwork_TronPrivateKey_Title">TRON</string>
     <string name="Restore_SelectNetwork_TronPrivateKey_Subtitle">Réseau TRON uniquement.</string>
     <!--Restore-->
@@ -121,14 +121,14 @@
     <string name="Restore_RestoreBy">Importer par</string>
     <string name="Restore_RecoveryPhrase">Phrase de récupération</string>
     <string name="Restore_PrivateKey">Clé privée</string>
-    <string name="Restore_PrivateKeyHint">Entrez la clé privée EVM, la clé privée TRON, la clé racine BIP32, la clé secrète Stellar ou la clé privée étendue du compte</string>
+    <string name="Restore_PrivateKeyHint">Entrez la clé privée EVM, la clé privée TRON, la clé racine BIP32, la clé secrète Stellar ou l’Account Extended Private Key</string>
     <string name="Restore_PhraseHint">Entrez la phrase de récupération</string>
-    <string name="Restore_NonStandardRestore">Non-Standard Import</string>
-    <string name="Restore_NonStandard_Description">Cette page fournit un mécanisme spécial de restauration de portefeuille pour les utilisateurs Unstoppable qui ont un portefeuille non standard. De tels portefeuilles ont peut-être été créés dans Unstoppable version 0. 7 - 0.28 en utilisant une phrase de récupération non anglaise et/ou un caractère spécial dans la phrase de passe du portefeuille (symbole diacritique).\n\nSi vous êtes un utilisateur affecté, le solde de votre portefeuille sera affiché 0 après avoir restauré ce portefeuille dans la version 0.29 ou supérieure. Cette page vous permettra de restaurer l\'accès à votre portefeuille non standard. Une fois restauré, il est recommandé de créer un nouveau portefeuille (qui sera conforme à la norme) et d\'y déplacer des fonds.</string>
+    <string name="Restore_NonStandardRestore">Importation non standard</string>
+    <string name="Restore_NonStandard_Description">Cette page fournit un mécanisme spécial de restauration de portefeuille pour les utilisateurs Unstoppable qui ont un portefeuille non standard. De tels portefeuilles ont peut-être été créés dans Unstoppable version 0.27 - 0.28 en utilisant une phrase de récupération non anglaise et/ou un caractère spécial dans la phrase de passe du portefeuille (par ex. un symbole diacritique).\n\nSi vous êtes un utilisateur affecté, le solde de votre portefeuille sera affiché 0 après avoir restauré ce portefeuille dans la version 0.29 ou supérieure. Cette page vous permettra de restaurer l\'accès à votre portefeuille non standard. Une fois restauré, il est recommandé de créer un nouveau portefeuille (qui sera conforme à la norme) et d\'y déplacer des fonds.</string>
     <string name="Restore_Bip_Recommended">(recommandé)</string>
     <string name="Restore_PrivateKey_InvalidKey">Clé invalide</string>
     <string name="SelectContacts_All">Tous</string>
-    <string name="Restore_BirthdayHeight">Hauteur de l\'anniversaire</string>
+    <string name="Restore_BirthdayHeight">Hauteur de création</string>
     <string name="Restore_ZCash_Birthday_Hint">000000000 (facultatif)</string>
     <string name="BirthdayHeight_Description">Vous pouvez modifier la hauteur du bloc ou sélectionner une date approximative pour réanalyser l\'historique de vos transactions.</string>
     <string name="BirthdayHeight_RestoreDescription">Votre portefeuille sera restauré à partir d\'un point de départ par défaut. Vous pouvez modifier la hauteur du bloc ou sélectionner une date approximative de création du portefeuille.</string>
@@ -137,13 +137,13 @@
     <string name="Restore_ZCash_RestoreAsNew">Restaurer comme nouveau</string>
     <!--Backup-->
     <!--Market-->
-    <string name="Market_Field_MarketCap">Casquette MM</string>
+    <string name="Market_Field_MarketCap">Cap.</string>
     <string name="Market_Field_Volume">Vol</string>
     <string name="Market_Field_PriceDiff">Prix</string>
     <string name="Market_Title">Marchés</string>
     <string name="Market_Search">Chercher</string>
     <string name="Market_All">Tous</string>
-    <string name="Market_Search_Sections_RecentTitle">RÉCENTE</string>
+    <string name="Market_Search_Sections_RecentTitle">Récent</string>
     <string name="Market_Search_Sections_PopularTitle">POPULAIRE</string>
     <string name="Market_Field_HighestCap">Plus haute capitalisation</string>
     <string name="Market_Field_LowestCap">Plus basse capitalisation</string>
@@ -155,17 +155,17 @@
     <string name="Market_SeeAll">Tout voir</string>
     <string name="Market_PoweredByApi">Propulsé par l\'API CoinGeko</string>
     <string name="Market_Tab_Posts">Actualités</string>
-    <string name="Market_Tab_Coins">Pièces de monnaie</string>
+    <string name="Market_Tab_Coins">Cryptos</string>
     <string name="Market_Tab_Platform">Plateformes</string>
-    <string name="Market_Tab_Pairs">Pairs</string>
+    <string name="Market_Tab_Pairs">Paires</string>
     <string name="Market_Tab_Sectors">Secteurs</string>
     <string name="Market_Tab_Watchlist">Favoris</string>
-    <string name="Market_Tab_Earn">Gagnez des gains</string>
+    <string name="Market_Tab_Earn">Gagner</string>
     <string name="Market_Tab_Watchlist_EmptyList">Vos favoris sont vides.</string>
     <string name="Market_Category_TopCoins">Top des cryptomonnaies</string>
     <string name="Market_Signals">Signaux</string>
     <string name="Market_Volume">Volume</string>
-    <string name="Market_MarketCap">Plafond du Marché</string>
+    <string name="Market_MarketCap">Cap. marché</string>
     <string name="Market_TVL">TVL</string>
     <string name="Market_Signal_Description">Les signaux ci-dessous sont basés sur les indicateurs techniques de prix Bollinger Bands et RSI sur environ les 30 derniers jours. Ces signaux sont algorithmiques et peuvent changer fréquemment.</string>
     <string name="Market_Signal_StrongBuy_Description">Une forte confiance dans la hausse des prix.</string>
@@ -174,8 +174,8 @@
     <string name="Market_Signal_Sell_Description">Probablement une baisse des prix dans un avenir proche.</string>
     <string name="Market_Signal_StrongSell_Description">Il y a une forte probabilité de baisse des prix.</string>
     <string name="Market_Signal_Risky_Description">Un niveau de risque élevé nécessite d\'être prudent.</string>
-    <string name="Market_Signal_Warning">N\'oubliez pas de toujours appliquer la gestion des risques et de noter qu\'il ne s\'agit pas de conseils financiers.</string>
-    <string name="Market_Signal_TurnOn">Allumer</string>
+    <string name="Market_Signal_Warning">N\'oubliez pas d\'appliquer une gestion des risques, et notez que ceci n\'est pas un conseil financier.</string>
+    <string name="Market_Signal_TurnOn">Activer</string>
     <string name="Market_Top_100">Top 100</string>
     <string name="Market_Top_200">Top 200</string>
     <string name="Market_Top_300">Top 300</string>
@@ -184,35 +184,35 @@
     <!--Market Top Platforms-->
     <string name="MarketTopPlatforms_Title">Meilleures plateformes</string>
     <string name="MarketTopPlatforms_Protocols">Protocols: %s</string>
-    <string name="MarketPlatformCoins_PlatformEcosystemDescription">Limite de marché de tous les protocoles de la chaîne %s</string>
+    <string name="MarketPlatformCoins_PlatformEcosystemDescription">Capitalisation boursière de tous les protocoles de la chaîne %s</string>
     <!--Market Global Metrics-->
-    <string name="MarketGlobalMetrics_TotalMarketCapShort">Total Cap</string>
-    <string name="MarketGlobalMetrics_TotalMarketCap">Plafond total du marché</string>
+    <string name="MarketGlobalMetrics_TotalMarketCapShort">Cap. totale</string>
+    <string name="MarketGlobalMetrics_TotalMarketCap">Capitalisation de marché totale</string>
     <string name="MarketGlobalMetrics_Volume">Volume</string>
     <string name="MarketGlobalMetrics_VolumeShort">24h Vol.</string>
     <string name="MarketGlobalMetrics_TvlInDefi">TVL</string>
-    <string name="MarketGlobalMetrics_EtfInflow">FNB</string>
+    <string name="MarketGlobalMetrics_EtfInflow">ETF</string>
     <string name="MarketGlobalMetrics_TotalMarketCapDescription">Valeur marchande totale de toutes les cryptomonnaies</string>
     <string name="MarketGlobalMetrics_VolumeDescription">Le volume de trading de 24h du marché des cryptomonnaies</string>
     <string name="MarketGlobalMetrics_TvlInDefiDescription">Valeur Totale Verrouillée (TVL) en DeFi</string>
     <string name="MarketGlobalMetrics_ChainSelectorTitle">Filtrer par chaîne</string>
     <string name="MarketGlobalMetrics_ChainSelectorAll">Tous</string>
-    <string name="MarketGlobalMetrics_NoCoin">Ce projet n\'a pas de pièce de monnaie</string>
+    <string name="MarketGlobalMetrics_NoCoin">Ce projet n\'a pas de cryptomonnaie</string>
     <!-- ETF-->
     <string name="MarketEtf_HighestAssets">Actifs les plus élevés</string>
     <string name="MarketEtf_LowestAssets">Actifs les plus bas</string>
     <string name="MarketEtf_Inflow">Entrée</string>
-    <string name="MarketEtf_Outflow">Dépassement</string>
+    <string name="MarketEtf_Outflow">Flux sortant</string>
     <string name="MarketEtf_BitcoinEtf">FNB Bitcoin</string>
     <string name="MarketEtf_EthereumEtf">Ethereum ETF</string>
-    <string name="MarketEtf_EtfDescription">Entrées nettes de tous les FNB %s , y compris les fonds au comptant et les fonds à terme.</string>
+    <string name="MarketEtf_EtfDescription">Flux net entrant de tous les ETF %s, y compris les fonds au comptant et ceux adossés à des contrats à terme.</string>
     <!--Market Search-->
     <string name="EmptyResults">Aucun résultat trouvé</string>
     <string name="Market_Filters">Filtres</string>
     <string name="Market_AdvancedSearch_Results">Résultats</string>
     <string name="Market_Search_Hint">Chercher</string>
     <string name="Market_Filter_ChooseSet">Choisir un ensemble</string>
-    <string name="Market_Filter_MarketCap">Plafond du Marché</string>
+    <string name="Market_Filter_MarketCap">Cap. marché</string>
     <string name="Market_Filter_Volume">Volume de trading</string>
     <string name="Market_Filter_Volume24h">Volume de négociation (24h)</string>
     <string name="Market_Filter_PricePeriod">Période de prix</string>
@@ -225,10 +225,10 @@
     <string name="Market_Filter_OutperformedBtc">A surpassé BTC</string>
     <string name="Market_Filter_OutperformedEth">A surpassé ETH</string>
     <string name="Market_Filter_OutperformedBnb">A surpassé BNB</string>
-    <string name="Market_Filter_OutperformedGold">Or dépassé</string>
-    <string name="Market_Filter_OutperformedSnp">S&amp;P 500 dépassé</string>
+    <string name="Market_Filter_OutperformedGold">A surpassé l\'or</string>
+    <string name="Market_Filter_OutperformedSnp">A surpassé le S&amp;P 500</string>
     <string name="Market_Filter_PriceCloseTo">Prix proche de</string>
-    <string name="Market_Filter_ListedOnTopExchanges">Listé sur les meilleurs échanges</string>
+    <string name="Market_Filter_ListedOnTopExchanges">Listé sur les meilleures plateformes d\'échange</string>
     <string name="Market_Filter_SolidCex">Bon volume CEX</string>
     <string name="Market_Filter_SolidCex_Description">Le score global est bon ou excellent</string>
     <string name="Market_Filter_SolidDex">Bon volume DEX</string>
@@ -241,8 +241,8 @@
     <string name="Market_Filter_StrongSell">Vente forte</string>
     <string name="Market_Filter_Sell">Vendre</string>
     <string name="Market_Filter_RiskToTrade">Risque</string>
-    <string name="Market_Filter_ATH_Description">(Tous les temps élevés)</string>
-    <string name="Market_Filter_ATL_Description">(Tout le temps faible)</string>
+    <string name="Market_Filter_ATH_Description">(plus haut historique)</string>
+    <string name="Market_Filter_ATL_Description">(plus bas historique)</string>
     <string name="Market_Filter_Top_100">Top 100</string>
     <string name="Market_Filter_Top_200">Top 200</string>
     <string name="Market_Filter_Top_300">Top 300</string>
@@ -296,12 +296,12 @@
     <!--Vaults-->
     <string name="Market_Vaults_Sorting_APY">Meilleur APY</string>
     <string name="Market_Vaults_Sorting_TVL">TVL le plus haut</string>
-    <string name="Market_Vaults_Filter_AllAssets">Toutes les ressources</string>
+    <string name="Market_Vaults_Filter_AllAssets">Tous les actifs</string>
     <string name="Market_Vaults_Filter_AllChains">Toutes les chaînes</string>
     <string name="Market_Vaults_Filter_ETHYield">Rendement de l\'ETH</string>
     <string name="Market_Vaults_Filter_USDYield">Rendement en USD</string>
     <string name="Market_Vaults_OpenDapp">Ouvrir dapp</string>
-    <string name="Market_Vaults_Filter_MultipleChains">Chaînes %d</string>
+    <string name="Market_Vaults_Filter_MultipleChains">%d blockchains</string>
     <string name="Market_Vaults_Vault_TVL">TVL</string>
     <string name="Market_Vaults_Vault_Network">Réseau</string>
     <string name="Market_Vaults_Vault_Protocol">Protocol</string>
@@ -318,22 +318,22 @@
     <string name="Balance_Receive">Recevoir</string>
     <string name="Balance_RatePerCoin">%1$s par %2$s</string>
     <string name="Balance_SyncedUntil">jusqu\'à %s</string>
-    <string name="Balance_Syncing">Synchronisation de…</string>
+    <string name="Balance_Syncing">Synchronisation...</string>
     <string name="Balance_SearchingTransactions">Recherche des transactions…</string>
-    <string name="Balance_Downloading">Téléchargement de…</string>
+    <string name="Balance_Downloading">Téléchargement en cours...</string>
     <string name="Balance_FoundTx">%s Tx</string>
     <string name="Balance_BlocksRemaining">Blocs restants - %d</string>
     <string name="Balance_Sort_PopupTitle">Trier par</string>
     <string name="Balance_NoCoinsAlert">Aucun token ici. Ajoutez-en un pour commencer.</string>
     <string name="Balance_NoAssetsToSend">Vous n\'avez pas d\'actifs à envoyer.</string>
     <string name="Balance_Network">Réseau</string>
-    <string name="Balance_Format">Formater</string>
-    <string name="Balance_NetworkSelectDescription">Choisissez le réseau pour recevoir une adresse.</string>
+    <string name="Balance_Format">Format</string>
+    <string name="Balance_NetworkSelectDescription">Choisissez un réseau et obtenez une adresse de réception.</string>
     <string name="Balance_Receive_AddressFormatDescription">Choisissez un format pour fournir une adresse à recevoir.</string>
     <string name="Balance_Receive_AddressFormat">Format de l\'adresse</string>
     <string name="Balance_Receive_AddressType">Type d\'adresse</string>
     <string name="Balance_Receive_AddressTypeZcashDescription">Choisissez comment vous voulez recevoir Zcash.</string>
-    <string name="Balance_Receive_AddressFormat_RecommendedAddressType">Le format d\'adresse en espèces est préféré pour recevoir Bitcoin Cash (BCH) en raison de son expérience utilisateur améliorée et de sa compatibilité. Cependant, les deux formats d\'adresse peuvent être utilisés de façon interchangeable pour recevoir le BCH, quel que soit le format de l\'adresse de l\'expéditeur.</string>
+    <string name="Balance_Receive_AddressFormat_RecommendedAddressType">Le format Cash Address est préféré pour recevoir Bitcoin Cash (BCH) en raison de son expérience utilisateur améliorée et de sa compatibilité. Cependant, les deux formats d\'adresse peuvent être utilisés de façon interchangeable pour recevoir le BCH, quel que soit le format de l\'adresse de l\'expéditeur.</string>
     <string name="Balance_Receive_AddressFormat_RecommendedDerivation">Le format Native SegWit est préféré dans Bitcoin pour améliorer le débit et la sécurité. Tous les formats d\'adresse (Taproot, SegWit, Legacy) peuvent être utilisés de manière interchangeable pour recevoir BTC quel que soit le format d\'adresse de l\'expéditeur, permettant des transactions transparentes entre différents types de pièces.</string>
     <string name="Balance_Receive_Amount">Montant</string>
     <string name="Balance_Receive_SetAmount">Définir le montant</string>
@@ -341,8 +341,8 @@
     <string name="Balance_Error_InvalidQrCode">Impossible de reconnaître</string>
     <string name="Balance_Receive_WatchAddressAlert">Cette adresse est l\'adresse du compte surveillé</string>
     <string name="Balance_Receive_UsedAddresses">Adresses utilisées</string>
-    <string name="Balance_Receive_UsedAddressesDescriptoin">%s adresse des changements pour la confidentialité et la sécurité. Ci-dessous une liste d\'adresses utilisées dans ce portefeuille.</string>
-    <string name="Balance_Receive_ReceiveAddresses">Recevoir des adresses</string>
+    <string name="Balance_Receive_UsedAddressesDescriptoin">Les adresses %s changent pour des raisons de confidentialité et de sécurité. Vous trouverez ci-dessous la liste des adresses utilisées dans ce portefeuille.</string>
+    <string name="Balance_Receive_ReceiveAddresses">Adresses de réception</string>
     <string name="Balance_ReceiveAddress">Adresse de réception</string>
     <string name="Balance_Receive_ChangeAddresses">Adresses de monnaie rendue</string>
     <string name="Balance_ReceiveHint_Search">Chercher</string>
@@ -353,9 +353,9 @@
     <string name="Balance_Receive_SubaddressesTransactions">Opérations : %s</string>
     <string name="Balance_Zcash_UnshieldedBalanceDetected_Info_Title">ZEC transparent détecté</string>
     <string name="Balance_Zcash_UnshieldedBalance_Info_Title">Montant transparent</string>
-    <string name="Balance_Zcash_UnshieldedBalance_Info_Description">Vous avez un solde ZEC maintenu dans une adresse transparente. Pour l\'utiliser dans Unstoppable, il doit être protégé pour une vie privée totale.</string>
-    <string name="Balance_Zcash_Transparent">Transparence</string>
-    <string name="Balance_Zcash_TransparentDescription">À utiliser pour recevoir des échanges ou des services qui ne supportent pas les adresses blindées.</string>
+    <string name="Balance_Zcash_UnshieldedBalance_Info_Description">Vous détenez un solde ZEC sur une adresse transparent. Pour l’utiliser dans Unstoppable, il doit passer par le shielding afin de garantir une confidentialité totale.</string>
+    <string name="Balance_Zcash_Transparent">Transparent</string>
+    <string name="Balance_Zcash_TransparentDescription">À utiliser pour recevoir depuis des plateformes ou services ne prenant pas en charge les adresses unified.</string>
     <!--Send-->
     <string name="Send_EnterAddress">Entrer une adresse</string>
     <string name="Send_Title">Envoyer %s</string>
@@ -370,15 +370,15 @@
     <string name="Send_Rbf_Description">Cette option vous permet de renvoyer une transaction bloquée en augmentant le montant des frais.</string>
     <string name="Send_RbfDisabled">Désactivé</string>
     <string name="Send_Utxo_AvailableBalance">Solde disponible</string>
-    <string name="Send_Utxo_UnselectAll">Tout désintéresser</string>
-    <string name="Send_Utxo_SelectAll">Tout Sellect</string>
+    <string name="Send_Utxo_UnselectAll">Tout désélectionner</string>
+    <string name="Send_Utxo_SelectAll">Tout sélectionner</string>
     <string name="Send_Confirmation_Title">Confirmer l\'envoi</string>
     <string name="Send_Confirmation_YouSend">Vous envoyez</string>
     <string name="Send_Confirmation_YouReceive">Vous recevez</string>
     <string name="Send_Confirmation_Mint">Émission (mint)</string>
-    <string name="Send_Confirmation_Burn">Brûlure</string>
+    <string name="Send_Confirmation_Burn">Destruction (burn)</string>
     <string name="Send_Confirmation_To">À</string>
-    <string name="Send_Confirmation_Own">Propre</string>
+    <string name="Send_Confirmation_Own">Votre adresse</string>
     <string name="Send_Confirmation_Method">Méthode</string>
     <string name="Send_Confirmation_Send_Button">Envoyer</string>
     <string name="Send_Confirmation_Action">Action</string>
@@ -409,10 +409,10 @@
     <string name="Send_Sending">Envoi en cours</string>
     <string name="Send_UnexpectedError">Erreur inattendue</string>
     <string name="Send_UnexpectedError_Description">Une erreur s\'est produite lors de l\'envoi de votre transaction. Veuillez réessayer ou copier le code d\'erreur et contacter le support.</string>
-    <string name="Send_Warning_LowFee">Attention ! Risque de se coincer</string>
+    <string name="Send_Warning_LowFee">Attention ! La transaction risque de rester bloquée</string>
     <string name="Send_Error_LowFee">Erreur de frais</string>
     <string name="Send_Error_LowFee_Description">Le taux de frais est trop faible.</string>
-    <string name="Send_Warning_LowFee_Description">La transaction peut être bloquée ou échouée</string>
+    <string name="Send_Warning_LowFee_Description">La transaction risque d\'être bloquée ou d\'échouer.</string>
     <string name="Send_Error_FetchFeeRateFailed">Erreur de frais</string>
     <string name="Send_Error_FetchFeeRateFailed_Description">La connexion au serveur a été perdue. Pour continuer, configurez les frais manuellement en utilisant les données sur le site.</string>
     <!-- Send Evm Settings -->
@@ -421,7 +421,7 @@
     <string name="SendEvmSettings_Nonce">Nonce de transaction</string>
     <string name="SendEvmSettings_EditFee">Modifier les frais</string>
     <string name="SendEvmSettings_Nonce_Info">Nonce personnalisé pour les transactions EVM. Contrôle l\'ordre de vos transactions et peut être utilisé pour remplacer les transactions en attente.</string>
-    <string name="SendEvmSettings_SlippageTolerance">Tolérance de Slippage</string>
+    <string name="SendEvmSettings_SlippageTolerance">Tolérance de slippage</string>
     <string name="SendEvmSettings_SlippageTolerance_Info">L\'écart de prix maximal acceptable pour votre swap. Au-delà de cette limite, la transaction est annulée.</string>
     <string name="SendEvmSettings_Error_NonceUsed_Title">Nonce utilisé</string>
     <string name="SendEvmSettings_Error_NonceUsed">Une transaction exécutée avec ce nonce existe déjà.</string>
@@ -435,11 +435,11 @@
     <string name="FeeSettings_MaxFee">Taux de frais max</string>
     <string name="FeeSettings_MaxFee_Info">Il s\'agit du prix total maximum par gaz que l\'utilisateur est prêt à payer. Il doit couvrir le tarif de base du réseau et le tarif maximal des frais prioritaires. La valeur montrée ici est suggérée sur la base d\'une estimation du taux de frais de base du bloc suivant plus le taux de frais de priorité max choisi par l\'utilisateur. Le taux réel des frais payés sera normalement inférieur. Définir ceci inférieur au taux actuel des frais de base limitera les frais payés, mais cela entraînera des temps d\'attente plus longs pour que la transaction soit confirmée, ou même dans une transaction bloquée.</string>
     <string name="FeeSettings_MaxMinerTips">Frais de priorité max</string>
-    <string name="FeeSettings_MaxMinerTips_Info">Les utilisateurs paient des frais de priorité pour encourager une transaction à être confirmée plus rapidement. Ils sont parfois appelés conseils. Le taux de frais de priorité max est le prix supplémentaire maximum par gaz que l\'utilisateur est prêt à payer en plus du taux de frais de base. La valeur montrée ici est suggérée en fonction des conditions de réseau prévues. Les frais de priorité réels seront normalement inférieurs. Le fait de le définir à zéro peut entraîner un long délai d\'attente pour la confirmation de la transaction, car il est placé à la fin de la file d\'attente des transactions en attente de tous les utilisateurs.</string>
+    <string name="FeeSettings_MaxMinerTips_Info">Les utilisateurs paient des frais de priorité pour qu\'une transaction soit confirmée plus rapidement. Ils sont parfois appelés pourboires (tips). Le taux de frais de priorité maximal est le prix supplémentaire maximal par unité de gas que l\'utilisateur est prêt à payer en plus du taux de frais de base. La valeur affichée ici est suggérée en fonction des conditions de réseau prévues. Les frais de priorité réels seront normalement inférieurs. Une valeur de zéro peut entraîner un long délai avant la confirmation de la transaction, car celle-ci est placée à la fin de la file d\'attente des transactions de tous les utilisateurs.</string>
     <string name="FeeSettings_RiskOfGettingStuckLegacy_Title">Risque</string>
     <string name="FeeSettings_RiskOfGettingStuckLegacy">La transaction peut rester en attente pendant un certain temps ou échouer entièrement.</string>
     <string name="FeeSettings_RiskOfGettingStuck_Title">Risque</string>
-    <string name="FeeSettings_RiskOfGettingStuck">Pour assurer une exécution rapide de la transaction le taux de frais max (soustrait max. Astuce de mineur) devrait être plus élevé que le taux actuel des frais de base. Si ce n\'est pas le cas, la transaction peut rester en attente jusqu\'à ce que la condition soit remplie.</string>
+    <string name="FeeSettings_RiskOfGettingStuck">Pour assurer une exécution rapide de la transaction, le taux de frais maximal (moins le pourboire maximal du mineur) doit être supérieur au taux de frais de base actuel. Sinon, la transaction peut rester en attente jusqu\'à ce que cette condition soit remplie.</string>
     <string name="FeeSettings_Overpricing_Title">Frais trop élevés</string>
     <string name="FeeSettings_Overpricing">Les frais de transaction fixés sont plus élevés que nécessaire pour traiter cette transaction maintenant.</string>
     <string name="FeeSettings_FeeRate">Taux de frais (SAT/BYTE)</string>
@@ -459,13 +459,13 @@
     <string name="FeeInfo_TronActivationFee_Title">Frais d\'activation</string>
     <string name="FeeInfo_TronActivationFee_Description">Cette adresse n\'est pas active. Le transfert de jetons TRX ou TRC-10 vers une adresse de compte inactive activera le compte.</string>
     <string name="FeeInfo_TronResourcesConsumed_Title">Ressources consommées</string>
-    <string name="FeeInfo_TronResourcesConsumed_Description">La bande passante est l\'unité qui mesure la taille des octets de transaction stockés dans la base de données blockchain. Plus la transaction est grande, plus la bande passante sera consommée.\n\nL\'énergie est l\'unité qui mesure le montant de calcul requis par la machine virtuelle TRON pour effectuer des opérations spécifiques sur le réseau TRON.\n\nÉtant donné que les transactions de contrats intelligents nécessitent des ressources informatiques pour être exécutées, chaque transaction de contrat intelligent nécessite le paiement de frais d\'énergie.</string>
+    <string name="FeeInfo_TronResourcesConsumed_Description">La bande passante est l\'unité qui mesure la taille des octets de transaction stockés dans la base de données blockchain. Plus la transaction est grande, plus la bande passante sera consommée.\n\nL\'énergie est l\'unité qui mesure la quantité de calcul requise par la machine virtuelle TRON pour effectuer des opérations spécifiques sur le réseau TRON.\n\nÉtant donné que les transactions de contrats intelligents nécessitent des ressources informatiques pour être exécutées, chaque transaction de contrat intelligent nécessite le paiement de frais d\'énergie.</string>
     <!--Tron-->
     <string name="Tron_ZeroAmountTrxNotAllowed">Impossible de transférer 0 %s</string>
     <string name="Tron_TokenPage_AddressNotActivated">Non activé</string>
     <string name="Tron_TokenPage_AddressNotActive_Title">TRON non activé</string>
     <string name="Tron_TokenPage_TransactionWillAppearAfterActivation">Les transactions apparaîtront après l\'activation</string>
-    <string name="Tron_TokenPage_AddressNotActive_Info">TRON nécessite au moins 1 TRX pour l\'activation/ Tant que le portefeuille n\'est pas activé, les jetons peuvent être reçus, mais les soldes ne peuvent pas être affichés.</string>
+    <string name="Tron_TokenPage_AddressNotActive_Info">TRON nécessite au moins 1 TRX pour l\'activation. Tant que le portefeuille n\'est pas activé, les tokens peuvent être reçus, mais les soldes peuvent ne pas s\'afficher.</string>
     <!--TonConnect-->
     <string name="TonConnect_NewConnect">Nouvelle connexion</string>
     <string name="TonConnect_Error_InvalidUrl">Adresse URL invalide</string>
@@ -474,12 +474,12 @@
     <string name="TonConnect_ChooseWallet">Choisir un portefeuille</string>
     <!--WalletConnect-->
     <string name="WalletConnect_Status">Statut</string>
-    <string name="WalletConnect_Approve_Hint">En cliquant sur la connexion, vous autorisez cette application à afficher votre adresse publique. Il s\'agit d\'une étape importante de sécurité pour protéger vos données contre les risques potentiels d\'hameçonnage.</string>
+    <string name="WalletConnect_Approve_Hint">En cliquant sur Connecter, vous autorisez cette application à consulter votre adresse publique. Il s\'agit d\'une étape importante de sécurité pour protéger vos données contre les risques potentiels d\'hameçonnage.</string>
     <string name="WalletConnect_Reconnect_Hint">Impossible de se connecter en utilisant ce lien. Veuillez le vérifier et réessayer.</string>
     <string name="WalletConnect_Error_InvalidUrl">URL invalide</string>
     <string name="WalletConnect_Status_Offline">Hors ligne</string>
     <string name="WalletConnect_Status_Online">En ligne</string>
-    <string name="WalletConnect_Status_Connecting">Connexion à…</string>
+    <string name="WalletConnect_Status_Connecting">Connexion en cours...</string>
     <string name="WalletConnect_NewConnect">Nouvelle connexion</string>
     <string name="WalletConnect_SendTransactionRequest_Title">Envoyer la transaction</string>
     <string name="WalletConnect_SendTransactionRequest_ButtonSend">Envoyer</string>
@@ -497,9 +497,9 @@
     <string name="WalletConnect_ActiveWallet">Portefeuille</string>
     <string name="WalletConnect_NotSupportedDescription">Votre type de portefeuille actuel %s ne prend pas en charge WalletConnect</string>
     <string name="WalletConnect_Unnamed">Sans nom</string>
-    <string name="WalletConnect_PairedDApps">Paired dApps</string>
+    <string name="WalletConnect_PairedDApps">dApps associées</string>
     <string name="WalletConnect_Pairings_DeleteAll">Tout supprimer</string>
-    <string name="WalletConnect_Pairings_ConfirmationDeleteAll">Voulez-vous supprimer tous les dApss appariés ?</string>
+    <string name="WalletConnect_Pairings_ConfirmationDeleteAll">Voulez-vous supprimer toutes les dApps associées ?</string>
     <string name="WalletConnect_Pairings_Delete">Supprimez</string>
     <string name="WalletConnect_DeleteAllPairs">Supprimer toutes les paires</string>
     <string name="WalletConnect_Networks">Réseaux</string>
@@ -512,15 +512,15 @@
     <string name="WalletConnect_Safe">Sûr</string>
     <string name="WalletConnect_Domain">Domaine</string>
     <string name="WalletConnect_Message">Message</string>
-    <string name="WalletConnect_Checking">Vérification de…</string>
+    <string name="WalletConnect_Checking">Vérification…</string>
     <string name="WalletConnect_RequestFailed">Échec de la requête</string>
     <string name="WalletConnect_Value">Valeur</string>
-    <string name="WalletConnect_TokenAllowance">Allocation de jeton</string>
+    <string name="WalletConnect_TokenAllowance">Autorisation de Token</string>
     <string name="WalletConnect_ConfirmTransaction">Confirmer la transaction</string>
     <string name="WalletConnect_DappWillBeAbleToMoveToken">%s pourra déplacer ces tokens en votre nom.</string>
     <string name="WalletConnect_RequestFailedDescription">Une erreur s\'est produite et la demande n\'a pas pu être complétée</string>
     <string name="WalletConnect_DisconnectWarning">Êtes-vous sûr de vouloir supprimer cette connexion ?</string>
-    <string name="WalletConnect_DefenseMessage_Warning">Vous pouvez vous connecter à un faux site et perdre des fonds. Activez-moi pour rester protégé.</string>
+    <string name="WalletConnect_DefenseMessage_Warning">Vous risquez de vous connecter à un faux site et de perdre des fonds. Activez-moi pour rester protégé.</string>
     <string name="WalletConnect_DefenseMessage_Danger">Ce dApp n\'est pas vérifié. La connexion peut mettre vos fonds en péril.</string>
     <string name="WalletConnect_DefenseMessage_Safe">Je l\'ai vérifié. Cette dApp est sécurisée pour se connecter.</string>
     <string name="WalletConnect_ScamProtection">Protection contre les arnaques</string>
@@ -538,18 +538,18 @@
     <string name="EthereumTransaction_Error_LowerThanBaseGasLimit_Title">Frais bas</string>
     <string name="EthereumTransaction_Error_LowerThanBaseGasLimit">Le montant des frais de transaction est insuffisant pour traiter cette transaction maintenant.</string>
     <string name="EthereumTransaction_Error_InsufficientLiquidity_Title">Liquidité insuffisante</string>
-    <string name="EthereumTransaction_Error_InsufficientLiquidity">Il y a probablement pas assez de liquidités disponibles pour traiter cette négociation. Essayez de réduire le montant.</string>
+    <string name="EthereumTransaction_Error_InsufficientLiquidity">Il n\'y a probablement pas assez de liquidité disponible pour traiter cet échange. Essayez de réduire le montant.</string>
     <string name="EthereumTransaction_Error_CannotEstimate_Title">Erreur d\'estimation</string>
     <string name="EthereumTransaction_Error_CannotEstimate">Vérifiez le solde pour vous assurer qu\'il y a suffisamment de %s pour couvrir les frais. Ou essayez d\'augmenter le montant du slippage de prix et réessayez. Réessayera automatiquement dans 3 secondes…</string>
-    <string name="EthereumTransaction_Warning_CoinNeededForFee">Envisagez de laisser un %s sur la balance pour pouvoir payer des transactions futures.</string>
+    <string name="EthereumTransaction_Warning_CoinNeededForFee">Pensez à laisser quelques %s sur le solde pour payer de futures transactions.</string>
     <string name="EthereumTransaction_Error_ExecutionReverted">Erreur inattendue : %s</string>
     <!--Swap-->
-    <string name="Swap">Permuter</string>
+    <string name="Swap">Échanger</string>
     <string name="Swap_AML">AML</string>
     <string name="Swap_FromAmountTitle">Vous payez</string>
     <string name="Swap_ToAmountTitle">Vous obtenez</string>
     <string name="Swap_Price">Prix</string>
-    <string name="Swap_PriceImpact">Impact du prix</string>
+    <string name="Swap_PriceImpact">Impact sur le prix</string>
     <string name="Swap_ProviderRisk">Risque d\'Itinéraire</string>
     <string name="Swap_ProviderRisk_NoRisk">Pas de risque</string>
     <string name="Swap_ProviderRisk_Risky">Risque</string>
@@ -557,36 +557,36 @@
     <string name="Swap_ProviderRisk_AlertTitle">Risque de gel élevé !</string>
     <string name="Swap_ProviderRisk_AlertBody">Le fournisseur de ce swap spécifique (%s) a averti que ce swap serait probablement rejeté ou pourrait même être gelé. Revenez en arrière et sélectionnez un autre fournisseur de swap.</string>
     <string name="Swap_AmlRisk_Title">Risque Détecté</string>
-    <string name="Swap_AmlRisk_Description">Des risques potentiels ont été identifiés pour cette transaction. Lors du traitement, vos fonds peuvent être rejetés ou limités. Veuillez choisir un autre itinéraire.</string>
-    <string name="Swap_AmlRisk_Button">Choisir un Autre Itinéraire</string>
+    <string name="Swap_AmlRisk_Description">Des risques potentiels ont été identifiés pour cette transaction. Lors du traitement, vos fonds peuvent être rejetés ou restreints. Veuillez choisir une autre route.</string>
+    <string name="Swap_AmlRisk_Button">Choisir une autre route</string>
     <string name="Swap_AmlUnknown_Title">Alerte !</string>
     <string name="Swap_AmlUnknown_Description">Nous n\'avons pas pu compléter la vérification des risques pour cette transaction. Si vous continuez, cet échange peut rencontrer des retards, des rejets ou des restrictions pendant le traitement.</string>
     <string name="Swap_AmlUnknown_Button">Continuer avec le risque</string>
     <string name="Swap_AmlError_Title">Problème de connexion</string>
     <string name="Swap_AmlError_Description">Impossible d\'obtenir une réponse pour le moment. Veuillez réessayer.</string>
     <string name="Swap_AmlError_Button">Réessayer</string>
-    <string name="Swap_EstimatedTime">Est. Time</string>
+    <string name="Swap_EstimatedTime">Temps estimé</string>
     <string name="Swap_EstimatedTimeDescription">Ceci est le temps estimé requis pour finaliser l\'échange et recevoir vos fonds. Le temps réel peut être plus court ou plus long selon les conditions du réseau, les confirmations de transaction et l\'itinéraire d\'échange sélectionné.</string>
     <string name="Swap_MinimumReceived">Montant Garanti</string>
-    <string name="Swap_MinimumReceivedDescription">Le montant minimum que vous recevrez après la completion de l\'échange. Ce montant est garanti par le fournisseur et n\'est pas affecté par les changements de prix lors du traitement.</string>
+    <string name="Swap_MinimumReceivedDescription">Le montant minimum que vous recevrez une fois le swap terminé. Ce montant est garanti par le fournisseur et n’est pas affecté par les variations de prix pendant le traitement.</string>
     <string name="Swap_Slippage">Slippage</string>
     <string name="Swap_Recipient">Destinataire</string>
     <string name="Swap_ErrorNoProviders">Aucune Route</string>
     <string name="Swap_ErrorNoQuote">Aucun devis</string>
     <string name="Swap_ErrorInsufficientBalance">Solde insuffisant</string>
-    <string name="Swap_ErrorTokenNotEnabled">Jeton non activé</string>
+    <string name="Swap_ErrorTokenNotEnabled">Token non activé</string>
     <string name="Swap_ErrorWalletSyncing">Le portefeuille est en cours de synchronisation</string>
     <string name="Swap_ErrorWalletNotSynced">Portefeuille non synchronisé</string>
     <string name="Swap_Proceed">Suivant</string>
-    <string name="Swap_SelectTokenIn">Sélectionner un jeton dans</string>
-    <string name="Swap_SelectTokenOut">Sélectionnez le jeton de sortie</string>
+    <string name="Swap_SelectTokenIn">Sélectionner le token à échanger</string>
+    <string name="Swap_SelectTokenOut">Sélectionner le token à recevoir</string>
     <string name="Swap_EnterAmount">Entrez le montant</string>
-    <string name="Swap_Revoke">Revoke</string>
+    <string name="Swap_Revoke">Révoquer</string>
     <string name="Swap_Revoking">En cours de révocation...</string>
     <string name="Swap_Approve">Approuver</string>
     <string name="Swap_Approving">Approbation</string>
     <string name="Swap_Swapping">Swapping</string>
-    <string name="Swap_Quoting">Citation</string>
+    <string name="Swap_Quoting">Cotation en cours</string>
     <string name="Swap_Providers">Routes</string>
     <string name="Swap_AmountMin">(min)</string>
     <string name="Swap_AmountMax">(max)</string>
@@ -602,12 +602,12 @@
     <string name="SwapDefense_PriceImpact_Forbidden_Description">Ce swap entraînerait une perte majeure (-%s%%) en raison d\'une très faible liquidité.</string>
     <string name="SwapDefense_Safe_Title">Protégé</string>
     <string name="SwapDefense_Safe_Description">Je bloque les bots de prendre de la valeur dans votre swap.</string>
-    <string name="SwapConfirm_SwapProtection">Protection contre le swap</string>
+    <string name="SwapConfirm_SwapProtection">Protection des swaps</string>
     <string name="SwapConfirm_Mev">MEV</string>
     <string name="SwapConfirm_MevDescription">Activez la protection pour sécuriser votre swap et évitez de perdre de la valeur aux bots.</string>
     <string name="SwapError_FailedToFetchQuote">Impossible de récupérer le devis.</string>
     <!-- Swap Settings -->
-    <string name="SwapSettings_SlippageTitle">Tolérance de Slippage</string>
+    <string name="SwapSettings_SlippageTitle">Tolérance de slippage</string>
     <string name="SwapSettings_RecipientAddressTitle">Adresse du destinataire</string>
     <string name="SwapSettings_Apply">Appliquer</string>
     <string name="SwapSettings_Error_SlippageZero">Zéro Slippage</string>
@@ -615,7 +615,7 @@
     <string name="SwapSettings_Error_SlippageTooHigh">La tolérance de Slippage ne peut pas être supérieure à %s%%</string>
     <string name="SwapSettings_Error_InvalidAddress">Adresse invalide</string>
     <string name="SwapSettings_Error_InvalidBlockchainAddress">Adresse %s invalide</string>
-    <string name="SwapSettings_Warning_UnusualSlippage">Votre transaction peut être frontrun</string>
+    <string name="SwapSettings_Warning_UnusualSlippage">Votre transaction peut être victime de front-running</string>
     <string name="SwapSort_BestRate">Meilleur tarif</string>
     <string name="SwapSort_BestTime">Le plus rapide</string>
     <string name="RiskLevel_ProviderRiskLevel">Score de Route</string>
@@ -630,13 +630,13 @@
     <string name="Activate_InsufficientBalance_Title">Solde insuffisant</string>
     <string name="Activate_InsufficientBalance_Description">Vous n\'avez pas assez de solde XLM pour activer ce jeton.</string>
     <!-- Swap History -->
-    <string name="SwapInfo_Title">Permuter les informations</string>
+    <string name="SwapInfo_Title">Infos du Swap</string>
     <!-- Swap Info -->
     <string name="SwapInfo_Provider">Itinéraire</string>
     <string name="SwapInfo_SourceAddress">Adresse source</string>
     <string name="SwapInfo_StatusTitle">Statut de la transaction</string>
     <string name="SwapInfo_StatusDeposit">Déposer %s</string>
-    <string name="SwapInfo_StatusSwapping">Permuter</string>
+    <string name="SwapInfo_StatusSwapping">Échanger</string>
     <string name="SwapInfo_StatusReceive">Recevoir %s</string>
     <string name="SwapInfo_StatusCompleted">Terminé</string>
     <string name="SwapInfo_StatusRefunded">Remboursé</string>
@@ -652,8 +652,8 @@
     <string name="Swap_Approve_Info">Accorder l\'autorisation à un contrat intelligent pour effectuer des échanges de tokens en votre nom, en spécifiant le montant autorisé. Cela n\'affecte pas votre solde, mais entraîne de petits frais pour l\'approbation.\n\nPréapprouver un montant plus élevé pour les transactions futures est plus rentable que d\'approuver à la demande.</string>
     <string name="Swap_Approve_Unlimited">Illimité</string>
     <!--Uniswap Info -->
-    <string name="SwapInfo_PriceImpactTitle">Impact du prix</string>
-    <string name="SwapInfo_PriceImpactDescription">L\'écart de prix prévu par rapport à un prix affiché, augmente généralement avec le montant de swap.</string>
+    <string name="SwapInfo_PriceImpactTitle">Impact sur le prix</string>
+    <string name="SwapInfo_PriceImpactDescription">L\'écart attendu par rapport au prix affiché. Il augmente généralement avec le montant du swap.</string>
     <!--Deposit-->
     <string name="Deposit_Title">Recevoir %s</string>
     <!--Transactions-->
@@ -661,14 +661,14 @@
     <string name="Transactions_WaitForSync">Veuillez attendre la fin de la synchronisation.</string>
     <string name="Transactions_Pending">En attente</string>
     <string name="Transactions_Receive">Reçu</string>
-    <string name="Transactions_ChangeTrust">Changer la confiance</string>
+    <string name="Transactions_ChangeTrust">Modifier la ligne de confiance</string>
     <string name="Transactions_Completed">Terminé</string>
     <string name="Transactions_Processing">Traitement en cours</string>
     <string name="Transactions_Send">Envoyé</string>
     <string name="Transactions_Burn">Brûlé</string>
-    <string name="Transactions_Mint">Monnaie</string>
+    <string name="Transactions_Mint">Frappé</string>
     <string name="Transactions_Approve">Approuvé</string>
-    <string name="Transactions_Swap">Permuté</string>
+    <string name="Transactions_Swap">Échangé</string>
     <string name="Transactions_Failed">Echoué</string>
     <string name="Transactions_Transfer">Transférer</string>
     <string name="Transactions_ContractCall">Appel de contrat</string>
@@ -694,7 +694,7 @@
     <string name="Transactions_Approvals">Approbations</string>
     <string name="Transactions_Unknown">Transaction inconnue</string>
     <string name="Transactions_OperationType">Type d\'opération</string>
-    <string name="Transactions_OperationType_ChangeTrust">Changer la confiance</string>
+    <string name="Transactions_OperationType_ChangeTrust">Modifier la ligne de confiance</string>
     <string name="Transactions_OperationType_CreateAccount">Créer un compte</string>
     <string name="Transactions_TonTransaction">Ton Transaction</string>
     <string name="Transactions_StellarTransaction">Transaction Stellar</string>
@@ -722,14 +722,14 @@
     <string name="TransactionInfo_HistoricalRate">Taux historique</string>
     <string name="TransactionInfo_Fee">Frais</string>
     <string name="TransactionInfo_FeeEstimated">Frais (est.)</string>
-    <string name="TransactionInfo_SentToSelfNote">La transaction est envoyée à sa propre adresse</string>
+    <string name="TransactionInfo_SentToSelfNote">La transaction est envoyée à votre propre adresse</string>
     <string name="TransactionInfo_DoubleSpendNote">Risque de double dépense !</string>
     <string name="TransactionInfo_ButtonViewOnExplorerName">Voir sur %s</string>
     <string name="TransactionInfo_Price">Prix</string>
-    <string name="TransactionInfo_YouGot">Vous avez</string>
+    <string name="TransactionInfo_YouGot">Vous avez reçu</string>
     <string name="TransactionInfo_YouSent">Vous avez envoyé</string>
     <string name="TransactionInfo_Received">Reçu</string>
-    <string name="TransactionInfo_Minted">Monnaie</string>
+    <string name="TransactionInfo_Minted">Frappé</string>
     <string name="TransactionInfo_Sent">Envoyé</string>
     <string name="TransactionInfo_Approved">Approuvé</string>
     <string name="TransactionInfo_SpeedUp">Accélérer</string>
@@ -743,13 +743,13 @@
     <string name="StatusInfo_PendingDescription">La transaction n\'a pas encore été confirmée sur la blockchain. Les transactions envoyées avec un réglage de frais recommandé ou plus élevé sont généralement traitées en quelques minutes. Les transactions envoyées avec de faibles frais peuvent rester en attente de quelques heures ou même de quelques jours, et peuvent même être rejetées. Notez que l\'état d\'une transaction individuelle dans l\'interface de portefeuille Unstoppable est généralement mis à jour avec un court délai.</string>
     <string name="StatusInfo_ProcessingDescription">La transaction a déjà été incluse dans la blockchain mais n\'a pas atteint la finalité permanente. À ce stade, il est sécuritaire de considérer la transaction comme terminée pour les paiements plus petits. Pour les paiements plus importants, il est recommandé d\'attendre que le statut de la transaction change pour être terminé.</string>
     <string name="StatusInfo_ConfirmedDescription">La transaction est effectuée et considérée comme permanente et irréversible.</string>
-    <string name="StatusInfo_FailedDescription">La transaction n\'a pas été traitée et aucun transfert de valeur n\'a eu lieu. Selon la raison de l\'échec, certaines transactions échouées peuvent consommer des frais de transaction. Les transactions qui ont été remplacées ou annulées par une autre transaction ne consomment pas de frais de transaction et apparaîtront également comme échouées. L\'application Unstoppable ne peut pas afficher la raison de l\'échec des transactions, mais les utilisateurs sont en mesure de le rechercher eux-mêmes sur un explorateur public de blocs. . etherscan.io.</string>
+    <string name="StatusInfo_FailedDescription">La transaction n\'a pas été traitée et aucun transfert de fonds n\'a eu lieu. En fonction de la raison de l\'échec, certaines transactions qui ont échoué peuvent entraîner des frais de transaction. Les transactions qui ont été remplacées ou annulées par une autre transaction ne génèrent pas de frais et apparaîtront également comme ayant échoué. L\'application Unstoppable n\'est pas en mesure d\'indiquer la raison de l\'échec des transactions, mais les utilisateurs peuvent en trouver eux-mêmes la raison sur un explorateur de blocs public, comme etherscan.io par exemple.</string>
     <!-- Transaction Info Options -->
     <string name="TransactionInfoOptions_SpeedUp_Title">Accélérer</string>
     <string name="TransactionInfoOptions_SpeedUp_Button">Renvoyer</string>
     <string name="TransactionInfoOptions_Cancel_Title">Annuler</string>
     <string name="TransactionInfoOptions_Cancel_Button">Annuler la transaction</string>
-    <string name="TransactionInfoOptions_Warning_TransactionInBlock">Transaction déjà en bloc</string>
+    <string name="TransactionInfoOptions_Warning_TransactionInBlock">Transaction déjà incluse dans un bloc</string>
     <string name="TransactionInfoOptions_Rbf_ReplacedTransactions">Transactions remplacées</string>
     <string name="TransactionInfoOptions_Rbf_FeeTitle">Frais (Sat)</string>
     <string name="TransactionInfoOptions_Rbf_FeeTooLow">Frais trop bas</string>
@@ -757,16 +757,16 @@
     <string name="TransactionInfoOptions_Rbf_UnableToReplace">Impossible de remplacer</string>
     <!-- Info -->
     <string name="Info_LockTime_Description">L\'expéditeur a envoyé ces fonds avec un verrou de dépense qui expirera à %s.\n\nPas de soucis, les Bitcoins reçus sont déjà les vôtres, mais jusqu\'à ce que la période de verrouillage expire, vous ne pouvez pas les dépenser sur le réseau Bitcoin.</string>
-    <string name="Info_LockTime_NoDateDescription">L\'expéditeur a envoyé ces fonds avec un verrou de dépense qui expirera à la date affichée.\n\nPas de soucis, les Bitcoins reçus sont déjà les vôtres, mais jusqu\'à ce que la période de verrouillage expire, vous ne pouvez pas les dépenser sur le réseau Bitcoin.</string>
+    <string name="Info_LockTime_NoDateDescription">L\'expéditeur a envoyé ces fonds avec un verrou de dépense qui expirera à la date indiquée.\n\nPas de souci, les bitcoins reçus sont déjà à vous, mais vous ne pourrez pas les dépenser sur le réseau Bitcoin avant la fin de la période de verrouillage.</string>
     <string name="Info_Reserved_Title">Solde verrouillé</string>
     <string name="Info_Reserved_Description">Le réseau Stellar verrouille 1 XLM pour activer le portefeuille et 0.5 XLM comme réserve pour chaque jeton activé dans votre portefeuille.</string>
     <string name="Info_Reserved_WalletAction">Activation du portefeuille</string>
     <string name="Info_NotRelayed_Title">Diffusion</string>
     <string name="Info_NotRelayed_Description">La transaction détenant ce montant est diffusée mais pas encore acceptée par le réseau.</string>
     <string name="Info_ProcessingBalance_Title">Montant en cours de traitement</string>
-    <string name="Info_ProcessingBalance_Description">Les transactions avec ce montant sont toujours synchronisées. Et quand elles seront confirmées, ces jetons seront disponibles pour être dépensés</string>
+    <string name="Info_ProcessingBalance_Description">Les transactions de ce montant sont encore en cours de synchronisation. Une fois confirmées, ces tokens pourront être dépensés.</string>
     <string name="Info_DoubleSpend_Title">Double dépense</string>
-    <string name="Info_DoubleSpend_Description">Risque de double dépense ! Il y a une autre transaction sur la blockchain qui essaie de dépenser des intrants utilisés dans cette transaction. Une seule transaction sera acceptée par le réseau</string>
+    <string name="Info_DoubleSpend_Description">Risque de double dépense ! Il y a une autre transaction sur la blockchain qui essaie de dépenser les entrées utilisées dans cette transaction. Une seule transaction sera acceptée par le réseau</string>
     <string name="Info_DoubleSpend_ThisTx">Ce Tx</string>
     <string name="Info_DoubleSpend_ConflictingTx">Tx en conflit</string>
     <!--Markdown-->
@@ -784,20 +784,20 @@
     <string name="Settings_Theme">Thème</string>
     <string name="Settings_Terms">Conditions de sécurité</string>
     <string name="Settings_Privacy">Confidentialité</string>
-    <string name="Settings_ShareThisWallet">Parler à vos amis</string>
+    <string name="Settings_ShareThisWallet">En parler à des amis</string>
     <string name="Settings_AppStatus">Statut de l\'application</string>
     <string name="Settings_RateUs">Notez-nous</string>
-    <string name="Settings_LaunchScreen">Lancer l\'écran</string>
+    <string name="Settings_LaunchScreen">Écran de démarrage</string>
     <string name="Settings_LaunchScreen_Tip">Choisissez l\'écran qui s\'ouvre au démarrage.</string>
     <string name="Settings_AppSettings">Apparence</string>
     <string name="Settings_Subscription">Abonnement</string>
     <string name="Settings_AutoLock">Verrouillage automatique</string>
-    <string name="Settings_AutoLock_Description">Verrouille automatiquement l\'application après une heure sélectionnée.</string>
+    <string name="Settings_AutoLock_Description">Verrouille automatiquement l\'application après un délai sélectionné.</string>
     <string name="Settings_JoinUnstoppables">Rejoindre Unstoppables</string>
-    <string name="Settings_Support">Soutien</string>
+    <string name="Settings_Support">Support</string>
     <string name="Settings_VipSupport">Support prioritaire</string>
     <string name="Settings_Donate">Faire un don</string>
-    <string name="Settings_DonateToken">Faire un don à %s</string>
+    <string name="Settings_DonateToken">Faire un don en %s</string>
     <string name="Settings_Donate_Addresses">Adresses</string>
     <string name="Settings_Donate_DonationAddresses">Adresses du don</string>
     <string name="SettingsSecurity_AutoLock_Immediate">Immédiatement</string>
@@ -811,7 +811,7 @@
     <string name="SettingsBanner_BePartOfTheFuture">Faire partie de l\'avenir de la finance privée</string>
     <string name="SettingsBanner_SupportTheProject">Soutenez le projet !</string>
     <!--Why Donate Page-->
-    <string name="SettingsBanner_DonateTitle">Soutenir le mouvement imparable</string>
+    <string name="SettingsBanner_DonateTitle">Soutenez le mouvement Unstoppable</string>
     <string name="SettingsBanner_DonateSubtitle">Faire partie de l\'avenir de la finance privée</string>
     <string name="SettingsBanner_DonateUnstoppableHasBeenFreeFromDayOne">« Unstoppable Wallet a été gratuit, sans publicité et open-source dès le premier jour — et cela restera ainsi. »</string>
     <string name="SettingsBanner_DonateByJoiningMovement">En rejoignant le mouvement Unstoppable, vous optez pour une finance ouverte et privée :</string>
@@ -827,7 +827,7 @@
     <string name="SettingsBanner_DonateFeatureAdvanced">Recherche avancée de ressources et filtres</string>
     <string name="SettingsBanner_DonateFeaturePriority">Accès prioritaire au support</string>
     <string name="SettingsBanner_DonateEveryBitOfSupportMatters">Tous les éléments de soutien sont importants.</string>
-    <string name="SettingsBanner_DonateBySupportingUnstoppableWalletYouHelpGrow">En prenant en charge Unstoppable Wallet, vous nous aidez à grandir, améliorer et rester indépendant.</string>
+    <string name="SettingsBanner_DonateBySupportingUnstoppableWalletYouHelpGrow">En soutenant Unstoppable Wallet, vous nous aidez à grandir, à nous améliorer et à rester indépendants.</string>
     <!--Setting Subscription -->
     <string name="SettingsSubscription_Active">Actif</string>
     <string name="SettingsSubscription_GetPremium">Devenez Premium</string>
@@ -851,7 +851,7 @@
     <string name="Premium_UpgradeFeature_RobberyProtection">Mode Contrainte</string>
     <string name="Premium_UpgradeFeature_ScamProtection">Protection contre les arnaques</string>
     <string name="Premium_UpgradeFeature_PrioritySupport">Support prioritaire</string>
-    <string name="Premium_UpgradeFeature_SwapProtection">Protection contre le swap</string>
+    <string name="Premium_UpgradeFeature_SwapProtection">Protection des swaps</string>
     <string name="Premium_UpgradeFeature_AdvancedSearch_Description">Filtrez les tokens pour affiner votre recherche.</string>
     <string name="Premium_UpgradeFeature_TradeSignals_Description">Recevez des alertes sur les signaux de trading.</string>
     <string name="Premium_UpgradeFeature_RobberyProtection_Description">Sécurité intelligente des fonds lors de menaces physiques</string>
@@ -905,7 +905,7 @@
     <string name="BackupManager_MergeButton">Remplacer</string>
     <string name="BackupManager_MergeDescription">Les contacts enregistrés seront remplacés par les données de la sauvegarde.</string>
     <string name="BackupManager_BackupRequired">Sauvegarde requise</string>
-    <string name="BackupManager_WatchWallets">Regarder les portefeuilles</string>
+    <string name="BackupManager_WatchWallets">Portefeuilles d\'observation</string>
     <string name="BackupManager_Watchlist">Favoris</string>
     <string name="BackupManager_CustomRpc">RPC personnalisé</string>
     <string name="BackupManager_AppSettingsTitle">Paramètres de l\'application</string>
@@ -923,7 +923,7 @@
     <string name="AddEvmSyncSource_AddRPCSource">Ajouter une source RPC</string>
     <string name="AddEvmSyncSource_BasicAuthentication">Authentification basique (facultatif)</string>
     <string name="AddEvmSyncSource_Warning_UrlExists">La source RPC avec cette url existe déjà</string>
-    <string name="AddEvmSyncSource_Error_InvalidUrl">L\'url saisie n\'est pas valide. L\'url valide doit avoir un des schémas suivants : http, https, ws, wss. HTTP n\'est autorisé que pour les hôtes .onion</string>
+    <string name="AddEvmSyncSource_Error_InvalidUrl">L\'URL saisie n\'est pas valide. Une URL valide doit utiliser l\'un des schémas suivants : https, wss. HTTP n\'est autorisé que pour les hôtes .onion</string>
     <!--Add Monero Node-->
     <string name="AddMoneroNode_AddNode">Ajouter un noeud</string>
     <string name="AddMoneroNode_NodeUrl">Url du noeud</string>
@@ -932,14 +932,12 @@
     <string name="AddMoneroNode_Warning_UrlExists">Un noeud avec cette url existe déjà</string>
     <string name="AddMoneroNode_Error_InvalidUrl">L\'url saisie n\'est pas valide. L\'url valide doit avoir un des schémas suivants : https. HTTP n\'est autorisé que pour les hôtes .onion</string>
     <string name="MoneroNodeSettings_TrustedTitle">Préférences du noeud</string>
-    <string name="MoneroNodeSettings_TrustedDescription">Noeud de confiance — le portefeuille confie le noeud sélectionné et utilise ses données sans vérification supplémentaire.
-        \n\nOn → transactions apparaissent instantanément en attente de diffusion (synchronisation plus rapide, mais la confidentialité et la dépendance au noeud).
-        \n\nDésactivé → les transactions ne sont affichées qu\'après confirmation du réseau (plus lent, mais plus sûr et plus privé).</string>
-    <string name="MoneroNodeSettings_Trusted">Avoir confiance</string>
-    <string name="MoneroNodeSettings_Description">Choisissez l\'application Unstoppable à utiliser pour synchroniser le(s) portefeuille(s).</string>
+    <string name="MoneroNodeSettings_TrustedDescription">Nœud de confiance — le portefeuille fait confiance au nœud sélectionné et utilise ses données sans vérification supplémentaire. \n\nActivé → les transactions apparaissent immédiatement comme en attente dès leur diffusion (synchronisation plus rapide, mais confidentialité réduite et dépendance envers le nœud). \n\nDésactivé → les transactions ne sont affichées qu\'après confirmation du réseau (plus lent, mais plus sûr et plus privé).</string>
+    <string name="MoneroNodeSettings_Trusted">De confiance</string>
+    <string name="MoneroNodeSettings_Description">Choisissez le nœud que l’application Unstoppable doit utiliser pour synchroniser le(s) portefeuille(s).</string>
     <!--Btc Blockchain Settings -->
     <string name="BtcBlockchainSettings_RestoreSourceChangeWarning">Après avoir changé de source, le portefeuille devra se resynchroniser lui-même.</string>
-    <string name="BtcBlockchainSettings_RestoreSourceSettingsDescription">Sélectionnez la source de données pour restaurer le portefeuille avec les transactions.</string>
+    <string name="BtcBlockchainSettings_RestoreSourceSettingsDescription">Choisissez la source que l\'application Unstoppable doit utiliser pour synchroniser le ou les portefeuilles.</string>
     <string name="BtcBlockchainSettings_InputsOutputs">Entrées/Sorties</string>
     <!--Info screen-->
     <string name="Info_Title">Infos</string>
@@ -958,25 +956,25 @@
     <string name="SettingsSecurity_SyncModeBlockchairDescription">Très rapide</string>
     <string name="SettingsSecurity_SyncModeHybridDescription">Rapide</string>
     <string name="SettingsSecurity_SyncModeBlockchain">Blockchain</string>
-    <string name="SettingsSecurity_SyncModeBlockchainDescription">Ralentissement, privé.</string>
+    <string name="SettingsSecurity_SyncModeBlockchainDescription">Lent. Confidentialité maximale.</string>
     <string name="SettingsSecurity_HideSuspiciousTxs">Cacher les Txs suspects</string>
     <string name="SettingsSecurity_HideSuspiciousTxs_Description">Cache les petits transferts suspects souvent utilisés dans les attaques d\'hameçonnage.</string>
-    <string name="SetDuressPin_Description">Définir un code d\'accès pour le Mode Contrainte</string>
-    <string name="EditDuressPin_Title">Modifier le code de détresse</string>
-    <string name="EditDuressPin_Description">Entrez le nouveau mot de passe pour le mode Duress</string>
-    <string name="DuressPin_Title">Mode de Duress</string>
-    <string name="DuressPin_Description">Ce mode permet à l\'utilisateur de configurer plusieurs codes d\'accès d\'application de déverrouillage où un code d\'accès désiré n\'affiche que les portefeuilles spécifiés. Conçu pour garder les portefeuilles sélectionnés en sécurité sous la contrainte ou les menaces.</string>
+    <string name="SetDuressPin_Description">Définir un code d\'accès pour la Protection contre le vol</string>
+    <string name="EditDuressPin_Title">Modifier le code d\'accès du Mode Contrainte</string>
+    <string name="EditDuressPin_Description">Entrez le nouveau code d\'accès pour le Mode Contrainte</string>
+    <string name="DuressPin_Title">Mode Contrainte</string>
+    <string name="DuressPin_Description">Ce mode vous permet de configurer plusieurs codes d\'accès de déverrouillage de l\'application, chacun n\'affichant que les portefeuilles que vous avez choisis. Conçu pour protéger les portefeuilles sélectionnés en cas de contrainte ou de menaces.</string>
     <string name="DuressPin_Notes">REMARQUES</string>
     <string name="DuressPin_Notes_Biometrics_Title">Authentification biométrique</string>
-    <string name="DuressPin_Notes_Biometrics_Description">La fonction d\'authentification biométrique fonctionnera pour déverrouiller le mode Duresse. Vous pouvez désactiver l\'authentification biométrique pour plus de commodité.</string>
+    <string name="DuressPin_Notes_Biometrics_Description">L\'authentification biométrique permettra de déverrouiller le Mode Contrainte. Vous pouvez la désactiver pour plus de commodité.</string>
     <string name="DuressPin_Notes_PasscodeDisabling_Title">Désactivation du code d\'accès</string>
-    <string name="DuressPin_Notes_PasscodeDisabling_Description">La désactivation du mot de passe en mode principal réinitialisera automatiquement le Mode Duresse.</string>
-    <string name="DuressPin_Notes_PasscodeChange_Title">Changement de mot de passe</string>
-    <string name="DuressPin_Notes_PasscodeChange_Description">La modification du code d\'accès en mode Duress modifiera également le code d\'accès actuel pour ce mode.</string>
+    <string name="DuressPin_Notes_PasscodeDisabling_Description">La désactivation du code d\'accès en mode principal réinitialisera automatiquement le Mode Contrainte.</string>
+    <string name="DuressPin_Notes_PasscodeChange_Title">Changement de code d\'accès</string>
+    <string name="DuressPin_Notes_PasscodeChange_Description">La modification du code d\'accès en Mode Contrainte modifiera également le code d\'accès actuel pour ce mode.</string>
     <string name="DuressPinSelectAccounts_Title">Sélectionnez les portefeuilles</string>
-    <string name="DuressPinSelectAccounts_Description">Sélectionnez les portefeuilles qui seront affichés en mode Duresse.</string>
+    <string name="DuressPinSelectAccounts_Description">Sélectionnez les portefeuilles qui seront affichés en Mode Contrainte.</string>
     <string name="DuressPinSelectAccounts_SectionWallets_Title">WALLETS</string>
-    <string name="DuressPinSelectAccounts_SectionWatchWallets_Title">REGARDER LES WALLETS</string>
+    <string name="DuressPinSelectAccounts_SectionWatchWallets_Title">PORTEFEUILLES D\'OBSERVATION</string>
     <!--Setting_Tell Friends-->
     <string name="SettingsShare_Title">Partager</string>
     <string name="SettingsShare_Text">Soyez Unstoppable</string>
@@ -988,25 +986,25 @@
     <string name="SettingsLaunchScreen_Watchlist">Favoris</string>
     <!--Settings-->
     <string name="SettingsTheme_Dark">Sombre</string>
-    <string name="SettingsTheme_Light">Classique</string>
+    <string name="SettingsTheme_Light">Clair</string>
     <string name="SettingsTheme_System">Système</string>
     <!--Errors-->
     <!--Hud texts-->
     <string name="Hud_Text_NoInternet">Aucune connexion Internet</string>
     <string name="Hud_Text_Copied">Copié</string>
     <string name="Hud_Text_AddressCopied">Adresse copiée</string>
-    <string name="Hud_Text_Created">Établi</string>
-    <string name="Hud_Text_Restored">Restauré </string>
+    <string name="Hud_Text_Created">Créé</string>
+    <string name="Hud_Text_Restored">Importé</string>
     <string name="Hud_Text_AddressAdded">Adresse ajoutée</string>
     <string name="Hud_Text_Done">Fait</string>
     <string name="Hud_Text_Verified">Vérifié</string>
-    <string name="Hud_Added_To_Watchlist">Ajouter à la liste de suivi</string>
+    <string name="Hud_Added_To_Watchlist">Ajouté aux favoris</string>
     <string name="Hud_Added_To_Wallet">Ajouté au portefeuille</string>
     <string name="Hud_Removed_From_Wallet">Supprimé du portefeuille</string>
-    <string name="Hud_Removed_from_Watchlist">Retirer de la liste de suivi</string>
-    <string name="Hud_Removed">Supprimer</string>
+    <string name="Hud_Removed_from_Watchlist">Retiré des favoris</string>
+    <string name="Hud_Removed">Supprimé</string>
     <!--Manage Coins-->
-    <string name="ManageCoins_title">Crypto Monnaie</string>
+    <string name="ManageCoins_title">Gestion des cryptomonnaies</string>
     <string name="ManageCoins_Search">Nom, code ou adresse du contrat</string>
     <string name="ManageCoins_AddToken">Ajouter le token</string>
     <string name="ManageCoins_BipsDescription">Il y a 4 formats d\'adresses communes que les portefeuilles %1$s peuvent utiliser pour recevoir des paiements entrants :
@@ -1020,15 +1018,15 @@
 
 \nAlors que le portefeuille Unstoppable prend en charge tous les 4 d\'entre eux, il recommande d\'utiliser un portefeuille %2$s fonctionnant au format BIP-84. Les portefeuilles fonctionnant dans ce format peuvent payer les frais les plus bas lors de l\'envoi de transactions %3$s.</string>
     <string name="ManageCoins_BchTypeDescription">Les portefeuilles Bitcoin Cash peuvent utiliser deux formats d\'adresse pour recevoir les paiements entrants : \n\n- TYPE 0 (plus ancien)\n- TYPE 145 (plus récent)\n\n. Bien que le portefeuille Unstoppable soit compatible avec les deux formats, l\'utilisation d\'un portefeuille Bitcoin Cash utilisant le format TYPE 145 est recommandée.</string>
-    <string name="ManageCoins_ContractAddress">ADRESSE DE CONTRACT</string>
+    <string name="ManageCoins_ContractAddress">ADRESSE DU CONTRAT</string>
     <!-- Experimental Feature -->
     <!-- Bitcoin Hodling -->
     <!-- Testnet Settings -->
     <!--Manage Accounts-->
     <string name="ManageAccounts_Title">Gérer les portefeuilles</string>
     <string name="ManageAccounts_CreateNewWallet">Créer</string>
-    <string name="ManageAccounts_ImportWallet">Restaurer</string>
-    <string name="ManageAccounts_WatchAddress">Adresse à suivre</string>
+    <string name="ManageAccounts_ImportWallet">Importer un portefeuille</string>
+    <string name="ManageAccounts_WatchAddress">Portefeuille d\'observation</string>
     <!-- Import Wallet -->
     <string name="ImportWallet_BackupFile">À partir du fichier</string>
     <string name="ImportWallet_BackupFile_Description">Sauvegarde sur votre appareil</string>
@@ -1042,13 +1040,13 @@
     <string name="ImportBackupFile_EnterPassword_Description">Entrez le mot de passe de sauvegarde pour importer votre portefeuille.</string>
     <string name="ImportBackupFile_Error_InvalidPassword">Mot de passe invalide</string>
     <string name="ImportBackupFile_BackupPassword">Mot de passe de sauvegarde</string>
-    <string name="WatchWallet">Regarder le portefeuille</string>
+    <string name="WatchWallet">Portefeuille d\'observation</string>
     <string name="Watch_Address_Hint">Collez votre adresse (EVM, Tron, TON, Stellar, XRP, NEAR, Monero, BTC, LTC, BCH, Dash) ou XPUB / Zcash UFVK</string>
     <string name="Watch_ViewKey">Clé de visualisation privée</string>
     <string name="Watch_Select_Blockchains">Choisir les Blockchains</string>
-    <string name="Watch_Select_Coins">Crypto Monnaie</string>
+    <string name="Watch_Select_Coins">Choisir des cryptomonnaies</string>
     <string name="Watch_Error_InvalidAddressFormat">Le format de l\'adresse n\'est pas pris en charge</string>
-    <string name="Watch_Monero_Warning">Le portefeuille Monero montre uniquement les transactions entrantes. La balance affichée peut être incorrecte.</string>
+    <string name="Watch_Monero_Warning">Le portefeuille Monero en lecture seule affiche uniquement les transactions entrantes. Le solde affiché peut être incorrect.</string>
     <!--Manage Account-->
     <string name="ManageAccount_Name">Nom</string>
     <string name="ManageAccount_Save">Enregistrer</string>
@@ -1060,12 +1058,12 @@
     <string name="ManageAccount_Delete_ConfirmationRemove">L\'action va supprimer ce portefeuille de l\'appareil.</string>
     <string name="ManageAccount_Delete_ConfirmationLose">Si vous n\'avez pas sauvegardé la clé privée de ce portefeuille, vous perdrez l\'accès à vos fonds.</string>
     <string name="ManageAccount_MigrationRequired_Title">Migration Requise</string>
-    <string name="ManageAccount_BirthdayHeight">Hauteur de l\'anniversaire %s</string>
-    <string name="ManageAccount_NWords">Mots %s</string>
+    <string name="ManageAccount_BirthdayHeight">Hauteur de création %s</string>
+    <string name="ManageAccount_NWords">%s mots</string>
     <string name="ManageAccount_NWordsWithPassphrase">%s mots avec phrase d\'authentification</string>
     <string name="ManageAccount_SwitchWallet_Title">Changer de portefeuille</string>
     <string name="ManageAccount_Wallets">Portefeuilles</string>
-    <string name="ManageAccount_WatchAddresses">Regarder les portefeuilles</string>
+    <string name="ManageAccount_WatchAddresses">Portefeuilles d\'observation</string>
     <string name="ManageAccount_DeleteWarning">Voulez-vous arrêter de surveiller cette adresse de portefeuille ?</string>
 
     <string-array name="wallet_names">
@@ -1193,7 +1191,7 @@
     <string name="LocalBackup_DontForgetPasswordWarning">Ce mot de passe est utilisé pour chiffrer le fichier de sauvegarde de votre portefeuille. Si vous le perdez ou l\'oubliez, il ne pourra pas être récupéré ou réinitialisé.</string>
     <string name="LocalBackup_ProtextBackupWithPasswordInfo">Définissez le mot de passe de déverrouillage de votre sauvegarde. Il doit contenir au moins 8 symboles, y compris une lettre minuscule, une lettre majuscule, un chiffre et un caractère spécial.</string>
     <string name="LocalBackup_TermsWarningText">Les dispositifs de stockage tels que les disques durs, les disques USB et le stockage sur smartphone sont tous vulnérables aux pertes dues à des dommages physiques, des vols ou d\'autres circonstances imprévues.</string>
-    <string name="LocalBackup_Term1">Je comprends que la perte ou l\'endommagement d\'un périphérique de sauvegarde entraînera la perte des données de sauvegarde correspondantes.</string>
+    <string name="LocalBackup_Term1">Je comprends que le vol ou l\'endommagement d\'un périphérique de sauvegarde entraînera la perte de la sauvegarde du portefeuille correspondant.</string>
     <!-- Recovery Phrase -->
     <string name="RecoveryPhrase_Title">Phrase de récupération</string>
     <string name="RecoveryPhrase_Description">Écrivez ces mots dans l\'ordre et gardez-les en sécurité.</string>
@@ -1221,12 +1219,12 @@
     <string name="PrivateKeys_StellarSecretKey">Clé secrète Stellar</string>
     <string name="PrivateKeys_StellarSecretKeyDescription">Donne un contrôle total sur les actifs du réseau Stellar dans ce portefeuille.</string>
     <string name="PrivateKeys_Bip32RootKeyDescription">La clé privée maîtresse du portefeuille. Donne un contrôle total sur tous les comptes et actifs dérivés.</string>
-    <string name="PrivateKeys_AccountExtendedPrivateKey">Clé privée étendue du compte</string>
+    <string name="PrivateKeys_AccountExtendedPrivateKey">Account Extended Private Key</string>
     <string name="PrivateKeys_AccountExtendedPrivateKeyDescription">Donne un contrôle total sur Bitcoin et d\'autres actifs basés sur UTXO (par exemple, Litecoin, Bitcoin Cash, Dash) dans ce portefeuille.</string>
     <string name="PrivateKeys_NeverShareWarning">Ne partagez jamais cette clé avec qui que ce soit. L\'équipe de support d\'Unstoppable Wallet ne vous la demandera jamais.</string>
     <string name="PrivateKeys_MoneroPrivateKey">Clés privées Monero</string>
     <string name="PrivateKeys_MoneroPrivateKeyDescription">Donne un contrôle total sur les actifs Monero (XMR) dans ce portefeuille, y compris la possibilité de dépenser des fonds.</string>
-    <string name="MoneroKeyType">Type de texte</string>
+    <string name="MoneroKeyType">Type</string>
     <string name="MoneroKeyType_Spend">Dépenser</string>
     <string name="MoneroKeyType_View">Voir</string>
     <string name="MoneroKeyType_Private">Clés privées Monero</string>
@@ -1235,14 +1233,14 @@
     <string name="PublicKeys_Title">Clés publiques</string>
     <string name="PublicKeys_EvmAddress">Adresse EVM</string>
     <string name="PublicKeys_TronAddress">Adresse TRON</string>
-    <string name="PublicKeys_EvmAddress_Description">Permet de contrôler en lecture seule les portefeuilles détenant des actifs sur Ethereum, Binance Smart Chain et d\'autres blockchains basées sur l\'EVM.</string>
+    <string name="PublicKeys_EvmAddress_Description">Permet la surveillance en lecture seule des portefeuilles détenant des actifs sur Ethereum, Binance Smart Chain et d\'autres blockchains basées sur l\'EVM.</string>
     <string name="PublicKeys_TronAddress_Description">Permet la surveillance en lecture seule des portefeuilles détenant des actifs sur la blockchain TRON.</string>
-    <string name="PublicKeys_AccountExtendedPublicKeyDescription">Permet de contrôler en lecture seule les portefeuilles contenant du Bitcoin et d\'autres crypto-monnaies basées sur l\'UTXO (c\'est-à-dire Litecoin, Bitcoin Cash, Dash, etc.).</string>
+    <string name="PublicKeys_AccountExtendedPublicKeyDescription">Permet la surveillance en lecture seule des portefeuilles contenant du Bitcoin et d\'autres cryptomonnaies basées sur l\'UTXO (par ex. Litecoin, Bitcoin Cash, Dash).</string>
     <string name="PublicKeys_MoneroPublicKey">Clés publiques Monero</string>
     <string name="PublicKeys_MoneroPublicKeyDescription">Permet la surveillance en lecture seule des portefeuilles détenant des actifs Monero (XMR) sans accorder un accès aux dépenses.</string>
     <!-- Recovery Phrase Verify -->
     <string name="RecoveryPhraseVerify_Title">Vérifier</string>
-    <string name="RecoveryPhraseVerify_Description">Sélectionnez deux mots demandés dans la phrase de récupération de votre portefeuille</string>
+    <string name="RecoveryPhraseVerify_Description">Sélectionnez les mots demandés dans la phrase de récupération de votre portefeuille</string>
     <!-- Backup Key -->
     <string name="BackupConfirmKey_Error_InvalidWord">Mot incorrect</string>
     <!--Manage Keys Delete Alert-->
@@ -1263,7 +1261,7 @@
     <string name="AddToken_InvalidContractAddress">Adresse du contrat invalide</string>
     <string name="AddEvmToken_ContractAddressNotFoundInBlockchain">Adresse du contrat introuvable dans la blockchain %s</string>
     <!-- Address Format Settings List -->
-    <string name="AddressFormatSettings_Description">Sélectionnez le format d\'adresse pour la réception des paiements. Un format correct doit être choisi lors de la restauration d\'un portefeuille existant.</string>
+    <string name="AddressFormatSettings_Description">Suivez l’option recommandée si vous n’êtes pas sûr(e). Le format correct doit être choisi lors de la restauration d’un portefeuille existant.</string>
     <string name="AddressFormatSettings_Subtitle">Sélectionnez le format d\'adresse pour la pièce.</string>
     <!-- Coin Platforms -->
     <string name="CoinPlatforms_Native">Natif</string>
@@ -1309,7 +1307,7 @@
     <string name="CoinPage_Guide">Tutoriel</string>
     <string name="CoinPage_Website">Site Web</string>
     <string name="CoinPage_Whitepaper">Livre blanc</string>
-    <string name="CoinPage_MarketCap">Plafond du Marché</string>
+    <string name="CoinPage_MarketCap">Cap. marché</string>
     <string name="CoinPage_DilutedMarketCap">Cap. marché diluée</string>
     <string name="CoinPage_inCirculation">Offre en Circulation</string>
     <string name="CoinPage_TotalSupply">Offre totale</string>
@@ -1321,9 +1319,9 @@
     <string name="CoinPage_Volume">Vol</string>
     <string name="CoinPage_NoData">Pas de données</string>
     <string name="CoinPage_NoDataAvailable">Aucune donnée disponible</string>
-    <string name="CoinPage_AddToWallet">Ajouté au portefeuille</string>
+    <string name="CoinPage_AddToWallet">Ajouter au portefeuille</string>
     <string name="CoinPage_ROI_Title">Changement relatif vs %s</string>
-    <string name="CoinPage_ROI_Vs">contre</string>
+    <string name="CoinPage_ROI_Vs">vs</string>
     <string name="CoinPage_ROI_SelectCoins">Sélectionner des Pièces</string>
     <string name="CoinPage_InWallet">Dans Wallet</string>
     <string name="CoinPage_Favorite">Favori</string>
@@ -1348,10 +1346,10 @@
     <string name="CoinPage_Indicators">Indicateurs</string>
     <string name="CoinPage_MovingAverages">Moyennes mobiles</string>
     <string name="CoinPage_OscillatorsSettings">Oscillateurs</string>
-    <string name="CoinPage_EmaSettingsDescription">L\'EMA, SMA et WMA sont des moyennes mobiles utilisées dans l\'analyse technique :\n\nEMA souligne les prix récents pour des réactions plus rapides.\nSMA affiche en moyenne les données de prix pour une vue de tendance générale.\nWMA balance la sensibilité et la réduction du bruit en pondération linéaire des données récentes.</string>
+    <string name="CoinPage_EmaSettingsDescription">L\'EMA, la SMA et la WMA sont des moyennes mobiles utilisées en analyse technique :\n\nL\'EMA privilégie les prix récents pour des réactions plus rapides.\nLa SMA fait la moyenne des prix pour donner une vue générale de la tendance.\nLa WMA équilibre sensibilité et réduction du bruit en appliquant une pondération linéaire aux données récentes.</string>
     <string name="CoinPage_RsiSettingsDescription">L\'indice de force relative (RSI) est un oscillateur de momentum qui mesure la vitesse et l\'ampleur des variations de prix, identifiant les conditions de marché de surachat (au-dessus de 70) ou de survente (en dessous de 30). Il peut également détecter des retournements de prix grâce aux divergences.</string>
     <string name="CoinPage_MacdSettingsDescription">La convergence et divergence des moyennes mobiles (MACD) est un indicateur de momentum qui suit la relation entre deux EMA du prix d\'un titre. Elle signale des opportunités d\'achat ou de vente lorsque la ligne MACD (EMA sur 12 périodes moins EMA sur 26 périodes) croise l\'EMA sur 9 périodes, appelée ligne de signal.</string>
-    <string name="CoinPage_Type">Type de texte</string>
+    <string name="CoinPage_Type">Type</string>
     <string name="CoinPage_Period">Période</string>
     <string name="CoinPage_RsiLength">Longueur RSI</string>
     <string name="CoinPage_FastLength">Longueur rapide</string>
@@ -1361,15 +1359,15 @@
     <string name="CoinPage_AiGeneratedText">Ceci est une description générée par intelligence artificielle basée sur le matériel de référence fourni pour la cryptomonnaie donnée. Elle peut contenir des erreurs.</string>
     <string name="CoinPage_MarketsLabel_Verified">VÉRIFIÉ</string>
     <string name="CoinPage_MarketsVerifiedMenu_Verified">Vérifié</string>
-    <string name="CoinPage_MarketsVerifiedMenu_ExchangeType">Type d\'échange</string>
+    <string name="CoinPage_MarketsVerifiedMenu_ExchangeType">Type de plateforme d\'échange</string>
     <string name="CoinPage_MarketsVerifiedMenu_All">Tous</string>
     <string name="ROI_SelectCoin_Title">Sélectionner une pièce</string>
     <string name="ROI_SelectCoin_SelectAssets">Sélectionner les actifs</string>
-    <string name="ROI_SelectCoin_Warning_AllowedNumberOfCoins">Seules les pièces %s peuvent être sélectionnées</string>
+    <string name="ROI_SelectCoin_Warning_AllowedNumberOfCoins">Seules %s pièces peuvent être sélectionnées</string>
     <string name="ROI_Period_N">Période %s</string>
     <string name="CoinAnalytics_CexVolume_Info1">Volume total des échanges pour le jeton sur les principales plateformes d\'échange centralisées au cours d\'une période de 30 jours.</string>
     <string name="CoinAnalytics_CexVolume_Info2">Graphique montrant la variation du volume quotidien de trading du jeton sur les principales plateformes d\'échange centralisées sur une période d\'un an.</string>
-    <string name="CoinAnalytics_CexVolume_Info3">Classement du jeton en fonction du volume de négociation sur les principales bourses centralisées au cours d\'une période de 30 jours.</string>
+    <string name="CoinAnalytics_CexVolume_Info3">Classement du token en fonction du volume de trading sur les principales plateformes d\'échange centralisées au cours d\'une période de 30 jours.</string>
     <string name="CoinAnalytics_CexVolume_Info4">Liste de tous les jetons classés en fonction du volume de négociation sur les bourses centralisées au cours des intervalles de 24H, 7D et 1M</string>
     <string name="CoinAnalytics_DexVolume_Info1">Volume total de trading du token sur les principales plateformes d\'échange décentralisées au cours d\'une période de 30 jours.</string>
     <string name="CoinAnalytics_DexVolume_Info2">Graphique montrant la variation du volume quotidien de trading du token sur les principales plateformes d\'échange décentralisées sur une période d\'un an.</string>
@@ -1382,19 +1380,19 @@
     <string name="CoinAnalytics_DexLiquidity_TrackedDexes">DEXes qui sont suivis :</string>
     <string name="CoinAnalytics_ActiveAddresses_Info1">Nombre total d\'adresses actives quotidiennes uniques sur une période de 24 heures.</string>
     <string name="CoinAnalytics_ActiveAddresses_Info2">Graphique montrant des variations dans le nombre quotidien d\'adresses actives sur une période de 1 an.</string>
-    <string name="CoinAnalytics_ActiveAddresses_Info3">Nombre total d\'adresses blockchain uniques transitant avec un jeton sur une période de 30 jours.</string>
-    <string name="CoinAnalytics_ActiveAddresses_Info4">Le rang du jeton est basé sur le nombre de portefeuilles actifs opérant avec le jeton de période de 30 jours.</string>
-    <string name="CoinAnalytics_ActiveAddresses_Info5">Liste de tous les jetons classés en fonction du nombre d\'adresses actives quotidiennes transitant avec le jeton sur les intervalles 24h / 7D / 1M.</string>
+    <string name="CoinAnalytics_ActiveAddresses_Info3">Nombre total d\'adresses blockchain uniques effectuant des transactions avec le token sur une période de 30 jours.</string>
+    <string name="CoinAnalytics_ActiveAddresses_Info4">Le rang du token est basé sur le nombre de portefeuilles actifs effectuant des transactions avec le token sur une période de 30 jours.</string>
+    <string name="CoinAnalytics_ActiveAddresses_Info5">Liste de tous les tokens classés en fonction du nombre d\'adresses actives quotidiennes effectuant des transactions avec le token sur les intervalles 24h / 7D / 1M.</string>
     <string name="CoinAnalytics_TransactionCount_Info1">Nombre total de transactions blockchain uniques sur une période de 30 jours.</string>
     <string name="CoinAnalytics_TransactionCount_Info2">Graphique montrant la variation du nombre de transactions sur une période de 1 an.</string>
-    <string name="CoinAnalytics_TransactionCount_Info3">Rang du jeton basé sur le nombre de transactions avec le jeton de période de 30 jours.</string>
+    <string name="CoinAnalytics_TransactionCount_Info3">Le rang du token est basé sur le nombre de transactions avec le token sur une période de 30 jours.</string>
     <string name="CoinAnalytics_TransactionCount_Info4">Liste de tous les jetons classés en fonction du nombre de transactions avec le jeton sur les intervalles 24h / 7D / 1M.</string>
     <string name="CoinAnalytics_TransactionCount_Info5">Le nombre total de jetons transférés sur la blockchain sur la période de 30 jours.</string>
     <string name="CoinAnalytics_Holders_Info1">Nombre total d\'adresses uniques détenant le jeton sur différentes blockchains.</string>
     <string name="CoinAnalytics_Holders_Info2">Top 10 des portefeuilles détenant le jeton sur chaque blockchain.</string>
     <string name="CoinAnalytics_Holders_TrackedBlockchains">Blockchains suivies : Ethereum, Binance Smart Chain, Optimism, Arbitrum, Celo, Cronos, Avalanche, Fantom, Polygon</string>
-    <string name="CoinAnalytics_ProjectTVL_Info1">Total-Value-Locked (ou Acsets Under Management) dans les contrats intelligents du projet.</string>
-    <string name="CoinAnalytics_ProjectTVL_Info2">Graphique montrant la variation valeur totale verrouillée dans les contrats intelligents du projet sur une période de 1 an.</string>
+    <string name="CoinAnalytics_ProjectTVL_Info1">Valeur totale verrouillée (ou actifs sous gestion) dans les contrats intelligents du projet.</string>
+    <string name="CoinAnalytics_ProjectTVL_Info2">Graphique montrant la variation de la valeur totale verrouillée dans les contrats intelligents du projet sur une période de 1 an.</string>
     <string name="CoinAnalytics_ProjectTVL_Info3">Rang du token en fonction de la valeur totale verrouillée actuelle.</string>
     <string name="CoinAnalytics_ProjectTVL_Info4">Liste de tous les tokens classés en fonction de la valeur totale verrouillée.</string>
     <string name="CoinAnalytics_ProjectTVL_Info5">Rapport entre la capitalisation du marché et la TVL du projet.</string>
@@ -1414,15 +1412,15 @@
     <string name="CoinAnalytics_TransactionCount">Nombre de transactions</string>
     <string name="CoinAnalytics_TransactionCountRank">Classement par nombre de tr.</string>
     <string name="CoinAnalytics_Holders">Détenteurs</string>
-    <string name="CoinAnalytics_ProjectTvl">Projet TVL</string>
-    <string name="CoinAnalytics_ProjectTvl_FullTitle">Projet TVL (valeur totale verrouillée)</string>
+    <string name="CoinAnalytics_ProjectTvl">TVL du projet</string>
+    <string name="CoinAnalytics_ProjectTvl_FullTitle">TVL du projet (valeur totale verrouillée)</string>
     <string name="CoinAnalytics_TvlRatio">Ratio M.Cap / TVL</string>
     <string name="CoinAnalytics_ProjectRevenue">Revenus du projet</string>
     <string name="CoinAnalytics_ProjectFee">Frais de projet</string>
     <string name="CoinAnalytics_ProjectRevenueRank">Classement en fonction des revenus du projet</string>
     <string name="CoinAnalytics_ProjectFeeRank">Rang des frais du projet</string>
     <string name="CoinAnalytics_HoldersRank">Classement des porteurs</string>
-    <string name="CoinAnalytics_ProjectRevenueRank_Description">Tokens classés en fonction des revenus générés pour les détenteurs via des mécanismes i.e. staking ou token burns.</string>
+    <string name="CoinAnalytics_ProjectRevenueRank_Description">Les tokens sont classés en fonction des revenus générés pour les détenteurs via des mécanismes tels que le staking ou le burn de tokens.</string>
     <string name="CoinAnalytics_ProjectFeeRank_Description">Les jetons sont classés en fonction des frais générés par les projets respectifs. La manière dont les frais sont perçus varie selon les projets.</string>
     <string name="CoinAnalytics_HoldersRank_Description">Classement des jetons selon les adresses uniques qui les détiennent sur plusieurs chaînes de blocs.</string>
     <string name="CoinAnalytics_OtherData">Autres données</string>
@@ -1435,10 +1433,10 @@
     <string name="Coin_Analytics_30DayRank">Classement sur 30 jours</string>
     <string name="Coin_Analytics_30DayUniqueAddress">Adresses uniques de 30 jours</string>
     <string name="Coin_Analytics_30DayVolume">Volume sur 30 jours</string>
-    <string name="Coin_Analytics_OverallScore">Sous total</string>
+    <string name="Coin_Analytics_OverallScore">Score global</string>
     <string name="Coin_Analytics_OverallScore_Excellent">Excellent</string>
     <string name="Coin_Analytics_OverallScore_Good">Bon</string>
-    <string name="Coin_Analytics_OverallScore_Fair">Équitable</string>
+    <string name="Coin_Analytics_OverallScore_Fair">Acceptable</string>
     <string name="Coin_Analytics_OverallScore_Poor">Mauvais</string>
     <string name="Coin_Analytics_OverallScore_CexVolume">Le score global est basé sur le volume de négociation quotidien moyen sur les bourses centralisées au cours des 7 derniers jours.</string>
     <string name="Coin_Analytics_OverallScore_DexVolume">Le score global est basé sur le volume de négociation quotidien moyen sur les bourses décentralisées au cours des 7 derniers jours.</string>
@@ -1466,17 +1464,17 @@
     <string name="CoinAnalytics_AttentionRequired">Attention Requise</string>
     <string name="CoinAnalytics_PoweredByDeFi">Propulsé par De.Fi</string>
     <string name="CoinAnalytics_CountItems">%d éléments</string>
-    <string name="TechnicalAdvice_Title">Indicateurs techniques</string>
-    <string name="TechnicalAdvice_IndicatorsDisclaimer">N\'oubliez pas de toujours appliquer la gestion des risques et de noter qu\'il ne s\'agit pas de conseils financiers.</string>
+    <string name="TechnicalAdvice_Title">Assistant de trading</string>
+    <string name="TechnicalAdvice_IndicatorsDisclaimer">N\'oubliez pas d\'appliquer une gestion des risques, et notez que ceci n\'est pas un conseil financier.</string>
     <string name="TechnicalAdvice_OverBought">suracheté</string>
-    <string name="TechnicalAdvice_OverSold">sursoldé</string>
+    <string name="TechnicalAdvice_OverSold">survendu</string>
     <string name="TechnicalAdvice_Down">à la baisse</string>
     <string name="TechnicalAdvice_Up">à la hausse</string>
     <string name="TechnicalAdvice_OverMain">Les actions liées à l\'actif comportent des risques.</string>
     <string name="TechnicalAdvice_OverIndicators_SignalDate">À partir du %s</string>
     <string name="TechnicalAdvice_OverIndicators">L\'actif est en dehors du canal de bandes de Bollinger et %s.</string>
     <string name="TechnicalAdvice_OverRsi"> RSI = %1$s, Cela indique également que l\'actif est %2$s.</string>
-    <string name="TechnicalAdvice_OverAdvice"> Il pourrait y avoir un mouvement %s fort, il est donc préférable d\'attendre que le prix de l\'actif revienne au canal.</string>
+    <string name="TechnicalAdvice_OverAdvice"> Il pourrait y avoir un fort mouvement %s, il est donc préférable d\'attendre que le prix de l\'actif revienne dans le canal.</string>
     <string name="TechnicalAdvice_StrongIndicators">l\'actif était %s, mais maintenant il est revenu au canal de bandes de Bollinger. Cela indique une possible inversion de tendance.</string>
     <string name="TechnicalAdvice_StrongRsi">Pendant ce temps, le RSI est %1$s, ce qui indique toujours qu\'il est %2$s.</string>
     <string name="TechnicalAdvice_StrongAdvice">Cela pourrait être un signal très fort pour entrer sur le marché. Gardez à l\'esprit qu\'il peut y avoir plusieurs tentatives de mouvement %s après le retour au canal, donc n\'oubliez pas la gestion des risques.</string>
@@ -1488,7 +1486,7 @@
     <string name="TechnicalAdvice_EmaBelow">en dessous</string>
     <string name="TechnicalAdvice_EmaGrowth">croissance</string>
     <string name="TechnicalAdvice_EmaDecrease">diminution</string>
-    <string name="TechnicalAdvice_EmaAdvice">EMA 200. Détermine le sentiment et la tendance généraux. Le prix quotidien de l\'actif est situé %1$s le EMA (%2$s). Cela signifie que globalement, l\'actif est configuré pour %3$s.</string>
+    <string name="TechnicalAdvice_EmaAdvice">EMA 200. Détermine le sentiment et la tendance généraux. Le prix quotidien de l\'actif est situé %1$s de l\'EMA (%2$s). Cela signifie que, globalement, l\'actif est orienté vers la %3$s.</string>
     <string name="TechnicalAdvice_MacdPositive">au-dessus</string>
     <string name="TechnicalAdvice_MacdNegative">en dessous</string>
     <string name="TechnicalAdvice_MacdAdvice">MACD. Évalue la force de la tendance en tenant compte de la variation moyenne des prix. La valeur quotidienne de l\'histogramme est %1$s (%2$s). Le prix de l\'actif peut globalement se déplacer %3$s.</string>
@@ -1500,14 +1498,14 @@
     <string name="TechnicalAdvice_Indicators_Sell">Vendre</string>
     <string name="TechnicalAdvice_Indicators_StrongSell">Vente forte</string>
     <string name="TechnicalAdvice_Indicators_RiskyToTrade">Risque</string>
-    <string name="TechnicalAdvice_Details">Détailles</string>
+    <string name="TechnicalAdvice_Details">Détails</string>
     <string name="Detectors_TokenDetectors">Détection de token</string>
     <string name="Detectors_GeneralDetectors">Détection générale</string>
     <string name="Detectors_IssuesCount">Problèmes %d</string>
     <!--Rate list-->
     <string name="RateList_TopGainers">Gagnants</string>
     <string name="RateList_TopLosers">Les perdants</string>
-    <string name="Market_DaysAgo">Il y a %dd.</string>
+    <string name="Market_DaysAgo">Il y a %dj.</string>
     <string name="Market_HoursAgo">il y a %dh.</string>
     <string name="Market_MinutesAgo">Il y a %dm.</string>
     <!-- Balance Sync Error -->
@@ -1532,7 +1530,7 @@
     <string name="Alert_DeviceIsRootedWarning">L\'équipe d\'Unstoppable vous recommande d\'utiliser l\'application uniquement sur des téléphones non rootés (non débridés).\n\nVeuillez noter que lorsque vous utilisez un appareil rooté, l\'application ne peut plus garantir la sécurité de votre cryptomonnaie contre les logiciels malveillants.</string>
     <!--OS Pin-->
     <string name="OSPin_Confirm_Title">PIN de téléphone</string>
-    <string name="OSPin_Confirm_Desciption">Cette application nécessite qu\'un code secret soit activé sur le téléphone (verrouillage de l\'écran). \n\nVous pouvez activer cette fonction dans les paramètres Android. \n\nVeuillez noter que lorsque vous avez désactivé le code PIN au niveau du système d\'exploitation, les mesures de sécurité stockées sur votre téléphone ont rendu invalide les données précédemment stockées. Vous devrez Restaurer vos clés de porte-monnaie pour revenir à votre porte-monnaie.</string>
+    <string name="OSPin_Confirm_Desciption">Cette application nécessite que le code d\'accès (verrouillage d\'écran) soit activé sur votre téléphone.\n\nVous pouvez l\'activer dans les paramètres Android.\n\nVeuillez noter que si vous désactivez le code PIN au niveau du système, les mesures de sécurité du stockage sécurisé de votre téléphone rendent invalides les données enregistrées auparavant. Vous devrez restaurer les clés de votre portefeuille pour y accéder de nouveau.</string>
     <string name="OSPin_Prompt_Desciption">Cette application nécessite le code PIN de votre téléphone afin de conserver les données confidentielles de votre porte-monnaie dans le stockage sécurisé d\'Android et non dans l\'application elle-même.</string>
     <!--Unlock-->
     <string name="Unlock_Passcode">Code</string>
@@ -1550,8 +1548,8 @@
     <string name="PinSet_ErrorPinsDontMatch">Confirmation invalide</string>
     <string name="PinSet_ErrorFailedToSavePin">Une erreur est apparue lors de l\'enregistrement de votre code. Veuillez réessayer.</string>
     <string name="PinSet_ForBiometrics">Définir un code d\'accès pour activer la biométrie</string>
-    <string name="PinSet_ForDuress">Définir un code d\'accès pour activer le Mode Contrainte</string>
-    <string name="PinSet_ErrorPinInUse">Ce mot de passe est déjà utilisé.</string>
+    <string name="PinSet_ForDuress">Définir un code d\'accès pour activer la Protection contre le vol</string>
+    <string name="PinSet_ErrorPinInUse">Ce code d\'accès est déjà utilisé.</string>
     <!--Edit Pin-->
     <!--Biometric Auth texts-->
     <string name="BiometricAuth_DialogTitle">Scanner biométrique</string>
@@ -1594,7 +1592,7 @@
     <string name="BackupManager_CountWallets">%d portefeuilles</string>
     <string name="AddZanoNode_AddNode">Ajouter un nœud</string>
     <string name="AddZanoNode_NodeUrl">URL du nœud</string>
-    <string name="ZanoNodeSettings_Description">Choisissez le nœud que l\'application Unstoppable doit utiliser pour synchroniser le(s) portefeuille(s).</string>
+    <string name="ZanoNodeSettings_Description">Choisissez le nœud que l’application Unstoppable doit utiliser pour synchroniser le(s) portefeuille(s).</string>
     <string name="ZanoNodeSettings_AutoSelectDescription">Passer à un autre nœud si celui sélectionné ne répond plus</string>
     <string name="LocalBackup_ProtectBackup">Protéger la sauvegarde</string>
     <string name="LocalBackup_ProtectBackupDescription">Créez un mot de passe pour protéger votre fichier de sauvegarde.</string>
@@ -1604,7 +1602,7 @@
     <string name="AddZanoNode_Warning_UrlExists">Un nœud avec cette URL existe déjà</string>
     <string name="AddZanoNode_Error_InvalidUrl">L\'URL saisie est invalide. Les URL valides doivent avoir l\'un des schémas suivants : http, https</string>
     <string name="Balance_Zcash_ShieldedDescription">À utiliser pour les transferts personnels et privés entre portefeuilles.</string>
-    <string name="RiskLevel_Excellent_Description">Exécution directe on-chain. Aucune vérification ou gel d\'itinéraire. Remboursements automatiques en cas d\'échec du swap.</string>
+    <string name="RiskLevel_Excellent_Description">Exécution directe on-chain. Aucune vérification ni gel. Remboursement automatique en cas d\'échec du swap.</string>
     <string name="RiskLevel_Good_Description">L\'itinéraire vérifie automatiquement les transactions avant la fin. Si des problèmes sont détectés, le swap est rejeté et les fonds sont remboursés.</string>
     <string name="RiskLevel_Fair_Description">Une vérification supplémentaire peut être nécessaire pour certaines transactions. Si des problèmes sont détectés, les fonds sont généralement remboursés automatiquement.</string>
     <string name="SwapInfo_RequestRefund">Demander un remboursement</string>
@@ -1656,7 +1654,7 @@
     <string name="CreateNewWallet_PasskeyTerms">Conditions du Wallet Passkey</string>
     <string name="CreateNewWallet_Standard">Standard</string>
     <string name="CreateNewWallet_Standard_Description">Phrase à sauvegarder à la main</string>
-    <string name="CreateWallet_AddPassphrase">Ajouter une phrase secrète</string>
+    <string name="CreateWallet_AddPassphrase">Ajouter une phrase de passe</string>
     <string name="CreateWallet_AdvancedOptions">Options Avancées</string>
     <string name="CreateWallet_PassphraseOptional">Phrase secrète (optionnel)</string>
     <string name="CreateWallet_PassphraseShortDescription">Ajoute une protection supplémentaire à votre wallet. Requise avec votre phrase de récupération pour restaurer l\'accès.</string>
@@ -1701,7 +1699,7 @@
     <string name="Passkey_ProviderAttention_Gpm_Description">Google Password Manager doit être déverrouillé avant de pouvoir utiliser des clés d\'accès.\n\n1. Ouvrez Paramètres → Google → Gérer votre compte Google — ou plus simplement, ouvrez Chrome connecté à ce compte — et cherchez une invite \"Vérifiez que c\'est vous\" ou une phrase de passe. Entrez votre phrase de passe de synchronisation (ou le code PIN ou le motif de votre ancien appareil si demandé).\n\n2. Vous pouvez également ouvrir Google Password Manager directement (Paramètres → Mots de passe et comptes, ou passwordmanager.google.com dans Chrome) — il affichera l\'invite de déverrouillage si le coffre est verrouillé.\n\n3. Si vous avez oublié une phrase de passe personnalisée, la seule option proposée par Google est de réinitialiser les données de synchronisation (Paramètres Chrome → \"Réinitialiser la synchronisation\"), ce qui efface la phrase de passe.\n\n4. Ensuite, réessayez.</string>
     <string name="Swap_RecipientAddress_Description">Le portefeuille qui recevra les fonds échangés.</string>
     <string name="Swap_RecipientAddress_EnterAddress">Entrez l\'adresse %s</string>
-    <string name="Swap_RecipientAddress_TransparentZcashRequired">Le fournisseur sélectionné ne peut livrer que vers une adresse Zcash transparente (t-)</string>
+    <string name="Swap_RecipientAddress_TransparentZcashRequired">Le fournisseur sélectionné ne peut livrer que vers une adresse Zcash transparent (t-)</string>
     <string name="Swap_RecipientAddress_NoTrustline">L\'adresse du destinataire n\'a pas de ligne de confiance %s et ne peut pas la recevoir</string>
     <string name="WalletConnect_Verify_Mismatch_Title">Usurpation d\'identité détectée!</string>
     <string name="WalletConnect_Verify_Mismatch">Cette requête provient de %s, ce qui ne correspond pas au site qu\'il prétend être. C\'est une technique de phishing courante.</string>
@@ -1715,13 +1713,13 @@
     <string name="WalletConnect_TypedData_ChainMismatch_Title">Mauvais Réseau!</string>
     <string name="WalletConnect_TypedData_ChainMismatch">Cette demande est liée à un réseau différent de celui auquel vous êtes connecté. La signer produirait une signature valide quelque part où vous n\'aviez pas l\'intention.</string>
     <string name="WalletConnect_Permit_Token">Token</string>
-    <string name="WalletConnect_Permit_Expires">Approbation Expire</string>
+    <string name="WalletConnect_Permit_Expires">Expiration de l\'autorisation</string>
     <string name="WalletConnect_Permit_Unlimited_Title">Approbation Illimitée!</string>
     <string name="WalletConnect_Permit_Unlimited">Signer ceci permet à %s de déplacer n\'importe quelle quantité de ce token de votre portefeuille, à tout moment jusqu\'à ce que l\'approbation soit révoquée. Rien n\'apparaît sur la chaîne maintenant, vous ne verrez donc pas cela se produire.</string>
     <string name="WalletConnect_Permit_SignatureValid">Signature valide jusqu\'au</string>
     <string name="Balance_Zcash_MigrationRequired">Migration requise</string>
     <string name="Balance_Zcash_Migration_Title">Migration vers Ironwood</string>
-    <string name="Balance_Zcash_Migration_Description">Zcash a été mis à niveau vers un nouveau pool blindé. Votre solde blindé doit être migré vers ce nouveau pool pour rester complètement anonyme dans les transactions futures.\n\nVeuillez noter que les transactions de migration ne sont pas complètement anonymes et exposent les montants impliqués.\n\nPour maintenir un haut niveau de confidentialité, vous pouvez envisager d\'utiliser un VPN ou TOR lors de l\'exécution de transactions de migration.</string>
+    <string name="Balance_Zcash_Migration_Description">Zcash est passé à un nouveau pool shielded. Votre solde shielded doit être migré vers ce nouveau pool pour rester totalement anonyme lors des transactions futures.\n\nVeuillez noter que les transactions de migration ne sont pas totalement anonymes et révèlent les montants concernés.\n\nPour conserver un haut niveau de confidentialité, vous pouvez utiliser un VPN ou Tor lors des transactions de migration.</string>
     <string name="Balance_Zcash_Migration_Migrate">Migrer</string>
     <string name="Zcash_Migration_Confirm_Title">Confirmer la migration</string>
     <string name="Transactions_Migrate">Migrer</string>
@@ -1731,7 +1729,7 @@
     <string name="WalletConnect_SignTransactionRequest_Title">Signer la Transaction</string>
     <string name="WalletConnect_SignTransactionRequest_Description">%s recevra la transaction signée et pourra la diffuser à tout moment.</string>
     <string name="WalletConnect_Solana_Method">Méthode</string>
-    <string name="WalletConnect_Solana_MethodSwap">Échange</string>
+    <string name="WalletConnect_Solana_MethodSwap">Swap</string>
     <string name="WalletConnect_Solana_MethodTransfer">Transfert</string>
     <string name="WalletConnect_Solana_Network">Réseau</string>
     <string name="WalletConnect_Solana_Value">Valeur</string>
@@ -1792,7 +1790,7 @@
     <string name="WalletConnect_Stellar_Price">Prix</string>
     <string name="WalletConnect_Stellar_SourceAccount">Compte source</string>
     <string name="WalletConnect_Stellar_UnreadableOperation_Title">Opération illisible</string>
-    <string name="WalletConnect_Stellar_UnreadableOperation">Cette demande contient une opération (%s) dont cet portefeuille ne peut pas afficher l\'effet. Continuez uniquement si vous faites entièrement confiance à cette application.</string>
+    <string name="WalletConnect_Stellar_UnreadableOperation">Cette demande contient une opération (%s) dont ce portefeuille ne peut pas afficher l\'effet. Continuez uniquement si vous faites entièrement confiance à cette application.</string>
     <string name="WalletConnect_Stellar_SetOptions_Title">Modification du contrôle du compte</string>
     <string name="WalletConnect_Stellar_SetOptions">Cette demande modifie les signataires, seuils ou drapeaux de votre compte. L\'approuver peut transférer le contrôle de votre compte à quelqu\'un d\'autre. Continuez uniquement si vous faites entièrement confiance à cette application.</string>
     <string name="WalletConnect_Stellar_ForeignSource">Cette transaction concerne un compte différent de votre portefeuille actif.</string>
@@ -1801,7 +1799,7 @@
     <string name="Swap_DepositMemo">Mémo de Dépôt</string>
     <string name="Swap_DepositMemo_Description">Le mémo joint au dépôt pour que le fournisseur puisse l\'associer à ce swap. Il est fourni par le fournisseur de swap.</string>
     <string name="WalletConnect_Solana_UnknownInstructions_Title">Actions non affichées</string>
-    <string name="WalletConnect_Solana_UnknownInstructions">En plus de ce qui est affiché, cette transaction appelle des programmes dont les effets que ce portefeuille ne peut pas afficher. Ils pourraient déplacer ou déléguer vos fonds. Ne continuez que si vous faites entièrement confiance à cette application.</string>
+    <string name="WalletConnect_Solana_UnknownInstructions">En plus de ce qui est affiché, cette transaction appelle des programmes dont ce portefeuille ne peut pas afficher les effets. Ils pourraient déplacer ou déléguer vos fonds. Ne continuez que si vous faites entièrement confiance à cette application.</string>
     <string name="WalletConnect_Stellar_Signer">Signataire</string>
     <string name="WalletConnect_Stellar_SignerWeight">Poids du signataire</string>
     <string name="WalletConnect_Stellar_MasterKeyWeight">Poids de la clé maître</string>
@@ -1822,7 +1820,7 @@
     <string name="Activate_Xrp_ReserveNote">L\'activation verrouille %1$s comme réserve dans votre portefeuille. Il est libéré si la ligne de confiance est supprimée ultérieurement.</string>
     <string name="Activate_Xrp_InsufficientBalance_Description">Vous n\'avez pas assez de XRP dépensable pour couvrir la réserve de ligne de confiance et les frais de réseau.</string>
     <string name="Send_DestinationTag_Info">Les bourses et certains services nécessitent une balise de destination pour créditer votre dépôt. La balise est publique sur le ledger.</string>
-    <string name="Send_DestinationTag_Required">Cette adresse nécessite une balise de destination. Les paiements sans un sont rejetés.</string>
+    <string name="Send_DestinationTag_Required">Cette adresse nécessite une balise de destination. Les paiements qui n\'en comportent pas sont rejetés.</string>
     <string name="Send_DestinationTag_Invalid">La balise de destination doit être un nombre entier de 0 à 4294967295.</string>
     <string name="RiskLevel_Excellent">Excellent</string>
     <string name="RiskLevel_Good">Bon</string>
@@ -1846,7 +1844,7 @@
     <string name="CrossPay_YouWillPay_Info">Le montant prélevé sur votre portefeuille pour financer ce paiement, y compris les frais du fournisseur et une réserve remboursable. Les frais de réseau sont facturés séparément.</string>
     <string name="Send_Utxos_Description">Choisissez manuellement quelles pièces dépenser dans la transaction.</string>
     <string name="Send_InputsOutputs_Description">Modifie la structure des entrées et sorties de la transaction.</string>
-    <string name="Send_TimeLock">Verrouillage Temporel</string>
+    <string name="Send_TimeLock">Time Lock</string>
     <string name="Send_Error_MinimumAmount_Title">Montant minimum</string>
     <string name="Send_Error_MinimumAmount_Description">Le montant minimum doit être %s</string>
     <string name="PrivateSend_Tab_Description">Private Send masque le lien direct en chaîne entre votre adresse et le destinataire via un intermédiaire confidentiel.</string>
@@ -1865,7 +1863,7 @@
         <item quantity="other">Signer %d transactions</item>
     </plurals>
     <string name="Hud_Text_ChangeWallet">Changez de portefeuille</string>
-    <string name="WatchWallet_Typed">Wallet d\'observation %s</string>
+    <string name="WatchWallet_Typed">Portefeuille d\'observation %s</string>
     <string name="Action_Clear">Effacer</string>
     <string name="Send_Utxos_Auto">Auto</string>
     <string name="TorPage_ConnectingProgress">Connexion à Tor… %d%%</string>
@@ -1900,12 +1898,12 @@
     <string name="NearAccount_ContractWarning">Un smart contract est déployé sur ce compte. Selon son code, il peut déplacer les fonds du compte. Ne continuez que si vous savez ce qu\'il fait.</string>
     <string name="NearAccount_AccessLost">Cette phrase de récupération n\'a plus accès à ce compte. Il a peut-être été retiré dans un autre wallet.</string>
     <string name="NearSend_NotFullAccessKey">Cette phrase de récupération n\'a qu\'un accès limité à ce compte et ne peut pas envoyer de fonds.</string>
-    <string name="Zcash_ShieldToSend">Protéger des ZEC pour envoyer</string>
-    <string name="Zcash_ShieldToSwap">Protéger des ZEC pour échanger</string>
-    <string name="Zcash_Shielding">Protection des ZEC</string>
-    <string name="Zcash_ShieldZec">Protéger des ZEC</string>
-    <string name="Zcash_ConfirmShielding">Confirmer la protection</string>
-    <string name="Zcash_ToShieldedAddress">Vers votre adresse protégée</string>
+    <string name="Zcash_ShieldToSend">Shield des ZEC pour envoyer</string>
+    <string name="Zcash_ShieldToSwap">Shield des ZEC pour échanger</string>
+    <string name="Zcash_Shielding">Shielding des ZEC</string>
+    <string name="Zcash_ShieldZec">Shield des ZEC</string>
+    <string name="Zcash_ConfirmShielding">Confirmer le shielding</string>
+    <string name="Zcash_ToShieldedAddress">Vers votre adresse shielded</string>
     <string name="Swap_EnableToken">Activer %s</string>
     <string name="NearSend_ReceiverIsTokenContract">Ceci est l\'adresse du contrat du token, pas un portefeuille. Les tokens envoyés ici ne peuvent pas être récupérés.</string>
     <string name="NearSend_ReceiverCheckFailed">Impossible de vérifier que ce compte existe. Vérifiez votre connexion et réessayez.</string>
@@ -1933,8 +1931,8 @@
     <string name="Swap_SuggestedPath_NoQuotesAvailable">Aucune cotation disponible</string>
     <string name="Swap_SuggestedPath_Text">Vous pouvez d\'abord essayer %1$s, puis %2$s contre %3$s.</string>
     <string name="Swap_SuggestedPath_TextPart">d\'échanger %1$s contre %2$s</string>
-    <string name="DisableDuressPin_Title">Désactiver le Mode Contrainte</string>
-    <string name="DisableDuressPin_Description">Cette protection sera désactivée. Tous les wallets ajoutés dans ce mode resteront dans le wallet principal où le Mode Contrainte a été créé.</string>
+    <string name="DisableDuressPin_Title">Désactiver la Protection contre le vol</string>
+    <string name="DisableDuressPin_Description">Cette protection sera désactivée. Tous les portefeuilles ajoutés dans ce mode resteront dans le portefeuille principal où la Protection contre le vol a été créée.</string>
     <string name="DisableDuressPin_Button">Désactiver la protection</string>
     <string name="Hud_Text_Disabled">Désactivé</string>
     <string name="Hud_Text_Changed">Modifié</string>
@@ -1948,7 +1946,7 @@
     <string name="Transactions_Status_Pending">En attente…</string>
     <string name="Transactions_Status_TransferFailed">Échec du transfert</string>
     <string name="Transactions_Status_ApprovalFailed">Échec de l\'approbation</string>
-    <string name="Transactions_Status_SwapFailed">Échec de la permutation</string>
+    <string name="Transactions_Status_SwapFailed">Échec du swap</string>
     <string name="Transactions_Status_TransactionFailed">Échec de la transaction</string>
     <string name="Transactions_ToYourself">À vous-même</string>
     <string name="Activity_Title">Activité</string>
@@ -1960,7 +1958,7 @@
     <string name="Transactions_FromUnknown">d\'un expéditeur inconnu</string>
     <string name="Welcome_Description">Privé par principe. Indépendant par conception</string>
     <string name="Welcome_CreateWallet">Créer un wallet</string>
-    <string name="Welcome_ImportWallet">Importer un wallet</string>
+    <string name="Welcome_ImportWallet">Importer un portefeuille</string>
     <string name="Welcome_Consent">En continuant, j\'accepte les %1$s.</string>
     <string name="Welcome_TermsAndPrivacyPolicy">Conditions et Politique de confidentialité</string>
     <string name="ImportWallet_ViewOnly">Wallet en lecture seule</string>
