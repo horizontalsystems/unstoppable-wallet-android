@@ -68,7 +68,7 @@
     <string name="NotAvailable">Нет данных</string>
     <string name="Any">Любые</string>
     <string name="SyncError">Ошибка синхронизации. Повторите попытку</string>
-    <string name="Search_NotFounded">Не задано</string>
+    <string name="Search_NotFounded">Ничего не найдено</string>
     <string name="Keyboard">Клавиатура</string>
     <string name="AccountRecovery_Note">Примечание</string>
     <string name="AccountRecovery_MigrationRecommended">Похоже, этот кошелек использует нестандартный символ в списке мнемонических слов и/или парольной фразе. Если вы не видите баланс или транзакции, пожалуйста, прочтите подробности ниже.
@@ -81,15 +81,15 @@
     <string name="CreateWallet_Advanced_Title">Доп. настройки</string>
     <string name="CreateWallet_Mnemonic">Фраза восстановления</string>
     <string name="CreateWallet_Wordlist">Список слов</string>
-    <string name="Passphrase">Пароль</string>
+    <string name="Passphrase">Кодовая фраза</string>
     <string name="Password">Пароль</string>
     <string name="ConfirmPassphrase">Подтвердить</string>
     <string name="CreateWallet_N_WordsRecommended">%s слов (рекомендуется)</string>
     <string name="CreateWallet_N_Words">%s слов</string>
-    <string name="CreateWallet_Error_EmptyPassphrase">Пароль не может быть пустым</string>
+    <string name="CreateWallet_Error_EmptyPassphrase">Кодовая фраза не может быть пустой</string>
     <string name="CreateWallet_Error_PassphraseForbiddenSymbols">Пожалуйста, используйте только поддерживаемые символы: <![CDATA[A-Z a-z 0-9 \' " ` & / ? ! : ; . , ~ * $ = + - [ ](){} <> \ _ # @ | % ]]></string>
-    <string name="CreateWallet_Error_InvalidConfirmation">Подтверждение пароля не совпадает</string>
-    <string name="CreateWallet_PassphraseDescription">Пароли обеспечивают дополнительный уровень безопасности для кошельков. При восстановлении кошелька, защищённого паролем, пользователь должен указать как фразу восстановления, так и пароль.\n\nПароли также позволяют создавать несколько независимых мультивалютных кошельков на основе одной и той же мнемонической фразы - достаточно использовать разные пароли.</string>
+    <string name="CreateWallet_Error_InvalidConfirmation">Кодовая фраза не совпадает</string>
+    <string name="CreateWallet_PassphraseDescription">Кодовые фразы обеспечивают дополнительный уровень безопасности для кошельков. При восстановлении кошелька, защищённого кодовой фразой, пользователь должен указать как фразу восстановления, так и кодовую фразу.\n\nКодовые фразы также позволяют создавать несколько независимых мультивалютных кошельков на основе одной и той же фразы восстановления - достаточно использовать разные кодовые фразы.</string>
     <!--Languages-->
     <string name="Language_English">Английский</string>
     <string name="Language_Japanese">Японский</string>
@@ -103,7 +103,7 @@
     <string name="Language_Portuguese">Португальский</string>
     <!--Rate App-->
     <string name="RateApp_Title_Rate_This_App">ДД!</string>
-    <string name="RateApp_Description_Rate_This_App">Вам нравится Unstoppable? Поделитесь обратной связью и идеями, чтобы продолжить работу.</string>
+    <string name="RateApp_Description_Rate_This_App">Вам нравится Unstoppable? Поделитесь отзывом и идеями, чтобы сделать его ещё лучше.</string>
     <string name="RateApp_Button_RateIt">Оценить</string>
     <string name="RateApp_Button_NotNow">Не сейчас</string>
     <string name="Restore_SelectNetwork_Title">Выберите сеть</string>
@@ -114,25 +114,25 @@
     <!--Restore-->
     <string name="Restore_Advanced_Title">Доп. настройки</string>
     <string name="Restore_Error_MnemonicWordCount">Фраза восстановления должна содержать не менее 12 слов.</string>
-    <string name="Restore_Error_EmptyPassphrase">Пароль не может быть пустым</string>
+    <string name="Restore_Error_EmptyPassphrase">Кодовая фраза не может быть пустой</string>
     <string name="Restore_InvalidChecksum">Неверная контрольная сумма</string>
-    <string name="Restore_PassphraseDescription">Введите пароль, который вы использовали при создании этой фразы восстановления. Восстановление существующего кошелька с новым паролем приведёт к созданию нового кошелька.</string>
+    <string name="Restore_PassphraseDescription">Если вы использовали кодовую фразу, введите её здесь. При вводе другой фразы будет создан новый кошелёк.</string>
     <string name="Restore_Title">Выберите блокчейны</string>
     <string name="Restore_By">Импорт по</string>
     <string name="Restore_RestoreBy">Импорт по</string>
     <string name="Restore_RecoveryPhrase">Фраза восстановления</string>
     <string name="Restore_PrivateKey">Приватный ключ</string>
-    <string name="Restore_PrivateKeyHint">Введите приватный ключ EVM, BIP32 Root Key или Account Extended Private Key</string>
+    <string name="Restore_PrivateKeyHint">Введите приватный ключ EVM, приватный ключ TRON, BIP32 Root Key, секретный ключ Stellar или Account Extended Private Key</string>
     <string name="Restore_PhraseHint">Введите фразу восстановления</string>
     <string name="Restore_NonStandardRestore">Нестандартный импорт</string>
-    <string name="Restore_NonStandard_Description">Эта страница предоставляет специальный механизм восстановления кошелька для пользователей Unstoppable, у которых используется нестандартный кошелёк. Такие кошельки могли быть созданы в версии Unstoppable 0.27–0.28 с использованием неанглийской фразы восстановления и/или специального символа в пароле кошелька (например, диакритического знака).\n\nЕсли вы относитесь к числу затронутых пользователей, то после восстановления такого кошелька в версии 0.29 или выше его баланс будет отображаться как 0. Эта страница позволит вам восстановить доступ к нестандартному кошельку. После восстановления рекомендуется создать новый кошелёк (соответствующий стандартам) и перевести на него средства.</string>
+    <string name="Restore_NonStandard_Description">Эта страница предоставляет специальный механизм восстановления кошелька для пользователей Unstoppable, у которых используется нестандартный кошелёк. Такие кошельки могли быть созданы в версии Unstoppable 0.27–0.28 с использованием неанглийской фразы восстановления и/или специального символа в кодовой фразе кошелька (например, диакритического знака).\n\nЕсли вы относитесь к числу затронутых пользователей, то после восстановления такого кошелька в версии 0.29 или выше его баланс будет отображаться как 0. Эта страница позволит вам восстановить доступ к нестандартному кошельку. После восстановления рекомендуется создать новый кошелёк (соответствующий стандартам) и перевести на него средства.</string>
     <string name="Restore_Bip_Recommended">(рекомендовано)</string>
     <string name="Restore_PrivateKey_InvalidKey">Неверный ключ</string>
     <string name="SelectContacts_All">Все</string>
     <string name="Restore_BirthdayHeight">Блок создания</string>
     <string name="Restore_ZCash_Birthday_Hint">000000000 (необязательно)</string>
     <string name="BirthdayHeight_Description">Вы можете изменить высоту блока или выбрать приблизительную дату, чтобы повторно просканировать историю транзакций.</string>
-    <string name="BirthdayHeight_RestoreDescription">Введите блок создания кошелька для ускорения синхронизации.</string>
+    <string name="BirthdayHeight_RestoreDescription">Ваш кошелёк будет восстановлен с начальной точки по умолчанию. Вы можете изменить высоту блока или выбрать приблизительную дату создания кошелька.</string>
     <string name="BirthdayHeight_BlockDate">Дата блока:</string>
     <string name="BirthdayHeight_Rescan">Повторное сканирование</string>
     <string name="Restore_ZCash_RestoreAsNew">Восстановить как новый</string>
@@ -148,13 +148,13 @@
     <string name="Market_Search_Sections_PopularTitle">ПОПУЛЯРНЫЕ</string>
     <string name="Market_Field_HighestCap">Наивысший кап.</string>
     <string name="Market_Field_LowestCap">Наименьший кап.</string>
-    <string name="Market_Field_HighestVolume">Наивысший обьем</string>
+    <string name="Market_Field_HighestVolume">Наивысший объем</string>
     <string name="Market_Field_LowestVolume">Наименьший объем</string>
     <string name="Market_Sort_PopupTitle">Сортировка</string>
     <string name="Market_Filter_PopupTitle">Фильтровать по</string>
     <string name="Market_BtcDominance">Доминирование BTC</string>
     <string name="Market_SeeAll">Посмотреть всё</string>
-    <string name="Market_PoweredByApi">Работает на CoinGeko API</string>
+    <string name="Market_PoweredByApi">Работает на CoinGecko API</string>
     <string name="Market_Tab_Posts">Новости</string>
     <string name="Market_Tab_Coins">Монеты</string>
     <string name="Market_Tab_Platform">Платформы</string>
@@ -168,7 +168,7 @@
     <string name="Market_Volume">Объем</string>
     <string name="Market_MarketCap">Рын. капитализация</string>
     <string name="Market_TVL">TVL</string>
-    <string name="Market_Signal_Description">Нижеследующие сигналы основаны на технических индикаторах ценового диапазона Боллинджера и RSI за последние приблизительно 30 дней. Эти сигналы алгоритмические и могут часто изменяться.</string>
+    <string name="Market_Signal_Description">Сигналы ниже основаны на технических индикаторах цены — полосах Боллинджера и RSI — примерно за последние 30 дней. Эти сигналы рассчитываются алгоритмом и могут часто меняться.</string>
     <string name="Market_Signal_StrongBuy_Description">Высокая уверенность в повышении цен.</string>
     <string name="Market_Signal_Buy_Description">Вероятное увеличение цены в ближайшем будущем.</string>
     <string name="Market_Signal_Neutral_Descripion">Нет чёткого тренда, рынок находится в равновесии.</string>
@@ -196,17 +196,17 @@
     <string name="MarketGlobalMetrics_TotalMarketCapDescription">Общая рыночная стоимость всех криптовалют</string>
     <string name="MarketGlobalMetrics_VolumeDescription">24-часовой объем крипторынка</string>
     <string name="MarketGlobalMetrics_TvlInDefiDescription">Всего заблокировано (TVL) в DeFi</string>
-    <string name="MarketGlobalMetrics_ChainSelectorTitle">Сортировать по блокчейну</string>
+    <string name="MarketGlobalMetrics_ChainSelectorTitle">Фильтровать по блокчейну</string>
     <string name="MarketGlobalMetrics_ChainSelectorAll">Все</string>
     <string name="MarketGlobalMetrics_NoCoin">У этого проекта нет токена</string>
     <!-- ETF-->
     <string name="MarketEtf_HighestAssets">Наивысшие активы</string>
     <string name="MarketEtf_LowestAssets">Наименьшие активы</string>
     <string name="MarketEtf_Inflow">Приток</string>
-    <string name="MarketEtf_Outflow">Расход</string>
+    <string name="MarketEtf_Outflow">Отток</string>
     <string name="MarketEtf_BitcoinEtf">Биткоин ETF</string>
     <string name="MarketEtf_EthereumEtf">Ethereum ETF</string>
-    <string name="MarketEtf_EtfDescription">Чистый приток всех ETF %s , включая точечные и фьючерсные фонды.</string>
+    <string name="MarketEtf_EtfDescription">Чистый приток во все ETF на %s, включая спотовые и фьючерсные фонды.</string>
     <!--Market Search-->
     <string name="EmptyResults">Ничего не найдено</string>
     <string name="Market_Filters">Фильтры</string>
@@ -296,7 +296,7 @@
     <string name="Market_Filters_Select">Выбрать %d</string>
     <!--Vaults-->
     <string name="Market_Vaults_Sorting_APY">Наибольшее APY</string>
-    <string name="Market_Vaults_Sorting_TVL">Наивысший ТВЛ</string>
+    <string name="Market_Vaults_Sorting_TVL">Наибольший TVL</string>
     <string name="Market_Vaults_Filter_AllAssets">Все активы</string>
     <string name="Market_Vaults_Filter_AllChains">Все чейны</string>
     <string name="Market_Vaults_Filter_ETHYield">Доходность в ETH</string>
@@ -334,29 +334,29 @@
     <string name="Balance_Receive_AddressFormat">Формат адреса</string>
     <string name="Balance_Receive_AddressType">Тип адреса</string>
     <string name="Balance_Receive_AddressTypeZcashDescription">Выберите, как вы хотите получить Zcash.</string>
-    <string name="Balance_Receive_AddressFormat_RecommendedAddressType">Формат денежного адреса для получения Bitcoin Cash (BCH) предпочтительнее из-за его улучшенной совместимости с пользователями. Тем не менее, оба формата адреса могут быть использованы для получения BCH, независимо от формата адреса отправителя.</string>
-    <string name="Balance_Receive_AddressFormat_RecommendedDerivation">Исходный формат SegWit предпочитается в биткоин для улучшения пропускной способности и безопасности. Все форматы адресов (Taproot, SegWit, Legacy) могут быть использованы взаимозаменяемыми для получения BTC независимо от формата адреса отправителя, активация бесшовных транзакций между различными типами монет.</string>
+    <string name="Balance_Receive_AddressFormat_RecommendedAddressType">Для получения Bitcoin Cash (BCH) предпочтителен формат Cash Address: он удобнее и лучше совместим. Однако оба формата адреса взаимозаменяемы при получении BCH независимо от формата адреса отправителя.</string>
+    <string name="Balance_Receive_AddressFormat_RecommendedDerivation">Для Bitcoin предпочтителен формат Native SegWit: он обеспечивает лучшую пропускную способность и безопасность. Все форматы адресов (Taproot, SegWit, Legacy) взаимозаменяемы при получении BTC независимо от формата адреса отправителя, поэтому переводы между разными типами монет проходят без проблем.</string>
     <string name="Balance_Receive_Amount">Сумма</string>
     <string name="Balance_Receive_SetAmount">Установить сумму</string>
     <string name="Balance_Receive_Memo">Memo(Tag)</string>
     <string name="Balance_Error_InvalidQrCode">Не удалось распознать</string>
     <string name="Balance_Receive_WatchAddressAlert">Этот адрес является адресом наблюдаемого аккаунта</string>
     <string name="Balance_Receive_UsedAddresses">Использованные адреса</string>
-    <string name="Balance_Receive_UsedAddressesDescriptoin">%s адресов изменены для повышения конфиденциальности и безопасности. Ниже приведен список использованных адресов в этом кошельке.</string>
+    <string name="Balance_Receive_UsedAddressesDescriptoin">Адреса %s меняются ради конфиденциальности и безопасности. Ниже приведен список использованных адресов в этом кошельке.</string>
     <string name="Balance_Receive_ReceiveAddresses">Адреса для получения</string>
     <string name="Balance_ReceiveAddress">Адрес для получения</string>
-    <string name="Balance_Receive_ChangeAddresses">Адрес-сдача</string>
+    <string name="Balance_Receive_ChangeAddresses">Адреса сдачи</string>
     <string name="Balance_ReceiveHint_Search">Поиск</string>
-    <string name="Balance_Receive_ActivationRequired">Чтобы получить адрес, необходимо активировать токен. Требуется Stellar сеть.</string>
-    <string name="Balance_Receive_Trustline">Строка доверия</string>
+    <string name="Balance_Receive_ActivationRequired">Чтобы получить адрес, необходимо активировать токен. Этого требует сеть Stellar.</string>
+    <string name="Balance_Receive_Trustline">Доверительная линия</string>
     <string name="Balance_Receive_Subaddresses">Субадреса</string>
     <string name="Balance_Receive_SubaddressesInfo">Субадреса позволяют использовать несколько уникальных адресов в одном кошельке для удобства и повышения конфиденциальности.</string>
     <string name="Balance_Receive_SubaddressesTransactions">Транзакции: %s</string>
     <string name="Balance_Zcash_UnshieldedBalanceDetected_Info_Title">Обнаружен Transparent ZEC</string>
-    <string name="Balance_Zcash_UnshieldedBalance_Info_Title">Transparent сумма</string>
-    <string name="Balance_Zcash_UnshieldedBalance_Info_Description">У вас есть ZEC, находящийся на transparent адресе. Чтобы использовать его в Unstoppable, необходимо выполнить shielding для полной приватности.</string>
-    <string name="Balance_Zcash_Transparent">Прозрачный</string>
-    <string name="Balance_Zcash_TransparentDescription">Используется для получения средств от бирж или сервисов, которые не поддерживают защищённые адреса.</string>
+    <string name="Balance_Zcash_UnshieldedBalance_Info_Title">Transparent баланс</string>
+    <string name="Balance_Zcash_UnshieldedBalance_Info_Description">У вас есть ZEC на transparent-адресе. Чтобы использовать их в Unstoppable, необходимо выполнить shielding для полной приватности.</string>
+    <string name="Balance_Zcash_Transparent">Transparent</string>
+    <string name="Balance_Zcash_TransparentDescription">Используется для получения средств от бирж или сервисов, которые не поддерживают unified-адреса.</string>
     <!--Send-->
     <string name="Send_EnterAddress">Введите адрес</string>
     <string name="Send_Title">Отправить %s</string>
@@ -386,9 +386,9 @@
     <string name="Send_Address_Error_InvalidAddress">Неверный адрес</string>
     <string name="Send_Address_Error_Detected">Обнаружено</string>
     <string name="Send_Address_Error_Clear">Чисто</string>
-    <string name="Send_Address_PhishingCheck">Phishing Check</string>
-    <string name="Send_Address_BlacklistCheck">Blacklist Check</string>
-    <string name="Send_Address_SanctionCheck">Sanction Check</string>
+    <string name="Send_Address_PhishingCheck">Проверка на фишинг</string>
+    <string name="Send_Address_BlacklistCheck">Проверка по чёрным спискам</string>
+    <string name="Send_Address_SanctionCheck">Проверка на санкции</string>
     <string name="SecureSend_Config_Subtitle">Выберите проверки безопасности.</string>
     <string name="SecureSend_Config_PhishingCheckDescription">Обнаруживает подозрительные адреса перед подтверждением перевода.</string>
     <string name="SecureSend_Config_BlacklistCheckDescription">Проверяет адрес по базам данных мошенничества и высокого риска.</string>
@@ -397,9 +397,9 @@
     <string name="Send_Address_ErrorMessage_PhishingDetected">Обнаружен фишинговый адрес!</string>
     <string name="Send_Address_ErrorMessage_BlacklistDetected">Обнаружен адрес из черного списка!</string>
     <string name="Send_Address_ErrorMessage_SanctionDetected">Обнаружен санкционный адрес!</string>
-    <string name="Send_Address_ErrorMessage_PhishingDetected_Description">Обнаружен фишинговый адрес. Отправка средств приведёт к потере денег.</string>
-    <string name="Send_Address_ErrorMessage_BlacklistDetected_Description">Адрес находится в чёрном списке. Средства могут быть заморожены.</string>
-    <string name="Send_Address_ErrorMessage_SanctionDetected_Description">Адрес находится под санкциями. Перевод может быть заблокирован.</string>
+    <string name="Send_Address_ErrorMessage_PhishingDetected_Description">Введённый вами адрес может быть мошенническим. Мошенники часто изменяют первые и последние символы. Внимательно проверьте весь адрес перед продолжением, чтобы не потерять средства.</string>
+    <string name="Send_Address_ErrorMessage_BlacklistDetected_Description">Введённый вами адрес помечен как находящийся в чёрном списке. Транзакции на этот адрес могут привести к потере средств или другим рискам. Пожалуйста, проверьте данные получателя перед продолжением.</string>
+    <string name="Send_Address_ErrorMessage_SanctionDetected_Description">Введённый вами адрес помечен как санкционный. Транзакции на этот адрес могут привести к потере средств или другим рискам. Пожалуйста, проверьте данные получателя перед продолжением.</string>
     <string name="AddressEnter_NeedSubscription_Title">Внимание!</string>
     <string name="AddressEnter_NeedSubscription_Content">Защита Secure Send отключена. Есть риск отправить средства на небезопасный адрес и потерять деньги.</string>
     <string name="AddressEnter_Safe_Title">Безопасный</string>
@@ -437,20 +437,20 @@
     <string name="SendEvmSettings_SetRecipient">Указать получателя</string>
     <string name="SendEvmSettings_Nonce">Nonce транзакции</string>
     <string name="SendEvmSettings_EditFee">Изменить комиссию</string>
-    <string name="SendEvmSettings_Nonce_Info">Пользовательский nonce для EVM-транзакций. Управляет порядком ваших транзакций и может использоваться для замены ожидающих транзакций.</string>
+    <string name="SendEvmSettings_Nonce_Info">Пользовательский nonce для EVM-транзакций. Определяет порядок ваших транзакций и может использоваться для замены ожидающих.</string>
     <string name="SendEvmSettings_SlippageTolerance">Допустимое отклонение</string>
     <string name="SendEvmSettings_SlippageTolerance_Info">Максимально допустимое отклонение цены для вашего обмена. При превышении этого лимита транзакция будет отменена.</string>
-    <string name="SendEvmSettings_Error_NonceUsed_Title">Использованый Nonce</string>
+    <string name="SendEvmSettings_Error_NonceUsed_Title">Использованный nonce</string>
     <string name="SendEvmSettings_Error_NonceUsed">Выполненная транзакция с таким nonce уже существует.</string>
     <!-- Fee Settings -->
     <string name="FeeSettings_NetworkFee">Сетевая комиссия</string>
     <string name="FeeSettings_NetworkFee_Info">Ориентировочная стоимость отправки данной транзакции по сети.</string>
     <string name="FeeSettings_GasLimit_Info">Сложность транзакций измеряется в единицах под названием \"газ\" и варьируется в зависимости от выполняемого смарт-контракта. Предельный газ - это предполагаемый максимальный газ, необходимый для его исполнения. Используемый газ обычно меньше.</string>
-    <string name="FeeSettings_GasPrice_Info">Комиссия за транзакцию по сети измеряется в газовых единицах. Газовая цена – это сумма, которую пользователь готов потратить за единицу газа. Когда сеть занята, высокие цены на газ и низкие во время простоя. Недостаточная цена на газ зачастую является основанием для того, чтобы сделка оставалась в ожидании продленного периода.</string>
+    <string name="FeeSettings_GasPrice_Info">Комиссия за транзакцию в сети измеряется в единицах газа. Цена газа — это сумма, которую пользователь готов заплатить за единицу газа. Когда сеть загружена, цены на газ высокие, а когда свободна — низкие. Слишком низкая цена газа часто становится причиной того, что транзакция долго остаётся в ожидании.</string>
     <string name="FeeSettings_BaseFee">Базовая комиссия</string>
     <string name="FeeSettings_BaseFee_Info">Сетевой протокол определяет базовую цену за газ для каждого блока, называемую базовым тарифом. Он варьируется в зависимости от уровня загрузки сети от блока к блоку. В следующем блоке он может увеличиться или уменьшиться не более чем на 12,5%, что сделает комиссию более предсказуемой. Здесь показана базовая комиссия текущего блока.</string>
     <string name="FeeSettings_MaxFee">Макс. ставка комиссии</string>
-    <string name="FeeSettings_MaxFee_Info">Это максимальная общая цена за газ который пользователь готов платить. Она должна покрывать базовую ставку комиссии сети и максимальную приоритетную ставку комиссии. Значение, указанное здесь, предлагается на основе оценки базовой ставки комиссии следующего блока, плюс максимальный приоритетный тариф комиссии, выбранный пользователем. Фактический платёжный тариф обычно меньше. Установка ниже текущего базового тарифа комиссии ограничит комиссию, но приведет к длительному ожиданию подтверждения транзакции или даже к застрявшей транзакции.</string>
+    <string name="FeeSettings_MaxFee_Info">Это максимальная общая цена газа, которую пользователь готов заплатить. Она должна покрывать базовую ставку комиссии сети и максимальную ставку приоритетной комиссии. Указанное здесь значение предлагается на основе оценки базовой ставки комиссии следующего блока плюс максимальная ставка приоритетной комиссии, выбранная пользователем. Фактическая ставка комиссии обычно ниже. Если установить значение ниже текущей базовой ставки, это ограничит комиссию, но приведёт к более долгому ожиданию подтверждения или даже к зависанию транзакции.</string>
     <string name="FeeSettings_MaxMinerTips">Макс. приоритетная комиссия</string>
     <string name="FeeSettings_MaxMinerTips_Info">Пользователи платят приоритетную комиссию, в целях ускорения процесса подтверждения транзакции. Иногда эти тарифы называются чаевыми. Максимальный размер приоритетного сбора - это максимальная дополнительная цена за газ, которую пользователь готов оплатить поверх базовой ставки комиссии. Приведенная здесь стоимость определяется исходя из прогнозируемых сетевых условий. Фактический размер приоритетного тарифа будет меньше. Обнуление этого тарифа может привести к удлинению периода ожидания подтверждения транзакции ввиду её размещения в конце очереди незавершенных транзакций ото всех пользователей.</string>
     <string name="FeeSettings_RiskOfGettingStuckLegacy_Title">Риски</string>
@@ -472,7 +472,7 @@
     <string name="FeeInfo_AverageDescription">Обычно для этого диапазона комиссий характерна обработка транзакций в течение нескольких минут/часа для Bitcoin и в течение нескольких минут для Ethereum.</string>
     <string name="FeeInfo_Fast">Быстро</string>
     <string name="FeeInfo_FastDescription">В случае с приоритетными транзакциями лучше всего использовать настройку высокой комиссии. При выборе этой настройки транзакция Bitcoin будет обработана в течение 10 минут, ну а обработка транзакции Ethereum займет всего лишь 1-2 минуты.</string>
-    <string name="FeeInfo_TronFee_Description">Ориентировочные затраты на отправку данной транзакции по сети (без учёта energy, Bandwidth и комиссии за активацию) предполагаются</string>
+    <string name="FeeInfo_TronFee_Description">Ориентировочная стоимость отправки данной транзакции по сети (без учёта Energy, Bandwidth и комиссии за активацию).</string>
     <string name="FeeInfo_TronActivationFee_Title">Комиссия за активацию</string>
     <string name="FeeInfo_TronActivationFee_Description">Этот адрес не активен. Перевод TRX или токенов TRC-10 на неактивный адрес активирует аккаунт.</string>
     <string name="FeeInfo_TronResourcesConsumed_Title">Расходуемые ресурсы</string>
@@ -492,7 +492,7 @@
     <string name="TonConnect_ChooseWallet">Выберите кошелёк</string>
     <!--WalletConnect-->
     <string name="WalletConnect_Status">Статус</string>
-    <string name="WalletConnect_Approve_Hint">Нажав на соединение, вы позволяете этому приложению просматривать ваш публичный адрес. Это важный шаг безопасности, чтобы защитить ваши данные от потенциальных рисков, связанных с фишингом.</string>
+    <string name="WalletConnect_Approve_Hint">Нажимая «Подключить», вы позволяете этому приложению просматривать ваш публичный адрес. Это важный шаг безопасности, чтобы защитить ваши данные от потенциальных рисков, связанных с фишингом.</string>
     <string name="WalletConnect_Reconnect_Hint">Не удалось подключиться по этой ссылке. Пожалуйста, проверьте её и повторите попытку.</string>
     <string name="WalletConnect_Error_InvalidUrl">Неверный URL</string>
     <string name="WalletConnect_Status_Offline">Не доступен</string>
@@ -503,7 +503,7 @@
     <string name="WalletConnect_SendTransactionRequest_ButtonSend">Отправить</string>
     <string name="WalletConnect_SignMessageRequest_Title">Запрос на подпись</string>
     <string name="WalletConnect_Error_NoWallet">Вам нужно создать или импортировать кошелек перед использованием WalletConnect</string>
-    <string name="WalletConnect_Error_NeedBackup">Создайте резервную копию фразы восстановления и связанного с ней пароля. Это позволит восстановить ваш кошелёк в случае потери, кражи или повреждения телефона.</string>
+    <string name="WalletConnect_Error_NeedBackup">Создайте резервную копию фразы восстановления и связанной с ней кодовой фразы. Это позволит восстановить ваш кошелёк в случае потери, кражи или повреждения телефона.</string>
     <string name="WalletConnect_Error_UnsupportedChainId">Неподдерживаемый блокчейн</string>
     <string name="WalletConnect_Error_NoSuitableAccount">Нет подходящей учетной записи</string>
     <string name="WalletConnect_Error_NoSuitableEvmKit">Нет подходящего evm kit</string>
@@ -515,9 +515,9 @@
     <string name="WalletConnect_ActiveWallet">Кошелек</string>
     <string name="WalletConnect_NotSupportedDescription">Ваш текущий тип кошелька %s не поддерживает WalletConnect</string>
     <string name="WalletConnect_Unnamed">Без имени</string>
-    <string name="WalletConnect_PairedDApps">Соединеные dApp</string>
+    <string name="WalletConnect_PairedDApps">Подключённые dApps</string>
     <string name="WalletConnect_Pairings_DeleteAll">Удалить всё</string>
-    <string name="WalletConnect_Pairings_ConfirmationDeleteAll">Вы хотите удалить все соединенные dApss?</string>
+    <string name="WalletConnect_Pairings_ConfirmationDeleteAll">Вы хотите удалить все подключённые dApps?</string>
     <string name="WalletConnect_Pairings_Delete">Удалить</string>
     <string name="WalletConnect_DeleteAllPairs">Удалить все пары</string>
     <string name="WalletConnect_Networks">Сети</string>
@@ -535,7 +535,7 @@
     <string name="WalletConnect_Value">Значение</string>
     <string name="WalletConnect_TokenAllowance">Разрешение токена</string>
     <string name="WalletConnect_ConfirmTransaction">Подтвердите транзакцию</string>
-    <string name="WalletConnect_DappWillBeAbleToMoveToken">%s сможет переместить эти жетоны от вашего имени.</string>
+    <string name="WalletConnect_DappWillBeAbleToMoveToken">%s сможет перемещать эти токены от вашего имени.</string>
     <string name="WalletConnect_RequestFailedDescription">Что-то пошло не так и запрос не может быть завершен</string>
     <string name="WalletConnect_DisconnectWarning">Вы уверены, что хотите удалить это соединение?</string>
     <string name="WalletConnect_DefenseMessage_Warning">Вы можете подключиться к поддельному сайту и потерять средства. Включите меня, чтобы оставаться защищенным.</string>
@@ -554,7 +554,7 @@
     <string name="EthereumTransaction_Error_InsufficientBalance_Title">Недостаточный баланс</string>
     <string name="EthereumTransaction_Error_InsufficientBalanceForFee">Текущий баланс %s ниже суммы, необходимой для обработки этой транзакции, включая комиссию за транзакцию.</string>
     <string name="EthereumTransaction_Error_LowerThanBaseGasLimit_Title">Низкая комиссия</string>
-    <string name="EthereumTransaction_Error_LowerThanBaseGasLimit">Установленная сумма комиссии недостаточно для обработки этой транзакции.</string>
+    <string name="EthereumTransaction_Error_LowerThanBaseGasLimit">Установленной суммы комиссии сейчас недостаточно для обработки этой транзакции.</string>
     <string name="EthereumTransaction_Error_InsufficientLiquidity_Title">Недостаточно ликвидности</string>
     <string name="EthereumTransaction_Error_InsufficientLiquidity">Вероятно, нет достаточной ликвидности для выполнения этой сделки. Попробуйте уменьшить сумму.</string>
     <string name="EthereumTransaction_Error_CannotEstimate_Title">Ошибка оценки</string>
@@ -575,7 +575,7 @@
     <string name="Swap_ProviderRisk_AlertTitle">Высокий риск заморозки!</string>
     <string name="Swap_ProviderRisk_AlertBody">Провайдер этого обмена (%s) предупредил, что обмен, скорее всего, будет отклонён, а средства могут быть даже заморожены. Вернитесь назад и выберите другого провайдера обмена.</string>
     <string name="Swap_AmlRisk_Title">Обнаружен риск</string>
-    <string name="Swap_AmlRisk_Description">Для данной транзакции выявлены потенциальные риски. Во время обработки ваши средства могут быть отклонены или ограничены. Пожалуйста, выберите другой маршрут.</string>
+    <string name="Swap_AmlRisk_Description">Для этой транзакции выявлены потенциальные риски. В процессе обработки ваши средства могут быть отклонены или ограничены. Пожалуйста, выберите другой маршрут.</string>
     <string name="Swap_AmlRisk_Button">Выбрать другой маршрут</string>
     <string name="Swap_AmlUnknown_Title">Внимание!</string>
     <string name="Swap_AmlUnknown_Description">Мы не смогли проверить риск для этой транзакции. Если вы продолжите, это может повлечь за собой задержки, отклонение или ограничения во время обработки.</string>
@@ -600,7 +600,7 @@
     <string name="Swap_SelectTokenOut">Выберите токен для получения</string>
     <string name="Swap_EnterAmount">Введите сумму</string>
     <string name="Swap_Revoke">Отозвать</string>
-    <string name="Swap_Revoking">Отмена...</string>
+    <string name="Swap_Revoking">Отзыв разрешения...</string>
     <string name="Swap_Approve">Разрешить</string>
     <string name="Swap_Approving">Разрешение</string>
     <string name="Swap_Swapping">Обмен</string>
@@ -611,9 +611,9 @@
     <string name="Swap_YouPay">Вы платите</string>
     <string name="Swap_YouGet">Вы получите</string>
     <string name="Swap_ConfirmApprove_Title">Подтвердить</string>
-    <string name="Swap_ConfirmRevoke_Title">Подтвердить отмену</string>
+    <string name="Swap_ConfirmRevoke_Title">Подтвердить отзыв разрешения</string>
     <string name="Swap_Confirm_Title">Подтвердить</string>
-    <string name="Swap_SlippageDescription">Максимальное изменение цены, которое вы допускаете для этого обмена. Если цена изменится сильнее, обмен не состоится, а средства вернутся за вычетом комиссии сети.</string>
+    <string name="Swap_SlippageDescription">Максимальное изменение цены, которое вы допускаете для этого обмена. Если цена выйдет за этот предел, обмен не состоится, а средства вернутся за вычетом сетевых комиссий.</string>
     <string name="SwapDefense_PriceImpact_High_Title">Слишком дорого!</string>
     <string name="SwapDefense_PriceImpact_High_Description">Вы потеряете большую часть (-%s%%) Ваших средств на этом свопе.</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Title">Неблагоприятная цена!</string>
@@ -640,7 +640,7 @@
     <string name="RiskLevel_ProviderRiskLevel_Description">Эти уровни показывают, как маршруты обрабатывают обмены и проверки транзакций.</string>
     <!-- Swap Confirmation -->
     <string name="ActivationRequired_DialogTitle">Активировать токен</string>
-    <string name="ActivationRequired_DialogDescription">Чтобы получить %1$s, вам нужно активировать токен. Для каждого токена Stellar сети требуется установить линию доверия. Без него ваш кошелек не может получить %2$s — транзакция будет отклонена, а средства не будут доставлены.</string>
+    <string name="ActivationRequired_DialogDescription">Чтобы получить %1$s, необходимо активировать токен. Сеть Stellar требует установить доверительную линию для каждого токена. Без неё ваш кошелёк не сможет принять %2$s — транзакция будет отклонена, и средства не будут доставлены.</string>
     <string name="Activate_YouActivate">Вы активируете</string>
     <string name="Activate_Activating">Активация</string>
     <string name="Activate_AlreadyActive_Title">Уже активен</string>
@@ -661,9 +661,9 @@
     <string name="SwapInfo_StatusFailed">Неудачный</string>
     <string name="Button_View">Просмотр</string>
     <!--Approve-->
-    <string name="Approve_RevokeAndApproveInfo">Вы можете обменять %s, или вам нужно отозвать и утвердить новую сумму</string>
+    <string name="Approve_RevokeAndApproveInfo">Вы можете обменять %s, или нужно отозвать разрешение и выдать его на новую сумму</string>
     <string name="Approve_Spender">Кто сможет тратить</string>
-    <string name="Approve_YouRevoke">Вы отменяете</string>
+    <string name="Approve_YouRevoke">Вы отзываете</string>
     <string name="Approve_Allowance">Допустимая сумма</string>
     <!--Swap Unlock Access-->
     <string name="Swap_Approve_PageTitle">Разрешить</string>
@@ -676,14 +676,14 @@
     <string name="Deposit_Title">Получить %s</string>
     <!--Transactions-->
     <string name="Transactions_EmptyList">Еще нет отложенных или прошлых транзакций.</string>
-    <string name="Transactions_WaitForSync">Пожалуйста, дождитесь завершение синхронизации.</string>
+    <string name="Transactions_WaitForSync">Пожалуйста, дождитесь завершения синхронизации.</string>
     <string name="Transactions_Pending">В ожидании</string>
     <string name="Transactions_Receive">Получено</string>
     <string name="Transactions_ChangeTrust">Изменить Trust</string>
     <string name="Transactions_Completed">Выполнено</string>
     <string name="Transactions_Processing">В процессе</string>
     <string name="Transactions_Send">Отправлено</string>
-    <string name="Transactions_Burn">Сжечь</string>
+    <string name="Transactions_Burn">Сожжено</string>
     <string name="Transactions_Mint">Минт</string>
     <string name="Transactions_Approve">Разрешено</string>
     <string name="Transactions_Swap">Обмен выполнен</string>
@@ -758,8 +758,8 @@
     <string name="StatusInfo_Processing">В процессе</string>
     <string name="StatusInfo_Confirmed">Выполнено</string>
     <string name="StatusInfo_Failed">Неудачный</string>
-    <string name="StatusInfo_PendingDescription">Транзакция еще не подтверждена в блокчейне. Транзакции, отправленные с рекомендованной или более высокой комиссией, обычно обрабатываются в течение  минут. Транзакции, отправленные с низкой комиссией, могут обрабатываться в течение нескольких часов или дней и даже отклоняться. Учтите, что обновление статуса каждой транзакции, отображаемого в интерфейсе кошелька Unstoppable, обычно происходит с небольшой задержкой. </string>
-    <string name="StatusInfo_ProcessingDescription">Транзакция уже включена в блокчейн, но пока не обработана. На данном этапе транзакции считаются завершенными для небольших платежей. Что касается завершения обработки более крупных транзакций, стоит дождаться смены статуса.</string>
+    <string name="StatusInfo_PendingDescription">Транзакция еще не подтверждена в блокчейне. Транзакции, отправленные с рекомендованной или более высокой комиссией, обычно обрабатываются в течение нескольких минут. Транзакции, отправленные с низкой комиссией, могут обрабатываться в течение нескольких часов или дней и даже отклоняться. Учтите, что обновление статуса каждой транзакции, отображаемого в интерфейсе кошелька Unstoppable, обычно происходит с небольшой задержкой. </string>
+    <string name="StatusInfo_ProcessingDescription">Транзакция уже включена в блокчейн, но ещё не стала окончательной. На этом этапе небольшие платежи можно считать завершенными. Для более крупных платежей рекомендуется дождаться, пока статус транзакции изменится на «Завершено».</string>
     <string name="StatusInfo_ConfirmedDescription">Транзакция завершена и считается постоянной и необратимой.</string>
     <string name="StatusInfo_FailedDescription">Транзакция не была обработана и передача средств не произошла. В зависимости от причины неудачи, некоторые неудачные транзакции могут использовать комиссию за транзакцию. Транзакции, которые были заменены или отменены другой транзакцией, не потребляют транзакционные сборы и также будут показаны как \"не удалось\". Приложение Unstoppable не может показать причину неудачных транзакций, но пользователи могут посмотреть это в etherscan.io.</string>
     <!-- Transaction Info Options -->
@@ -775,7 +775,7 @@
     <string name="TransactionInfoOptions_Rbf_UnableToReplace">Не удается заменить</string>
     <!-- Info -->
     <string name="Info_LockTime_Description">Эти средства были отправлены с временной блокировкой, которая истекает %s.\n\nНе волнуйтесь, полученные биткойны уже ваши, но до истечения периода блокировки, вы не сможете потратить их.</string>
-    <string name="Info_LockTime_NoDateDescription">Отправитель отправил эти средства с блокировкой траты, срок действия которой истекает на указанную дату.\n\nНе волнуйтесь, полученные биткойны уже вашы, но до истечения периода блокировки вы не можете тратить их в сети Bitcoin.</string>
+    <string name="Info_LockTime_NoDateDescription">Отправитель отправил эти средства с временной блокировкой, которая истекает в указанную дату.\n\nНе волнуйтесь, полученные биткоины уже принадлежат вам, но до истечения срока блокировки вы не сможете потратить их в сети Bitcoin.</string>
     <string name="Info_Reserved_Title">Заблокированный баланс</string>
     <string name="Info_Reserved_Description">Stellar сеть блокирует 1 XLM для активации кошелька и 0.5 XLM в качестве резерва для каждого токена, активированного в вашем кошельке.</string>
     <string name="Info_Reserved_WalletAction">Активация кошелька</string>
@@ -805,7 +805,7 @@
     <string name="Settings_ShareThisWallet">Рассказать друзьям</string>
     <string name="Settings_AppStatus">Статус приложения</string>
     <string name="Settings_RateUs">Оцените нас</string>
-    <string name="Settings_LaunchScreen">Экран запуска</string>
+    <string name="Settings_LaunchScreen">Стартовый экран</string>
     <string name="Settings_LaunchScreen_Tip">Выберите, какой экран открывается при запуске.</string>
     <string name="Settings_AppSettings">Настройки интерфейса</string>
     <string name="Settings_Subscription">Подписка</string>
@@ -831,16 +831,16 @@
     <!--Why Donate Page-->
     <string name="SettingsBanner_DonateTitle">Поддержите движение за конфиденциальность</string>
     <string name="SettingsBanner_DonateSubtitle">Поддержите настоящую финансовую приватность</string>
-    <string name="SettingsBanner_DonateUnstoppableHasBeenFreeFromDayOne">“Unstoppable кошелек остаётся бесплатным, без рекламы и с открытым исходным кодом - независимым от слежки со стороны Big Tech.”</string>
+    <string name="SettingsBanner_DonateUnstoppableHasBeenFreeFromDayOne">“Unstoppable Wallet с первого дня бесплатный, без рекламы и с открытым исходным кодом — и таким останется.”</string>
     <string name="SettingsBanner_DonateByJoiningMovement">Поддерживая нас, вы защищаете открытые и свободные от слежки финансы:</string>
-    <string name="SettingsBanner_DonateUnstoppableWalletTeam">Команда, ориентированная на конфиденциальность</string>
-    <string name="SettingsBanner_DonateYourSupportIsCommitment">Ваша поддержка - это не просто доступ к функциям, это сопротивление финансовому мониторингу и контролю</string>
-    <string name="SettingsBanner_DonateItHelpsWalletToBeAdFree">Это помогает нам оставаться независимыми, защищая тысячи людей, которые отказываются идти на компромиссы в вопросах конфиденциальности</string>
+    <string name="SettingsBanner_DonateUnstoppableWalletTeam">Команда Unstoppable Wallet</string>
+    <string name="SettingsBanner_DonateYourSupportIsCommitment">Ваша поддержка - это не просто доступ к функциям, это вклад в приватность, свободу и открытый доступ для всех.</string>
+    <string name="SettingsBanner_DonateItHelpsWalletToBeAdFree">Она помогает кошельку оставаться без рекламы, безопасным и по-настоящему независимым — для вас и сотен тысяч людей по всему миру, которые на него полагаются.</string>
     <string name="SettingsBanner_DonateExclusivelyOnFDroid">Доступно только на F-Droid</string>
-    <string name="SettingsBanner_DonateUnstoppableWalletGivesYouAdvancedFeatures">Unstoppable кошелек предоставляет дополнительные возможности — без каких-либо ограничений:</string>
+    <string name="SettingsBanner_DonateUnstoppableWalletGivesYouAdvancedFeatures">Unstoppable Wallet даёт расширенные возможности — без подписки и ограничений:</string>
     <string name="SettingsBanner_DonateFeatureFullAnalytics">Полная аналитика и данные о токенах</string>
     <string name="SettingsBanner_DonateFeaturePrivacy">Режим конфиденциальности &amp; режим Duress</string>
-    <string name="SettingsBanner_DonateFeatureSignals">Продвинутая защита от фишинга</string>
+    <string name="SettingsBanner_DonateFeatureSignals">Сигналы для уверенной торговли</string>
     <string name="SettingsBanner_DonateFeatureAddress">Проверка черного списка адресов</string>
     <string name="SettingsBanner_DonateFeatureAdvanced">Расширенный поиск токенов и фильтры</string>
     <string name="SettingsBanner_DonateFeaturePriority">Приоритетный доступ к тех.поддержке</string>
@@ -851,7 +851,7 @@
     <string name="SettingsSubscription_GetPremium">Получите премиум</string>
     <string name="SettingsSubscription_RestorePurchase">Восстановить покупку</string>
     <string name="SettingsSubscription_ManageSubscription">Управление подпиской</string>
-    <string name="Period_Days">%s дня</string>
+    <string name="Period_Days">%s дн.</string>
     <!--Premium Screens-->
     <string name="Premium_Title">Премиум</string>
     <string name="Premium_EnjoyFreePeriod">%s БЕСПЛАТНО.</string>
@@ -925,7 +925,7 @@
     <string name="BackupManager_MergeButton">Заменить</string>
     <string name="BackupManager_MergeDescription">Сохраненные контакты будут заменены данными из резервной копии.</string>
     <string name="BackupManager_BackupRequired">Необходима резерв. копия</string>
-    <string name="BackupManager_WatchWallets">Просмотр кошелька</string>
+    <string name="BackupManager_WatchWallets">Кошельки наблюдения</string>
     <string name="BackupManager_Watchlist">Избранное</string>
     <string name="BackupManager_CustomRpc">Настраиваемый RPC</string>
     <string name="BackupManager_AppSettingsTitle">Настройки приложения</string>
@@ -943,7 +943,7 @@
     <string name="AddEvmSyncSource_AddRPCSource">Добавить источник RPC</string>
     <string name="AddEvmSyncSource_BasicAuthentication">Базовая авторизация (опц.)</string>
     <string name="AddEvmSyncSource_Warning_UrlExists">RPC Источник с таким url уже существует</string>
-    <string name="AddEvmSyncSource_Error_InvalidUrl">Введенный url неверен. Допустимый url должен иметь одну из следующих схем: http, https, ws, wss. HTTP разрешён только для хостов .onion</string>
+    <string name="AddEvmSyncSource_Error_InvalidUrl">Введенный url неверен. Допустимый url должен иметь одну из следующих схем: https, wss. HTTP разрешён только для хостов .onion</string>
     <!--Add Monero Node-->
     <string name="AddMoneroNode_AddNode">Добавить узел</string>
     <string name="AddMoneroNode_NodeUrl">Адрес узла</string>
@@ -952,15 +952,13 @@
     <string name="AddMoneroNode_Warning_UrlExists">Узел с этим url уже существует</string>
     <string name="AddMoneroNode_Error_InvalidUrl">Введенный url неверен. Допустимый url должен иметь одну из следующих схем: https. HTTP разрешён только для хостов .onion</string>
     <string name="MoneroNodeSettings_TrustedTitle">Настройки узла</string>
-    <string name="MoneroNodeSettings_TrustedDescription">Надежный узел - кошелек доверяет выбранному узлу и использует его данные без дополнительной проверки.
-        \n\nВключенные → транзакции мгновенно появляются в ожидании передачи (ускоренная синхронизация, но снизить конфиденциальность и полагаться на узел).
-        \n\nВыкл → транзакции отображаются только после подтверждения из сети (медленнее, но безопаснее и более приватно).</string>
+    <string name="MoneroNodeSettings_TrustedDescription">Доверенный узел - кошелек доверяет выбранному узлу и использует его данные без дополнительной проверки.\n        \n\nВкл → транзакции сразу после отправки отображаются как ожидающие (быстрее синхронизация, но ниже конфиденциальность и выше зависимость от узла).\n        \n\nВыкл → транзакции отображаются только после подтверждений сети (медленнее, но безопаснее и приватнее).</string>
     <string name="MoneroNodeSettings_Trusted">Доверенный</string>
-    <string name="MoneroNodeSettings_Description">Выберите приложение для синхронизации кошелька (кошельков).</string>
+    <string name="MoneroNodeSettings_Description">Выберите узел, который приложение Unstoppable будет использовать для синхронизации кошельков.</string>
     <!--Btc Blockchain Settings -->
     <string name="BtcBlockchainSettings_RestoreSourceChangeWarning">После изменения источника восстановления, кошелек должен будет повторно синхронизироваться с блокчейном.</string>
-    <string name="BtcBlockchainSettings_RestoreSourceSettingsDescription">Выберите исходное приложение для синхронизации кошелька (кошельков).</string>
-    <string name="BtcBlockchainSettings_InputsOutputs">Вводы/Выводы</string>
+    <string name="BtcBlockchainSettings_RestoreSourceSettingsDescription">Выберите источник, который приложение Unstoppable будет использовать для синхронизации кошельков.</string>
+    <string name="BtcBlockchainSettings_InputsOutputs">Входы/Выходы</string>
     <!--Info screen-->
     <string name="Info_Title">Информация</string>
     <!--Setting_Security-->
@@ -968,7 +966,7 @@
     <string name="SettingsSecurity_Passcode">Код доступа</string>
     <string name="SettingsSecurity_ManageKeys">Кошельки</string>
     <string name="SettingsSecurity_AppRestartWarning">Это действие перезапустит Unstoppable кошелек.</string>
-    <string name="SettingsSecurity_TorConnectionDescription">Во время использования этого приложения полностью анонимизировать ваш интернет. Обратите внимание, что в некоторых случаях функция WalletConnect для DeFi приложений может быть очень медленной или вообще не работать.</string>
+    <string name="SettingsSecurity_TorConnectionDescription">Полностью анонимизирует ваше интернет-соединение во время использования этого приложения. Обратите внимание, что в некоторых случаях функция WalletConnect для DeFi-приложений может быть очень медленной или вообще не работать.</string>
     <string name="SettingsSecurity_SortingShuffle">Перемешать</string>
     <string name="SettingsSecurity_SortingShuffleDescription">Случайное индексирование</string>
     <string name="SettingsSecurity_SortingBip69Short">Детерминированный</string>
@@ -979,24 +977,24 @@
     <string name="SettingsSecurity_SyncModeHybridDescription">Быстро</string>
     <string name="SettingsSecurity_SyncModeBlockchain">Блокчейн</string>
     <string name="SettingsSecurity_SyncModeBlockchainDescription">Медленно, приватно</string>
-    <string name="SettingsSecurity_HideSuspiciousTxs">Скрыть подозрительные Txs</string>
+    <string name="SettingsSecurity_HideSuspiciousTxs">Скрыть подозрительные транзакции</string>
     <string name="SettingsSecurity_HideSuspiciousTxs_Description">Скрывает подозрительные мелкие передачи, часто используемые при фишинговых атаках.</string>
     <string name="SetDuressPin_Description">Установите код доступа для защиты от грабежа</string>
-    <string name="EditDuressPin_Title">Изменить Duress код</string>
-    <string name="EditDuressPin_Description">Введите новый код для режима Duress</string>
-    <string name="DuressPin_Title">Режим Duress</string>
-    <string name="DuressPin_Description">Этот режим позволяет пользователю установить несколько паролей для разблокировки приложения, при этом заданный пароль отображает только определенные кошельки. Создан для обеспечения безопасности выбранных кошельков в случае принуждения или угроз.</string>
+    <string name="EditDuressPin_Title">Изменить код для режима принуждения</string>
+    <string name="EditDuressPin_Description">Введите новый код для режима принуждения</string>
+    <string name="DuressPin_Title">Режим принуждения</string>
+    <string name="DuressPin_Description">Этот режим позволяет установить несколько кодов доступа для разблокировки приложения, при этом заданный код отображает только определенные кошельки. Создан для защиты выбранных кошельков в случае принуждения или угроз.</string>
     <string name="DuressPin_Notes">ПРИМЕЧАНИЯ</string>
     <string name="DuressPin_Notes_Biometrics_Title">Биометрия</string>
     <string name="DuressPin_Notes_Biometrics_Description">Функция биометрической аутентификации будет работать для разблокировки режима Duress Mode. Для удобства можно отключить биометрическую аутентификацию.</string>
     <string name="DuressPin_Notes_PasscodeDisabling_Title">Отключение кода доступа</string>
-    <string name="DuressPin_Notes_PasscodeDisabling_Description">Отключение пароля в основном режиме автоматически сбросит режим Duress.</string>
+    <string name="DuressPin_Notes_PasscodeDisabling_Description">Отключение кода доступа в основном режиме автоматически сбросит режим принуждения.</string>
     <string name="DuressPin_Notes_PasscodeChange_Title">Изменить код доступа</string>
-    <string name="DuressPin_Notes_PasscodeChange_Description">Изменение кода в режиме Duress также изменит текущий код для этого режима.</string>
+    <string name="DuressPin_Notes_PasscodeChange_Description">Изменение кода доступа в режиме принуждения также изменит текущий код доступа для этого режима.</string>
     <string name="DuressPinSelectAccounts_Title">Выберите кошельки</string>
-    <string name="DuressPinSelectAccounts_Description">Выберите кошельки, которые будут отображаться в режиме Duress.</string>
+    <string name="DuressPinSelectAccounts_Description">Выберите кошельки, которые будут отображаться в режиме принуждения.</string>
     <string name="DuressPinSelectAccounts_SectionWallets_Title">КОШЕЛЬКИ</string>
-    <string name="DuressPinSelectAccounts_SectionWatchWallets_Title">ПРОСМОТР КОШЕЛЬКА</string>
+    <string name="DuressPinSelectAccounts_SectionWatchWallets_Title">КОШЕЛЬКИ НАБЛЮДЕНИЯ</string>
     <!--Setting_Tell Friends-->
     <string name="SettingsShare_Title">Поделиться</string>
     <string name="SettingsShare_Text">Неостановимый</string>
@@ -1023,26 +1021,14 @@
     <string name="Hud_Added_To_Watchlist">Добавлено в избранное</string>
     <string name="Hud_Added_To_Wallet">Добавлено в кошелек</string>
     <string name="Hud_Removed_From_Wallet">Удалено из кошелька</string>
-    <string name="Hud_Removed_from_Watchlist">Удалить из избранного</string>
+    <string name="Hud_Removed_from_Watchlist">Удалено из избранного</string>
     <string name="Hud_Removed">Удалено</string>
     <!--Manage Coins-->
     <string name="ManageCoins_title">Токены</string>
     <string name="ManageCoins_Search">Название, код или адрес контракта</string>
     <string name="ManageCoins_AddToken">Добавить токен</string>
-    <string name="ManageCoins_BipsDescription">Существует 4 распространенных формата адресов %1$s кошельков для получения входящих платежей:
-\n
-\n- BIP-44 (более старый)
-\n- BIP-49 
-\n- BIP-84 (рекомендованный)
-\n- BIP-86 (самый новый)
-\n
-\nХотя кошелек Unstoppable поддерживает все три формата, рекомендуется использовать %2$s кошелек, работающий в формате BIP84. Кошельки, работающие в этом формате, платят наименьшую комиссию при отправке %3$s транзакций.</string>
-    <string name="ManageCoins_BchTypeDescription">Существует 2 формата адресов Bitcoin Cash кошельки могут использовать для приема входящих платежей:
-\n
-\n- TYPE0 (старый)
-\n- TYPE145 (новее)
-\n
-\nно Неостановимый кошелек поддерживает оба из них, он рекомендует использовать кошелек Bitcoin Cash, работающий в формате TYPE145.</string>
+    <string name="ManageCoins_BipsDescription">Существует 4 распространенных формата адресов %1$s кошельков для получения входящих платежей:\n\n\n\n- BIP-44 (более старый)\n\n- BIP-49 \n\n- BIP-84 (рекомендованный)\n\n- BIP-86 (самый новый)\n\n\n\nХотя кошелек Unstoppable поддерживает все 4 формата, рекомендуется использовать %2$s кошелек, работающий в формате BIP84. Кошельки, работающие в этом формате, платят наименьшую комиссию при отправке %3$s транзакций.</string>
+    <string name="ManageCoins_BchTypeDescription">Существует 2 формата адресов, которые кошельки Bitcoin Cash могут использовать для приема входящих платежей:\n\n\n\n- TYPE0 (старый)\n\n- TYPE145 (новее)\n\n\n\nХотя кошелек Unstoppable поддерживает оба формата, рекомендуется использовать кошелек Bitcoin Cash, работающий в формате TYPE145.</string>
     <string name="ManageCoins_ContractAddress">АДРЕС КОНТРАКТА</string>
     <!-- Experimental Feature -->
     <!-- Bitcoin Hodling -->
@@ -1051,7 +1037,7 @@
     <string name="ManageAccounts_Title">Кошельки</string>
     <string name="ManageAccounts_CreateNewWallet">Новый кошелек</string>
     <string name="ManageAccounts_ImportWallet">Импорт кошелька</string>
-    <string name="ManageAccounts_WatchAddress">Просмотр кошелька</string>
+    <string name="ManageAccounts_WatchAddress">Кошелёк наблюдения</string>
     <!-- Import Wallet -->
     <string name="ImportWallet_BackupFile">из файла</string>
     <string name="ImportWallet_BackupFile_Description">Локальная резервная копия</string>
@@ -1065,15 +1051,15 @@
     <string name="ImportBackupFile_EnterPassword_Description">Введите пароль резервной копии для импорта вашего кошелька.</string>
     <string name="ImportBackupFile_Error_InvalidPassword">Неверный пароль</string>
     <string name="ImportBackupFile_BackupPassword">Пароль для резервной копии</string>
-    <string name="WatchWallet">Смотреть кошелек</string>
+    <string name="WatchWallet">Кошелёк наблюдения</string>
     <string name="Watch_Address_Hint">Вставьте ваш адрес (EVM, Tron, TON, Stellar, XRP, NEAR, Monero, BTC, LTC, BCH, Dash) или XPUB / Zcash UFVK</string>
     <string name="Watch_ViewKey">Приватный ключ просмотра</string>
     <string name="Watch_Select_Blockchains">Выберите блокчейны</string>
     <string name="Watch_Select_Coins">Выберите токены</string>
     <string name="Watch_Error_InvalidAddressFormat">Формат адреса не поддерживается</string>
-    <string name="Watch_Monero_Warning">Monero watch кошелек показывает только входящие транзакции. Отображаемый баланс может быть некорректным.</string>
+    <string name="Watch_Monero_Warning">Кошелёк Monero только для просмотра показывает только входящие транзакции. Отображаемый баланс может быть некорректным.</string>
     <!--Manage Account-->
-    <string name="ManageAccount_Name">По названию</string>
+    <string name="ManageAccount_Name">Название</string>
     <string name="ManageAccount_Save">Сохранить</string>
     <string name="ManageAccount_RecoveryPhraseBackup">Ручное резервное копирование</string>
     <string name="ManageAccount_LocalBackup">Локальная резерв. копия</string>
@@ -1085,10 +1071,10 @@
     <string name="ManageAccount_MigrationRequired_Title">Требуется миграция</string>
     <string name="ManageAccount_BirthdayHeight">%s Блок создания</string>
     <string name="ManageAccount_NWords">%s слов</string>
-    <string name="ManageAccount_NWordsWithPassphrase">%s слов с паролем</string>
+    <string name="ManageAccount_NWordsWithPassphrase">%s слов с кодовой фразой</string>
     <string name="ManageAccount_SwitchWallet_Title">Переключить кошелек</string>
     <string name="ManageAccount_Wallets">Кошельки</string>
-    <string name="ManageAccount_WatchAddresses">Просмотр кошелька</string>
+    <string name="ManageAccount_WatchAddresses">Кошельки наблюдения</string>
     <string name="ManageAccount_DeleteWarning">Вы хотите приостановить просмотр этого адреса кошелька?</string>
 
     <string-array name="wallet_names">
@@ -1197,7 +1183,7 @@
     <string name="Balance_Receive_BackupRequired_Description">Вам нужно сделать резервную копию %1$s</string>
     <!--Network Settings-->
     <!-- Show Key -->
-    <string name="ShowKey_Passphrase">Пароль</string>
+    <string name="ShowKey_Passphrase">Кодовая фраза</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Text">В целях безопасности мы не рекомендуем копировать приватный ключ.</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Proceed">Я рискну</string>
     <string name="ShowKey_PrivateKeyCopyWarning_Cancel">Не копировать</string>
@@ -1216,10 +1202,10 @@
     <string name="LocalBackup_DontForgetPasswordWarning">Этот пароль используется для шифрования файла резервной копии вашего кошелька. Если он утерян или забыт, его нельзя будет восстановить или сбросить.</string>
     <string name="LocalBackup_ProtextBackupWithPasswordInfo">Установите пароль разблокировки для своей резервной копии. Пароль должен содержать не менее 8 символов и включать как минимум одну строчную букву, заглавную букву, цифру и специальный символ.</string>
     <string name="LocalBackup_TermsWarningText">Устройства хранения, такие как жесткие диски, USB-накопители, накопители на смартфоне и т.д., все они подвержены потерям вследствие физических повреждений, кражи или других непредвиденных обстоятельств.</string>
-    <string name="LocalBackup_Term1">Я понимаю, что кража или повреждение устройства резервного копирования приведет к потере резервной копии в соответствующем кошельке.</string>
+    <string name="LocalBackup_Term1">Я понимаю, что кража или повреждение устройства с резервной копией приведёт к потере резервной копии соответствующего кошелька.</string>
     <!-- Recovery Phrase -->
     <string name="RecoveryPhrase_Title">Фраза восстановления</string>
-    <string name="RecoveryPhrase_Description">Запишите эти слова в порядке и храните их в безопасности.</string>
+    <string name="RecoveryPhrase_Description">Запишите эти слова по порядку и храните их в безопасном месте.</string>
     <string name="RecoveryPhrase_ShowPhrase">Нажмите, чтобы показать фразу восстановления</string>
     <string name="RecoveryPhrase_Verify">Подтвердить</string>
     <string name="RecoveryPhrase_CopyWarning_Title">Риск копирования</string>
@@ -1250,8 +1236,8 @@
     <string name="PrivateKeys_MoneroPrivateKey">Приватные ключи Monero</string>
     <string name="PrivateKeys_MoneroPrivateKeyDescription">Даёт полный контроль над активами Monero (XMR) в пределах этого кошелька, включая возможность тратить средства.</string>
     <string name="MoneroKeyType">Тип</string>
-    <string name="MoneroKeyType_Spend">Потратить</string>
-    <string name="MoneroKeyType_View">Вид</string>
+    <string name="MoneroKeyType_Spend">Расходование</string>
+    <string name="MoneroKeyType_View">Просмотр</string>
     <string name="MoneroKeyType_Private">Приватные ключи Monero</string>
     <string name="MoneroKeyType_Public">Публичные ключи Monero</string>
     <!-- Public Keys -->
@@ -1259,10 +1245,10 @@
     <string name="PublicKeys_EvmAddress">EVM адрес</string>
     <string name="PublicKeys_TronAddress">Адрес TRON</string>
     <string name="PublicKeys_EvmAddress_Description">Позволяет отслеживать кошельки с активами на Ethereum, Binance Smart Chain и других блокчейнах на базе EVM, только для чтения.</string>
-    <string name="PublicKeys_TronAddress_Description">Позволяет отслеживать только чтение активов держателя кошелька на TRON блокчейне.</string>
+    <string name="PublicKeys_TronAddress_Description">Позволяет отслеживать кошельки с активами в блокчейне TRON в режиме «только для чтения».</string>
     <string name="PublicKeys_AccountExtendedPublicKeyDescription">Позволяет осуществлять мониторинг кошельков, содержащих Bitcoin и другие криптовалюты на основе UTXO (например, Litecoin, Bitcoin Cash, Dash и т.д.), только для чтения.</string>
     <string name="PublicKeys_MoneroPublicKey">Публичные ключи Monero</string>
-    <string name="PublicKeys_MoneroPublicKeyDescription">Позволяет отслеживать только чтение кошельков с Monero (XMR) без предоставления платёжного доступа.</string>
+    <string name="PublicKeys_MoneroPublicKeyDescription">Позволяет отслеживать кошельки с активами Monero (XMR) в режиме «только для чтения», без возможности тратить средства.</string>
     <!-- Recovery Phrase Verify -->
     <string name="RecoveryPhraseVerify_Title">Подтвердить</string>
     <string name="RecoveryPhraseVerify_Description">Выберите запрошенные слова из вашей фразы восстановления</string>
@@ -1286,7 +1272,7 @@
     <string name="AddToken_InvalidContractAddress">Неверный адрес контракта</string>
     <string name="AddEvmToken_ContractAddressNotFoundInBlockchain">Адрес контракта не найден в %s блокчейне </string>
     <!-- Address Format Settings List -->
-    <string name="AddressFormatSettings_Description">Выберите формат адреса для получения средств. Правильный формат должен быть выбран при восстановлении существующего кошелька.</string>
+    <string name="AddressFormatSettings_Description">Если не уверены, оставьте рекомендуемый вариант. При восстановлении существующего кошелька нужно выбрать правильный формат.</string>
     <string name="AddressFormatSettings_Subtitle">Выберите формат адреса для монеты.</string>
     <!-- Coin Platforms -->
     <string name="CoinPlatforms_Native">Нативный</string>
@@ -1319,7 +1305,7 @@
     <string name="CoinPage_TimeDuration_All">Все</string>
     <string name="CoinPage_TradingVolume">Объем торговли</string>
     <string name="CoinPage_Audits_PoweredBy">При поддержке Defiyield.app</string>
-    <string name="CoinPage_Audits_Issues">Запросы: %d</string>
+    <string name="CoinPage_Audits_Issues">Проблемы: %d</string>
     <string name="CoinPage_Treasuries_FilterTitle">Фильтры</string>
     <string name="CoinPage_Treasuries_PoweredBy">Работает на Bitcointreasuries.net</string>
     <string name="CoinPage_Reports">Отчёты</string>
@@ -1335,7 +1321,7 @@
     <string name="CoinPage_MarketCap">Рын. капитализация</string>
     <string name="CoinPage_DilutedMarketCap">Разводненная рын.кап.</string>
     <string name="CoinPage_inCirculation">В Обороте</string>
-    <string name="CoinPage_TotalSupply">Макс.выпуск</string>
+    <string name="CoinPage_TotalSupply">Общий выпуск</string>
     <string name="CoinPage_MarketCap_Thousand"> тыс.</string>
     <string name="CoinPage_MarketCap_Million">млн</string>
     <string name="CoinPage_MarketCap_Billion">млрд</string>
@@ -1366,38 +1352,38 @@
     <string name="CoinPage_Tvl">Всего залоченных активов</string>
     <string name="CoinPage_MajorHolders_InTopWallets">в топ-10 держателей</string>
     <string name="CoinPage_MajorHolders_HoldersNumber">Всего держателей: %s</string>
-    <string name="CoinPage_CoinInvestments_Lead">Лид</string>
+    <string name="CoinPage_CoinInvestments_Lead">Ведущий инвестор</string>
     <string name="CoinPage_CoinNotFound">[%s]\nне найден</string>
     <string name="CoinPage_Indicators">Индикаторы</string>
     <string name="CoinPage_MovingAverages">Скользящие средние</string>
-    <string name="CoinPage_OscillatorsSettings">Оскулляторы</string>
+    <string name="CoinPage_OscillatorsSettings">Осцилляторы</string>
     <string name="CoinPage_EmaSettingsDescription">EMA, SMA и WMA — скользящие средние, которые используются в техническом анализе:\n\nEMA придаёт больший вес последним ценам и быстрее реагирует.\nSMA усредняет цены и показывает общий тренд.\nWMA сочетает чувствительность и снижение шума за счёт линейного взвешивания последних данных.</string>
-    <string name="CoinPage_RsiSettingsDescription">Индекс относительной силы (RSI) - это колебатель импульса, который измеряет скорость и изменения цен, определяющий перекупленные (более 70) или перепродаваемые (менее 30) рыночные условия. Она также может обнаружить изменения цен через расхождения.</string>
+    <string name="CoinPage_RsiSettingsDescription">Индекс относительной силы (RSI) — это осциллятор импульса, который измеряет скорость и изменение цены и определяет состояния перекупленности (выше 70) или перепроданности (ниже 30). Он также может указывать на разворот цены с помощью дивергенций.</string>
     <string name="CoinPage_MacdSettingsDescription">Схождение/расхождение скользящих средних (MACD) — индикатор импульса, который отслеживает соотношение двух EMA цены актива. Он сигнализирует о возможности покупки или продажи, когда линия MACD (12-периодная EMA минус 26-периодная EMA) пересекает 9-периодную EMA, известную как сигнальная линия.</string>
     <string name="CoinPage_Type">Тип</string>
     <string name="CoinPage_Period">Период</string>
     <string name="CoinPage_RsiLength">Длина RSI</string>
-    <string name="CoinPage_FastLength">Быстрая длина</string>
-    <string name="CoinPage_SlowLength">Медленная длина</string>
+    <string name="CoinPage_FastLength">Быстрый период</string>
+    <string name="CoinPage_SlowLength">Медленный период</string>
     <string name="CoinPage_SignalSmoothing">Сглаживание сигнала</string>
-    <string name="CoinPage_IndicatorsAlertText">Индикаторы доступны только для неудержимых премиум-пользователей кошелька.</string>
+    <string name="CoinPage_IndicatorsAlertText">Индикаторы доступны только премиум-пользователям Unstoppable Wallet.</string>
     <string name="CoinPage_AiGeneratedText">Это описание, генерируемое AI, основанное на предоставленном справочном материале для данной криптовалюты. Оно может содержать ошибки.</string>
     <string name="CoinPage_MarketsLabel_Verified">Подтверждено</string>
     <string name="CoinPage_MarketsVerifiedMenu_Verified">Подтверждено</string>
-    <string name="CoinPage_MarketsVerifiedMenu_ExchangeType">Тип обмена</string>
+    <string name="CoinPage_MarketsVerifiedMenu_ExchangeType">Тип биржи</string>
     <string name="CoinPage_MarketsVerifiedMenu_All">Все</string>
     <string name="ROI_SelectCoin_Title">Выберите монету</string>
     <string name="ROI_SelectCoin_SelectAssets">Выберите активы</string>
-    <string name="ROI_SelectCoin_Warning_AllowedNumberOfCoins">Можно выбрать только монеты %s</string>
+    <string name="ROI_SelectCoin_Warning_AllowedNumberOfCoins">Можно выбрать только %s монет(ы)</string>
     <string name="ROI_Period_N">Период %s</string>
     <string name="CoinAnalytics_CexVolume_Info1">Общий объем торгов по токену на ведущих централизованных биржах за 30-дневный период.</string>
     <string name="CoinAnalytics_CexVolume_Info2">Диаграмма, показывающая колебания дневного объема торговли токеном на ведущих централизованных биржах за 1 год.</string>
     <string name="CoinAnalytics_CexVolume_Info3">Ранг Токена основан на объеме торговли на ведущих централизованных биржах за 30-дневный период.</string>
-    <string name="CoinAnalytics_CexVolume_Info4">Список всех токенов, ранжированных по объему торгов на централизованных биржах за интервалы 24 часа в сутки/7D / 1М.</string>
+    <string name="CoinAnalytics_CexVolume_Info4">Список всех токенов, ранжированных по объёму торговли на централизованных биржах за периоды 24ч / 7Д / 1М.</string>
     <string name="CoinAnalytics_DexVolume_Info1">Общий объем торгов по токену на ведущих децентрализованных биржах за 30-дневный период.</string>
     <string name="CoinAnalytics_DexVolume_Info2">Диаграмма с указанием динамики ежедневного объема торговли токеном на ведущих децентрализованных биржах в течение одного года.</string>
     <string name="CoinAnalytics_DexVolume_Info3">Ранг Токена основан на объеме торговли на ведущих децентрализованных биржах в течение 30-дневного периода.</string>
-    <string name="CoinAnalytics_DexVolume_Info4">Список всех токенов, ранжированных на основе объема торговли на децентрализованных биржах более 24 Н/7Д/1 Мб.</string>
+    <string name="CoinAnalytics_DexVolume_Info4">Список всех токенов, ранжированных по объёму торговли на децентрализованных биржах за периоды 24ч / 7Д / 1М.</string>
     <string name="CoinAnalytics_DexVolume_TrackedDexes">Отслеживаемые DEXes:</string>
     <string name="CoinAnalytics_DexLiquidity_Info1">Всего доступной на данный момент ликвидности токена на ведущих децентрализованных биржах.</string>
     <string name="CoinAnalytics_DexLiquidity_Info2">Диаграмма с указанием разницы в ликвидности для токена на ведущих децентрализованных биржах в течение одного года.</string>
@@ -1405,22 +1391,22 @@
     <string name="CoinAnalytics_DexLiquidity_TrackedDexes">Отслеживаемые DEXes:</string>
     <string name="CoinAnalytics_ActiveAddresses_Info1">Общее количество уникальных ежедневных активных адресов за 24 часа.</string>
     <string name="CoinAnalytics_ActiveAddresses_Info2">Диаграмма, показывающая вариацию количества ежедневных активных адресов в течение 1 года.</string>
-    <string name="CoinAnalytics_ActiveAddresses_Info3">Общее количество уникальных адресов блокчейн с токеном более 30 дней.</string>
-    <string name="CoinAnalytics_ActiveAddresses_Info4">Рейтинг Токена основан на количестве активных кошельков, совершаемых с токеном 30-дневного периода.</string>
-    <string name="CoinAnalytics_ActiveAddresses_Info5">Список всех токенов, ранжируемых на основе количества активных ежедневных адресов, совершаемых с интервалом более 24ч / 7D / 1М.</string>
-    <string name="CoinAnalytics_TransactionCount_Info1">Общее количество уникальных транзакций блокчейна с токеном в течение 30-дневного периода.</string>
+    <string name="CoinAnalytics_ActiveAddresses_Info3">Общее количество уникальных адресов в блокчейне, совершавших транзакции с токеном за 30-дневный период.</string>
+    <string name="CoinAnalytics_ActiveAddresses_Info4">Рейтинг токена основан на количестве активных кошельков, совершавших транзакции с токеном за 30-дневный период.</string>
+    <string name="CoinAnalytics_ActiveAddresses_Info5">Список всех токенов, ранжированных по количеству ежедневных активных адресов, совершавших транзакции с токеном за периоды 24ч / 7Д / 1М.</string>
+    <string name="CoinAnalytics_TransactionCount_Info1">Общее количество уникальных транзакций с токеном в блокчейне за 30-дневный период.</string>
     <string name="CoinAnalytics_TransactionCount_Info2">Диаграмма с разбивкой по количеству сделок за один год.</string>
-    <string name="CoinAnalytics_TransactionCount_Info3">Ранг Токена в зависимости от количества транзакций с 30-дневным периодом токена.</string>
-    <string name="CoinAnalytics_TransactionCount_Info4">Список всех токенов, ранжированных на основе количества транзакций с интервалом более 24ч / 7D / 1М.</string>
+    <string name="CoinAnalytics_TransactionCount_Info3">Рейтинг токена основан на количестве транзакций с токеном за 30-дневный период.</string>
+    <string name="CoinAnalytics_TransactionCount_Info4">Список всех токенов, ранжированных по количеству транзакций с токеном за периоды 24ч / 7Д / 1М.</string>
     <string name="CoinAnalytics_TransactionCount_Info5">Общее количество токенов, переданных через блокчейн в течение 30-дневного периода.</string>
     <string name="CoinAnalytics_Holders_Info1">Общее количество уникальных адресов, удерживающих токен на различных блокчейнах.</string>
     <string name="CoinAnalytics_Holders_Info2">Топ-10 кошельков, удерживающих токен на каждом блокчейне.</string>
     <string name="CoinAnalytics_Holders_TrackedBlockchains">Отслеживаемые блокчейны: Ethereum, Binance Smart Chain, Optimism, Arbitrum, Celo, Cronos, Avalanche, Fantom, Polygon</string>
-    <string name="CoinAnalytics_ProjectTVL_Info1">Все-Value-Locked (или Assets Under Management) в смарт-контрактах проекта.</string>
-    <string name="CoinAnalytics_ProjectTVL_Info2">Диаграмма с указанием вариаций Total-Value-Locked в смарт-контракты проекта более одного года.</string>
-    <string name="CoinAnalytics_ProjectTVL_Info3">Рейтинг токена по текущему Token-Value-Locked.</string>
-    <string name="CoinAnalytics_ProjectTVL_Info4">Список всех токенов, ранжированных на основе текущего итогового Value-Locked.</string>
-    <string name="CoinAnalytics_ProjectTVL_Info5">Соотношение рыночной цены / ТВЛ для проекта.</string>
+    <string name="CoinAnalytics_ProjectTVL_Info1">Общая сумма заблокированных средств (или активов под управлением) в смарт-контрактах проекта.</string>
+    <string name="CoinAnalytics_ProjectTVL_Info2">График, показывающий колебания TVL в смарт-контрактах проекта за 1 год.</string>
+    <string name="CoinAnalytics_ProjectTVL_Info3">Рейтинг токена основан на текущем TVL.</string>
+    <string name="CoinAnalytics_ProjectTVL_Info4">Список всех токенов, ранжированных по текущему TVL.</string>
+    <string name="CoinAnalytics_ProjectTVL_Info5">Соотношение рыночной капитализации к TVL проекта.</string>
     <string name="CoinAnalytics_ProjectNoAnalyticData">Этот проект не имеет аналитических данных</string>
     <string name="CoinAnalytics_CexVolume">Объем CEX</string>
     <string name="CoinAnalytics_CexVolumeRank">Рейтинг объема CEX</string>
@@ -1433,17 +1419,17 @@
     <string name="CoinAnalytics_DexLiquidityRank_Description">Токены ранжируются по доступной ликвидности на децентрализованных биржах.</string>
     <string name="CoinAnalytics_ActiveAddresses">Ежедневные активные адреса</string>
     <string name="CoinAnalytics_ActiveAddressesRank">Рейтинг активных адресов</string>
-    <string name="CoinAnalytics_ActiveAddressesRank_Description">Токены находятся в рейтинге по ряду уникальных адресов, совершаемых с токеном.</string>
+    <string name="CoinAnalytics_ActiveAddressesRank_Description">Токены ранжируются по количеству уникальных адресов, совершавших транзакции с токеном.</string>
     <string name="CoinAnalytics_TransactionCount">Количество транзакций</string>
     <string name="CoinAnalytics_TransactionCountRank">Рейтинг кол-ва транзакций</string>
     <string name="CoinAnalytics_Holders">Держатели</string>
-    <string name="CoinAnalytics_ProjectTvl">Проект TVL</string>
-    <string name="CoinAnalytics_ProjectTvl_FullTitle">Проект TVL (общая стоимость заблокирована)</string>
-    <string name="CoinAnalytics_TvlRatio">M.Cap / Соотношение TVL</string>
+    <string name="CoinAnalytics_ProjectTvl">TVL проекта</string>
+    <string name="CoinAnalytics_ProjectTvl_FullTitle">TVL проекта (общая сумма заблокированных средств)</string>
+    <string name="CoinAnalytics_TvlRatio">Соотношение рын. кап. / TVL</string>
     <string name="CoinAnalytics_ProjectRevenue">Доход от проекта</string>
     <string name="CoinAnalytics_ProjectFee">Комиссия проекта</string>
     <string name="CoinAnalytics_ProjectRevenueRank">Ранг доходов проекта</string>
-    <string name="CoinAnalytics_ProjectFeeRank">Ранг проектной комиссии</string>
+    <string name="CoinAnalytics_ProjectFeeRank">Рейтинг комиссий проекта</string>
     <string name="CoinAnalytics_HoldersRank">Ранг держателей</string>
     <string name="CoinAnalytics_ProjectRevenueRank_Description">Токены ранжируются по доходу, который держатели получают благодаря таким механизмам, как стейкинг или сжигание токенов.</string>
     <string name="CoinAnalytics_ProjectFeeRank_Description">Токены ранжируются в соответствии с платами, полученными в рамках соответствующих проектов.</string>
@@ -1456,7 +1442,7 @@
     <string name="Coin_Analytics_Current">текущий</string>
     <string name="Coin_Analytics_Rank">Рейтинг</string>
     <string name="Coin_Analytics_30DayRank">Рейтинг на 30 дней</string>
-    <string name="Coin_Analytics_30DayUniqueAddress">Уникальные адреса на 30 дней</string>
+    <string name="Coin_Analytics_30DayUniqueAddress">Уникальные адреса за 30 дней</string>
     <string name="Coin_Analytics_30DayVolume">Объем за 30д</string>
     <string name="Coin_Analytics_OverallScore">Общий балл</string>
     <string name="Coin_Analytics_OverallScore_Excellent">Отлично</string>
@@ -1467,7 +1453,7 @@
     <string name="Coin_Analytics_OverallScore_DexVolume">Общий балл основан на среднем ежедневном объеме торговли на децентрализованных биржах за последние 7 дней.</string>
     <string name="Coin_Analytics_OverallScore_DexLiquidity">Общий балл основан на общей доступной ликвидности на децентрализованных биржах.</string>
     <string name="Coin_Analytics_OverallScore_ActiveAddresses">Общий счет основан на среднедневных активных адресах за последние 7 дней.</string>
-    <string name="Coin_Analytics_OverallScore_ProjectTvl">Общая оценка основана на общей закрытой стоимости (активы, находящиеся в ведении управления) на проекте, представленном данным токеном.</string>
+    <string name="Coin_Analytics_OverallScore_ProjectTvl">Общий балл основан на общей сумме заблокированных средств (активов под управлением) в проекте, который представляет данный токен.</string>
     <string name="Coin_Analytics_OverallScore_TransactionCount">Общий счет основан на среднем подсчете ежедневных транзакций за последние 7 дней.</string>
     <string name="Coin_Analytics_OverallScore_Holders">Общий результат основан на общем количестве адресов, держащих соответствующие токены.</string>
     <string name="Coin_Analytics_Period_30m">30 минут</string>
@@ -1492,7 +1478,7 @@
     <string name="TechnicalAdvice_Title">Помощник по торговле</string>
     <string name="TechnicalAdvice_IndicatorsDisclaimer">Всегда помните о применении управления рисками, и обратите внимание, что это не финансовый совет.</string>
     <string name="TechnicalAdvice_OverBought">перекуплен</string>
-    <string name="TechnicalAdvice_OverSold">перепродано</string>
+    <string name="TechnicalAdvice_OverSold">перепродан</string>
     <string name="TechnicalAdvice_Down">вниз</string>
     <string name="TechnicalAdvice_Up">вверх</string>
     <string name="TechnicalAdvice_OverMain">Действия с активом являются рискованными.</string>
@@ -1500,23 +1486,23 @@
     <string name="TechnicalAdvice_OverIndicators">Актив находится вне канала Bollinger Band и %s.</string>
     <string name="TechnicalAdvice_OverRsi"> RSI = %1$s, Это также указывает, что актив %2$s.</string>
     <string name="TechnicalAdvice_OverAdvice"> Возможно сильное движение %s, поэтому лучше дождаться возвращения цены актива в канал.</string>
-    <string name="TechnicalAdvice_StrongIndicators">актив был %s, но теперь он вернулся на канал Bollinger Band. Это указывает на возможность обратного изменения тенденций.</string>
-    <string name="TechnicalAdvice_StrongRsi">Между тем, RSI %1$s, который по-прежнему указывает, что это %2$s.</string>
+    <string name="TechnicalAdvice_StrongIndicators">Актив был %s, но сейчас вернулся в канал Bollinger Band. Это говорит о возможном развороте тренда.</string>
+    <string name="TechnicalAdvice_StrongRsi">При этом RSI = %1$s, что всё ещё говорит о том, что он %2$s.</string>
     <string name="TechnicalAdvice_StrongAdvice">Это может быть очень сильным сигналом для входа в рынок. Учитывайте, что после возвращения в канал возможно несколько попыток движения %s, поэтому не забывайте об управлении рисками.</string>
-    <string name="TechnicalAdvice_StableRsi">Между тем, RSI является %s, который также показывает обратный тренд (RSI пересек границу при 70\%%).</string>
-    <string name="TechnicalAdvice_NeutralIndicators">актив был в зоне покупки/перепроданы, но на данный момент цена вернулась на канал Bollinger Band в нейтральной зоне. RSI - %s также подтверждает отсутствие сильной тенденции, Таким образом, общая цена активов движется к усреднению и дальнейшее движение возможно в любом направлении.</string>
+    <string name="TechnicalAdvice_StableRsi">При этом RSI = %s, что тоже говорит о развороте тренда (RSI пересёк границу в 70\%%).</string>
+    <string name="TechnicalAdvice_NeutralIndicators">Актив находился в зоне перекупленности/перепроданности, но сейчас цена вернулась в канал Bollinger Band, в нейтральную зону. RSI = %s также подтверждает отсутствие сильного тренда, поэтому в целом цена актива стремится к усреднению, и дальнейшее движение возможно в любом направлении.</string>
     <string name="TechnicalAdvice_NeutralAdvice">В целом цена на активы движется к усреднению и дальнейшее движение возможно в любом направлении.</string>
     <string name="TechnicalAdvice_OtherTitle">Обратите внимание:</string>
     <string name="TechnicalAdvice_EmaAbove">выше</string>
     <string name="TechnicalAdvice_EmaBelow">ниже</string>
     <string name="TechnicalAdvice_EmaGrowth">рост</string>
-    <string name="TechnicalAdvice_EmaDecrease">уменьшить</string>
-    <string name="TechnicalAdvice_EmaAdvice">EMA 200. Определяет общее настроение и тенденцию. Ежедневная стоимость активов находится %1$s ЭМА (%2$s). Это означает, что глобальный актив установлен для %3$s.</string>
+    <string name="TechnicalAdvice_EmaDecrease">снижение</string>
+    <string name="TechnicalAdvice_EmaAdvice">EMA 200. Определяет общий настрой и тренд. Дневная цена актива находится %1$s EMA (%2$s). Это означает, что глобально актив настроен на %3$s.</string>
     <string name="TechnicalAdvice_MacdPositive">выше</string>
     <string name="TechnicalAdvice_MacdNegative">ниже</string>
-    <string name="TechnicalAdvice_MacdAdvice">МАКД. Оценка силы тренда с учетом среднего изменения цен. Ежедневная стоимость гистограммы %1$s (%2$s). Цена активов по всему миру может переместить %3$s.</string>
+    <string name="TechnicalAdvice_MacdAdvice">MACD. Оценивает силу тренда с учётом среднего изменения цены. Дневное значение гистограммы %1$s (%2$s). Глобально цена актива может двигаться %3$s.</string>
     <string name="TechnicalAdvice_InfoTitle">Технические индикаторы</string>
-    <string name="TechnicalAdvice_InfoDescription">Мы используем стратегию Bollinger Bands + RSI для определения торговых сигналов. Все расчеты основаны на ежедневных свечах и дают советы относительно длительного срока. Суть стратегии заключается в том, что цена активов должна достигать крайних значений, вырыв из канала Bollinger Bands и RSI должны находиться в зоне покупки/продажи. После возврата цены в канал, существует высокая вероятность того, что цена, возвращающаяся к среднему арифметическому или пытающаяся прервать канал с другой стороны. Обратите внимание, что стратегия может давать несколько ложных сигналов при сильных движениях рынка до появления правильного сигнала.\n\nПожалуйста, помните, что очень важно применять управление рисками для торговли, и не забывайте сокращать убытки, если ситуация на рынке меняется!</string>
+    <string name="TechnicalAdvice_InfoDescription">Мы используем стратегию Bollinger Bands + RSI для определения торговых сигналов. Все расчёты основаны на дневных свечах и дают рекомендации на умеренно долгий срок. Суть стратегии в том, что цена актива должна достичь экстремума, выйдя из канала Bollinger Bands, а RSI должен находиться в зоне перекупленности/перепроданности. После возвращения цены в канал высока вероятность того, что она вернётся к средним значениям или попытается пробить канал с другой стороны. Обратите внимание, что при сильных движениях рынка стратегия может дать несколько ложных сигналов, прежде чем появится правильный.\n\nПожалуйста, помните, что в торговле очень важно управлять рисками, и не забывайте ограничивать убытки, если ситуация на рынке меняется!</string>
     <string name="TechnicalAdvice_Indicators_StrongBuy">Активно покупать</string>
     <string name="TechnicalAdvice_Indicators_Buy">Покупать</string>
     <string name="TechnicalAdvice_Indicators_Neutral">Нейтрально</string>
@@ -1526,7 +1512,7 @@
     <string name="TechnicalAdvice_Details">Детали</string>
     <string name="Detectors_TokenDetectors">Детекторы токенов</string>
     <string name="Detectors_GeneralDetectors">Общие детекторы</string>
-    <string name="Detectors_IssuesCount">Запросы: %d</string>
+    <string name="Detectors_IssuesCount">Проблемы: %d</string>
     <!--Rate list-->
     <string name="RateList_TopGainers">Показывают рост</string>
     <string name="RateList_TopLosers">Теряют в цене</string>
@@ -1549,10 +1535,10 @@
     <string name="Widget_EnableAutostartWarning">Чтобы убедиться, что этот виджет работает правильно, необходимо включить автозапуск.</string>
     <!--Alert-->
     <string name="Alert_KeysInvalidatedTitle">Ошибка Android Keystore</string>
-    <string name="Alert_KeysInvalidatedDescription">Зашифрованные данные, держащие ваш кошелек недавно были аннулированы, потому что ваш экран блокировки Android был изменен</string>
+    <string name="Alert_KeysInvalidatedDescription">Зашифрованные данные вашего кошелька стали недействительными, потому что вы изменили экран блокировки Android</string>
     <string name="Alert_TitleWarning">Внимание</string>
-    <string name="Alert_CustomKeyboardIsUsed">Кажется, ваше устройство использует клавиатуру, не являющуюся по умолчанию. Неостановимый рекомендует выбрать на вашем устройстве клавиатуру по умолчанию, поскольку сторонние клавиатуры потенциально могут собирать и раскрывать информацию о пользователях. \n\nнажмите кнопку \'Пропустить\', если вы хотите продолжать использовать предпочитаемую вами клавиатуру.</string>
-    <string name="Alert_DeviceIsRootedWarning">Команда Unstoppable рекомендует запускать приложение только на телефонах, не имеющих рут (не выпущенных на jailbroken).\n\nПожалуйста, обратите внимание, когда вы используете устройство root, приложение больше не может гарантировать безопасность вашего криптовалюты от вредоносного программного обеспечения.</string>
+    <string name="Alert_CustomKeyboardIsUsed">Похоже, на вашем устройстве используется нестандартная клавиатура. Unstoppable рекомендует выбрать стандартную клавиатуру, поскольку сторонние клавиатуры потенциально могут собирать и раскрывать вводимые вами данные. \n\nНажмите кнопку \'Пропустить\', если хотите продолжать использовать свою клавиатуру.</string>
+    <string name="Alert_DeviceIsRootedWarning">Команда Unstoppable рекомендует использовать приложение только на телефонах без root-доступа (без джейлбрейка).\n\nОбратите внимание: на устройстве с root-доступом приложение не может гарантировать безопасность вашей криптовалюты от вредоносного программного обеспечения.</string>
     <!--OS Pin-->
     <string name="OSPin_Confirm_Title">PIN-код телефона</string>
     <string name="OSPin_Confirm_Desciption">Это приложение требует, чтобы на телефоне был включен пароль (экран блокировки).\n\nВы можете включить его в настройках Android.\n\nПожалуйста, обратите внимание, что после того, как вы отключили PIN-код на уровне ОС,  в безопасном хранилище вашего телефона ранее сохраненные данные стали недействительными. Поэтому Вам нужно восстановить ключи, чтобы вернуться к вашему кошельку.</string>
@@ -1562,7 +1548,7 @@
     <string name="Unlock_EnterPasscode">Введите код доступа</string>
     <string name="Unlock_BiometricScanner">Биометрический сканер</string>
     <string name="Unlock_BiometricScannerDisabled_Description">Введите пароль или повторите попытку позже</string>
-    <string name="Unlock_BiometricScannerDisabled_Info">Биометрический автор. отключен</string>
+    <string name="Unlock_BiometricScannerDisabled_Info">Биометрия отключена</string>
     <string name="Unlock_WalletDisabledUntil">Отключено до: %s</string>
     <string name="Unlock_AttemptsLeft">Осталось попыток: %s</string>
     <string name="Unlock_Random">Случайный</string>
@@ -1586,7 +1572,7 @@
     <string name="Contacts_AddressesCount">Адреса: %s</string>
     <string name="Contacts_NewContact">Новый контакт</string>
     <string name="Contacts_AddNewContact">Добавить новый контакт</string>
-    <string name="Contacts_NameHint">По названию</string>
+    <string name="Contacts_NameHint">Название</string>
     <string name="Contacts_AddAddress">Добавить адрес</string>
     <string name="Contacts_AddAddress_NewContact">Создать новый контакт</string>
     <string name="Contacts_AddAddress_ExistingContact">Добавить в существующий контакт</string>
@@ -1607,7 +1593,7 @@
     <string name="Hud_Text_Connected">Подключено</string>
     <string name="BirthdayDatePicker_Title">Выберите дату</string>
     <string name="BirthdayDatePicker_Description">Выберите приблизительную дату создания кошелька. \nВысота блока будет рассчитана автоматически.</string>
-    <string name="BackupManager_RestoreBackupDescription">Восстановите вашу учетную запись и данные приложения из файла резервной копии.</string>
+    <string name="BackupManager_RestoreBackupDescription">Восстановите кошелёк и данные приложения из файла резервной копии.</string>
     <string name="BackupManager_CreateBackupDescription">Создайте файл резервной копии ваших кошельков и данных приложения.</string>
     <string name="BackupManager_SelectItemsDescription">Выберите, что включить в резервную копию. Вы можете создать резервную копию всех или только выбранных элементов.</string>
     <string name="BackupManager_RestoreItemsDescription">Выберите, что восстановить. Вы можете восстановить все или только выбранные элементы.</string>
@@ -1617,7 +1603,7 @@
     <string name="BackupManager_CountWallets">кошельки: %d</string>
     <string name="AddZanoNode_AddNode">Добавить узел</string>
     <string name="AddZanoNode_NodeUrl">URL узла</string>
-    <string name="ZanoNodeSettings_Description">Выберите узел, который приложение Unstoppable должно использовать для синхронизации кошелька(ов).</string>
+    <string name="ZanoNodeSettings_Description">Выберите узел, который приложение Unstoppable будет использовать для синхронизации кошельков.</string>
     <string name="ZanoNodeSettings_AutoSelectDescription">Переключаться на другой узел, если выбранный не работает</string>
     <string name="LocalBackup_ProtectBackup">Защитить резервную копию</string>
     <string name="LocalBackup_ProtectBackupDescription">Создайте пароль для защиты файла резервной копии.</string>
@@ -1679,7 +1665,7 @@
     <string name="CreateNewWallet_PasskeyTerms">Условия Passkey-кошелька</string>
     <string name="CreateNewWallet_Standard">Стандартный</string>
     <string name="CreateNewWallet_Standard_Description">Резервная копия вручную</string>
-    <string name="CreateWallet_AddPassphrase">Добавить пароль-фразу</string>
+    <string name="CreateWallet_AddPassphrase">Добавить кодовую фразу</string>
     <string name="CreateWallet_AdvancedOptions">Расширенные настройки</string>
     <string name="CreateWallet_PassphraseOptional">Кодовая фраза (необязательно)</string>
     <string name="CreateWallet_PassphraseShortDescription">Добавляет дополнительную защиту вашему кошельку. Требуется вместе с фразой восстановления для восстановления доступа.</string>
@@ -1708,8 +1694,8 @@
     <string name="CoinPage_Buy">Купить</string>
     <string name="CoinPage_Sell">Продать</string>
     <string name="MoneroNodeSettings_AutoSelectDescription">Переключаться на другой узел, если выбранный не работает или намного медленнее</string>
-    <string name="Send_Memo_PublicWarning">Этот меморандум будет открыт в блокчейне.</string>
-    <string name="Send_Memo_EncryptedInfo">Этот меморандум зашифрован и видим только вам и получателю.</string>
+    <string name="Send_Memo_PublicWarning">Это мемо будет публичным в блокчейне.</string>
+    <string name="Send_Memo_EncryptedInfo">Это мемо зашифровано и видно только вам и получателю.</string>
     <string name="Send_Memo_OffchainInfo">Сохранено только на этом устройстве — не в блокчейне.</string>
     <string name="AddMoneroNode_Error_PortRequired">URL узла должен включать порт, например https://node.com:18081</string>
     <string name="ManageAccounts_ManageWallet">Управление кошельком</string>
@@ -1717,17 +1703,17 @@
     <string name="Monero_Accounts">Счета</string>
     <string name="Monero_NewAccount">Новый счет</string>
     <string name="Monero_RenameAccount">Переименовать счет</string>
-    <string name="Monero_AccountName">Имя</string>
+    <string name="Monero_AccountName">Название</string>
     <string name="Monero_Accounts_Description">Счета - это отдельные разделы одного кошелька Monero. Баланс, транзакции, получение и отправка применяются к выбранному счету. Перемещение средств между счетами - это обычная внутрицепочечная транзакция с сетевой комиссией.</string>
     <string name="Passkey_ProviderAttention_Title">Проверьте своего поставщика Passkey</string>
     <string name="Passkey_ProviderAttention_Description">Ваш поставщик passkey не смог завершить запрос. Откройте приложение или учетную запись, в которой хранятся ваши passkeys, завершите все необходимые входы или проверки и повторите попытку.</string>
     <string name="Passkey_ProviderAttention_Gpm_Description">Google Password Manager необходимо разблокировать перед использованием ключей доступа.\n\n1. Откройте Настройки → Google → Управление аккаунтом Google или просто откройте Chrome, вошедший в этот аккаунт, и найдите запрос \"Подтвердите, что это вы\" или парольную фразу. Введите вашу парольную фразу синхронизации (или PIN-код или узор вашего старого устройства при запросе).\n\n2. Кроме того, вы можете открыть Google Password Manager напрямую (Настройки → Пароли и аккаунты или passwordmanager.google.com в Chrome) – он покажет запрос разблокировки, если хранилище заблокировано.\n\n3. Если вы забыли пользовательскую парольную фразу, единственный способ, который предлагает Google, – это сброс данных синхронизации (Настройки Chrome → \"Сбросить синхронизацию\"), что удаляет парольную фразу.\n\n4. Затем попробуйте снова.</string>
     <string name="Swap_RecipientAddress_Description">Кошелек, который получит обменённые средства.</string>
     <string name="Swap_RecipientAddress_EnterAddress">Введите адрес %s</string>
-    <string name="Swap_RecipientAddress_TransparentZcashRequired">Выбранный поставщик может доставить только на прозрачный (t-) адрес Zcash</string>
+    <string name="Swap_RecipientAddress_TransparentZcashRequired">Выбранный провайдер может доставить только на transparent-адрес Zcash (t-)</string>
     <string name="Swap_RecipientAddress_NoTrustline">Адрес получателя не имеет доверительной линии %s и не может его получить</string>
     <string name="WalletConnect_Verify_Mismatch_Title">Обнаружена подделка!</string>
-    <string name="WalletConnect_Verify_Mismatch">Этот запрос поступает с %s, что не соответствует сайту, выдающему себя за него. Это распространённая техника фишинга.</string>
+    <string name="WalletConnect_Verify_Mismatch">Этот запрос поступил с %s, а это не тот сайт, за который он себя выдаёт. Это распространённый метод фишинга.</string>
     <string name="WalletConnect_Verify_Mismatch_NoOrigin">Этот запрос поступает с сайта, отличного от того, за который он выдаёт себя. Это распространённая техника фишинга.</string>
     <string name="WalletConnect_Verify_Scam_Title">Известная афера!</string>
     <string name="WalletConnect_Verify_Scam">Этот сайт находится в списке известных вредоносных доменов. Подключение очень вероятно обойдётся вам в деньги.</string>
@@ -1744,7 +1730,7 @@
     <string name="WalletConnect_Permit_SignatureValid">Подпись действительна до</string>
     <string name="Balance_Zcash_MigrationRequired">Миграция обязательна</string>
     <string name="Balance_Zcash_Migration_Title">Миграция на Ironwood</string>
-    <string name="Balance_Zcash_Migration_Description">Zcash был обновлен до нового защищённого пула. Ваш защищённый баланс должен быть перенесён на этот новый пул, чтобы остаться полностью анонимным в будущих транзакциях.\n\nОбратите внимание, что транзакции миграции не полностью анонимны и раскрывают вовлечённые суммы.\n\nДля сохранения высокого уровня приватности рекомендуем использовать VPN или TOR при выполнении транзакций миграции.</string>
+    <string name="Balance_Zcash_Migration_Description">Zcash перешёл на новый shielded-пул. Ваш shielded-баланс нужно перенести в этот новый пул, чтобы будущие транзакции оставались полностью анонимными.\n\nОбратите внимание: транзакции миграции не полностью анонимны и раскрывают переводимые суммы.\n\nЧтобы сохранить высокий уровень приватности, при выполнении транзакций миграции можно использовать VPN или Tor.</string>
     <string name="Balance_Zcash_Migration_Migrate">Перенести</string>
     <string name="Zcash_Migration_Confirm_Title">Подтвердить миграцию</string>
     <string name="Transactions_Migrate">Перенести</string>
@@ -1781,7 +1767,7 @@
     <string name="PrivateSend_Caution_ProviderSuspended">Поставщик приватных переводов временно недоступен.</string>
     <string name="PrivateSend_Caution_NetworkError">Не удалось подключиться к поставщику приватных переводов. Проверьте ваше соединение и повторите попытку.</string>
     <string name="PrivateSend_Caution_TokenUnsupported">Приватный перевод больше не доступен для этого токена.</string>
-    <string name="PrivateSend_Caution_AttachmentUnsupported">Этот приватный маршрут требует тег транзакции, который это хранилище не может присоединить. Private Send недоступен для этого токена.</string>
+    <string name="PrivateSend_Caution_AttachmentUnsupported">Этот приватный маршрут требует тег транзакции, который этот кошелёк не может добавить. Приватная отправка недоступна для этого токена.</string>
     <string name="PrivateSend_Caution_BufferUnknown">Показанная комиссия является верхней оценкой; финальная стоимость может быть ниже.</string>
     <string name="PrivateSend_NotAvailable">Заметка недоступна, когда включена функция Private Send.</string>
     <string name="NetworkSettings_AutoSelect">Автоматический выбор</string>
@@ -1804,8 +1790,8 @@
     <string name="WalletConnect_Stellar_Op_BuyOffer">Предложение покупки</string>
     <string name="WalletConnect_Stellar_Op_SetOptions">Изменить параметры счета</string>
     <string name="WalletConnect_Stellar_Amount">Сумма</string>
-    <string name="WalletConnect_Stellar_MaxSent">Максимум отправлено</string>
-    <string name="WalletConnect_Stellar_MinReceived">Минимум получено</string>
+    <string name="WalletConnect_Stellar_MaxSent">Максимум к отправке</string>
+    <string name="WalletConnect_Stellar_MinReceived">Минимум к получению</string>
     <string name="WalletConnect_Stellar_Received">Получено</string>
     <string name="WalletConnect_Stellar_Asset">Актив</string>
     <string name="WalletConnect_Stellar_AssetIssuer">Эмитент актива</string>
@@ -1820,10 +1806,10 @@
     <string name="WalletConnect_Stellar_SetOptions">Этот запрос изменяет подписантов, пороги или флаги вашего аккаунта. Утверждение этого может передать контроль над вашим аккаунтом кому-то другому. Продолжайте только если вы полностью доверяете этому приложению.</string>
     <string name="WalletConnect_Stellar_ForeignSource">Эта транзакция предназначена для другого аккаунта, а не вашего активного кошелька.</string>
     <string name="Swap_DepositAddress">Адрес депозита</string>
-    <string name="Swap_DepositAddress_Description">Адрес поставщика, на который отправляются ваши средства для этого свопа. Он предоставляется поставщиком свопа; замененные средства затем доставляются получателю.</string>
-    <string name="Swap_DepositMemo">Заметка о депозите</string>
-    <string name="Swap_DepositMemo_Description">Заметка, прикрепленная к депозиту, чтобы поставщик мог сопоставить ее с этим своппом. Она предоставляется поставщиком своппа.</string>
-    <string name="WalletConnect_Solana_UnknownInstructions_Title">Невыводимые действия</string>
+    <string name="Swap_DepositAddress_Description">Адрес провайдера, на который отправляются ваши средства для этого обмена. Его предоставляет провайдер обмена; затем обменянные средства доставляются получателю.</string>
+    <string name="Swap_DepositMemo">Мемо для депозита</string>
+    <string name="Swap_DepositMemo_Description">Мемо, прикреплённое к депозиту, чтобы провайдер мог сопоставить его с этим обменом. Оно предоставляется провайдером обмена.</string>
+    <string name="WalletConnect_Solana_UnknownInstructions_Title">Неотображаемые действия</string>
     <string name="WalletConnect_Solana_UnknownInstructions">Кроме того, что показано, эта транзакция вызывает программы, эффект которых этот кошелек не может отобразить. Они могут перемещать или делегировать ваши средства. Продолжайте только если вы полностью доверяете этому приложению.</string>
     <string name="WalletConnect_Stellar_Signer">Подписант</string>
     <string name="WalletConnect_Stellar_SignerWeight">Вес подписанта</string>
@@ -1869,7 +1855,7 @@
     <string name="CrossPay_YouWillPay_Info">Сумма, которая будет снята с вашего кошелька для финансирования этого платежа, включая комиссию поставщика и возвратный резерв. Комиссия сети взимается отдельно.</string>
     <string name="Send_Utxos_Description">Вручную выберите, какие монеты потратить в транзакции.</string>
     <string name="Send_InputsOutputs_Description">Изменяет структуру входов и выходов транзакции.</string>
-    <string name="Send_TimeLock">Временная блокировка</string>
+    <string name="Send_TimeLock">Time Lock</string>
     <string name="Send_Error_MinimumAmount_Title">Минимальная сумма</string>
     <string name="Send_Error_MinimumAmount_Description">Минимальная сумма должна быть %s</string>
     <string name="PrivateSend_Tab_Description">Private Send скрывает прямую связь в блокчейне между вашим адресом и получателем через конфиденциального посредника.</string>
@@ -1925,12 +1911,12 @@
     <string name="NearAccount_ContractWarning">На этом аккаунте развёрнут смарт-контракт. В зависимости от кода он может переводить средства аккаунта. Продолжайте, только если знаете, что он делает.</string>
     <string name="NearAccount_AccessLost">У этой фразы восстановления больше нет доступа к этому аккаунту. Возможно, доступ удалили в другом кошельке.</string>
     <string name="NearSend_NotFullAccessKey">У этой фразы восстановления только ограниченный доступ к этому аккаунту, и она не может отправлять средства.</string>
-    <string name="Zcash_ShieldToSend">Выполнить shielding ZEC для отправки</string>
-    <string name="Zcash_ShieldToSwap">Выполнить shielding ZEC для обмена</string>
+    <string name="Zcash_ShieldToSend">Shield ZEC для отправки</string>
+    <string name="Zcash_ShieldToSwap">Shield ZEC для обмена</string>
     <string name="Zcash_Shielding">Shielding ZEC</string>
-    <string name="Zcash_ShieldZec">Shielding ZEC</string>
+    <string name="Zcash_ShieldZec">Shield ZEC</string>
     <string name="Zcash_ConfirmShielding">Подтвердить shielding</string>
-    <string name="Zcash_ToShieldedAddress">На ваш shielded адрес</string>
+    <string name="Zcash_ToShieldedAddress">На ваш shielded-адрес</string>
     <string name="Swap_EnableToken">Активировать %s</string>
     <string name="NearSend_ReceiverIsTokenContract">Это адрес контракта токена, а не кошелёк. Отправленные сюда токены нельзя вернуть.</string>
     <string name="NearSend_ReceiverCheckFailed">Не удалось проверить, существует ли этот аккаунт. Проверьте подключение и попробуйте снова.</string>
