@@ -1,0 +1,191 @@
+package io.horizontalsystems.walletkit.modules.thorchainbond
+
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import io.horizontalsystems.designkit.components.ButtonVariant
+import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
+import io.horizontalsystems.walletkit.modules.nav3.HSPage
+import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
+import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
+import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
+import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetHeaderV3
+import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.ButtonsStack
+import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
+import io.horizontalsystems.walletkit.uiv3.components.cell.CellPrimary
+import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightInfo
+import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightNavigation
+import io.horizontalsystems.walletkit.uiv3.components.cell.hs
+import io.horizontalsystems.walletkit.uiv3.components.info.TextBlock
+import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+
+/** The wallet's bonded RUNE, per node, and the way into bonding and unbonding. */
+@Serializable
+data class ThorchainBondsPage(val wallet: Wallet) : HSPage() {
+
+    @Composable
+    override fun GetContent(navigation: HSNavigation) {
+        val viewModel = viewModel<ThorchainBondsViewModel>(factory = ThorchainBondModule.BondsFactory(wallet))
+        ThorchainBondsScreen(navigation, viewModel)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ThorchainBondsScreen(
+    navigation: HSNavigation,
+    viewModel: ThorchainBondsViewModel,
+) {
+    val uiState = viewModel.uiState
+    val wallet = viewModel.wallet
+    val coroutineScope = rememberCoroutineScope()
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    var selected by remember { mutableStateOf<ThorchainBondViewItem?>(null) }
+
+    fun open(action: BondAction, nodeAddress: String?) {
+        navigation.slideFromRight(
+            ThorchainBondFormPage(ThorchainBondFormPage.Input(wallet, action, nodeAddress))
+        )
+    }
+
+    HSScaffold(
+        title = stringResource(R.string.Thorchain_Bond_Title),
+        onBack = navigation::removeLastOrNull,
+        bottomBar = if (uiState.canAct) {
+            {
+                ButtonsGroupVertical {
+                    // The nodes that whitelisted this address are listed and are the way to bond to
+                    // them; the button is for a node the list does not show (yet).
+                    val hasNodes = uiState.bonds.isNotEmpty()
+                    HSButton(
+                        modifier = Modifier.fillMaxWidth(),
+                        title = stringResource(
+                            if (hasNodes) R.string.Thorchain_Bond_AnotherNode else R.string.Transactions_Bond
+                        ),
+                        variant = if (hasNodes) ButtonVariant.Secondary else ButtonVariant.Primary,
+                        onClick = { open(BondAction.Bond, null) }
+                    )
+                }
+            }
+        } else {
+            null
+        },
+    ) {
+        LazyColumn(modifier = Modifier.fillMaxWidth()) {
+            item {
+                TextBlock(text = stringResource(R.string.Thorchain_Bond_Description))
+            }
+
+            if (uiState.bonds.isEmpty()) {
+                item {
+                    TextBlock(text = stringResource(R.string.Thorchain_Bond_Empty))
+                }
+            } else {
+                item {
+                    BoxBordered(top = true, bottom = true) {
+                        CellPrimary(
+                            middle = {
+                                CellMiddleInfo(eyebrow = stringResource(R.string.Transactions_Bonded).hs)
+                            },
+                            right = {
+                                CellRightInfo(title = uiState.total.hs)
+                            },
+                            backgroundColor = ComposeAppTheme.colors.lawrence,
+                        )
+                    }
+                }
+
+                items(uiState.bonds, key = { it.nodeAddress }) { bond ->
+                    BoxBordered(bottom = true) {
+                        CellPrimary(
+                            middle = {
+                                CellMiddleInfo(
+                                    title = bond.title.hs,
+                                    subtitle = bond.status.hs,
+                                )
+                            },
+                            right = {
+                                if (uiState.canAct) {
+                                    CellRightNavigation(subtitle = bond.amount.hs(color = ComposeAppTheme.colors.leah))
+                                } else {
+                                    CellRightInfo(title = bond.amount.hs)
+                                }
+                            },
+                            backgroundColor = ComposeAppTheme.colors.lawrence,
+                            onClick = if (uiState.canAct) {
+                                {
+                                    // with nothing bonded there is one thing to do, so no sheet to choose from
+                                    if (bond.hasBond) selected = bond else open(BondAction.Bond, bond.nodeAddress)
+                                }
+                            } else {
+                                null
+                            },
+                        )
+                    }
+                }
+            }
+
+            item {
+                VSpacer(32.dp)
+            }
+        }
+    }
+
+    selected?.let { bond ->
+        fun close(then: () -> Unit = {}) {
+            coroutineScope.launch {
+                sheetState.hide()
+                selected = null
+                then()
+            }
+        }
+
+        BottomSheetContent(
+            onDismissRequest = { selected = null },
+            sheetState = sheetState,
+        ) {
+            BottomSheetHeaderV3(
+                image72 = painterResource(R.drawable.lock_24),
+                title = bond.title,
+            )
+            TextBlock(
+                text = "${bond.status} · ${bond.amount}",
+                textAlign = TextAlign.Center,
+            )
+            ButtonsStack {
+                HSButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    title = stringResource(R.string.Thorchain_Bond_BondMore),
+                    onClick = { close { open(BondAction.Bond, bond.nodeAddress) } }
+                )
+                HSButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    title = stringResource(R.string.Transactions_Unbond),
+                    variant = ButtonVariant.Secondary,
+                    onClick = { close { open(BondAction.Unbond, bond.nodeAddress) } }
+                )
+            }
+        }
+    }
+}

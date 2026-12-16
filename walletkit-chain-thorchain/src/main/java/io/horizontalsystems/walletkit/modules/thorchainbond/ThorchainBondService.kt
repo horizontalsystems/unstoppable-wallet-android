@@ -1,0 +1,161 @@
+package io.horizontalsystems.walletkit.modules.thorchainbond
+
+import io.horizontalsystems.walletkit.core.ServiceState
+import io.horizontalsystems.walletkit.core.adapters.ThorchainAdapter
+import io.horizontalsystems.walletkit.core.adapters.ThorchainNode
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import java.math.BigDecimal
+
+/**
+ * Input and rules of a bond or an unbond.
+ *
+ * THORChain enforces these rules on-chain, and a transaction that breaks one still costs the
+ * network fee. They are checked here first, against the node's current state, so the user is told
+ * why instead of paying to find out.
+ */
+class ThorchainBondService(
+    private val adapter: ThorchainAdapter,
+    private val action: BondAction,
+    nodeAddress: String?,
+) : ServiceState<ThorchainBondService.State>() {
+
+    private enum class NodeState { None, Loading, Loaded, NotANode, Failed }
+
+    private var coroutineScope: CoroutineScope? = null
+    private var nodeJob: Job? = null
+
+    @Volatile
+    private var nodeAddress: String? = nodeAddress
+
+    @Volatile
+    private var node: ThorchainNode? = null
+
+    @Volatile
+    private var nodeState = NodeState.None
+
+    @Volatile
+    private var amount: BigDecimal? = null
+
+    fun start(coroutineScope: CoroutineScope) {
+        this.coroutineScope = coroutineScope
+        loadNode()
+    }
+
+    fun setNodeAddress(nodeAddress: String) {
+        if (nodeAddress == this.nodeAddress && nodeState != NodeState.Failed) return
+
+        this.nodeAddress = nodeAddress
+        loadNode()
+    }
+
+    fun setAmount(amount: BigDecimal?) {
+        if (amount == this.amount) return
+
+        this.amount = amount
+        emitState()
+    }
+
+    suspend fun send(): String {
+        val nodeAddress = checkNotNull(nodeAddress)
+        val amount = checkNotNull(amount)
+
+        return when (action) {
+            BondAction.Bond -> adapter.bond(nodeAddress, amount)
+
+            // Zero asks for the whole bond. The node adds rewards to the bond over time, so the
+            // amount known here can already be short of it; asking for "all" leaves no remainder.
+            BondAction.Unbond -> {
+                val bonded = availableBalance()
+                adapter.unbond(nodeAddress, if (bonded != null && amount >= bonded) BigDecimal.ZERO else amount)
+            }
+        }
+    }
+
+    private fun loadNode() {
+        val nodeAddress = nodeAddress ?: return
+
+        nodeJob?.cancel()
+        node = null
+        nodeState = NodeState.Loading
+        emitState()
+
+        nodeJob = coroutineScope?.launch(Dispatchers.IO) {
+            try {
+                val loaded = adapter.nodeInfo(nodeAddress)
+                node = loaded
+                nodeState = if (loaded == null) NodeState.NotANode else NodeState.Loaded
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                nodeState = NodeState.Failed
+            }
+            emitState()
+        }
+    }
+
+    // what the amount is taken from: spendable RUNE less the fee, or the bond on the node
+    private fun availableBalance(): BigDecimal? = when (action) {
+        BondAction.Bond -> (adapter.availableBalance - adapter.fee).coerceAtLeast(BigDecimal.ZERO)
+        BondAction.Unbond -> node?.bonded
+            ?: adapter.bonds.firstOrNull { it.nodeAddress == nodeAddress }?.amount
+    }
+
+    private fun error(): BondError? {
+        val node = node
+        val amount = amount
+        val availableBalance = availableBalance()
+
+        return when {
+            nodeState == NodeState.NotANode -> BondError.NotANode
+            nodeState == NodeState.Failed -> BondError.NodeUnavailable
+            node != null && action == BondAction.Bond && !node.canBond -> BondError.NotWhitelisted
+            node != null && action == BondAction.Bond && !node.status.canBond -> BondError.NodeReady
+            node != null && action == BondAction.Unbond && !node.status.canUnbond -> BondError.NodeActive
+            // an unbond moves no coins, but still pays the fee from spendable RUNE
+            adapter.availableBalance < adapter.fee -> BondError.InsufficientFee
+            amount != null && availableBalance != null && amount > availableBalance -> BondError.InsufficientBalance
+            else -> null
+        }
+    }
+
+    override fun createState(): State {
+        val error = error()
+        val amount = amount
+
+        return State(
+            nodeAddress = nodeAddress,
+            node = node,
+            nodeLoading = nodeState == NodeState.Loading,
+            availableBalance = availableBalance(),
+            amount = amount,
+            fee = adapter.fee,
+            error = error,
+            canProceed = node != null && error == null && amount != null && amount.signum() > 0,
+        )
+    }
+
+    data class State(
+        val nodeAddress: String?,
+        val node: ThorchainNode?,
+        val nodeLoading: Boolean,
+        val availableBalance: BigDecimal?,
+        val amount: BigDecimal?,
+        val fee: BigDecimal,
+        val error: BondError?,
+        val canProceed: Boolean,
+    )
+}
+
+enum class BondError {
+    NotANode,
+    NodeUnavailable,
+    NotWhitelisted,
+    NodeReady,
+    NodeActive,
+    InsufficientFee,
+    InsufficientBalance,
+}
