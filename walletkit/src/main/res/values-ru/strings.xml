@@ -27,7 +27,7 @@
     <string name="Button_Later">Позже</string>
     <string name="Button_Done">Готово</string>
     <string name="Button_Retry">Повторить</string>
-    <string name="Button_Change">Изменить</string>
+    <string name="Button_Change">Сдача</string>
     <string name="Button_Add">Добавить</string>
     <string name="Button_Confirm">Подтвердить</string>
     <string name="Button_Refresh">Обновить</string>
@@ -73,7 +73,7 @@
     <string name="AccountRecovery_Note">Примечание</string>
     <string name="AccountRecovery_MigrationRecommended">Похоже, этот кошелек использует нестандартный символ в списке мнемонических слов и/или парольной фразе. Если вы не видите баланс или транзакции, пожалуйста, прочтите подробности ниже.
 \n\nПОЖАЛУЙСТА НАЖМИТЕ, ЧТОБЫ ПОЛУЧИТЬ БОЛЬШЕ ИНФОРМАЦИИ</string>
-    <string name="AccountRecovery_MigrationRequired">Это нестандартный кошелек.\n\nНАЖМИТЕ, ЧТОБЫ ПОЛУЧИТЬ БОЛЬШЕ ИНФОРМАЦИИ</string>
+    <string name="AccountRecovery_MigrationRequired">Это нестандартный кошелёк. Пожалуйста, перейдите на стандартный кошелёк, чтобы избежать риска потери средств.\n\nНАЖМИТЕ, ЧТОБЫ ПОЛУЧИТЬ БОЛЬШЕ ИНФОРМАЦИИ</string>
     <!--Rooted Device-->
     <string name="RootedDevice_Button_Understand">Я понимаю</string>
     <!--Welcome-->
@@ -344,7 +344,7 @@
     <string name="Balance_Receive_UsedAddresses">Использованные адреса</string>
     <string name="Balance_Receive_UsedAddressesDescriptoin">%s адресов изменены для повышения конфиденциальности и безопасности. Ниже приведен список использованных адресов в этом кошельке.</string>
     <string name="Balance_Receive_ReceiveAddresses">Адреса для получения</string>
-    <string name="Balance_ReceiveAddress">Адрес получателя</string>
+    <string name="Balance_ReceiveAddress">Адрес для получения</string>
     <string name="Balance_Receive_ChangeAddresses">Адрес-сдача</string>
     <string name="Balance_ReceiveHint_Search">Поиск</string>
     <string name="Balance_Receive_ActivationRequired">Чтобы получить адрес, необходимо активировать токен. Требуется Stellar сеть.</string>
@@ -456,18 +456,18 @@
     <string name="FeeSettings_RiskOfGettingStuckLegacy_Title">Риски</string>
     <string name="FeeSettings_RiskOfGettingStuckLegacy">Обработка транзакции может отложиться на некоторое время, или транзакцию могут полностью отклонить.</string>
     <string name="FeeSettings_RiskOfGettingStuck_Title">Риски</string>
-    <string name="FeeSettings_RiskOfGettingStuck">Для обеспечения быстрого исполнения транзакции максимальная комиссия (вычитается макс. Совет майнера) должен быть выше, чем текущий базовый тариф комиссии. Если транзакция не может оставаться в ожидании до тех пор, пока не будет выполнено условие.</string>
+    <string name="FeeSettings_RiskOfGettingStuck">Для быстрого выполнения транзакции максимальная ставка комиссии (за вычетом макс. чаевых майнеру) должна быть выше текущей базовой ставки комиссии. В противном случае транзакция может оставаться в ожидании, пока это условие не будет выполнено.</string>
     <string name="FeeSettings_Overpricing_Title">Слишком высокая комиссия</string>
     <string name="FeeSettings_Overpricing">Установленная комиссия за транзакцию больше чем требуется для обработки этой транзакции.</string>
     <string name="FeeSettings_FeeRate">Ставка комиссии (SAT/BYTE)</string>
-    <string name="FeeSettings_FeeRate_Info">При отправке транзакции вы должны оплатить сетевую плату. Работник сети, чем больше комиссия.
-        \n\nНеостановимый кошелек предлагает оптимальную комиссию для подтверждения вашей транзакции в разумные сроки. Вы можете увеличить или уменьшить это значение.
-        \n\nУстановка комиссии может привести к тому, что ваша транзакция будет оставаться в ожидании долгого времени или даже быть отклонена. Для более быстрого подтверждения, используйте более высокую комиссию.</string>
+    <string name="FeeSettings_FeeRate_Info">При отправке транзакции вы должны оплатить комиссию сети. Чем больше загружена сеть, тем выше комиссия.
+        \n\nUnstoppable Wallet предлагает оптимальную комиссию, чтобы ваша транзакция подтвердилась в разумные сроки. Вы можете увеличить или уменьшить это значение.
+        \n\nСлишком низкая комиссия может привести к тому, что ваша транзакция будет долго оставаться в ожидании или даже будет отклонена. Для более быстрого подтверждения используйте более высокую комиссию.</string>
     <!--Fee Info -->
     <string name="FeeInfo_Title">Скорость транзакции</string>
     <string name="FeeInfo_Description">Пользователи блокчейнов для Bitcoin и Ethereum должны оплачивать сетевые комиссии при отправке транзакций. Комиссии обычно выше при обработке большего количества транзакций в сети и ниже при меньшей занятости блокчейна.</string>
     <string name="FeeInfo_Slow">Медленно</string>
-    <string name="FeeInfo_SlowDescription">Выбор значения из этого диапазона может привести к откладыванию обработки транзакции на некоторое время или ее полному отклонению. Чем меньше размер транзакции, тем дольше займет процесс ее подтверждения.</string>
+    <string name="FeeInfo_SlowDescription">Выбор значения из этого диапазона может привести к тому, что транзакция будет часами оставаться в ожидании или будет отклонена. Чем меньше значение комиссии, тем дольше транзакция будет подтверждаться.</string>
     <string name="FeeInfo_Average">Рекомендовано</string>
     <string name="FeeInfo_AverageDescription">Обычно для этого диапазона комиссий характерна обработка транзакций в течение нескольких минут/часа для Bitcoin и в течение нескольких минут для Ethereum.</string>
     <string name="FeeInfo_Fast">Быстро</string>
@@ -573,7 +573,7 @@
     <string name="Swap_ProviderRisk_Risky">Риски</string>
     <string name="Swap_ProviderRisk_Unknown">Неизвестен</string>
     <string name="Swap_ProviderRisk_AlertTitle">Высокий риск заморозки!</string>
-    <string name="Swap_ProviderRisk_AlertBody">Провайдер для этого конкретного обмена (%s) предупредил, что этот обмен скорее всего будет отклонен или даже может заморожен. Вернитесь назад и выберите другого поставщика подкачки.</string>
+    <string name="Swap_ProviderRisk_AlertBody">Провайдер этого обмена (%s) предупредил, что обмен, скорее всего, будет отклонён, а средства могут быть даже заморожены. Вернитесь назад и выберите другого провайдера обмена.</string>
     <string name="Swap_AmlRisk_Title">Обнаружен риск</string>
     <string name="Swap_AmlRisk_Description">Для данной транзакции выявлены потенциальные риски. Во время обработки ваши средства могут быть отклонены или ограничены. Пожалуйста, выберите другой маршрут.</string>
     <string name="Swap_AmlRisk_Button">Выбрать другой маршрут</string>
@@ -619,10 +619,10 @@
     <string name="SwapDefense_PriceImpact_Forbidden_Title">Неблагоприятная цена!</string>
     <string name="SwapDefense_PriceImpact_Forbidden_Description">Этот обмен приведет к крупным потерям (-%s%%) из-за очень низкой ликвидности.</string>
     <string name="SwapDefense_Safe_Title">Защищено</string>
-    <string name="SwapDefense_Safe_Description">Я блокирую ботов принимать значение в своем.</string>
+    <string name="SwapDefense_Safe_Description">Я не даю ботам забирать часть средств при вашем обмене.</string>
     <string name="SwapConfirm_SwapProtection">Защита обмена</string>
     <string name="SwapConfirm_Mev">MEV</string>
-    <string name="SwapConfirm_MevDescription">Включите защиту, чтобы защитить подкачку и избежать потери значения для ботов.</string>
+    <string name="SwapConfirm_MevDescription">Включите защиту, чтобы обезопасить свой обмен и не потерять средства из-за ботов.</string>
     <string name="SwapError_FailedToFetchQuote">Не удалось получить данные.</string>
     <!-- Swap Settings -->
     <string name="SwapSettings_SlippageTitle">Допустимое отклонение</string>
@@ -630,10 +630,10 @@
     <string name="SwapSettings_Apply">Применить</string>
     <string name="SwapSettings_Error_SlippageZero">Нулевое отклонение</string>
     <string name="SwapSettings_Error_SlippageTooLow">Ваша транзакция, скорее всего, не удастся.</string>
-    <string name="SwapSettings_Error_SlippageTooHigh">Сопротивление скольжению не может превышать %s%%</string>
+    <string name="SwapSettings_Error_SlippageTooHigh">Допустимое отклонение не может превышать %s%%</string>
     <string name="SwapSettings_Error_InvalidAddress">Неверный адрес</string>
     <string name="SwapSettings_Error_InvalidBlockchainAddress">Неверный %s адрес</string>
-    <string name="SwapSettings_Warning_UnusualSlippage">Ваша транзакция может быть авансированной</string>
+    <string name="SwapSettings_Warning_UnusualSlippage">Вашу транзакцию могут опередить (frontrun)</string>
     <string name="SwapSort_BestRate">Лучший курс</string>
     <string name="SwapSort_BestTime">Самый быстрый</string>
     <string name="RiskLevel_ProviderRiskLevel">Оценка маршрута</string>
@@ -662,7 +662,7 @@
     <string name="Button_View">Просмотр</string>
     <!--Approve-->
     <string name="Approve_RevokeAndApproveInfo">Вы можете обменять %s, или вам нужно отозвать и утвердить новую сумму</string>
-    <string name="Approve_Spender">Покупатель</string>
+    <string name="Approve_Spender">Кто сможет тратить</string>
     <string name="Approve_YouRevoke">Вы отменяете</string>
     <string name="Approve_Allowance">Допустимая сумма</string>
     <!--Swap Unlock Access-->
@@ -729,11 +729,11 @@
     <string name="TransactionInfo_Date">Дата</string>
     <string name="TransactionInfo_Id">ID Транзакции</string>
     <string name="TransactionInfo_Service">Сервис</string>
-    <string name="TransactionInfo_RawTransaction">Неподтвержденная транзакция</string>
+    <string name="TransactionInfo_RawTransaction">Необработанные данные транзакции</string>
     <string name="TransactionInfo_ContactName">Имя контакта</string>
     <string name="TransactionInfo_To">Кому</string>
     <string name="TransactionInfo_From">От</string>
-    <string name="TransactionInfo_Spender">Покупатель</string>
+    <string name="TransactionInfo_Spender">Кто сможет тратить</string>
     <string name="TransactionInfo_LockedUntil">Заблокировано до %s</string>
     <string name="TransactionInfo_UnlockedAt">Разблокировано %s</string>
     <string name="TransactionInfo_RecipientHash">Получатель</string>
@@ -975,7 +975,7 @@
     <string name="SettingsSecurity_SortingBip69">Детерминированный Bip69</string>
     <string name="SettingsSecurity_SortingBip69Description">Лексикографическая индексация</string>
     <string name="SettingsSecurity_SyncModeBlockchair">Blockchair API</string>
-    <string name="SettingsSecurity_SyncModeBlockchairDescription">Быстрый, Конфиденциальный, Централизованный</string>
+    <string name="SettingsSecurity_SyncModeBlockchairDescription">Очень быстро</string>
     <string name="SettingsSecurity_SyncModeHybridDescription">Быстро</string>
     <string name="SettingsSecurity_SyncModeBlockchain">Блокчейн</string>
     <string name="SettingsSecurity_SyncModeBlockchainDescription">Медленно, приватно</string>
@@ -1228,7 +1228,7 @@
     <string name="TronPrivateKey_Title">Приватный ключ TRON</string>
     <string name="EvmPrivateKey_ShowPrivateKey">Нажмите, чтобы показать приватный ключ</string>
     <!-- Stellar Secret Key -->
-    <string name="StellarSecretKey_Title">Звёздный Секретный Ключ</string>
+    <string name="StellarSecretKey_Title">Секретный ключ Stellar</string>
     <string name="StellarSecretKey_ShowSecretKey">Нажмите, чтобы показать секретный ключ</string>
     <!-- Bip32 Root Key -->
     <string name="Bip32RootKey">BIP32 Root ключ</string>
@@ -1246,7 +1246,7 @@
     <string name="PrivateKeys_Bip32RootKeyDescription">Мастер приватный ключ кошелька. Даёт полный контроль над всеми производными счетами и активами.</string>
     <string name="PrivateKeys_AccountExtendedPrivateKey">Account Extended Private Key</string>
     <string name="PrivateKeys_AccountExtendedPrivateKeyDescription">Даёт полный контроль над биткойнами и другими UTXO активами (например, Litecoin, Bitcoin Cash, Dash) в этом кошельке.</string>
-    <string name="PrivateKeys_NeverShareWarning">Никогда ни с кем не делитесь вашей фразой восстановления. Команда Unstoppable никогда не запросит вашу фразу восстановления.</string>
+    <string name="PrivateKeys_NeverShareWarning">Никогда ни с кем не делитесь этим ключом. Служба поддержки Unstoppable Wallet никогда его не запросит.</string>
     <string name="PrivateKeys_MoneroPrivateKey">Приватные ключи Monero</string>
     <string name="PrivateKeys_MoneroPrivateKeyDescription">Даёт полный контроль над активами Monero (XMR) в пределах этого кошелька, включая возможность тратить средства.</string>
     <string name="MoneroKeyType">Тип</string>
@@ -1371,9 +1371,9 @@
     <string name="CoinPage_Indicators">Индикаторы</string>
     <string name="CoinPage_MovingAverages">Скользящие средние</string>
     <string name="CoinPage_OscillatorsSettings">Оскулляторы</string>
-    <string name="CoinPage_EmaSettingsDescription">В EMA, SMA и WMA используются средние значения для технического анализа:\n\nEMA подчеркивает последние цены для более быстрых реакций.\nСредние цены SMA для общего представления тренда.\nЧувствительность и шумовое снижение ВМА в результате линейного взвешивания последних данных.</string>
+    <string name="CoinPage_EmaSettingsDescription">EMA, SMA и WMA — скользящие средние, которые используются в техническом анализе:\n\nEMA придаёт больший вес последним ценам и быстрее реагирует.\nSMA усредняет цены и показывает общий тренд.\nWMA сочетает чувствительность и снижение шума за счёт линейного взвешивания последних данных.</string>
     <string name="CoinPage_RsiSettingsDescription">Индекс относительной силы (RSI) - это колебатель импульса, который измеряет скорость и изменения цен, определяющий перекупленные (более 70) или перепродаваемые (менее 30) рыночные условия. Она также может обнаружить изменения цен через расхождения.</string>
-    <string name="CoinPage_MacdSettingsDescription">Дивергенция Moving Average Convergence (MACD) — индикатор динамики, который отслеживает отношения между двумя ЭРА ценой безопасности. Это сигнализирует о возможности покупки или продажи, когда линия MACD (12-ти периодная EMA минус 26-ти периодов EMA) пересекает девять периодов EMA, известную как сигнальная линия.</string>
+    <string name="CoinPage_MacdSettingsDescription">Схождение/расхождение скользящих средних (MACD) — индикатор импульса, который отслеживает соотношение двух EMA цены актива. Он сигнализирует о возможности покупки или продажи, когда линия MACD (12-периодная EMA минус 26-периодная EMA) пересекает 9-периодную EMA, известную как сигнальная линия.</string>
     <string name="CoinPage_Type">Тип</string>
     <string name="CoinPage_Period">Период</string>
     <string name="CoinPage_RsiLength">Длина RSI</string>
@@ -1445,7 +1445,7 @@
     <string name="CoinAnalytics_ProjectRevenueRank">Ранг доходов проекта</string>
     <string name="CoinAnalytics_ProjectFeeRank">Ранг проектной комиссии</string>
     <string name="CoinAnalytics_HoldersRank">Ранг держателей</string>
-    <string name="CoinAnalytics_ProjectRevenueRank_Description">Токены ранжируются по выручке, полученной для держателей с помощью механизмов, то есть пикетов или ожогов токенов.</string>
+    <string name="CoinAnalytics_ProjectRevenueRank_Description">Токены ранжируются по доходу, который держатели получают благодаря таким механизмам, как стейкинг или сжигание токенов.</string>
     <string name="CoinAnalytics_ProjectFeeRank_Description">Токены ранжируются в соответствии с платами, полученными в рамках соответствующих проектов.</string>
     <string name="CoinAnalytics_HoldersRank_Description">Рейтинг токенов по уникальным адресам, содержащим их в нескольких блокчейнах.</string>
     <string name="CoinAnalytics_OtherData">Другие данные</string>
@@ -1499,10 +1499,10 @@
     <string name="TechnicalAdvice_OverIndicators_SignalDate">Начиная с %s</string>
     <string name="TechnicalAdvice_OverIndicators">Актив находится вне канала Bollinger Band и %s.</string>
     <string name="TechnicalAdvice_OverRsi"> RSI = %1$s, Это также указывает, что актив %2$s.</string>
-    <string name="TechnicalAdvice_OverAdvice"> Возникла сильная награда %s, поэтому лучше дождаться возврата цены активов в канал.</string>
+    <string name="TechnicalAdvice_OverAdvice"> Возможно сильное движение %s, поэтому лучше дождаться возвращения цены актива в канал.</string>
     <string name="TechnicalAdvice_StrongIndicators">актив был %s, но теперь он вернулся на канал Bollinger Band. Это указывает на возможность обратного изменения тенденций.</string>
     <string name="TechnicalAdvice_StrongRsi">Между тем, RSI %1$s, который по-прежнему указывает, что это %2$s.</string>
-    <string name="TechnicalAdvice_StrongAdvice">Это может стать очень сильным сигналом для выхода на рынок. Имейте в виду, что после возврата в канал может произойти несколько попыток призового движения %s, так что не забывайте об управлении рисками.</string>
+    <string name="TechnicalAdvice_StrongAdvice">Это может быть очень сильным сигналом для входа в рынок. Учитывайте, что после возвращения в канал возможно несколько попыток движения %s, поэтому не забывайте об управлении рисками.</string>
     <string name="TechnicalAdvice_StableRsi">Между тем, RSI является %s, который также показывает обратный тренд (RSI пересек границу при 70\%%).</string>
     <string name="TechnicalAdvice_NeutralIndicators">актив был в зоне покупки/перепроданы, но на данный момент цена вернулась на канал Bollinger Band в нейтральной зоне. RSI - %s также подтверждает отсутствие сильной тенденции, Таким образом, общая цена активов движется к усреднению и дальнейшее движение возможно в любом направлении.</string>
     <string name="TechnicalAdvice_NeutralAdvice">В целом цена на активы движется к усреднению и дальнейшее движение возможно в любом направлении.</string>
