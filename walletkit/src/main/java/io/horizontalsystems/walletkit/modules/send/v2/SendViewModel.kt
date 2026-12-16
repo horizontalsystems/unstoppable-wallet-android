@@ -36,18 +36,54 @@ data class SendUiState(
 data class SendRecipient(val address: Address, val risky: Boolean, val owner: AddressOwner?)
 
 /**
- * The recipient and the amount, which the send tabs have in common: set on one tab, they show
- * on the others. Each tab's view model writes what the user enters and follows what another
- * tab wrote.
+ * What the send tabs pass to each other. The amount is common: set on one tab, it shows on
+ * the others. The recipient is kept per tab and handed over when the tab changes
+ * ([onSwitchTab]), because a private send carries neither a memo nor the chain's own field
+ * (a destination tag): an address entered together with one may be unusable without it, so it
+ * must not reach the Private tab, where the field is not even shown.
  */
 class SendSharedInput(recipient: SendRecipient?, amount: BigDecimal?) {
-    val recipient = MutableStateFlow(recipient)
+    private val recipients = mapOf(
+        SendTab.Standard to MutableStateFlow(recipient),
+        SendTab.Private to MutableStateFlow<SendRecipient?>(null),
+    )
     val amount = MutableStateFlow(amount)
+
+    /**
+     * Whether the Standard form holds a memo or a typed value of the chain's own field. The
+     * Standard form writes what the user enters; [onSwitchTab] turns it off to have that
+     * form drop both.
+     */
+    val standardAttachment = MutableStateFlow(false)
+
+    fun recipient(tab: SendTab): MutableStateFlow<SendRecipient?> = recipients.getValue(tab)
+
+    /** Hands the recipient over to [tab], which is about to be shown. */
+    fun onSwitchTab(tab: SendTab) {
+        val standard = recipient(SendTab.Standard)
+        val private = recipient(SendTab.Private)
+        when (tab) {
+            SendTab.Private -> private.value = standard.value.takeIf { !standardAttachment.value }
+
+            SendTab.Standard -> {
+                val entered = private.value ?: return
+                if (!standardAttachment.value) {
+                    standard.value = entered
+                } else if (entered.address.hex != standard.value?.address?.hex) {
+                    // The memo was written for another address, and the address chosen on
+                    // the Private tab was chosen for a send without one: neither pairing is
+                    // the user's, so the Standard form starts over.
+                    standard.value = null
+                    standardAttachment.value = false
+                }
+            }
+        }
+    }
 }
 
 /**
- * What the send screen's tabs share: the selected tab, the recipient and amount
- * ([sharedInput]) and the chain's own settings (coin control), which apply to whichever tab
+ * What the send screen's tabs share: the selected tab, the amount and the recipient handed
+ * between them ([sharedInput]) and the chain's own settings (coin control), which apply to whichever tab
  * sends. Scoped to [SendV2Page], so the settings and confirmation pages opened over the screen
  * reach the same instance. The rest of what is typed on a tab lives in that tab's own
  * [SendFormViewModel].
@@ -90,7 +126,7 @@ class SendViewModel(
                 if (supported != privateSendSupported) {
                     privateSendSupported = supported
                     if (!supported && tab == SendTab.Private) {
-                        tab = SendTab.Standard
+                        switchTab(SendTab.Standard)
                     }
                     emitState()
                 }
@@ -107,8 +143,14 @@ class SendViewModel(
 
     fun onSelectTab(tab: SendTab) {
         if (tab == SendTab.Private && !privateSendSupported) return
-        this.tab = tab
+        switchTab(tab)
         emitState()
+    }
+
+    private fun switchTab(tab: SendTab) {
+        if (tab == this.tab) return
+        sharedInput.onSwitchTab(tab)
+        this.tab = tab
     }
 
     fun onChangeChainSettings(settings: SendChainSettings?) {

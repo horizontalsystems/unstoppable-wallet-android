@@ -99,8 +99,8 @@ fun SendV2Screen(
     // not again on the way back from confirmation, nor on a tab switch, which closes it.
     var amountFocusRequested by rememberSaveable { mutableStateOf(false) }
 
-    // The Standard and Private tabs each keep their own form and share the recipient and the
-    // amount with each other through the screen's view model.
+    // The Standard and Private tabs each keep their own form; the amount and the recipient
+    // pass between them through the screen's view model.
     val formViewModel = sendFormViewModel(wallet, uiState.tab, purpose, viewModel)
 
     HSScaffold(

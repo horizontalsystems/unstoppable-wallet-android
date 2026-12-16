@@ -70,9 +70,9 @@ data class SendFormUiState(
 /**
  * Input state of one send tab for any blockchain: amount, recipient and memo, plus the
  * available balance, the amount's fiat equivalent and whether the chain accepts a memo for
- * the chosen recipient. The Standard and Private tabs each own an instance. The recipient and
- * the amount are common to the tabs and kept in step through [sharedInput]; the memo and the
- * chain's own field stay with the tab they were typed on. The chain's own settings (coin
+ * the chosen recipient. The Standard and Private tabs each own an instance. The amount is
+ * common to the tabs and the recipient is handed between them, both through [sharedInput];
+ * the memo and the chain's own field stay with the tab they were typed on. The chain's own settings (coin
  * control) are shared by every tab and arrive through [chainSettingsFlow]. The amount is
  * checked against the balance the same way swap does it, unless the chain narrows the
  * balance through its settings; fee-dependent checks belong to the confirmation step, which
@@ -125,7 +125,7 @@ class SendFormViewModel(
             refreshMemoSupport()
         } else {
             viewModelScope.launch {
-                sharedInput.recipient.collect {
+                sharedInput.recipient(mode).collect {
                     address = it?.address
                     riskyAddress = it?.risky ?: false
                     addressOwner = it?.owner
@@ -135,6 +135,18 @@ class SendFormViewModel(
             }
         }
         memo = prefill?.memo?.ifBlank { null }
+        if (mode == SendTab.Standard) {
+            publishAttachment()
+            viewModelScope.launch {
+                sharedInput.standardAttachment.collect { kept ->
+                    if (!kept && hasAttachment()) {
+                        memo = null
+                        setExtraInputValue("")
+                        emitState()
+                    }
+                }
+            }
+        }
 
         fiatService.setCurrency(currency)
         fiatService.setToken(wallet.token)
@@ -254,7 +266,19 @@ class SendFormViewModel(
             // The field describes the recipient, so a new recipient starts it over: with the
             // value the address itself carries, or empty.
             setExtraInputValue(extraInput?.fixedValue.orEmpty())
+            publishAttachment()
             emitState()
+        }
+    }
+
+    // A value the address itself carries is part of the address, not something typed next
+    // to it.
+    private fun hasAttachment() =
+        memo != null || (extraInputValue != null && extraInput?.fixedValue == null)
+
+    private fun publishAttachment() {
+        if (mode == SendTab.Standard) {
+            sharedInput.standardAttachment.value = hasAttachment()
         }
     }
 
@@ -345,16 +369,18 @@ class SendFormViewModel(
     }
 
     fun onSelectRecipient(recipient: SendRecipient) {
-        sharedInput.recipient.value = recipient
+        sharedInput.recipient(mode).value = recipient
     }
 
     fun onEnterMemo(memo: String) {
         this.memo = memo.ifBlank { null }
+        publishAttachment()
         emitState()
     }
 
     fun onEnterExtraInput(value: String) {
         setExtraInputValue(value)
+        publishAttachment()
         emitState()
     }
 
