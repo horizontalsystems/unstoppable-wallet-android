@@ -18,7 +18,7 @@ dependencyResolutionManagement {
         // Pinned to the commit of the fork's `maven` branch that published the current
         // zcashSdk version, so the source is immutable; bump the commit together with the version.
         maven {
-            url = uri("https://raw.githubusercontent.com/horizontalsystems/zodl-android-wallet-sdk/a827b5e13e1c25522e5772e48aaa0e0481aea605/")
+            url = uri("https://raw.githubusercontent.com/horizontalsystems/zodl-android-wallet-sdk/174770df7b6186aed527970c0f6bf67f87ed8794/")
             content { includeGroup("com.zodl.android") }
         }
     }
