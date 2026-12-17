@@ -2,6 +2,7 @@ package io.horizontalsystems.walletkit.modules.pin.ui
 
 import androidx.biometric.BiometricPrompt
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,8 +28,21 @@ fun PinUnlock(isLocked: Boolean, modifier: Modifier = Modifier) {
         }
     }
 
-    if (uiState.unlocked) {
-        viewModel.unlocked()
+    // The entry of a finished unlock is cleared when the keypad leaves the screen, not at the
+    // unlock: it is still drawn while it fades out, and has to keep its dots filled until then.
+    // When the app locks again before the fade has ended, the keypad never leaves, so the
+    // entry is cleared as it comes back.
+    LaunchedEffect(isLocked) {
+        if (isLocked && viewModel.uiState.unlocked) {
+            viewModel.unlocked()
+        }
+    }
+    DisposableEffect(Unit) {
+        onDispose {
+            if (viewModel.uiState.unlocked) {
+                viewModel.unlocked()
+            }
+        }
     }
 
     if (showBiometricPrompt) {
@@ -54,7 +68,10 @@ fun PinUnlock(isLocked: Boolean, modifier: Modifier = Modifier) {
 
     PinUnlockScreen(
         viewModel = viewModel,
-        onBiometricClick = { showBiometricPrompt = true },
+        // The keypad stays drawn while it fades out after the unlock; a tap on it then must
+        // not start the next passcode entry or open the biometric prompt.
+        inputEnabled = isLocked,
+        onBiometricClick = { if (isLocked) showBiometricPrompt = true },
         modifier = modifier,
     )
 }
@@ -62,6 +79,7 @@ fun PinUnlock(isLocked: Boolean, modifier: Modifier = Modifier) {
 @Composable
 private fun PinUnlockScreen(
     viewModel: PinUnlockViewModel,
+    inputEnabled: Boolean,
     onBiometricClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -82,8 +100,8 @@ private fun PinUnlockScreen(
         },
         numpad = {
             PinNumpad(
-                onNumberClick = { number -> viewModel.onKeyClick(number) },
-                onDeleteClick = { viewModel.onDelete() },
+                onNumberClick = { number -> if (inputEnabled) viewModel.onKeyClick(number) },
+                onDeleteClick = { if (inputEnabled) viewModel.onDelete() },
                 showBiometricScanner = uiState.biometricEnabled,
                 pinRandomized = viewModel.pinRandomized,
                 deleteEnabled = uiState.enteredCount > 0,

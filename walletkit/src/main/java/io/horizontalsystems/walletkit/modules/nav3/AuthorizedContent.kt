@@ -70,6 +70,6 @@ fun AuthorizedContent(
     }
 }
 
-private const val PASSCODE_FADE_OUT_MILLIS = 300
+internal const val PASSCODE_FADE_OUT_MILLIS = 300
 private const val PASSCODE_Z_INDEX = 0f
 private const val CONTENT_Z_INDEX = -1f
