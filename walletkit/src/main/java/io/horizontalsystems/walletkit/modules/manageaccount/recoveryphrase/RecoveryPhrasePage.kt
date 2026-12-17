@@ -42,7 +42,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class RecoveryPhrasePage(val input: Account) : HSPage(screenshotEnabled = false) {
+data class RecoveryPhrasePage(val input: Account) : HSPage(screenshotEnabled = false, requireAuthorization = true) {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {

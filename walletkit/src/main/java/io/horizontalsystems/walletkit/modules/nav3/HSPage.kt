@@ -28,6 +28,10 @@ abstract class HSPage(
     // May be shown while the app is PIN-locked (read-only market content). Pushing a page
     // without this while locked shows the keypad first — see LockGate.
     val accessibleWhileLocked: Boolean = false,
+    // The page asks for the passcode before it shows its content (see AuthorizedContent).
+    // Without a passcode set the page opens as usual. A page that some flows open without the
+    // check takes a skipAuthorization parameter, so those callers say so explicitly.
+    val requireAuthorization: Boolean = false,
     var resultKey: String? = null,
     val uuid: String = UUID.randomUUID().toString(),
     var navType: NavigationType = NavigationType.SlideFromRight,

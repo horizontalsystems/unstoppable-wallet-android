@@ -40,7 +40,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class ShowMoneroKeyPage(val input: Input) : HSPage(screenshotEnabled = false) {
+data class ShowMoneroKeyPage(val input: Input) : HSPage(screenshotEnabled = false, requireAuthorization = true) {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {

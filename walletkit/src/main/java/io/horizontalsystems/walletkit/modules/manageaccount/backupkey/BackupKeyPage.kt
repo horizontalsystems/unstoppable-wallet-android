@@ -33,7 +33,10 @@ import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class BackupKeyPage(val account: Account) : HSPage(screenshotEnabled = false) {
+data class BackupKeyPage(
+    val account: Account,
+    val skipAuthorization: Boolean = false,
+) : HSPage(screenshotEnabled = false, requireAuthorization = !skipAuthorization) {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {

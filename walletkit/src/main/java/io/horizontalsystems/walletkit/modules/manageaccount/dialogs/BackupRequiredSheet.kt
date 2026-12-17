@@ -83,7 +83,7 @@ fun BackupRequiredScreen(navigation: HSNavigation, account: Account) {
                     right = { CellRightNavigation() },
                     onClick = {
                         navigation.slideFromBottom(
-                            BackupKeyPage(account)
+                            BackupKeyPage(account, skipAuthorization = true)
                         )
 
                         stat(
@@ -110,7 +110,7 @@ fun BackupRequiredScreen(navigation: HSNavigation, account: Account) {
                     },
                     right = { CellRightNavigation() },
                     onClick = {
-                        navigation.slideFromBottom(BackupLocalPage(account))
+                        navigation.slideFromBottom(BackupLocalPage(account, skipAuthorization = true))
 
                         stat(
                             page = StatPage.BackupRequired,

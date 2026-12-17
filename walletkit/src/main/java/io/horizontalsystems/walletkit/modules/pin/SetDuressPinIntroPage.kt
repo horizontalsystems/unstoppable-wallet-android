@@ -38,7 +38,9 @@ import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.serialization.Serializable
 
 @Serializable
-data object SetDuressPinIntroPage : HSPage() {
+data class SetDuressPinIntroPage(
+    val skipAuthorization: Boolean = false,
+) : HSPage(requireAuthorization = !skipAuthorization) {
     @Composable
     override fun GetContent(navigation: HSNavigation) {
         SetDuressPinIntroScreen(navigation)

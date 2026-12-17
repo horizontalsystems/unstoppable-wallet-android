@@ -11,7 +11,7 @@ import io.horizontalsystems.walletkit.modules.pin.ui.PinSet
 import kotlinx.serialization.Serializable
 
 @Serializable
-data object EditDuressPinPage : HSPage(screenshotEnabled = false) {
+data object EditDuressPinPage : HSPage(screenshotEnabled = false, requireAuthorization = true) {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {

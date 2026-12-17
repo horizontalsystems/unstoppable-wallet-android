@@ -49,7 +49,7 @@ fun ManageAccountScreen(navigation: HSNavigation, account: Account) {
                 KeyActionItem(
                     title = stringResource(id = row.titleRes),
                     description = stringResource(id = row.descriptionRes),
-                    onClick = navigation.authorizedAction {
+                    onClick = {
                         navigation.slideFromRight(row.page)
 
                         stat(

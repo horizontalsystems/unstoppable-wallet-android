@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.nav3
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateSetOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -24,6 +25,9 @@ class HSNavigation(
     val backStack: NavBackStack<HSPage>,
     private val lockGate: LockGate = App.lockGate,
 ) {
+
+    /** Uuids of the pages on screen that still show the passcode instead of their content. */
+    val pagesAwaitingAuthorization = mutableStateSetOf<String>()
 
     fun slideFromRight(screen: HSPage) {
         screen.navType = NavigationType.SlideFromRight
@@ -82,6 +86,7 @@ class HSNavigation(
 
     private fun push(screen: HSPage): Boolean {
         verifyPageSerializable(screen)
+        verifyAuthorizationFitsPage(screen)
         // While the app is locked only read-only market pages open directly; anything else
         // shows the keypad first and is pushed once the PIN is entered.
         if (!screen.accessibleWhileLocked && lockGate.isLocked) {
@@ -103,6 +108,14 @@ class HSNavigation(
         }
     }
 
+    // The passcode replaces the page's content and fills the whole entry; a bottom sheet
+    // has no room for it.
+    private fun verifyAuthorizationFitsPage(screen: HSPage) {
+        if (!BuildConfig.DEBUG) return
+        check(!(screen.bottomSheet && screen.requireAuthorization)) {
+            "${screen::class.qualifiedName} is a bottom sheet and cannot require authorization"
+        }
+    }
 
     fun removeLastUntil(klass: KClass<out HSPage>, inclusive: Boolean) {
         val index = backStack.indexOfLast { it::class == klass }

@@ -125,7 +125,13 @@ fun Nav3(entryPage: HSPage) {
                     contentKey = screen.contentKey(),
                     metadata = screen.getMetadata()
                 ) {
-                    screen.GetContent(hsNavigation)
+                    if (screen.requireAuthorization) {
+                        AuthorizedContent(screen, hsNavigation) {
+                            screen.GetContent(hsNavigation)
+                        }
+                    } else {
+                        screen.GetContent(hsNavigation)
+                    }
                 }
             }
         )
@@ -359,7 +365,11 @@ private fun ReportCurrentPageToLockGate(navigation: HSNavigation) {
 private fun ToggleScreenshot(navigation: HSNavigation, showUnlock: Boolean) {
     val activity = LocalActivity.current
     val currentScreen = navigation.lastOrNull()
-    LaunchedEffect(currentScreen, showUnlock) {
+    // A page that asks for the passcode first shows the keypad whatever its own
+    // screenshotEnabled says. Any such page counts, not only the one on top: a sheet can open
+    // over a page whose keypad is still drawn behind it.
+    val passcodeShown = navigation.pagesAwaitingAuthorization.isNotEmpty()
+    LaunchedEffect(currentScreen, showUnlock, passcodeShown) {
         if (activity != null) {
             activity.currentFocus?.hideKeyboard(activity)
             // The unlock keypad is drawn as an overlay rather than pushed as a page, so it has no
@@ -368,7 +378,7 @@ private fun ToggleScreenshot(navigation: HSNavigation, showUnlock: Boolean) {
             // recordable.
             // E2E builds keep screens capturable so failed UI tests leave readable screenshots
             val secure = !App.appConfigProvider.e2eBuild &&
-                (showUnlock || currentScreen?.screenshotEnabled == false)
+                (showUnlock || passcodeShown || currentScreen?.screenshotEnabled == false)
             if (secure) {
                 activity.window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
             } else {

@@ -60,7 +60,7 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class ShowExtendedKeyPage(val input: Input?) : HSPage(screenshotEnabled = false) {
+data class ShowExtendedKeyPage(val input: Input?) : HSPage(screenshotEnabled = false, requireAuthorization = true) {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {

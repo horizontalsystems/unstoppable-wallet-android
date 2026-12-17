@@ -71,7 +71,7 @@ data object BackupManagerPage : HSPage() {
                 )
                 stat(page = StatPage.BackupManager, event = StatEvent.Open(StatPage.ImportFullFromFiles))
             },
-            onCreateBackup = navigation.authorizedAction {
+            onCreateBackup = {
                 navigation.slideFromRight(BackupLocalPage())
 
                 stat(

@@ -218,16 +218,17 @@ private fun SecurityCenterScreen(
                     }
                 }
 
-                val authorizedActionDuressPin = navigation.authorizedAction {
+                val openDuressPin = {
                     if (uiState.duressPinEnabled) {
                         navigation.slideFromRight(EditDuressPinPage)
                     } else {
-                        navigation.slideFromRight(SetDuressPinIntroPage)
+                        navigation.slideFromRight(SetDuressPinIntroPage())
                     }
                 }
 
+                // The passcode has just been created here, so the page does not ask for it.
                 val setDuressPinFlow = navigation.ensurePinSet(R.string.PinSet_ForDuress) {
-                    navigation.slideFromRight(SetDuressPinIntroPage)
+                    navigation.slideFromRight(SetDuressPinIntroPage(skipAuthorization = true))
                 }
 
                 val disableDuressPin = navigation.authorizedAction {
@@ -255,7 +256,7 @@ private fun SecurityCenterScreen(
                         right = {
                             val onClick = {
                                 if (uiState.pinEnabled) {
-                                    authorizedActionDuressPin()
+                                    openDuressPin()
                                 } else {
                                     setDuressPinFlow()
                                 }

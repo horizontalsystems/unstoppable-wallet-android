@@ -11,7 +11,10 @@ import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class BackupLocalPage(val account: Account? = null) : HSPage() {
+data class BackupLocalPage(
+    val account: Account? = null,
+    val skipAuthorization: Boolean = false,
+) : HSPage(requireAuthorization = !skipAuthorization) {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {

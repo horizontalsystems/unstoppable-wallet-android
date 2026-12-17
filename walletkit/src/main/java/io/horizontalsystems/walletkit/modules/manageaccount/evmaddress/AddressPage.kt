@@ -30,7 +30,7 @@ import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class AddressPage(val input: Input) : HSPage(screenshotEnabled = false) {
+data class AddressPage(val input: Input) : HSPage(screenshotEnabled = false, requireAuthorization = true) {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {

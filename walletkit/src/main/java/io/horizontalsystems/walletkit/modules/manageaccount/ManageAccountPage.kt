@@ -220,7 +220,7 @@ private fun BackupActions(
                         icon = painterResource(id = R.drawable.pen_24),
                         attention = action.showAttention,
                         completed = action.completed,
-                        onClick = navigation.authorizedAction {
+                        onClick = {
                             navigation.slideFromBottom(
                                 BackupKeyPage(account)
                             )
@@ -241,7 +241,7 @@ private fun BackupActions(
                         modifier = Modifier.testTag(TestTags.ACCOUNT_LOCAL_BACKUP),
                         icon = painterResource(id = R.drawable.folder_24),
                         attention = action.showAttention,
-                        onClick = navigation.authorizedAction {
+                        onClick = {
                             navigation.slideFromBottom(BackupLocalPage(account))
 
                             stat(
@@ -281,7 +281,10 @@ private fun KeyActions(
         when (keyAction) {
             KeyAction.RecoveryPhrase -> {
                 actionItems.add {
-                    val authorizedAction = navigation.authorizedAction {
+                    AccountActionItem(
+                        title = stringResource(id = R.string.RecoveryPhrase_Title),
+                        icon = painterResource(id = R.drawable.list_24)
+                    ) {
                         navigation.slideFromRight(
                             RecoveryPhrasePage(viewModel.account)
                         )
@@ -291,11 +294,6 @@ private fun KeyActions(
                             event = StatEvent.Open(StatPage.RecoveryPhrase)
                         )
                     }
-                    AccountActionItem(
-                        title = stringResource(id = R.string.RecoveryPhrase_Title),
-                        icon = painterResource(id = R.drawable.list_24),
-                        onClick = authorizedAction
-                    )
                 }
             }
 

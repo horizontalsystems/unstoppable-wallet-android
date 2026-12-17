@@ -13,7 +13,7 @@ import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class StellarSecretKeyPage(val input: Input) : HSPage(screenshotEnabled = false) {
+data class StellarSecretKeyPage(val input: Input) : HSPage(screenshotEnabled = false, requireAuthorization = true) {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {
