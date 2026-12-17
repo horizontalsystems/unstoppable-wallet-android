@@ -64,11 +64,11 @@ jobs:
         with:
           to: ${{ secrets.TELEGRAM_TO }}
           token: ${{ secrets.TELEGRAM_TOKEN }}
+          format: html
           disable_web_page_preview: true
           message: |
-            ✅ Google Play upload succeeded
-            Tag: ${{ github.ref_name }}
-            Author: @${{ github.actor }}
+            ▶️ <b>Google Play</b> · ${{ github.ref_name }} ✅
+            ${{ github.actor }}
 
       - name: Notify Telegram on failure
         if: needs.publish.result == 'failure'
@@ -76,9 +76,8 @@ jobs:
         with:
           to: ${{ secrets.TELEGRAM_TO }}
           token: ${{ secrets.TELEGRAM_TOKEN }}
+          format: html
           disable_web_page_preview: true
           message: |
-            ❌ Google Play upload failed
-            Tag: ${{ github.ref_name }}
-            Author: @${{ github.actor }}
-            ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            ❌ ▶️ <b>Google Play</b> · ${{ github.ref_name }} failed
+            ${{ github.actor }} · <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Run log</a>

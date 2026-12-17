@@ -86,12 +86,11 @@ jobs:
         with:
           to: ${{ secrets.TELEGRAM_TO }}
           token: ${{ secrets.TELEGRAM_TOKEN }}
+          format: html
           disable_web_page_preview: true
           message: |
-            ✅ Release build succeeded
-            Tag: ${{ github.ref_name }}
-            Author: @${{ github.actor }}
-            ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }}
+            🏷 <b>Release APK</b> · ${{ github.ref_name }} ✅
+            ${{ github.actor }} · <a href="${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }}">GitHub release</a>
 
       - name: Notify Telegram on failure
         if: needs.build.result == 'failure'
@@ -99,9 +98,8 @@ jobs:
         with:
           to: ${{ secrets.TELEGRAM_TO }}
           token: ${{ secrets.TELEGRAM_TOKEN }}
+          format: html
           disable_web_page_preview: true
           message: |
-            ❌ Release build failed
-            Tag: ${{ github.ref_name }}
-            Author: @${{ github.actor }}
-            ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            ❌ 🏷 <b>Release APK</b> · ${{ github.ref_name }} failed
+            ${{ github.actor }} · <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Run log</a>

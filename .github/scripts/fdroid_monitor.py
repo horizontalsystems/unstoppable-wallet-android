@@ -113,16 +113,39 @@ def current_stage(code):
     return "waiting"
 
 
-def describe(stage, tag, code):
+def stage_link(stage, code):
     log_url = f"{MONITOR_URL}/log/{PACKAGE}/{code}"
-    version = f"{tag} ({code})"
-    return {
-        "waiting": f"⏳ F-Droid: {version} tagged, not yet picked up into fdroiddata\n{METADATA_PAGE}",
-        "queued": f"📦 F-Droid: {version} is in fdroiddata, waiting for a build cycle\n{MONITOR_URL}",
-        "built": f"✅ F-Droid: {version} built, waiting for signing and publishing\n{log_url}",
-        "failed": f"❌ F-Droid: {version} build failed\n{log_url}",
-        "published": f"🚀 F-Droid: {version} published\n{PACKAGE_PAGE}",
+    label, url = {
+        "waiting": ("fdroiddata metadata", METADATA_PAGE),
+        "queued": ("Build monitor", MONITOR_URL),
+        "built": ("Build log", log_url),
+        "failed": ("Build log", log_url),
+        "published": ("F-Droid page", PACKAGE_PAGE),
     }[stage]
+    return f'<a href="{url}">{label}</a>'
+
+
+# The messages are sent as Telegram HTML. The tag matches TAG_PATTERN and the
+# code is a number, so neither needs escaping.
+def title(tag, code):
+    return f"🤖 <b>F-Droid</b> · {tag} ({code})"
+
+
+def describe(stage, tag, code):
+    link = stage_link(stage, code)
+    if stage == "failed":
+        return f"❌ {title(tag, code)} failed\n{link}"
+    mark, text = {
+        "waiting": ("⏳", "Tagged, not yet picked up into fdroiddata"),
+        "queued": ("📦", "In fdroiddata, waiting for a build cycle"),
+        "built": ("✅", "Built, waiting for signing and publishing"),
+        "published": ("🚀", "Published"),
+    }[stage]
+    return f"{title(tag, code)} {mark}\n{text}\n{link}"
+
+
+def describe_stale(stage, tag, code, days):
+    return f"⚠️ {title(tag, code)}\nIn stage '{stage}' for {days} days\n{stage_link(stage, code)}"
 
 
 def load_state(raw):
@@ -169,7 +192,7 @@ def main():
         if now - since > STALE_AFTER:
             days = (now - since).days
             state = dict(state, reminded=True)
-            message = f"⚠️ F-Droid: {tag} ({code}) has been in stage '{stage}' for {days} days\n" + describe(stage, tag, code).split("\n", 1)[1]
+            message = describe_stale(stage, tag, code, days)
 
     print(f"tag {tag}, versionCode {code}, stage {stage}, changed {bool(message)}", file=sys.stderr)
     write_outputs({
