@@ -1991,4 +1991,5 @@
     <string name="Send_PhishingAddress_Description">Bu adres oltalama olarak işaretlendi. Devam ederseniz fonlarınızı kaybetme riskiyle karşılaşırsınız.</string>
     <string name="Send_PhishingAddress_ChangeAddress">Adresi Değiştir</string>
     <string name="SettingsSecurity_PhishingCheck_Description">EVM, Tron, NEAR, Stellar, XRP ve Solana üzerinde göndermeden önce adresleri kontrol eder.</string>
+    <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Sapling adresleri artık yeni fon kabul etmiyor. Alıcıdan birleşik adres (Unified Address) isteyin.</string>
 </resources>

@@ -1978,4 +1978,5 @@
     <string name="Send_PhishingAddress_Description">این آدرس به‌عنوان فیشینگ علامت‌گذاری شده است. در صورت ادامه، ممکن است دارایی خود را از دست بدهید.</string>
     <string name="Send_PhishingAddress_ChangeAddress">تغییر آدرس</string>
     <string name="SettingsSecurity_PhishingCheck_Description">آدرس‌ها را پیش از ارسال در EVM، Tron، NEAR، Stellar، XRP و Solana بررسی می‌کند.</string>
+    <string name="Send_Address_Error_ZcashSaplingDepositsClosed">آدرس‌های Sapling دیگر وجوه جدید نمی‌پذیرند. از گیرنده یک آدرس یکپارچه (Unified Address) بخواهید.</string>
 </resources>

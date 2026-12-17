@@ -41,7 +41,9 @@ import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.walletkit.core.IReceiveAdapter
 import io.horizontalsystems.walletkit.core.adapters.zcash.ISendZcashAdapter
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
+import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.AccountType
@@ -73,7 +75,6 @@ import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.Instant
 import java.math.BigDecimal
-import java.util.Base64
 import java.util.Date
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.max
@@ -282,7 +283,8 @@ class ZcashAdapter(
                 throw e
             }
         }
-        receiveAddress = runBlocking { synchronizer.getUnifiedAddress(zcashAccount) }
+        // Handed out as the wallet's address (quick copy, swap destination): Orchard only
+        receiveAddress = runBlocking { ZcashNu8.orchardOnly(synchronizer.getUnifiedAddress(zcashAccount)) }
         // A viewing key may leave out the transparent component, and then has no transparent address.
         receiveAddressTransparent = runBlocking {
             try {
@@ -375,7 +377,9 @@ class ZcashAdapter(
 
     override suspend fun validate(address: String): ZCashAddressType {
         if (address == receiveAddress) throw ZcashError.SendToSelfNotAllowed
-        return when (synchronizer.validateAddress(address)) {
+        val recipient = synchronizer.validateAddress(address)
+        checkSaplingDeposit(address, recipient)
+        return when (recipient) {
             is AddressType.Invalid -> throw ZcashError.InvalidAddress
             is AddressType.Transparent -> ZCashAddressType.Transparent
             is AddressType.Shielded -> ZCashAddressType.Shielded
@@ -384,16 +388,31 @@ class ZcashAdapter(
         }
     }
 
+    // ZIP 219, see saplingDepositsClosedFor. The address checks of the forms are for the user;
+    // the one on the proposal path, which every payment takes, is for the network.
+    private suspend fun checkSaplingDeposit(address: String) =
+        checkSaplingDeposit(address, synchronizer.validateAddress(address))
+
+    private suspend fun checkSaplingDeposit(address: String, recipient: AddressType) {
+        val tip = synchronizer.latestHeight?.value
+        if (saplingDepositsClosedFor(recipient, address, tip)) {
+            throw ZcashError.SaplingDepositsClosed
+        }
+    }
+
     /**
-     * Gets a fresh unified address with Orchard and Sapling receivers (shielded only).
-     * Falls back to the standard unified address if custom address generation fails.
+     * Gets a fresh unified address with an Orchard receiver only: NU8 closes Sapling deposits
+     * (ZIP 219), so a new address carries no Sapling receiver a sender could be steered to.
+     * Falls back to the wallet's standing Orchard-only address if generation fails.
      */
     override suspend fun getFreshReceiveAddress(): String {
         // A new address stored while the engine is in a sync pass fails that pass, which shows
-        // as a sync error until the engine restarts it. The default address is just as valid.
+        // as a sync error until the engine restarts it. The standing address is just as valid.
         if (syncState != AdapterState.Synced) return receiveAddress
         return try {
-            synchronizer.getCustomUnifiedAddress(zcashAccount, UnifiedAddressRequest.shielded)
+            ZcashNu8.orchardOnly(
+                synchronizer.getCustomUnifiedAddress(zcashAccount, UnifiedAddressRequest.Orchard)
+            )
         } catch (_: Exception) {
             receiveAddress
         }
@@ -506,12 +525,15 @@ class ZcashAdapter(
         amount: BigDecimal,
         address: String,
         memo: String
-    ) = synchronizer.proposeTransfer(
-        account = zcashAccount,
-        recipient = address,
-        amount = amount.convertZecToZatoshi(),
-        memo = memo
-    )
+    ): Proposal {
+        checkSaplingDeposit(address)
+        return synchronizer.proposeTransfer(
+            account = zcashAccount,
+            recipient = address,
+            amount = amount.convertZecToZatoshi(),
+            memo = memo
+        )
+    }
 
     private suspend fun send(proposal: Proposal): List<String> {
         val seed = seed ?: throw IllegalStateException("A Zcash viewing key cannot spend")
@@ -553,7 +575,8 @@ class ZcashAdapter(
         }
 
     suspend fun createProposal(outputs: List<TransferOutput>): Proposal {
-        val paymentUri = createPaymentUri(outputs)
+        outputs.forEach { checkSaplingDeposit(it.address) }
+        val paymentUri = zcashPaymentUri(outputs)
         return synchronizer.proposeFulfillingPaymentUri(
             zcashAccount,
             paymentUri,
@@ -562,36 +585,6 @@ class ZcashAdapter(
 
     override suspend fun sendProposal(proposal: Proposal): String? {
         return send(proposal).firstOrNull()
-    }
-
-    private fun createPaymentUri(outputs: List<TransferOutput>): String {
-        val queryParams = mutableListOf<String>()
-
-        outputs.forEachIndexed { index, output ->
-            if (index == 0) {
-                queryParams.add("address=${output.address}")
-                queryParams.add("amount=${output.amount.toPlainString()}")
-                if (output.memo.isNotEmpty()) {
-                    queryParams.add("memo=${encodeBase64Url(output.memo)}")
-                }
-            } else {
-                queryParams.add("address.$index=${output.address}")
-                queryParams.add("amount.$index=${output.amount.toPlainString()}")
-                if (output.memo.isNotEmpty()) {
-                    queryParams.add("memo.$index=${encodeBase64Url(output.memo)}")
-                }
-            }
-        }
-
-        return "zcash:?${queryParams.joinToString("&")}"
-    }
-
-    private fun encodeBase64Url(string: String): String {
-        val encoded = Base64.getEncoder().encodeToString(string.toByteArray(Charsets.UTF_8))
-        return encoded
-            .replace("+", "-")
-            .replace("/", "_")
-            .replace("=", "")
     }
 
     data class TransferOutput(
@@ -881,6 +874,12 @@ class ZcashAdapter(
     sealed class ZcashError : Exception() {
         object InvalidAddress : ZcashError()
         object SendToSelfNotAllowed : ZcashError()
+
+        /** The recipient can be paid only into the Sapling pool, which NU8 closed to deposits. */
+        object SaplingDepositsClosed : ZcashError() {
+            override val message: String
+                get() = Translator.getString(R.string.Send_Address_Error_ZcashSaplingDepositsClosed)
+        }
     }
 
     companion object {
@@ -910,7 +909,7 @@ class ZcashAdapter(
 
         suspend fun getUnifiedAddress(account: WalletAccount, lightWalletEndpoint: LightWalletEndpoint): String =
             withTemporarySynchronizer(account, lightWalletEndpoint) { synchronizer ->
-                synchronizer.getUnifiedAddress(awaitFirstAccount(synchronizer))
+                ZcashNu8.orchardOnly(synchronizer.getUnifiedAddress(awaitFirstAccount(synchronizer)))
             }
 
         /**

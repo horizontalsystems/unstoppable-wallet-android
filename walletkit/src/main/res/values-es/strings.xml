@@ -1990,4 +1990,5 @@
     <string name="Send_PhishingAddress_Description">Esta dirección ha sido marcada como phishing. Si continúas, te arriesgas a perder tus fondos.</string>
     <string name="Send_PhishingAddress_ChangeAddress">Cambiar dirección</string>
     <string name="SettingsSecurity_PhishingCheck_Description">Comprueba las direcciones antes de enviar en EVM, Tron, NEAR, Stellar, XRP y Solana.</string>
+    <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Las direcciones Sapling ya no aceptan fondos nuevos. Pide al destinatario una dirección unificada (Unified Address).</string>
 </resources>

@@ -1989,4 +1989,5 @@
     <string name="Send_PhishingAddress_Description">此地址已被标记为钓鱼地址。如果继续，您可能会损失资金。</string>
     <string name="Send_PhishingAddress_ChangeAddress">更改地址</string>
     <string name="SettingsSecurity_PhishingCheck_Description">在 EVM、Tron、NEAR、Stellar、XRP 和 Solana 上发送前检查地址。</string>
+    <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Sapling 地址不再接收新资金。请向收款方索取统一地址（Unified Address）。</string>
 </resources>

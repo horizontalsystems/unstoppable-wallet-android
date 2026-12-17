@@ -1999,4 +1999,5 @@
     <string name="Send_PhishingAddress_Description">Этот адрес отмечен как фишинговый. Если вы продолжите, вы рискуете потерять средства.</string>
     <string name="Send_PhishingAddress_ChangeAddress">Изменить адрес</string>
     <string name="SettingsSecurity_PhishingCheck_Description">Проверяет адреса перед отправкой в сетях EVM, Tron, NEAR, Stellar, XRP и Solana.</string>
+    <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Адреса Sapling больше не принимают новые средства. Попросите у получателя единый адрес (Unified Address).</string>
 </resources>

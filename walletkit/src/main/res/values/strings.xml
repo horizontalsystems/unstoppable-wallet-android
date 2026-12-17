@@ -2344,4 +2344,5 @@
     <string name="Send_PhishingAddress_Description">This address has been flagged for phishing. If you continue, you risk losing your funds.</string>
     <string name="Send_PhishingAddress_ChangeAddress">Change Address</string>
     <string name="SettingsSecurity_PhishingCheck_Description">Checks addresses before sending on EVM, Tron, NEAR, Stellar, XRP, and Solana.</string>
+    <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Sapling addresses no longer accept new funds. Ask the recipient for a Unified Address.</string>
 </resources>

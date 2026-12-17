@@ -25,7 +25,7 @@ android {
         applicationId = "io.horizontalsystems.bankwallet"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.compileSdk.get().toInt()
-        versionCode = 187
+        versionCode = 190
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -269,6 +269,8 @@ dependencies {
     // Supplies the ComponentActivity that Compose UI tests are hosted in
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     androidTestImplementation(libs.test.runner)
+    // ZcashNu8BridgeTest calls the SDK's native library directly
+    androidTestImplementation(libs.zcash.android.backend)
     androidTestImplementation(libs.espresso.core)
 
     // Unit Tests

@@ -1985,4 +1985,5 @@
     <string name="Send_PhishingAddress_Description">이 주소는 피싱으로 표시되었습니다. 계속하면 자금을 잃을 위험이 있습니다.</string>
     <string name="Send_PhishingAddress_ChangeAddress">주소 변경</string>
     <string name="SettingsSecurity_PhishingCheck_Description">EVM, Tron, NEAR, Stellar, XRP, Solana에서 전송 전에 주소를 검사합니다.</string>
+    <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Sapling 주소는 더 이상 새 자금을 받을 수 없습니다. 수신자에게 통합 주소(Unified Address)를 요청하세요.</string>
 </resources>
