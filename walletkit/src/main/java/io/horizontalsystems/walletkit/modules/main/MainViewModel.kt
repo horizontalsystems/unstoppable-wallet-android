@@ -574,7 +574,8 @@ class MainViewModel(
                         blockchainTypes = addressUri.allowedBlockchainTypes,
                         tokenTypes = allowedTokenTypes,
                         address = addressUri.address,
-                        amount = addressUri.amount
+                        amount = addressUri.amount,
+                        memo = addressUri.memo,
                     )
                     emitState()
                 }
