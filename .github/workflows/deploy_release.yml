@@ -55,8 +55,9 @@ jobs:
             | grep -oiE '(closes?d?|fix(es|ed)?|resolves?d?|part of|relates? to) #[0-9]+' \
             | head -1 | grep -oE '[0-9]+' || true)
 
-          # Escaped for the HTML-formatted Telegram notification
-          SUBJECT=$(printf '%s' "$MESSAGE" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g')
+          # Escaped twice for the HTML-formatted Telegram notification: the
+          # Telegram action unescapes HTML entities once before it sends
+          SUBJECT=$(printf '%s' "$MESSAGE" | sed -e 's/&/\&amp;amp;/g' -e 's/</\&amp;lt;/g' -e 's/>/\&amp;gt;/g')
           REPO_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           # Second line of the message: pull request, issue and author, without
           # the first two when the commit has none

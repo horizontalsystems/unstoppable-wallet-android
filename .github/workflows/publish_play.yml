@@ -58,6 +58,17 @@ jobs:
     permissions: {}
 
     steps:
+      # The workflow can be started from any branch, and a branch name may
+      # contain "<", ">" or "&". Escaped twice: the Telegram action unescapes
+      # HTML entities once before it sends
+      - name: Escape the ref name
+        id: ref
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          ESCAPED=$(printf '%s' "$REF_NAME" | sed -e 's/&/\&amp;amp;/g' -e 's/</\&amp;lt;/g' -e 's/>/\&amp;gt;/g')
+          echo "name=$ESCAPED" >> $GITHUB_OUTPUT
+
       - name: Notify Telegram on success
         if: needs.publish.result == 'success'
         uses: appleboy/telegram-action@221e6b684967abe813051ee4a37dd61770a83ad3 # v1.0.1
@@ -67,7 +78,7 @@ jobs:
           format: html
           disable_web_page_preview: true
           message: |
-            ▶️ <b>Google Play</b> · ${{ github.ref_name }} ✅
+            ▶️ <b>Google Play</b> · ${{ steps.ref.outputs.name }} ✅
             ${{ github.actor }}
 
       - name: Notify Telegram on failure
@@ -79,5 +90,5 @@ jobs:
           format: html
           disable_web_page_preview: true
           message: |
-            ❌ ▶️ <b>Google Play</b> · ${{ github.ref_name }} failed
+            ❌ ▶️ <b>Google Play</b> · ${{ steps.ref.outputs.name }} failed
             ${{ github.actor }} · <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Run log</a>
