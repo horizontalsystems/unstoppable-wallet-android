@@ -195,7 +195,6 @@ class ChartIndicatorManager(
 
             var maUp = 0f
             var maDown = 0f
-            var rStrength: Float
 
             var i = -1
 
@@ -212,9 +211,7 @@ class ChartIndicatorManager(
                     if (i + 1 == period) {
                         maUp /= period
                         maDown /= period
-                        rStrength = maUp / maDown
-
-                        rsi[key] = 100 - 100 / (rStrength + 1)
+                        rsi[key] = rsiValue(maUp, maDown)
                     }
                     continue
                 }
@@ -222,12 +219,19 @@ class ChartIndicatorManager(
                 // EMA
                 maUp = (maUp * (period - 1) + up) / period
                 maDown = (maDown * (period - 1) + down) / period
-                rStrength = maUp / maDown
-
-                rsi[key] = 100 - 100 / (rStrength + 1)
+                rsi[key] = rsiValue(maUp, maDown)
             }
 
             return ChartIndicator.Rsi(LinkedHashMap(rsi).filterByTimestamp(startTimestamp))
+        }
+
+        // A period without a fall is the top of the scale. Dividing by the zero fall
+        // gives NaN when the price did not rise either, which cannot be drawn or formatted.
+        private fun rsiValue(averageRise: Float, averageFall: Float): Float {
+            if (averageFall == 0f) return 100f
+
+            val relativeStrength = averageRise / averageFall
+            return 100 - 100 / (relativeStrength + 1)
         }
 
          fun calculateMacd(
