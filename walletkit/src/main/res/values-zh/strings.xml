@@ -2017,6 +2017,10 @@
     <string name="Thorchain_Bond_FindNode">查找节点</string>
     <string name="Thorchain_Bond_Earned">累计收益</string>
     <string name="Thorchain_Bond_EarnedOnNode">在此节点的收益：%s</string>
+    <string name="Thorchain_Bond_NextReward">下次奖励</string>
+    <string name="Thorchain_Bond_NetApr">净 APR</string>
+    <string name="Thorchain_Bond_NodeApr">%1$s · APR %2$s</string>
+    <string name="Thorchain_Bond_NextRewardOnNode">下次奖励：%s</string>
     <string name="Thorchain_Bond_Requests">白名单申请</string>
     <string name="Thorchain_Bond_Request_Pending">等待运营者处理</string>
     <string name="Thorchain_Bond_Request_PendingUntil">等待运营者处理，截至 %s</string>

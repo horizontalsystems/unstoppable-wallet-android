@@ -101,47 +101,77 @@ private fun ThorchainBondsScreen(
                 TextBlock(text = stringResource(R.string.Thorchain_Bond_Description))
             }
 
+            // Both totals are always there, so nothing below them moves when RUNEBond answers
+            // or the first bond arrives.
+            item {
+                BoxBordered(top = true, bottom = true) {
+                    CellPrimary(
+                        middle = {
+                            CellMiddleInfo(eyebrow = stringResource(R.string.Transactions_Bonded).hs)
+                        },
+                        right = {
+                            CellRightInfo(title = uiState.total.hs)
+                        },
+                        backgroundColor = ComposeAppTheme.colors.lawrence,
+                    )
+                }
+            }
+            item {
+                BoxBordered(bottom = true) {
+                    CellPrimary(
+                        middle = {
+                            CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_Earned).hs)
+                        },
+                        right = {
+                            CellRightInfo(title = uiState.earned.hs)
+                        },
+                        backgroundColor = ComposeAppTheme.colors.lawrence,
+                    )
+                }
+            }
+            item {
+                BoxBordered(bottom = true) {
+                    CellPrimary(
+                        middle = {
+                            CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_NextReward).hs)
+                        },
+                        right = {
+                            CellRightInfo(title = uiState.nextReward.hs)
+                        },
+                        backgroundColor = ComposeAppTheme.colors.lawrence,
+                    )
+                }
+            }
+            item {
+                BoxBordered(bottom = true) {
+                    CellPrimary(
+                        middle = {
+                            CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_NetApr).hs)
+                        },
+                        right = {
+                            CellRightInfo(title = uiState.netApr.hs)
+                        },
+                        backgroundColor = ComposeAppTheme.colors.lawrence,
+                    )
+                }
+            }
+
             if (uiState.bonds.isEmpty()) {
                 item {
                     TextBlock(text = stringResource(R.string.Thorchain_Bond_Empty))
                 }
             } else {
-                item {
-                    BoxBordered(top = true, bottom = true) {
-                        CellPrimary(
-                            middle = {
-                                CellMiddleInfo(eyebrow = stringResource(R.string.Transactions_Bonded).hs)
-                            },
-                            right = {
-                                CellRightInfo(title = uiState.total.hs)
-                            },
-                            backgroundColor = ComposeAppTheme.colors.lawrence,
-                        )
-                    }
-                }
-                uiState.earned?.let { earned ->
-                    item {
-                        BoxBordered(bottom = true) {
-                            CellPrimary(
-                                middle = {
-                                    CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_Earned).hs)
-                                },
-                                right = {
-                                    CellRightInfo(title = earned.hs)
-                                },
-                                backgroundColor = ComposeAppTheme.colors.lawrence,
-                            )
-                        }
-                    }
-                }
-
                 items(uiState.bonds, key = { it.nodeAddress }) { bond ->
                     BoxBordered(bottom = true) {
                         CellPrimary(
                             middle = {
                                 CellMiddleInfo(
                                     title = bond.title.hs,
-                                    subtitle = bond.status.hs,
+                                    subtitle = (
+                                        bond.netApr
+                                            ?.let { stringResource(R.string.Thorchain_Bond_NodeApr, bond.status, it) }
+                                            ?: bond.status
+                                        ).hs,
                                 )
                             },
                             right = {
@@ -232,6 +262,12 @@ private fun ThorchainBondsScreen(
             bond.earned?.let {
                 TextBlock(
                     text = stringResource(R.string.Thorchain_Bond_EarnedOnNode, it),
+                    textAlign = TextAlign.Center,
+                )
+            }
+            bond.nextReward?.let {
+                TextBlock(
+                    text = stringResource(R.string.Thorchain_Bond_NextRewardOnNode, it),
                     textAlign = TextAlign.Center,
                 )
             }

@@ -2023,6 +2023,10 @@
     <string name="Thorchain_Bond_FindNode">Encontrar um node</string>
     <string name="Thorchain_Bond_Earned">Total ganho</string>
     <string name="Thorchain_Bond_EarnedOnNode">Ganho neste node: %s</string>
+    <string name="Thorchain_Bond_NextReward">Próxima recompensa</string>
+    <string name="Thorchain_Bond_NetApr">APR líquido</string>
+    <string name="Thorchain_Bond_NodeApr">%1$s · APR %2$s</string>
+    <string name="Thorchain_Bond_NextRewardOnNode">Próxima recompensa: %s</string>
     <string name="Thorchain_Bond_Requests">Solicitações de whitelist</string>
     <string name="Thorchain_Bond_Request_Pending">Aguardando o operador</string>
     <string name="Thorchain_Bond_Request_PendingUntil">Aguardando o operador até %s</string>

@@ -44,11 +44,26 @@ class ThorchainBondsViewModel(
     private var runebondFailed = false
     private val runebondMutex = Mutex()
 
+    // from THORChain itself: what each node owes this wallet at the next churn, and when the
+    // last churn was. Null until loaded; kept as last loaded when a later load fails
+    private var pendingRewards: Map<String, BigDecimal>? = null
+    private var lastChurn: Long? = null
+    private val yieldMutex = Mutex()
+
     init {
         viewModelScope.launch {
             adapter.bondsFlow.collect {
                 bonds = it
                 emitState()
+            }
+        }
+        if (adapter.bondingSupported) {
+            // the award grows block by block, so it is read again while the page is open
+            viewModelScope.launch(Dispatchers.IO) {
+                while (isActive) {
+                    loadYield()
+                    delay(YIELD_REFRESH)
+                }
             }
         }
         viewModelScope.launch {
@@ -80,9 +95,23 @@ class ThorchainBondsViewModel(
         val requestItems = ThorchainBondRequests.shown(requests, now = System.currentTimeMillis())
         val approved = requestItems.filter { it.status == WhitelistRequest.Status.Approved }.map { it.nodeAddress }.toSet()
 
+        val pendingRewards = pendingRewards
+        val secondsSinceChurn = lastChurn?.let { System.currentTimeMillis() / 1000 - it }
+        val totalBonded = bonds.fold(BigDecimal.ZERO) { total, bond -> total + bond.amount }
+        val nextReward = pendingRewards?.values?.fold(BigDecimal.ZERO, BigDecimal::add)
+
+        fun apr(reward: BigDecimal?, bond: BigDecimal): String? {
+            if (reward == null || secondsSinceChurn == null) return null
+
+            return ThorchainBondYield.apr(reward, bond, secondsSinceChurn)?.let { "${it.toPlainString()}%" }
+        }
+
         return ThorchainBondsUiState(
-            total = formatted(bonds.fold(BigDecimal.ZERO) { total, bond -> total + bond.amount }),
-            earned = rewards?.total?.takeIf { it.signum() > 0 }?.let(::formatted),
+            total = formatted(totalBonded),
+            earned = rewards?.total?.let(::formatted) ?: UNKNOWN,
+            nextReward = nextReward?.let(::formatted) ?: UNKNOWN,
+            // over everything bonded: RUNE on a node that is not active earns nothing and counts
+            netApr = apr(nextReward, totalBonded) ?: UNKNOWN,
             bonds = bonds
                 // a node that approved a request holds no bond yet; the request row stands for it
                 .filterNot { it.amount.signum() == 0 && it.nodeAddress in approved }
@@ -93,6 +122,8 @@ class ThorchainBondsViewModel(
                         status = it.status.name,
                         amount = formatted(it.amount),
                         earned = rewards?.byNode?.get(it.nodeAddress)?.takeIf { earned -> earned.signum() > 0 }?.let(::formatted),
+                        nextReward = pendingRewards?.get(it.nodeAddress)?.takeIf { reward -> reward.signum() > 0 }?.let(::formatted),
+                        netApr = apr(pendingRewards?.get(it.nodeAddress), it.amount),
                         hasBond = it.amount.signum() > 0,
                     )
                 },
@@ -127,6 +158,17 @@ class ThorchainBondsViewModel(
         emitState()
     }
 
+    private suspend fun loadYield() = yieldMutex.withLock {
+        attempt {
+            val bonded = adapter.bonds.filter { it.amount.signum() > 0 }
+            val loaded = bonded.associate { it.nodeAddress to (adapter.nodeInfo(it.nodeAddress)?.pendingReward ?: BigDecimal.ZERO) }
+            // only a period to stretch to a year makes a rate; no bonds, no need to ask
+            if (bonded.isNotEmpty()) lastChurn = adapter.lastChurnTimestamp()
+            pendingRewards = loaded
+        }
+        emitState()
+    }
+
     private suspend fun attempt(block: suspend () -> Unit): Boolean = try {
         block()
         true
@@ -155,6 +197,8 @@ class ThorchainBondsViewModel(
 
     companion object {
         private val RUNEBOND_REFRESH = TimeUnit.MINUTES.toMillis(3)
+        private val YIELD_REFRESH = TimeUnit.MINUTES.toMillis(1)
+        private const val UNKNOWN = "---"
     }
 }
 
@@ -185,8 +229,12 @@ object ThorchainBondRequests {
 
 data class ThorchainBondsUiState(
     val total: String,
-    // rewards added to the wallet's bonds since it first bonded; null while unknown or none
-    val earned: String?,
+    // rewards the wallet's bonds have earned since it first bonded; a dash while not known
+    val earned: String,
+    // what the nodes owe the wallet at the next churn, and the yearly rate that pace gives; a dash
+    // while not known
+    val nextReward: String,
+    val netApr: String,
     val bonds: List<ThorchainBondViewItem>,
     val requests: List<ThorchainBondRequestViewItem>,
     // RUNEBond did not answer: requests and earnings on the page may be missing or old
@@ -200,6 +248,8 @@ data class ThorchainBondViewItem(
     val status: String,
     val amount: String,
     val earned: String?,
+    val nextReward: String?,
+    val netApr: String?,
     // false for a node that whitelisted this address but holds none of its RUNE yet
     val hasBond: Boolean,
 )
