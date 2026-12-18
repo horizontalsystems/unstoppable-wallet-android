@@ -504,7 +504,6 @@
     <ID>LongMethod:MainSettingsScreen.kt:@Composable private fun SettingSections</ID>
     <ID>LongMethod:MainViewModel.kt:MainViewModel$fun handleDeepLink</ID>
     <ID>LongMethod:ManageAccountPage.kt:@Composable fun ManageAccountScreen</ID>
-    <ID>LongMethod:ManageAccountPage.kt:@Composable private fun KeyActions</ID>
     <ID>LongMethod:ManageAccountsPage.kt:@Composable fun ManageAccountsScreen</ID>
     <ID>LongMethod:ManageWalletsPage.kt:@OptIn(ExperimentalAnimationApi::class) @Composable private fun ManageWalletsScreen</ID>
     <ID>LongMethod:MarketFavoritesScreen.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun MarketFavoritesScreen</ID>
@@ -2089,7 +2088,6 @@
     <ID>ViewModelInjection:TopCoins.kt:val viewModel = viewModel&lt;MarketTopCoinsViewModel&gt;( factory = MarketTopCoinsViewModel.Factory( TopMarket.Top100, SortingField.TopGainers, ) )</ID>
     <ID>ViewModelInjection:TopPairsScreen.kt:val viewModel = viewModel&lt;TopPairsViewModel&gt;(factory = TopPairsViewModel.Factory())</ID>
     <ID>ViewModelInjection:TopSectorsScreen.kt:val viewModel = viewModel&lt;TopSectorsViewModel&gt;(factory = TopSectorsViewModel.Factory())</ID>
-    <ID>ViewModelInjection:TransactionInfoPage.kt:val viewModel = viewModel&lt;TransactionInfoViewModel&gt;(factory = TransactionInfoModule.Factory(transactionRecord))</ID>
     <ID>ViewModelInjection:TransactionSpeedUpCancelPage.kt:val viewModel = viewModel&lt;TransactionSpeedUpCancelViewModel&gt;( factory = TransactionSpeedUpCancelViewModel.Factory( input.blockchainType, input.transactionHash, input.optionType, ) )</ID>
     <ID>ViewModelInjection:TransactionsScreen.kt:val accountsViewModel = viewModel&lt;BalanceAccountsViewModel&gt;(factory = BalanceModule.AccountsFactory())</ID>
     <ID>ViewModelInjection:UnlinkAccountSheet.kt:val viewModel = viewModel&lt;UnlinkAccountViewModel&gt;(factory = UnlinkAccountModule.Factory(account))</ID>

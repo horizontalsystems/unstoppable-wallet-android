@@ -13,12 +13,14 @@ import io.horizontalsystems.marketkit.models.BlockchainType
 
 object TransactionInfoModule {
 
-    class Factory(val transactionRecord: TransactionRecord) : ViewModelProvider.Factory {
+    class Factory(
+        private val transactionRecord: TransactionRecord,
+        private val adapter: ITransactionsAdapter
+    ) : ViewModelProvider.Factory {
 
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             val transactionSource = transactionRecord.source
-            val adapter: ITransactionsAdapter = App.transactionAdapterManager.getAdapter(transactionSource)!!
             val service = TransactionInfoService(
                 transactionRecord,
                 adapter,

@@ -10,6 +10,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.remember
 import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.ITransactionsAdapter
 import io.horizontalsystems.walletkit.core.stats.StatEntity
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
@@ -49,12 +51,17 @@ data object TransactionInfoPage : HSPage() {
     @Composable
     override fun GetContent(navigation: HSNavigation) {
         val transactionRecord = remember { TransactionInfoPayload.record }
-        if (transactionRecord == null) {
+        // Read once: the adapters are briefly unregistered each time the wallets are reloaded,
+        // which must not close a page that is already open.
+        val adapter = remember {
+            transactionRecord?.let { App.transactionAdapterManager.getAdapter(it.source) }
+        }
+        if (transactionRecord == null || adapter == null) {
             navigation.removeLastUntil(TransactionInfoPage::class, true)
             return
         }
 
-        TransactionInfoScreen(navigation, transactionRecord)
+        TransactionInfoScreen(navigation, transactionRecord, adapter)
     }
 
 }
@@ -62,9 +69,12 @@ data object TransactionInfoPage : HSPage() {
 @Composable
 fun TransactionInfoScreen(
     navigation: HSNavigation,
-    transactionRecord: TransactionRecord
+    transactionRecord: TransactionRecord,
+    adapter: ITransactionsAdapter,
+    viewModel: TransactionInfoViewModel = viewModel(
+        factory = TransactionInfoModule.Factory(transactionRecord, adapter)
+    ),
 ) {
-    val viewModel = viewModel<TransactionInfoViewModel>(factory = TransactionInfoModule.Factory(transactionRecord))
 
     HSScaffold(
         title = stringResource(R.string.TransactionInfo_Title),
@@ -78,21 +88,22 @@ fun TransactionInfoScreen(
             )
         )
     ) {
-        TransactionInfo(viewModel, navigation)
+        TransactionInfo(viewModel.viewItems, navigation, viewModel::getRawTransaction)
     }
 }
 
 @Composable
 fun TransactionInfo(
-    viewModel: TransactionInfoViewModel,
-    navigation: HSNavigation
+    viewItems: List<List<TransactionInfoViewItem>>,
+    navigation: HSNavigation,
+    getRawTransaction: () -> String?
 ) {
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         contentPadding = PaddingValues(top = 12.dp, bottom = 32.dp)
     ) {
-        items(viewModel.viewItems) { section ->
-            TransactionInfoSection(section, navigation, viewModel::getRawTransaction)
+        items(viewItems) { section ->
+            TransactionInfoSection(section, navigation, getRawTransaction)
         }
     }
 }
