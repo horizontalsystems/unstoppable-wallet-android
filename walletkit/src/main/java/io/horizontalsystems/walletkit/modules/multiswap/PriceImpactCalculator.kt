@@ -4,6 +4,8 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 
 object PriceImpactCalculator {
+    private val HUNDRED = BigDecimal(100)
+
     fun getPriceImpactData(
         amountOut: BigDecimal?,
         amountIn: BigDecimal?,
@@ -25,12 +27,11 @@ object PriceImpactCalculator {
     private fun calculateDiff(amountOut: BigDecimal?, amountIn: BigDecimal?): BigDecimal? {
         if (amountOut == null || amountIn == null || amountIn.compareTo(BigDecimal.ZERO) == 0) return null
 
-        val amountOutF = amountOut.toFloat()
-        val amountInF = amountIn.toFloat()
-        val percent = (amountOutF - amountInF) * 100 / amountInF
-
-        return percent.toBigDecimal()
-            .setScale(2, RoundingMode.DOWN)
+        // Decimal arithmetic on purpose: an amount outside the range of a floating point
+        // number becomes zero or infinite there, and the division then gives no number.
+        return (amountOut - amountIn)
+            .multiply(HUNDRED)
+            .divide(amountIn, 2, RoundingMode.DOWN)
             .stripTrailingZeros()
     }
 }
