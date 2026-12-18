@@ -2034,7 +2034,6 @@
     <ID>ViewModelInjection:MacdSettingsScreen.kt:val viewModel = viewModel&lt;MacdSettingViewModel&gt;( factory = MacdSettingViewModel.Factory(indicatorSetting) )</ID>
     <ID>ViewModelInjection:MainPage.kt:val localNetworkAccessViewModel = viewModel&lt;LocalNetworkAccessViewModel&gt;(factory = LocalNetworkAccessViewModel.Factory())</ID>
     <ID>ViewModelInjection:MainScreen.kt:val mainActivityViewModel = viewModel&lt;MainActivityViewModel&gt;(viewModelStoreOwner = LocalActivity.current as ComponentActivity)</ID>
-    <ID>ViewModelInjection:ManageAccountPage.kt:val viewModel = viewModel&lt;ManageAccountViewModel&gt;(factory = ManageAccountModule.Factory(accountId))</ID>
     <ID>ViewModelInjection:ManageAccountsPage.kt:val viewModel = viewModel&lt;ManageAccountsViewModel&gt;(factory = ManageAccountsModule.Factory(mode))</ID>
     <ID>ViewModelInjection:MarketFavoritesScreen.kt:val viewModel = viewModel&lt;MarketFavoritesViewModel&gt;(factory = MarketFavoritesModule.Factory())</ID>
     <ID>ViewModelInjection:MarketScreen.kt:val viewModel = viewModel&lt;MarketViewModel&gt;(factory = MarketModule.Factory())</ID>

@@ -16,11 +16,9 @@ import io.horizontalsystems.walletkit.modules.manageaccount.ManageAccountModule.
 import kotlinx.coroutines.launch
 
 class ManageAccountViewModel(
-    accountId: String,
+    val account: Account,
     private val accountManager: IAccountManager
 ) : ViewModel() {
-
-    val account: Account = accountManager.account(accountId)!!
 
     var viewState by mutableStateOf(
         ManageAccountModule.ViewState(
