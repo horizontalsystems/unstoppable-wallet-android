@@ -232,7 +232,7 @@ private fun BackupActions(
                         attention = action.showAttention,
                         completed = action.completed,
                         onClick = {
-                            navigation.slideFromBottom(
+                            navigation.slideFromRight(
                                 BackupKeyPage(account)
                             )
 
@@ -253,7 +253,7 @@ private fun BackupActions(
                         icon = painterResource(id = R.drawable.folder_24),
                         attention = action.showAttention,
                         onClick = {
-                            navigation.slideFromBottom(BackupLocalPage(account))
+                            navigation.slideFromRight(BackupLocalPage(account))
 
                             stat(
                                 page = StatPage.ManageWallet,

@@ -53,19 +53,13 @@ fun RecoveryPhraseScreen(
 
     HSScaffold(
         title = stringResource(R.string.RecoveryPhrase_Title),
+        onBack = navigation::removeLastOrNull,
         menuItems = listOf(
             MenuItem(
                 title = TranslatableString.ResString(R.string.Info_Title),
                 icon = R.drawable.info_24,
                 onClick = {
                     FaqManager.showFaqPage(navigation, FaqManager.faqPathPrivateKeys)
-                }
-            ),
-            MenuItem(
-                title = TranslatableString.ResString(R.string.Button_Close),
-                icon = R.drawable.close_24,
-                onClick = {
-                    navigation.removeLastOrNull()
                 }
             )
         ),
