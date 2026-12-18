@@ -55,6 +55,10 @@ interface IAppConfigProvider {
     val trongridApiKeys: List<String>
     val udnApiKey: String
     val thorchainApiKey: String
+
+    /** RUNEBond integrators API: nodes open to bond providers, whitelist requests, rewards. */
+    val runebondApiBaseUrl: String
+    val runebondApiKey: String
     val appLinksHost: String
     val fiatDecimal: Int
     val feeRateAdjustForCurrencies: List<String>

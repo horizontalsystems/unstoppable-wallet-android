@@ -26,6 +26,7 @@ class ThorchainBondViewModel(
     val wallet: Wallet,
     val action: BondAction,
     private val nodeEditable: Boolean,
+    initialAmount: BigDecimal?,
     private val service: ThorchainBondService,
     private val fiatService: FiatService,
     private val xRateService: XRateService,
@@ -42,6 +43,8 @@ class ThorchainBondViewModel(
     init {
         fiatService.setCurrency(currency)
         fiatService.setToken(wallet.token)
+        // an approved whitelist request names the bond it was made for
+        initialAmount?.let { fiatService.setAmount(it) }
         service.start(viewModelScope)
 
         viewModelScope.launch {

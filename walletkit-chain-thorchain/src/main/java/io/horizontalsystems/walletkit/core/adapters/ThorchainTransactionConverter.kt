@@ -7,6 +7,8 @@ import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.Thor
 import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainTransactionRecord
 import io.horizontalsystems.walletkit.core.managers.thorchainAssetType
+import io.horizontalsystems.walletkit.core.providers.RunebondConfig
+import io.horizontalsystems.walletkit.core.providers.RunebondMemo
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
@@ -60,7 +62,9 @@ class ThorchainTransactionConverter(
                 to = to,
                 sentToSelf = userReceives.any { it.asset == transfer.asset },
                 memo = transaction.memo,
-                source = source
+                source = source,
+                whitelistRequest = to == RunebondConfig.Default.address
+                    && RunebondMemo.whitelistRequestNode(transaction.memo) != null,
             )
         }
 

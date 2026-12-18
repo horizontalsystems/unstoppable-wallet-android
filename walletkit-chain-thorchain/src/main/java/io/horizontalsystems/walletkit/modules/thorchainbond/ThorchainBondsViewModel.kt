@@ -1,24 +1,48 @@
 package io.horizontalsystems.walletkit.modules.thorchainbond
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.adapters.ThorchainAdapter
-import io.horizontalsystems.walletkit.core.adapters.ThorchainBond
 import io.horizontalsystems.walletkit.core.managers.BalanceHiddenManager
+import io.horizontalsystems.walletkit.core.providers.RunebondProvider
+import io.horizontalsystems.walletkit.core.providers.RunebondRewards
+import io.horizontalsystems.walletkit.core.providers.Translator
+import io.horizontalsystems.walletkit.core.providers.WhitelistRequest
 import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.helpers.DateHelper
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.math.BigDecimal
+import java.util.Date
+import java.util.concurrent.TimeUnit
 
 class ThorchainBondsViewModel(
     val wallet: Wallet,
     private val adapter: ThorchainAdapter,
+    private val runebond: RunebondProvider,
     private val balanceHiddenManager: BalanceHiddenManager,
 ) : ViewModelUiState<ThorchainBondsUiState>() {
 
+    // a watch account can see its bonds, but has no key to sign with
+    private val canAct = !wallet.account.isWatchAccount
+
     private var bonds = adapter.bonds
     private var balanceHidden = balanceHiddenManager.balanceHidden
+
+    // from RUNEBond; each stays as last loaded when a later load fails
+    private var nodeNames: Map<String, String> = emptyMap()
+    private var requests: List<WhitelistRequest> = emptyList()
+    private var rewards: RunebondRewards? = null
+    private var runebondFailed = false
+    private val runebondMutex = Mutex()
 
     init {
         viewModelScope.launch {
@@ -34,35 +58,139 @@ class ThorchainBondsViewModel(
             }
         }
 
+        if (adapter.bondingSupported) {
+            // An operator answers a request in its own time, so the page keeps asking while it
+            // is open; nothing is asked in the background.
+            viewModelScope.launch(Dispatchers.IO) {
+                while (isActive) {
+                    loadRunebond(refresh = true)
+                    delay(RUNEBOND_REFRESH)
+                }
+            }
+            viewModelScope.launch(Dispatchers.IO) {
+                runebond.requestsChangedFlow.collect { loadRunebond(refresh = false) }
+            }
+        }
+
         // the node's status decides whether a bond can be returned; show the current one
         adapter.refresh()
     }
 
-    override fun createState() = ThorchainBondsUiState(
-        total = formatted(bonds.fold(BigDecimal.ZERO) { total, bond -> total + bond.amount }),
-        bonds = bonds.map {
-            ThorchainBondViewItem(
-                nodeAddress = it.nodeAddress,
-                title = it.nodeAddress.shorten(),
-                status = it.status.name,
-                amount = formatted(it.amount),
-                hasBond = it.amount.signum() > 0,
-            )
-        },
-        // a watch account can see its bonds, but has no key to sign with
-        canAct = !wallet.account.isWatchAccount,
-    )
+    override fun createState(): ThorchainBondsUiState {
+        val requestItems = ThorchainBondRequests.shown(requests, now = System.currentTimeMillis())
+        val approved = requestItems.filter { it.status == WhitelistRequest.Status.Approved }.map { it.nodeAddress }.toSet()
+
+        return ThorchainBondsUiState(
+            total = formatted(bonds.fold(BigDecimal.ZERO) { total, bond -> total + bond.amount }),
+            earned = rewards?.total?.takeIf { it.signum() > 0 }?.let(::formatted),
+            bonds = bonds
+                // a node that approved a request holds no bond yet; the request row stands for it
+                .filterNot { it.amount.signum() == 0 && it.nodeAddress in approved }
+                .map {
+                    ThorchainBondViewItem(
+                        nodeAddress = it.nodeAddress,
+                        title = title(it.nodeAddress),
+                        status = it.status.name,
+                        amount = formatted(it.amount),
+                        earned = rewards?.byNode?.get(it.nodeAddress)?.takeIf { earned -> earned.signum() > 0 }?.let(::formatted),
+                        hasBond = it.amount.signum() > 0,
+                    )
+                },
+            requests = requestItems.map {
+                ThorchainBondRequestViewItem(
+                    nodeAddress = it.nodeAddress,
+                    title = title(it.nodeAddress),
+                    status = it.status,
+                    subtitle = subtitle(it),
+                    amount = App.numberFormatter.formatCoinFull(it.intendedBond, wallet.coin.code, wallet.decimal),
+                    intendedBond = it.intendedBond,
+                )
+            },
+            runebondUnavailable = runebondFailed,
+            canAct = canAct,
+        )
+    }
+
+    private suspend fun loadRunebond(refresh: Boolean) = runebondMutex.withLock {
+        var failed = false
+
+        // names only: a failure here leaves short addresses, which is how the page worked before
+        attempt { nodeNames = runebond.listedNodes().associate { it.nodeAddress to it.name } }
+
+        val address = adapter.receiveAddress
+        if (canAct) {
+            failed = !attempt { requests = runebond.whitelistRequests(address, refresh) } || failed
+        }
+        failed = !attempt { rewards = runebond.rewards(address, refresh) } || failed
+
+        runebondFailed = failed
+        emitState()
+    }
+
+    private suspend fun attempt(block: suspend () -> Unit): Boolean = try {
+        block()
+        true
+    } catch (error: CancellationException) {
+        throw error
+    } catch (error: Throwable) {
+        false
+    }
+
+    private fun title(nodeAddress: String) = nodeNames[nodeAddress] ?: nodeAddress.shorten()
+
+    private fun subtitle(request: WhitelistRequest): String = when (request.status) {
+        WhitelistRequest.Status.Approved -> Translator.getString(R.string.Thorchain_Bond_Request_Approved)
+        WhitelistRequest.Status.Rejected -> Translator.getString(R.string.Thorchain_Bond_Request_Rejected)
+        else -> request.expiresAt
+            // a request lasts days, never a year: the year would only make the line wrap
+            ?.let { Translator.getString(R.string.Thorchain_Bond_Request_PendingUntil, DateHelper.formatDate(Date(it), "MMM d")) }
+            ?: Translator.getString(R.string.Thorchain_Bond_Request_Pending)
+    }
 
     private fun formatted(amount: BigDecimal) = if (balanceHidden) {
         "*****"
     } else {
         App.numberFormatter.formatCoinFull(amount, wallet.coin.code, wallet.decimal)
     }
+
+    companion object {
+        private val RUNEBOND_REFRESH = TimeUnit.MINUTES.toMillis(3)
+    }
+}
+
+/** Which whitelist requests the Bonding page shows. */
+object ThorchainBondRequests {
+
+    // a refusal is news for a while, then history
+    private val REJECTED_SHOWN = TimeUnit.DAYS.toMillis(30)
+
+    /**
+     * The latest request to each node, when it still asks something of the user: one that waits
+     * for the operator, one that was approved and waits for the bond, and a recent one that was
+     * refused. A bonded request is not shown: its node is in the list of bonds.
+     */
+    fun shown(requests: List<WhitelistRequest>, now: Long): List<WhitelistRequest> = requests
+        .sortedByDescending { it.requestedAt ?: 0 }
+        .distinctBy { it.nodeAddress }
+        .filter {
+            when (it.status) {
+                WhitelistRequest.Status.Pending,
+                WhitelistRequest.Status.Approved -> true
+                WhitelistRequest.Status.Rejected -> now - (it.requestedAt ?: 0) < REJECTED_SHOWN
+                WhitelistRequest.Status.Bonded,
+                WhitelistRequest.Status.Unknown -> false
+            }
+        }
 }
 
 data class ThorchainBondsUiState(
     val total: String,
+    // rewards added to the wallet's bonds since it first bonded; null while unknown or none
+    val earned: String?,
     val bonds: List<ThorchainBondViewItem>,
+    val requests: List<ThorchainBondRequestViewItem>,
+    // RUNEBond did not answer: requests and earnings on the page may be missing or old
+    val runebondUnavailable: Boolean,
     val canAct: Boolean,
 )
 
@@ -71,6 +199,16 @@ data class ThorchainBondViewItem(
     val title: String,
     val status: String,
     val amount: String,
+    val earned: String?,
     // false for a node that whitelisted this address but holds none of its RUNE yet
     val hasBond: Boolean,
+)
+
+data class ThorchainBondRequestViewItem(
+    val nodeAddress: String,
+    val title: String,
+    val status: WhitelistRequest.Status,
+    val subtitle: String,
+    val amount: String,
+    val intendedBond: BigDecimal,
 )
