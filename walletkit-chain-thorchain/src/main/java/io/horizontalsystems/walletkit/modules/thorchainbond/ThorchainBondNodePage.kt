@@ -9,10 +9,15 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.horizontalsystems.designkit.components.ButtonSize
+import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSIconButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.shorten
@@ -24,7 +29,9 @@ import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.ui.compose.components.HsImageCircle
 import io.horizontalsystems.walletkit.ui.compose.components.ListErrorView
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.helpers.HudHelper
 import io.horizontalsystems.walletkit.ui.helpers.LinkHelper
+import io.horizontalsystems.walletkit.ui.helpers.TextHelper
 import io.horizontalsystems.walletkit.uiv3.components.AlertCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
@@ -58,10 +65,11 @@ data class ThorchainBondNodePage(
         )
         val uiState = viewModel.uiState
         val context = LocalContext.current
+        val view = LocalView.current
         val loaded = uiState.viewState == ViewState.Success
 
         HSScaffold(
-            title = if (loaded) uiState.name else stringResource(R.string.Thorchain_Bond_Node),
+            title = if (loaded) uiState.name ?: nodeAddress.shorten() else stringResource(R.string.Thorchain_Bond_Node),
             onBack = navigation::removeLastOrNull,
             bottomBar = if (loaded && uiState.action != NodeAction.None) {
                 {
@@ -130,13 +138,25 @@ data class ThorchainBondNodePage(
                                 HsImageCircle(
                                     modifier = Modifier.size(32.dp),
                                     url = uiState.logoUrl,
-                                    placeholder = R.drawable.lock_24,
                                 )
                             },
                             middle = {
+                                // The address in full: it is what identifies the node, and what
+                                // the user compares with the operator's own pages before bonding.
                                 CellMiddleInfo(
-                                    title = uiState.name.hs,
-                                    subtitle = nodeAddress.shorten().hs,
+                                    title = (uiState.name ?: stringResource(R.string.Thorchain_Bond_Node)).hs,
+                                    subtitle = nodeAddress.hs,
+                                )
+                            },
+                            right = {
+                                HSIconButton(
+                                    variant = ButtonVariant.Secondary,
+                                    size = ButtonSize.Small,
+                                    icon = painterResource(R.drawable.copy_24),
+                                    onClick = {
+                                        TextHelper.copyText(nodeAddress)
+                                        HudHelper.showSuccessMessage(view, R.string.Hud_Text_Copied)
+                                    }
                                 )
                             },
                             backgroundColor = ComposeAppTheme.colors.lawrence,

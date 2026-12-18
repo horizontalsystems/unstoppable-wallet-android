@@ -11,6 +11,7 @@ import io.horizontalsystems.walletkit.core.providers.RunebondConfig
 import io.horizontalsystems.walletkit.core.providers.RunebondMemo
 import io.horizontalsystems.walletkit.core.providers.RunebondNode
 import io.horizontalsystems.walletkit.core.providers.RunebondProvider
+import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.walletkit.entities.CurrencyValue
@@ -98,7 +99,7 @@ class ThorchainWhitelistRequestViewModel(
 
         return ThorchainWhitelistRequestUiState(
             viewState = viewState,
-            nodeName = node?.name.orEmpty(),
+            nodeName = node?.name ?: nodeAddress.shorten(),
             minBond = node?.minBond,
             requestAmount = config?.minAmount,
             availableBalance = adapter.availableBalance,

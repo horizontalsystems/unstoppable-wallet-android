@@ -146,7 +146,7 @@ class ThorchainBondsViewModel(
         var failed = false
 
         // names only: a failure here leaves short addresses, which is how the page worked before
-        attempt { nodeNames = runebond.listedNodes().associate { it.nodeAddress to it.name } }
+        attempt { nodeNames = runebond.listedNodes().mapNotNull { node -> node.name?.let { node.nodeAddress to it } }.toMap() }
 
         val address = adapter.receiveAddress
         if (canAct) {

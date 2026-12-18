@@ -57,10 +57,10 @@ data class ThorchainBondNodesPage(val wallet: Wallet) : HSPage() {
                         BoxBordered(bottom = true) {
                             CellPrimary(
                                 left = {
+                                    // with no logo, the plain circle the app shows for any missing image
                                     HsImageCircle(
                                         modifier = Modifier.size(32.dp),
                                         url = node.logoUrl,
-                                        placeholder = R.drawable.lock_24,
                                     )
                                 },
                                 middle = {

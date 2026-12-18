@@ -24,7 +24,8 @@ data class RunebondConfig(
 data class RunebondNode(
     val nodeAddress: String,
     val operatorAddress: String?,
-    val name: String,
+    // null when the operator gave the node no name
+    val name: String?,
     val description: String?,
     val logoUrl: String?,
     val profileUrl: String?,
@@ -97,7 +98,7 @@ object RunebondMapper {
         return RunebondNode(
             nodeAddress = nodeAddress,
             operatorAddress = address(node.operatorAddress),
-            name = node.name?.trim()?.takeIf { it.isNotEmpty() } ?: nodeAddress,
+            name = node.name?.trim()?.takeIf { it.isNotEmpty() },
             description = node.description?.trim()?.takeIf { it.isNotEmpty() },
             logoUrl = httpsUrl(node.logoUrl),
             profileUrl = httpsUrl(node.profileUrl),

@@ -5,6 +5,7 @@ import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.providers.RunebondNode
 import io.horizontalsystems.walletkit.core.providers.RunebondProvider
+import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.ViewState
 import io.horizontalsystems.walletkit.entities.Wallet
 import kotlinx.coroutines.CancellationException
@@ -32,7 +33,8 @@ class ThorchainBondNodesViewModel(
         nodes = nodes.map {
             ThorchainBondNodeViewItem(
                 nodeAddress = it.nodeAddress,
-                name = it.name,
+                // a full address would wrap and push the row out of line with the named ones
+                name = it.name ?: it.nodeAddress.shorten(),
                 logoUrl = it.logoUrl,
                 feePercent = it.feePercent.stripTrailingZeros().toPlainString(),
                 minBond = App.numberFormatter.formatCoinFull(it.minBond, wallet.coin.code, wallet.decimal),

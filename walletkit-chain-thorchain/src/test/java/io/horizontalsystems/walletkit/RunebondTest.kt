@@ -120,9 +120,10 @@ class RunebondTest {
             )
         )
 
-        // only the sixth is whole; with no name it goes by its address
+        // only the sixth is whole; a blank name is no name
         assertEquals(1, nodes.size)
-        assertEquals(node, nodes.single().name)
+        assertEquals(node, nodes.single().nodeAddress)
+        assertNull(nodes.single().name)
         assertTrue(RunebondMapper.nodes(parse("{}")).isEmpty())
     }
 

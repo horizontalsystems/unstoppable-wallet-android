@@ -49,7 +49,7 @@ class ThorchainBondNodeViewModel(
 
         return ThorchainBondNodeUiState(
             viewState = viewState,
-            name = listing?.name.orEmpty(),
+            name = listing?.name,
             description = listing?.description,
             logoUrl = listing?.logoUrl,
             profileUrl = listing?.profileUrl,
@@ -120,7 +120,8 @@ class ThorchainBondNodeViewModel(
 
 data class ThorchainBondNodeUiState(
     val viewState: ViewState,
-    val name: String,
+    // null for a node its operator did not name; it then goes by its address
+    val name: String?,
     val description: String?,
     val logoUrl: String?,
     val profileUrl: String?,
