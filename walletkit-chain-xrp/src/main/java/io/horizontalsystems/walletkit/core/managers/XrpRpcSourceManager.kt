@@ -52,6 +52,7 @@ class XrpRpcSourceManager(
             XrpRpcSource("XRPL Cluster", "https://xrplcluster.com/"),
             XrpRpcSource("Ripple s2", "https://s2.ripple.com:51234/"),
             XrpRpcSource("Ripple s1", "https://s1.ripple.com:51234/"),
+            XrpRpcSource("Challenger", "https://light.challenger.sh/"),
         )
     }
 }
