@@ -2372,6 +2372,10 @@
     <string name="Thorchain_Bond_FindNode">Find a Node</string>
     <string name="Thorchain_Bond_Earned">Total Earned</string>
     <string name="Thorchain_Bond_EarnedOnNode">Earned on this node: %s</string>
+    <string name="Thorchain_Bond_NextReward">Next Reward</string>
+    <string name="Thorchain_Bond_NetApr">Net APR</string>
+    <string name="Thorchain_Bond_NodeApr">%1$s · APR %2$s</string>
+    <string name="Thorchain_Bond_NextRewardOnNode">Next reward: %s</string>
     <string name="Thorchain_Bond_Requests">Whitelist Requests</string>
     <string name="Thorchain_Bond_Request_Pending">Waiting for the operator</string>
     <string name="Thorchain_Bond_Request_PendingUntil">Waiting for the operator until %s</string>

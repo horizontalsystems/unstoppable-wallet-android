@@ -2006,6 +2006,10 @@
     <string name="Thorchain_Bond_FindNode">یافتن نود</string>
     <string name="Thorchain_Bond_Earned">مجموع درآمد</string>
     <string name="Thorchain_Bond_EarnedOnNode">درآمد از این نود: %s</string>
+    <string name="Thorchain_Bond_NextReward">پاداش بعدی</string>
+    <string name="Thorchain_Bond_NetApr">APR خالص</string>
+    <string name="Thorchain_Bond_NodeApr">%1$s · APR %2$s</string>
+    <string name="Thorchain_Bond_NextRewardOnNode">پاداش بعدی: %s</string>
     <string name="Thorchain_Bond_Requests">درخواست‌های وایت‌لیست</string>
     <string name="Thorchain_Bond_Request_Pending">در انتظار اپراتور</string>
     <string name="Thorchain_Bond_Request_PendingUntil">در انتظار اپراتور تا %s</string>

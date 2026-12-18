@@ -174,8 +174,12 @@ class ThorchainAdapter(
             canBond = node.isBondProvider(receiveAddress),
             bonded = node.bondOf(receiveAddress).toBigDecimal().movePointLeft(thorchainKit.decimals),
             totalBond = node.totalBond.toBigDecimal().movePointLeft(thorchainKit.decimals),
+            pendingReward = node.pendingRewardOf(receiveAddress).toBigDecimal().movePointLeft(thorchainKit.decimals),
         )
     }
+
+    // when node rewards were last paid out, in seconds since the epoch; null when not known
+    suspend fun lastChurnTimestamp(): Long? = thorchainKit.fetchLastChurn()?.timestamp
 
     suspend fun bond(nodeAddress: String, amount: BigDecimal): String {
         return thorchainKit.bond(
@@ -228,5 +232,8 @@ data class ThorchainNode(
     val bonded: BigDecimal,
     // the bond of the operator and all providers together
     val totalBond: BigDecimal,
+    // this wallet's part of what the node has earned since the last churn, after the operator's
+    // fee; it is added to the bond at the next churn
+    val pendingReward: BigDecimal,
 )
 

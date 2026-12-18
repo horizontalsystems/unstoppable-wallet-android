@@ -2013,6 +2013,10 @@
     <string name="Thorchain_Bond_FindNode">Найти ноду</string>
     <string name="Thorchain_Bond_Earned">Всего заработано</string>
     <string name="Thorchain_Bond_EarnedOnNode">Заработано на этой ноде: %s</string>
+    <string name="Thorchain_Bond_NextReward">Следующая награда</string>
+    <string name="Thorchain_Bond_NetApr">Чистый APR</string>
+    <string name="Thorchain_Bond_NodeApr">%1$s · APR %2$s</string>
+    <string name="Thorchain_Bond_NextRewardOnNode">Следующая награда: %s</string>
     <string name="Thorchain_Bond_Requests">Запросы на вайтлист</string>
     <string name="Thorchain_Bond_Request_Pending">Ожидает оператора</string>
     <string name="Thorchain_Bond_Request_PendingUntil">Ожидает оператора до %s</string>
