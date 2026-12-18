@@ -21,6 +21,7 @@ import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.providers.WhitelistRequest
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
@@ -37,8 +38,10 @@ import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightNavigation
 import io.horizontalsystems.walletkit.uiv3.components.cell.hs
 import io.horizontalsystems.walletkit.uiv3.components.info.TextBlock
+import io.horizontalsystems.walletkit.uiv3.components.section.SectionHeader
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
+import java.math.BigDecimal
 
 /** The wallet's bonded RUNE, per node, and the way into bonding and unbonding. */
 @Serializable
@@ -63,33 +66,34 @@ private fun ThorchainBondsScreen(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var selected by remember { mutableStateOf<ThorchainBondViewItem?>(null) }
 
-    fun open(action: BondAction, nodeAddress: String?) {
+    fun open(action: BondAction, nodeAddress: String?, amount: BigDecimal? = null) {
         navigation.slideFromRight(
-            ThorchainBondFormPage(ThorchainBondFormPage.Input(wallet, action, nodeAddress))
+            ThorchainBondFormPage(ThorchainBondFormPage.Input(wallet, action, nodeAddress, amount))
         )
     }
 
     HSScaffold(
         title = stringResource(R.string.Thorchain_Bond_Title),
         onBack = navigation::removeLastOrNull,
-        bottomBar = if (uiState.canAct) {
-            {
-                ButtonsGroupVertical {
-                    // The nodes that whitelisted this address are listed and are the way to bond to
-                    // them; the button is for a node the list does not show (yet).
-                    val hasNodes = uiState.bonds.isNotEmpty()
+        bottomBar = {
+            ButtonsGroupVertical {
+                // Bonding needs a node that has whitelisted this address. The list is where
+                // to find one and ask; the address entry is for a node arranged elsewhere.
+                HSButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    title = stringResource(R.string.Thorchain_Bond_FindNode),
+                    onClick = { navigation.slideFromRight(ThorchainBondNodesPage(wallet)) }
+                )
+                if (uiState.canAct) {
+                    VSpacer(12.dp)
                     HSButton(
                         modifier = Modifier.fillMaxWidth(),
-                        title = stringResource(
-                            if (hasNodes) R.string.Thorchain_Bond_AnotherNode else R.string.Transactions_Bond
-                        ),
-                        variant = if (hasNodes) ButtonVariant.Secondary else ButtonVariant.Primary,
+                        title = stringResource(R.string.Thorchain_Bond_EnterNode),
+                        variant = ButtonVariant.Secondary,
                         onClick = { open(BondAction.Bond, null) }
                     )
                 }
             }
-        } else {
-            null
         },
     ) {
         LazyColumn(modifier = Modifier.fillMaxWidth()) {
@@ -113,6 +117,21 @@ private fun ThorchainBondsScreen(
                             },
                             backgroundColor = ComposeAppTheme.colors.lawrence,
                         )
+                    }
+                }
+                uiState.earned?.let { earned ->
+                    item {
+                        BoxBordered(bottom = true) {
+                            CellPrimary(
+                                middle = {
+                                    CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_Earned).hs)
+                                },
+                                right = {
+                                    CellRightInfo(title = earned.hs)
+                                },
+                                backgroundColor = ComposeAppTheme.colors.lawrence,
+                            )
+                        }
                     }
                 }
 
@@ -146,6 +165,43 @@ private fun ThorchainBondsScreen(
                 }
             }
 
+            if (uiState.requests.isNotEmpty()) {
+                item {
+                    SectionHeader(title = stringResource(R.string.Thorchain_Bond_Requests))
+                }
+                items(uiState.requests, key = { "request-${it.nodeAddress}" }) { request ->
+                    BoxBordered(bottom = true) {
+                        CellPrimary(
+                            middle = {
+                                CellMiddleInfo(
+                                    title = request.title.hs,
+                                    subtitle = request.subtitle.hs,
+                                )
+                            },
+                            right = {
+                                CellRightNavigation(subtitle = request.amount.hs(color = ComposeAppTheme.colors.leah))
+                            },
+                            backgroundColor = ComposeAppTheme.colors.lawrence,
+                            onClick = {
+                                // an approved request is waiting for its bond; any other is
+                                // read, or made again, on the node's page
+                                if (request.status == WhitelistRequest.Status.Approved) {
+                                    open(BondAction.Bond, request.nodeAddress, request.intendedBond)
+                                } else {
+                                    navigation.slideFromRight(ThorchainBondNodePage(wallet, request.nodeAddress, fromList = false))
+                                }
+                            },
+                        )
+                    }
+                }
+            }
+
+            if (uiState.runebondUnavailable) {
+                item {
+                    TextBlock(text = stringResource(R.string.Thorchain_Bond_RunebondUnavailable))
+                }
+            }
+
             item {
                 VSpacer(32.dp)
             }
@@ -173,6 +229,12 @@ private fun ThorchainBondsScreen(
                 text = "${bond.status} · ${bond.amount}",
                 textAlign = TextAlign.Center,
             )
+            bond.earned?.let {
+                TextBlock(
+                    text = stringResource(R.string.Thorchain_Bond_EarnedOnNode, it),
+                    textAlign = TextAlign.Center,
+                )
+            }
             ButtonsStack {
                 HSButton(
                     modifier = Modifier.fillMaxWidth(),

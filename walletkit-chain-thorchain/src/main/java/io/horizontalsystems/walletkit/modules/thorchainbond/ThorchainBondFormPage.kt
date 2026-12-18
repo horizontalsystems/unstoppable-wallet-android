@@ -22,6 +22,7 @@ import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.send.v2.SendAddressPage
+import io.horizontalsystems.walletkit.serializers.BigDecimalSerializer
 import io.horizontalsystems.walletkit.uiv3.components.AlertCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
@@ -35,6 +36,7 @@ import io.horizontalsystems.walletkit.uiv3.components.cell.hs
 import io.horizontalsystems.walletkit.uiv3.components.controls.AvailableBalanceRow
 import io.horizontalsystems.walletkit.uiv3.components.controls.TokenAmountInput
 import kotlinx.serialization.Serializable
+import java.math.BigDecimal
 
 /** Node and amount entry for a bond or an unbond; [ThorchainBondConfirmPage] follows. */
 @Serializable
@@ -52,6 +54,8 @@ data class ThorchainBondFormPage(val input: Input) : HSPage() {
         val action: BondAction,
         /** The node to act on; null lets the user enter one (a bond to a new node). */
         val nodeAddress: String? = null,
+        /** The amount the form opens with; the user can change it. */
+        @Serializable(with = BigDecimalSerializer::class) val amount: BigDecimal? = null,
     )
 }
 

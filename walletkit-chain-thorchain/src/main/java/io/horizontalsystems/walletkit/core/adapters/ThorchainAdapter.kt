@@ -173,6 +173,7 @@ class ThorchainAdapter(
             operatorFeePercent = BigDecimal(node.operatorFeeBps).movePointLeft(2),
             canBond = node.isBondProvider(receiveAddress),
             bonded = node.bondOf(receiveAddress).toBigDecimal().movePointLeft(thorchainKit.decimals),
+            totalBond = node.totalBond.toBigDecimal().movePointLeft(thorchainKit.decimals),
         )
     }
 
@@ -225,5 +226,7 @@ data class ThorchainNode(
     val canBond: Boolean,
     // this wallet's bond on the node, read from the node itself
     val bonded: BigDecimal,
+    // the bond of the operator and all providers together
+    val totalBond: BigDecimal,
 )
 

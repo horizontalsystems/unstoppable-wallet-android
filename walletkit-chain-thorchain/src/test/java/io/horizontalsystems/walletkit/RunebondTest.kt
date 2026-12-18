@@ -1,0 +1,468 @@
+package io.horizontalsystems.walletkit
+
+import com.google.gson.Gson
+import io.horizontalsystems.walletkit.core.providers.RunebondApi
+import io.horizontalsystems.walletkit.core.providers.RunebondConfig
+import io.horizontalsystems.walletkit.core.providers.RunebondError
+import io.horizontalsystems.walletkit.core.providers.RunebondMapper
+import io.horizontalsystems.walletkit.core.providers.RunebondMemo
+import io.horizontalsystems.walletkit.core.providers.RunebondProvider
+import io.horizontalsystems.walletkit.core.providers.WhitelistRequest
+import io.horizontalsystems.walletkit.core.providers.WhitelistRequest.Status
+import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainBondRequests
+import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainWhitelistRequestRules
+import io.horizontalsystems.walletkit.modules.thorchainbond.WhitelistRequestError
+import kotlinx.coroutines.runBlocking
+import okhttp3.Headers
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.Protocol
+import okhttp3.Request
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Test
+import retrofit2.HttpException
+import retrofit2.Response
+import java.io.IOException
+import java.math.BigDecimal
+import java.math.BigInteger
+import java.util.concurrent.TimeUnit
+
+// The JSON below is cut from answers of the live RUNEBond API on 2026-12-18.
+class RunebondTest {
+
+    private val gson = Gson()
+    private val user = "thor1sd8lwwedynx0ysnkmt7ajudelj6rkr5h45469d"
+    private val node = "thor13670n6knuqzmhvkz09g7tcskj4afmwmepqrcxw"
+    private val otherNode = "thor1a7vpyxt4wkyl9fdd7mumnt8s6v4akq8ucx450x"
+
+    private inline fun <reified T> parse(json: String): T = gson.fromJson(json, T::class.java)
+
+    private fun assertAmount(expected: String, actual: BigDecimal?) {
+        assertTrue("expected $expected, was $actual", actual != null && BigDecimal(expected).compareTo(actual) == 0)
+    }
+
+    // Mapping
+
+    @Test
+    fun config_isRead() {
+        val config = RunebondMapper.config(
+            parse(
+                """{"listingAddress":"thor1xazgmh7sv0p393t9ntj6q9p52ahycc8jjlaap9","listingMinAmount":"10000000",
+                "whitelistRequestExpiryDays":15,"vaultLow":"2000000000","memos":{"whitelistRequest":"TB:WHT:<node>:<provider>:<amount>"}}"""
+            )
+        )!!
+
+        assertEquals("thor1xazgmh7sv0p393t9ntj6q9p52ahycc8jjlaap9", config.address)
+        assertAmount("0.1", config.minAmount)
+        assertEquals(15, config.requestExpiryDays)
+        // what is hardcoded for when the config cannot be read is what the config says
+        assertEquals(RunebondConfig.Default.address, config.address)
+        assertAmount("0.1", RunebondConfig.Default.minAmount)
+    }
+
+    @Test
+    fun config_withoutAnAddressOrAmount_isNotUsed() {
+        assertNull(RunebondMapper.config(parse("""{"listingMinAmount":"10000000"}""")))
+        assertNull(RunebondMapper.config(parse("""{"listingAddress":"thor1xazgmh7sv0p393t9ntj6q9p52ahycc8jjlaap9","listingMinAmount":"0"}""")))
+        assertNull(RunebondMapper.config(parse("""{"listingAddress":"https://evil.example","listingMinAmount":"10000000"}""")))
+    }
+
+    @Test
+    fun nodes_areRead_inTheOrderGiven() {
+        val nodes = RunebondMapper.nodes(
+            parse(
+                """{"nodes":[
+                {"nodeAddress":"thor1txggeaqt0jd76wyxg70re4ln6ww3hdujzhdjdl","operatorAddress":"thor1jdcay9hr6q52slsdp29p6w72mwvzhzr9q23dht",
+                 "name":"Valhalla","description":null,"logoUrl":"https://api.runebond.com/api/images/Qm/logo",
+                 "profileUrl":"https://thor1txggeaqt0jd76wyxg70re4ln6ww3hdujzhdjdl.runebond.com","minBond":"1000000000000",
+                 "targetTotalBond":"100000000000000","feeBps":500,"listedAt":"2026-12-17T17:17:34.482Z"},
+                {"nodeAddress":"$node","operatorAddress":"thor1ph7s0x0ucvlhjdwpc75lgggh7rfsn8qgz5fcat",
+                 "name":"RUNEBond","description":"Official RUNEBond node.","logoUrl":"http://insecure.example/logo",
+                 "profileUrl":null,"minBond":"100000000000","targetTotalBond":null,"feeBps":1484,"listedAt":"2026-12-11T15:03:17.621Z"}
+                ]}"""
+            )
+        )
+
+        assertEquals(listOf("Valhalla", "RUNEBond"), nodes.map { it.name })
+
+        val valhalla = nodes[0]
+        assertAmount("10000", valhalla.minBond)
+        assertAmount("1000000", valhalla.targetTotalBond)
+        assertAmount("5", valhalla.feePercent)
+        assertNull(valhalla.description)
+        assertEquals("https://api.runebond.com/api/images/Qm/logo", valhalla.logoUrl)
+
+        // an older listing has no target; a link that is not https is not followed
+        val runebond = nodes[1]
+        assertNull(runebond.targetTotalBond)
+        assertNull(runebond.logoUrl)
+        assertNull(runebond.profileUrl)
+        assertAmount("14.84", runebond.feePercent)
+    }
+
+    @Test
+    fun nodes_thatDoNotParse_areLeftOut() {
+        val nodes = RunebondMapper.nodes(
+            parse(
+                """{"nodes":[
+                null,
+                {"nodeAddress":"not an address","name":"A","minBond":"1","feeBps":100},
+                {"nodeAddress":"$node","name":"B","minBond":"-5","feeBps":100},
+                {"nodeAddress":"$node","name":"C","minBond":"1.5","feeBps":100},
+                {"nodeAddress":"$node","name":"D","minBond":"100","feeBps":20000},
+                {"nodeAddress":"$node","name":"  ","minBond":"100","feeBps":0},
+                {"nodeAddress":"$node","name":"Duplicate","minBond":"100","feeBps":0}
+                ]}"""
+            )
+        )
+
+        // only the sixth is whole; with no name it goes by its address
+        assertEquals(1, nodes.size)
+        assertEquals(node, nodes.single().name)
+        assertTrue(RunebondMapper.nodes(parse("{}")).isEmpty())
+    }
+
+    private fun requestJson(status: String, nodeAddress: String = node, provider: String = user, expiresAt: String? = null) =
+        """{"id":538,"nodeAddress":"$nodeAddress","providerAddress":"$provider","intendedBond":"280000000000",
+        "realBond":"673299960134","status":"$status","requestedAt":"2026-12-15T21:50:29.386Z","height":29112187,
+        "txId":"68AA7EBFB99924F8EA2F9FCDF8637D347E855457E53AFC55F8503717AC301C19",
+        "expiresAt":${expiresAt?.let { "\"$it\"" }}}"""
+
+    @Test
+    fun requests_areRead_withEachStatus() {
+        val requests = RunebondMapper.requests(
+            user,
+            parse(
+                """{"address":"$user","counts":{"pending":1},"requests":[
+                ${requestJson("pending", expiresAt = "2026-12-30T21:50:29.386Z")},
+                ${requestJson("approved")},${requestJson("bonded")},${requestJson("rejected")},${requestJson("on hold")}
+                ],"pagination":{"limit":50,"offset":0,"total":5}}"""
+            )
+        )
+
+        assertEquals(
+            listOf(Status.Pending, Status.Approved, Status.Bonded, Status.Rejected, Status.Unknown),
+            requests.map { it.status }
+        )
+        val pending = requests.first()
+        assertEquals(node, pending.nodeAddress)
+        assertAmount("2800", pending.intendedBond)
+        assertEquals(1797371429386L, pending.requestedAt)
+        assertEquals(1798667429386L, pending.expiresAt)
+        assertEquals("68AA7EBFB99924F8EA2F9FCDF8637D347E855457E53AFC55F8503717AC301C19", pending.txId)
+        assertNull(requests[1].expiresAt)
+    }
+
+    @Test
+    fun requests_ofAnotherAddress_areNotTaken() {
+        val other = "thor1mr4ewx6dnsd07n39cg2grujxl54l4zty2g7ywa"
+
+        // the whole answer is about someone else
+        assertTrue(RunebondMapper.requests(user, parse("""{"address":"$other","requests":[${requestJson("pending")}]}""")).isEmpty())
+        // one entry is
+        val mixed = RunebondMapper.requests(
+            user,
+            parse("""{"address":"$user","requests":[${requestJson("pending", provider = other)},${requestJson("approved")}]}""")
+        )
+        assertEquals(listOf(Status.Approved), mixed.map { it.status })
+    }
+
+    @Test
+    fun rewards_areRead() {
+        val rewards = RunebondMapper.rewards(
+            address = user,
+            total = parse(
+                """{"address":"$user","totals":{"totalPaid":"128759815511","churnCount":115,
+                "lastChurn":{"blockNumber":29125592,"timestamp":"2026-12-16T21:21:12.684Z","amount":"9380400162"}},"series":[],"payouts":[]}"""
+            ),
+            byNode = parse(
+                """{"address":"$user","nodes":[
+                {"nodeAddress":"$node","churnsPaid":1,"totalPaid":"0"},
+                {"nodeAddress":"$otherNode","churnsPaid":115,"totalPaid":"128759815511"},
+                {"nodeAddress":"$otherNode-","totalPaid":"5"}, null
+                ]}"""
+            ),
+        )!!
+
+        assertAmount("1287.59815511", rewards.total)
+        assertEquals(setOf(node, otherNode), rewards.byNode.keys)
+        assertAmount("0", rewards.byNode[node])
+        assertAmount("1287.59815511", rewards.byNode[otherNode])
+    }
+
+    @Test
+    fun rewards_withoutATotal_orOfAnotherAddress_areNotUsed() {
+        val byNode = parse<RunebondApi.RewardsByNodeResponse>("""{"address":"$user","nodes":[]}""")
+
+        assertNull(RunebondMapper.rewards(user, parse("""{"address":"$user","totals":{}}"""), byNode))
+        assertNull(RunebondMapper.rewards(user, parse("""{"address":"$otherNode","totals":{"totalPaid":"1"}}"""), byNode))
+    }
+
+    // Memo
+
+    @Test
+    fun whitelistRequestMemo_hasTheFormRunebondReads() {
+        assertEquals(
+            "TB:WHT:$node:$user:50000000000",
+            RunebondMemo.whitelistRequest(node, user, BigInteger("50000000000"))
+        )
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun whitelistRequestMemo_needsAnAmount() {
+        RunebondMemo.whitelistRequest(node, user, BigInteger.ZERO)
+    }
+
+    @Test
+    fun whitelistRequestNode_isReadFromItsMemoOnly() {
+        assertEquals(node, RunebondMemo.whitelistRequestNode("TB:WHT:$node:$user:50000000000"))
+        assertEquals(node, RunebondMemo.whitelistRequestNode("TB:WHT:$node::50000000000:affiliate"))
+        assertNull(RunebondMemo.whitelistRequestNode("BOND:$node"))
+        assertNull(RunebondMemo.whitelistRequestNode("TB:DELIST:$node"))
+        assertNull(RunebondMemo.whitelistRequestNode("TB:WHT:$node"))
+        assertNull(RunebondMemo.whitelistRequestNode("TB:WHT::$user:5"))
+        assertNull(RunebondMemo.whitelistRequestNode(null))
+    }
+
+    // Rules
+
+    private fun error(
+        amount: String?,
+        spendable: String = "1200",
+        whitelisted: Boolean = false,
+        pending: Boolean = false,
+    ) = ThorchainWhitelistRequestRules.error(
+        amount = amount?.let(::BigDecimal),
+        minBond = BigDecimal("1000"),
+        spendable = BigDecimal(spendable),
+        cost = BigDecimal("0.12"),
+        whitelisted = whitelisted,
+        pending = pending,
+    )
+
+    @Test
+    fun request_isAllowed_fromTheMinimumUp() {
+        assertNull(error("1000"))
+        assertNull(error("5000"))
+        // nothing entered yet is not an error
+        assertNull(error(null))
+        assertNull(error("0"))
+        assertEquals(WhitelistRequestError.BelowMinimum, error("999.99999999"))
+    }
+
+    @Test
+    fun request_needsItsCostInTheWallet() {
+        assertNull(error("1000", spendable = "0.12"))
+        assertEquals(WhitelistRequestError.InsufficientBalance, error("1000", spendable = "0.11999999"))
+    }
+
+    @Test
+    fun request_isNotSentTwice_norToANodeThatAlreadyAgreed() {
+        assertEquals(WhitelistRequestError.RequestPending, error("1000", pending = true))
+        assertEquals(WhitelistRequestError.AlreadyWhitelisted, error("1000", whitelisted = true))
+        assertEquals(WhitelistRequestError.AlreadyWhitelisted, error("1000", whitelisted = true, pending = true))
+    }
+
+    @Test
+    fun exceedsBalance_countsTheCostOfTheRequest() {
+        fun exceeds(amount: String?, spendable: String) = ThorchainWhitelistRequestRules.exceedsBalance(
+            amount?.let(::BigDecimal), BigDecimal(spendable), BigDecimal("0.12")
+        )
+
+        assertFalse(exceeds("1000", "1000.12"))
+        assertTrue(exceeds("1000", "1000.11"))
+        assertTrue(exceeds("1", "0.05"))
+        assertFalse(exceeds(null, "0"))
+    }
+
+    private fun request(nodeAddress: String, status: Status, requestedAt: Long?, txId: String? = null) = WhitelistRequest(
+        nodeAddress = nodeAddress,
+        intendedBond = BigDecimal("1000"),
+        status = status,
+        requestedAt = requestedAt,
+        expiresAt = null,
+        txId = txId,
+    )
+
+    @Test
+    fun theLatestRequestToANode_decides() {
+        val requests = listOf(
+            request(node, Status.Rejected, 300),
+            request(node, Status.Pending, 100),
+            request(otherNode, Status.Pending, 200),
+        )
+
+        assertEquals(Status.Rejected, ThorchainWhitelistRequestRules.latest(requests, node)?.status)
+        assertFalse(ThorchainWhitelistRequestRules.isPending(requests, node))
+        assertTrue(ThorchainWhitelistRequestRules.isPending(requests, otherNode))
+        assertFalse(ThorchainWhitelistRequestRules.isPending(requests, "thor1none"))
+    }
+
+    @Test
+    fun bondingPage_showsRequestsThatStillAskSomething() {
+        val day = TimeUnit.DAYS.toMillis(1)
+        val now = 100 * day
+        val a = "thor1a"; val b = "thor1b"; val c = "thor1c"; val d = "thor1d"; val e = "thor1e"; val f = "thor1f"
+
+        val shown = ThorchainBondRequests.shown(
+            requests = listOf(
+                request(a, Status.Pending, now - day),
+                request(b, Status.Approved, now - 2 * day),
+                request(c, Status.Bonded, now - 3 * day),
+                request(d, Status.Rejected, now - 29 * day),
+                request(e, Status.Rejected, now - 31 * day),
+                request(f, Status.Unknown, now),
+                // superseded by the newer request to the same node
+                request(a, Status.Rejected, now - 5 * day),
+            ),
+            now = now,
+        )
+
+        assertEquals(listOf(a to Status.Pending, b to Status.Approved, d to Status.Rejected), shown.map { it.nodeAddress to it.status })
+    }
+
+    // Provider
+
+    private class FakeApi : RunebondApi {
+        var nodesCalls = 0
+        var requestsCalls = 0
+        var requests: List<RunebondApi.Request> = emptyList()
+        var failure: Throwable? = null
+
+        override suspend fun config(): RunebondApi.ConfigResponse = throw IOException("offline")
+
+        override suspend fun listedNodes(): RunebondApi.ListedNodesResponse {
+            nodesCalls++
+            failure?.let { throw it }
+            return RunebondApi.ListedNodesResponse(
+                listOf(RunebondApi.Node("thor1node", null, "Node", null, null, null, "100", null, 1000))
+            )
+        }
+
+        override suspend fun whitelistRequests(address: String, limit: Int): RunebondApi.WhitelistRequestsResponse {
+            requestsCalls++
+            failure?.let { throw it }
+            return RunebondApi.WhitelistRequestsResponse(address, requests)
+        }
+
+        override suspend fun rewards(address: String, churns: Int, limit: Int) =
+            RunebondApi.RewardsResponse(address, RunebondApi.Totals("500000000"))
+
+        override suspend fun rewardsByNode(address: String, churns: Int) =
+            RunebondApi.RewardsByNodeResponse(address, emptyList())
+    }
+
+    private fun tooManyRequests(retryAfter: String?): HttpException {
+        val raw = okhttp3.Response.Builder()
+            .request(Request.Builder().url("https://integrators.runebond.com/").build())
+            .protocol(Protocol.HTTP_1_1)
+            .code(429)
+            .message("Too Many Requests")
+            .headers(retryAfter?.let { Headers.headersOf("Retry-After", it) } ?: Headers.headersOf())
+            .build()
+
+        return HttpException(Response.error<Any>("{}".toResponseBody("application/json".toMediaType()), raw))
+    }
+
+    @Test
+    fun provider_keepsAnAnswerForAWhile() = runBlocking {
+        var now = 1_000_000L
+        val api = FakeApi()
+        val provider = RunebondProvider(api) { now }
+
+        assertEquals(1, provider.listedNodes().size)
+        provider.listedNodes()
+        assertEquals(1, api.nodesCalls)
+
+        provider.listedNodes(refresh = true)
+        assertEquals(2, api.nodesCalls)
+
+        now += TimeUnit.MINUTES.toMillis(11)
+        provider.listedNodes()
+        assertEquals(3, api.nodesCalls)
+    }
+
+    @Test
+    fun provider_usesTheFixedConfig_whenRunebondDoesNotAnswer() = runBlocking {
+        assertEquals(RunebondConfig.Default, RunebondProvider(FakeApi()).config())
+    }
+
+    @Test
+    fun provider_showsASentRequest_untilRunebondReportsIt() = runBlocking {
+        var now = 1_000_000L
+        val api = FakeApi()
+        val provider = RunebondProvider(api) { now }
+
+        provider.addSentRequest(user, node, BigDecimal("1000"), txId = "abc123", expiryDays = 15)
+
+        val sent = provider.whitelistRequests(user).single()
+        assertEquals(Status.Pending, sent.status)
+        assertEquals(node, sent.nodeAddress)
+        assertEquals(now + TimeUnit.DAYS.toMillis(15), sent.expiresAt)
+        // another address does not see it
+        assertTrue(provider.whitelistRequests(otherNode).isEmpty())
+
+        // RUNEBond reports the same transaction: its record replaces ours
+        api.requests = listOf(
+            RunebondApi.Request(1, node, user, "100000000000", "0", "approved", "2026-12-15T21:50:29.386Z", "ABC123", null)
+        )
+        assertEquals(listOf(Status.Approved), provider.whitelistRequests(user, refresh = true).map { it.status })
+    }
+
+    @Test
+    fun provider_forgetsASentRequest_thatRunebondNeverReports() = runBlocking {
+        var now = 1_000_000L
+        val provider = RunebondProvider(FakeApi()) { now }
+        provider.addSentRequest(user, node, BigDecimal("1000"), txId = "abc123", expiryDays = 15)
+
+        now += TimeUnit.MINUTES.toMillis(59)
+        assertEquals(1, provider.whitelistRequests(user).size)
+        now += TimeUnit.MINUTES.toMillis(2)
+        assertTrue(provider.whitelistRequests(user).isEmpty())
+    }
+
+    @Test
+    fun provider_stopsAsking_whileRunebondLimitsTheKey() = runBlocking {
+        var now = 1_000_000L
+        val api = FakeApi()
+        val provider = RunebondProvider(api) { now }
+        provider.listedNodes()
+
+        api.failure = tooManyRequests(retryAfter = "120")
+        // the answer it has is better than none
+        assertEquals(1, provider.listedNodes(refresh = true).size)
+        assertEquals(2, api.nodesCalls)
+
+        // nothing is asked until the wait is over, about anything
+        provider.listedNodes(refresh = true)
+        assertEquals(2, api.nodesCalls)
+        try {
+            provider.whitelistRequests(user)
+            fail("expected RateLimited")
+        } catch (error: RunebondError.RateLimited) {
+            assertEquals(0, api.requestsCalls)
+        }
+
+        api.failure = null
+        now += TimeUnit.SECONDS.toMillis(121)
+        provider.listedNodes(refresh = true)
+        assertEquals(3, api.nodesCalls)
+    }
+
+    @Test
+    fun provider_passesOtherFailuresOn() = runBlocking {
+        val api = FakeApi().apply { failure = IOException("offline") }
+        val provider = RunebondProvider(api)
+
+        try {
+            provider.listedNodes()
+            fail("expected IOException")
+        } catch (error: IOException) {
+            assertEquals("offline", error.message)
+        }
+    }
+}

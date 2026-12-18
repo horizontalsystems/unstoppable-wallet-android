@@ -698,7 +698,15 @@ class TransactionViewItemFactory(
                 currencyValue = currencyValue,
                 state = state,
                 spam = record.spam
-            )
+            ).let {
+                // what the transfer was for says more than the address it went to; a pending
+                // or failed row keeps its state text
+                if (record.whitelistRequest && it.type.stateText(state) == null) {
+                    it.copy(subtitle = Translator.getString(R.string.Transactions_WhitelistRequest))
+                } else {
+                    it
+                }
+            }
 
             is ZanoIncomingTransactionRecord -> createViewItemFromIncoming(
                 uid = record.uid,

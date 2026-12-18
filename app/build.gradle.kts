@@ -45,6 +45,7 @@ android {
         buildConfigFieldString("WALLET_CONNECT_APP_META_DATA_URL", "unstoppable.money")
         buildConfigFieldString("WALLET_CONNECT_APP_META_DATA_ICON", "https://raw.githubusercontent.com/horizontalsystems/HS-Design/master/PressKit/UW-AppIcon-on-light.png")
         buildConfigFieldString("THORCHAIN_API_KEY", "THORCHAIN_APIJ4R0S3UWZI8GEXTQ")
+        buildConfigFieldString("RUNEBOND_API_KEY", "d2741768776692f623d04a8cce68d82c48e5f16ecabb4dc06563710fd69ae8fe")
 
         buildConfigField("boolean", "FDROID_BUILD", "false")
         buildConfigField("boolean", "E2E_BUILD", "false")

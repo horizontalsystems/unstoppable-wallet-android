@@ -250,4 +250,48 @@ class ThorchainBondTransactionConverterTest {
         val record = records.single() as ThorchainOutgoingTransactionRecord
         assertEquals(node, record.to)
     }
+
+    // Whitelist requests
+
+    private val runebond = "thor1xazgmh7sv0p393t9ntj6q9p52ahycc8jjlaap9"
+
+    @Test
+    fun whitelistRequest_isASend_markedAsARequest() {
+        val record = converter.convert(
+            transaction(
+                type = "send",
+                memo = "TB:WHT:$node:$user:100000000000",
+                incoming = listOf(rune(user, "10000000")),
+                outgoing = listOf(rune(runebond, "10000000")),
+            )
+        ).single() as ThorchainOutgoingTransactionRecord
+
+        assertTrue(record.whitelistRequest)
+        assertEquals(runebond, record.to)
+        assertEquals(0, BigDecimal("-0.1").compareTo(record.value.decimalValue))
+    }
+
+    // the memo is free text and the address is anyone's to send to: it takes both
+    @Test
+    fun aSendIsNotARequest_withoutTheMemoOrToAnotherAddress() {
+        val toRunebond = converter.convert(
+            transaction(
+                type = "send",
+                memo = "thanks",
+                incoming = listOf(rune(user, "10000000")),
+                outgoing = listOf(rune(runebond, "10000000")),
+            )
+        ).single() as ThorchainOutgoingTransactionRecord
+        val withMemo = converter.convert(
+            transaction(
+                type = "send",
+                memo = "TB:WHT:$node:$user:100000000000",
+                incoming = listOf(rune(user, "10000000")),
+                outgoing = listOf(rune(node, "10000000")),
+            )
+        ).single() as ThorchainOutgoingTransactionRecord
+
+        assertFalse(toRunebond.whitelistRequest)
+        assertFalse(withMemo.whitelistRequest)
+    }
 }

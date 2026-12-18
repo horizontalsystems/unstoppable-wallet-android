@@ -14,7 +14,9 @@ class ThorchainOutgoingTransactionRecord(
     val to: String?,
     val sentToSelf: Boolean,
     memo: String?,
-    source: TransactionSource
+    source: TransactionSource,
+    // a transfer to RUNEBond asking a node operator to whitelist this address as a bond provider
+    val whitelistRequest: Boolean = false,
 ) : ThorchainTransactionRecord(
     uid = uid,
     transactionHash = transactionHash,
