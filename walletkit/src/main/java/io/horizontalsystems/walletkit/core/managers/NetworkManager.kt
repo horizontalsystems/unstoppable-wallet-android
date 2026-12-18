@@ -2,6 +2,7 @@ package io.horizontalsystems.walletkit.core.managers
 
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonObject
+import com.google.gson.annotations.SerializedName
 import com.google.gson.Strictness
 import io.horizontalsystems.walletkit.core.INetworkManager
 import okhttp3.Interceptor
@@ -100,8 +101,12 @@ object ServiceWCWhitelist {
         suspend fun getWhiteList(@Url path: String): List<WCWhiteList>
     }
 
+    // Gson creates this class by reflection only. The annotations are what keeps the class
+    // and its field names in a minified build; without them the list arrives as plain maps.
     data class WCWhiteList(
+        @SerializedName("name")
         val name: String,
+        @SerializedName("url")
         val url: String
     )
 }
