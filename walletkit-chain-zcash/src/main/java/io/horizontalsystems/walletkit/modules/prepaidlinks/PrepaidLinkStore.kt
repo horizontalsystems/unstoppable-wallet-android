@@ -39,6 +39,24 @@ data class PrepaidLinkRecord(
     val archived: Boolean = false,
 )
 
+/**
+ * A prepaid link this wallet redeemed, kept as a receipt. It holds no key: a redeemed link is empty,
+ * and the link may be another wallet's.
+ */
+data class PrepaidLinkReceipt(
+    val id: String,
+    // ZEC received after the network fee; null when the SDK did not report it.
+    val amount: String?,
+    val description: String?,
+    val redeemedAt: Long,
+    // The Zcash name the funds were sent to; null when they went to the redeeming account.
+    val toName: String?,
+    val txIds: List<String>,
+    // The wallet account that redeemed it, since receipts are kept for every account.
+    val accountId: String?,
+    val accountName: String?,
+)
+
 enum class PrepaidLinkState {
     // Saved before its funding was handed to the network, with no clear outcome yet.
     Sending,
@@ -95,12 +113,32 @@ class PrepaidLinkStore(context: Context, private val encryption: IEncryptionMana
         get(id)?.let { save(transform(it)) }
     }
 
-    private fun decode(encrypted: String): PrepaidLinkRecord? =
-        runCatching { gson.fromJson(encryption.decrypt(encrypted), PrepaidLinkRecord::class.java) }.getOrNull()
+    @Synchronized
+    fun saveReceipt(receipt: PrepaidLinkReceipt) {
+        check(preferences.edit().putString(RECEIPT_PREFIX + receipt.id, encryption.encrypt(gson.toJson(receipt))).commit())
+        _version.value++
+    }
+
+    @Synchronized
+    fun receipt(id: String): PrepaidLinkReceipt? =
+        preferences.getString(RECEIPT_PREFIX + id, null)?.let { decode(it, PrepaidLinkReceipt::class.java) }
+
+    @Synchronized
+    fun receipts(): List<PrepaidLinkReceipt> = preferences.all
+        .filterKeys { it.startsWith(RECEIPT_PREFIX) }
+        .values
+        .mapNotNull { (it as? String)?.let { value -> decode(value, PrepaidLinkReceipt::class.java) } }
+        .sortedByDescending { it.redeemedAt }
+
+    private fun decode(encrypted: String): PrepaidLinkRecord? = decode(encrypted, PrepaidLinkRecord::class.java)
+
+    private fun <T> decode(encrypted: String, type: Class<T>): T? =
+        runCatching { gson.fromJson(encryption.decrypt(encrypted), type) }.getOrNull()
 
     companion object {
         private const val PREFERENCES = "prepaid_links"
         private const val KEY_PREFIX = "link_"
+        private const val RECEIPT_PREFIX = "receipt_"
 
         val instance by lazy { PrepaidLinkStore(App.instance, App.encryptionManager) }
     }

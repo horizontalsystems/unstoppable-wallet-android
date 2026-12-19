@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -83,6 +84,7 @@ internal class PrepaidLinkRowAction(@param:DrawableRes val icon: Int, val label:
 internal fun SwipeablePrepaidLinkList(
     records: List<PrepaidLinkRecord>,
     action: PrepaidLinkRowAction,
+    background: Color = ComposeAppTheme.colors.tyler,
     onOpen: (PrepaidLinkRecord) -> Unit,
 ) {
     var openId by remember { mutableStateOf<String?>(null) }
@@ -103,7 +105,7 @@ internal fun SwipeablePrepaidLinkList(
                         onClick = { action.onClick(record) },
                     )
                 },
-                content = { PrepaidLinkRow(record, onClick = { onOpen(record) }) },
+                content = { PrepaidLinkRow(record, background, onClick = { onOpen(record) }) },
             )
         }
     }

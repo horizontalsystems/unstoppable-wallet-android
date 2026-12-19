@@ -99,8 +99,14 @@ internal fun PrepaidLinkInvoice(record: PrepaidLinkRecord) {
     }
     val created = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(record.createdAt))
     val lines = listOf(InvoiceLine("status", R.string.PrepaidLinkInvoice_Status, statusLabel(record))) + invoiceLines(record, order, created)
+    InvoiceTable(lines, Modifier.testTag(TestTags.PREPAID_LINK_INVOICE))
+}
+
+/** Labelled lines under a "Details" header; a copyable line copies its value when tapped. */
+@Composable
+internal fun InvoiceTable(lines: List<InvoiceLine>, modifier: Modifier = Modifier) {
     val view = LocalView.current
-    Column(modifier = Modifier.fillMaxWidth().testTag(TestTags.PREPAID_LINK_INVOICE)) {
+    Column(modifier = modifier.fillMaxWidth()) {
         Text(
             text = stringResource(R.string.PrepaidLinkInvoice_Title),
             style = ComposeAppTheme.typography.subheadSB,

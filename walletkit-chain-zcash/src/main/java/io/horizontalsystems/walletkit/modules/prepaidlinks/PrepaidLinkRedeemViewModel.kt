@@ -3,14 +3,20 @@ package io.horizontalsystems.walletkit.modules.prepaidlinks
 import android.content.Context
 import androidx.lifecycle.viewModelScope
 import cash.z.ecc.android.sdk.GiftCardRedeemer
+import cash.z.ecc.android.sdk.Synchronizer
 import cash.z.ecc.android.sdk.exception.GiftCardException
 import cash.z.ecc.android.sdk.ext.convertZatoshiToZec
 import cash.z.ecc.android.sdk.model.GiftCard
 import cash.z.ecc.android.sdk.model.RecipientAddress
 import cash.z.ecc.android.sdk.model.Zatoshi
 import co.electriccoin.lightwallet.client.model.LightWalletEndpoint
+import io.horizontalsystems.walletkit.chain.zcash.ZnsName
+import io.horizontalsystems.walletkit.chain.zcash.ZnsResolver
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.adapters.zcash.ZcashAdapter
+import io.horizontalsystems.walletkit.entities.Account
+import java.math.BigDecimal
+import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -20,10 +26,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
-import io.horizontalsystems.walletkit.chain.zcash.ZnsName
-import io.horizontalsystems.walletkit.chain.zcash.ZnsResolver
-import cash.z.ecc.android.sdk.Synchronizer
-import java.math.BigDecimal
 
 class PrepaidLinkRedeemViewModel(
     private val context: Context,
@@ -33,9 +35,14 @@ class PrepaidLinkRedeemViewModel(
     private val endpoint: LightWalletEndpoint,
     private val isTorEnabled: Boolean,
     private val znsResolver: ZnsResolver,
+    private val redeemingAccount: () -> Account?,
+    private val saveReceipt: (PrepaidLinkReceipt) -> Unit = PrepaidLinkStore.instance::saveReceipt,
 ) : ViewModelUiState<PrepaidLinkRedeemUiState>() {
 
     private var adapter: ZcashAdapter? = null
+
+    // Taken with the adapter, so a receipt names the account whose wallet the funds went to.
+    private var account: Account? = null
     private var card: GiftCard? = null
     private var redeemer: GiftCardRedeemer? = null
     private var job: Job? = null
@@ -137,6 +144,7 @@ class PrepaidLinkRedeemViewModel(
                 redeemer.redeem(RecipientAddress.new(address, PREPAID_LINK_NETWORK), destination = destination)
             }
         }.onSuccess { redemption ->
+            if (redemption.isSubmitted) keepReceipt(saveReceipt, redemption, description, toName, account)
             update(
                 if (redemption.isSubmitted) {
                     RedeemStep.Redeemed(redemption.amount?.toZec(), toName)
@@ -150,7 +158,10 @@ class PrepaidLinkRedeemViewModel(
     private suspend fun open() {
         update(RedeemStep.Checking)
         val link = link
-        if (link != null) adapter = awaitAdapter(hasZcashWallet, findAdapter)
+        if (link != null) {
+            adapter = awaitAdapter(hasZcashWallet, findAdapter)
+            account = redeemingAccount()
+        }
         when {
             // The link is handed over in memory once, so a restored page has none.
             link == null -> update(RedeemStep.Failed(RedeemError.Expired))
@@ -262,6 +273,28 @@ private const val LOCK_WAIT_MS = 30_000L
 // A link opened from a camera can cold-start the app: the adapter is built just after the wallets load.
 private const val ADAPTER_WAIT_MS = 15_000L
 private const val ADAPTER_POLL_MS = 500L
+
+// A receipt that fails to save must not turn a sent redemption into an error.
+private suspend fun keepReceipt(
+    save: (PrepaidLinkReceipt) -> Unit,
+    redemption: GiftCardRedeemer.Redemption,
+    description: String?,
+    toName: String?,
+    account: Account?,
+) {
+    val receipt = PrepaidLinkReceipt(
+        id = UUID.randomUUID().toString(),
+        amount = redemption.amount?.toZec()?.toPlainString(),
+        description = description,
+        redeemedAt = System.currentTimeMillis(),
+        toName = toName,
+        txIds = redemption.results.map { it.txIdString() },
+        accountId = account?.id,
+        accountName = account?.name,
+    )
+    withContext(Dispatchers.IO) { runCatching { save(receipt) } }
+        .onFailure { Timber.w("Prepaid link receipt not saved: %s", it::class.java.simpleName) }
+}
 
 /** Null at once without a Zcash wallet; otherwise the adapter once [find] has it, or null after [timeoutMs]. */
 internal suspend fun <T : Any> awaitAdapter(

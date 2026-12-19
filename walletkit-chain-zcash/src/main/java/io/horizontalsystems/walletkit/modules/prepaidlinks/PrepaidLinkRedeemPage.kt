@@ -38,6 +38,7 @@ data object PrepaidLinkRedeemPage : HSPage() {
                 endpoint = App.zcashEndpointManager.currentEndpoint.toLightWalletEndpoint(),
                 isTorEnabled = App.localStorage.torEnabled,
                 znsResolver = ZnsResolver(),
+                redeemingAccount = { App.accountManager.activeAccount },
             ) as T
         }
     }
