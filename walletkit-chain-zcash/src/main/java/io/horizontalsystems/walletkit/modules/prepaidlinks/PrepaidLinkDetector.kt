@@ -5,7 +5,8 @@ import java.net.URISyntaxException
 
 /**
  * Recognizes prepaid link codes and links (ZIP 324 and the legacy payment-link formats) without
- * decoding the key, and gives them the https form that GiftCard.parse requires.
+ * decoding the key, and gives them the https form that GiftCard.parse requires. Zillions claim
+ * links pass through unchanged, so the redeem screen can point to Zillions.
  */
 object PrepaidLinkDetector {
 
@@ -25,6 +26,12 @@ object PrepaidLinkDetector {
     private const val LEGACY_PAYMENT_LINK_PATH = "/payment-links/open"
     private val legacyFragmentPrefixes = listOf("v1=", "v2=", "v3=")
 
+    // A Zillions claim link carries a raw Orchard spending key, which the SDK cannot redeem; it is
+    // recognized only to send the user to Zillions (docs/prepaid-links-other-apps.md).
+    private const val ZILLIONS_HOST = "app.zillions.money"
+    private const val ZILLIONS_CLAIM_PATH = "/claim"
+    private const val ZILLIONS_KEY_PARAM = "k="
+
     private val whitespace = Regex("\\s+")
     // Codes and links never end in these, but words in a sentence often do.
     private const val WORD_PUNCTUATION = "()[]<>\"'.,;:!?"
@@ -37,7 +44,8 @@ object PrepaidLinkDetector {
         text.trim().split(whitespace)
             .firstNotNullOfOrNull { word -> normalizeOne(word.trim { it in WORD_PUNCTUATION }) }
 
-    private fun normalizeOne(text: String): String? = PrepaidLinkCode.toLink(text) ?: normalizeLink(text)
+    private fun normalizeOne(text: String): String? =
+        PrepaidLinkCode.toLink(text) ?: normalizeLink(text) ?: text.takeIf(::isZillionsLink)
 
     private fun normalizeLink(text: String): String? {
         val uri = parse(text) ?: return null
@@ -54,6 +62,14 @@ object PrepaidLinkDetector {
     }
 
     fun isPrepaidLink(text: String): Boolean = normalize(text) != null
+
+    /** Whether [text] is a Zillions claim link, which only the Zillions app can redeem. */
+    fun isZillionsLink(text: String): Boolean {
+        val uri = parse(text) ?: return false
+        return uri.scheme?.lowercase() == HTTPS && uri.host?.lowercase() == ZILLIONS_HOST &&
+            uri.rawPath == ZILLIONS_CLAIM_PATH &&
+            uri.rawFragment?.split('&')?.any { it.startsWith(ZILLIONS_KEY_PARAM) } == true
+    }
 
     private fun parse(text: String): URI? = try {
         URI(text)

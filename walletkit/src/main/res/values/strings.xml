@@ -2346,6 +2346,10 @@
     <string name="SettingsSecurity_PhishingCheck_Description">Checks addresses before sending on EVM, Tron, NEAR, Stellar, XRP, and Solana.</string>
     <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Sapling addresses no longer accept new funds. Ask the recipient for a Unified Address.</string>
     <string name="PrepaidLinkRedeem_Title">Redeem</string>
+    <string name="PrepaidLinkRedeem_Zillions">This is a Zillions payment link. Unstoppable can\'t redeem Zillions links yet: open it in Zillions and claim it to your Unstoppable address.</string>
+    <string name="PrepaidLinkRedeem_OpenInZillions">Open in Zillions</string>
+    <string name="PrepaidLinkRedeem_CopyMyAddress">Copy my address</string>
+    <string name="PrepaidLinkRedeem_NoBrowser">No browser to open the link</string>
     <string name="PrepaidLinkRedeem_Message">Message from the sender</string>
     <string name="PrepaidLinkRedeem_Fee">Network fee: %s</string>
     <string name="PrepaidLinkRedeem_Checking">Checking the prepaid link. This can take a minute.</string>

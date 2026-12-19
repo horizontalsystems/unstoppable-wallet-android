@@ -165,6 +165,7 @@ class PrepaidLinkRedeemViewModel(
         when {
             // The link is handed over in memory once, so a restored page has none.
             link == null -> update(RedeemStep.Failed(RedeemError.Expired))
+            PrepaidLinkDetector.isZillionsLink(link) -> update(RedeemStep.Zillions(link, adapter?.receiveAddress))
             adapter == null -> update(RedeemStep.Failed(RedeemError.NoZcashWallet))
             else -> attempt { withContext(Dispatchers.IO) { GiftCard.parse(link) } }
                 .onSuccess { openCard(it) }
@@ -373,6 +374,14 @@ sealed interface RedeemStep {
     data object Redeeming : RedeemStep
     data class Redeemed(val amount: BigDecimal?, val toName: String?) : RedeemStep
     data class Failed(val error: RedeemError) : RedeemStep
+
+    /**
+     * A Zillions link, which only Zillions can redeem: the user opens it there and claims it to
+     * [ownAddress]. Not a data class, so the link, which holds its key, stays out of toString.
+     */
+    class Zillions(val link: String, val ownAddress: String?) : RedeemStep {
+        override fun toString() = "Zillions"
+    }
 }
 
 enum class RedeemError {

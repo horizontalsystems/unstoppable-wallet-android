@@ -391,6 +391,8 @@ object TestTags {
     const val PREPAID_LINK_REDEEM_CHECK_AGAIN = "prepaid_link_redeem_check_again"
     const val PREPAID_LINK_REDEEM_DONE = "prepaid_link_redeem_done"
     const val PREPAID_LINK_REDEEM_FORWARD = "prepaid_link_redeem_forward"
+    const val PREPAID_LINK_REDEEM_OPEN_ZILLIONS = "prepaid_link_redeem_open_zillions"
+    const val PREPAID_LINK_REDEEM_COPY_ADDRESS = "prepaid_link_redeem_copy_address"
     const val PREPAID_LINK_REDEEM_NAME = "prepaid_link_redeem_name"
     const val PREPAID_LINK_REDEEM_LOOKUP = "prepaid_link_redeem_lookup"
     const val PREPAID_LINK_REDEEM_RESOLVED = "prepaid_link_redeem_resolved"

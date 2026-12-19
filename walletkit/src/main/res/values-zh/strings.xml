@@ -1991,6 +1991,10 @@
     <string name="SettingsSecurity_PhishingCheck_Description">在 EVM、Tron、NEAR、Stellar、XRP 和 Solana 上发送前检查地址。</string>
     <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Sapling 地址不再接收新资金。请向收款方索取统一地址（Unified Address）。</string>
     <string name="PrepaidLinkRedeem_Title">兑换</string>
+    <string name="PrepaidLinkRedeem_Zillions">这是一个 Zillions 支付链接。Unstoppable 暂时无法兑换 Zillions 链接：请在 Zillions 中打开，并领取到你的 Unstoppable 地址。</string>
+    <string name="PrepaidLinkRedeem_OpenInZillions">在 Zillions 中打开</string>
+    <string name="PrepaidLinkRedeem_CopyMyAddress">复制我的地址</string>
+    <string name="PrepaidLinkRedeem_NoBrowser">没有可打开链接的浏览器</string>
     <string name="PrepaidLinkRedeem_Message">发送者的留言</string>
     <string name="PrepaidLinkRedeem_Fee">网络费用：%s</string>
     <string name="PrepaidLinkRedeem_Checking">正在检查预付链接，可能需要一分钟。</string>

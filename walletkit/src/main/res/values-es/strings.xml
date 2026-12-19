@@ -1992,6 +1992,10 @@
     <string name="SettingsSecurity_PhishingCheck_Description">Comprueba las direcciones antes de enviar en EVM, Tron, NEAR, Stellar, XRP y Solana.</string>
     <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Las direcciones Sapling ya no aceptan fondos nuevos. Pide al destinatario una dirección unificada (Unified Address).</string>
     <string name="PrepaidLinkRedeem_Title">Canjear</string>
+    <string name="PrepaidLinkRedeem_Zillions">Este es un enlace de pago de Zillions. Unstoppable aún no puede canjear enlaces de Zillions: ábrelo en Zillions y reclámalo a tu dirección de Unstoppable.</string>
+    <string name="PrepaidLinkRedeem_OpenInZillions">Abrir en Zillions</string>
+    <string name="PrepaidLinkRedeem_CopyMyAddress">Copiar mi dirección</string>
+    <string name="PrepaidLinkRedeem_NoBrowser">No hay navegador para abrir el enlace</string>
     <string name="PrepaidLinkRedeem_Message">Mensaje del remitente</string>
     <string name="PrepaidLinkRedeem_Fee">Comisión de red: %s</string>
     <string name="PrepaidLinkRedeem_Checking">Comprobando el enlace prepago. Puede tardar un minuto.</string>

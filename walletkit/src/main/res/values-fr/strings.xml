@@ -1994,6 +1994,10 @@
     <string name="SettingsSecurity_PhishingCheck_Description">Vérifie les adresses avant l\'envoi sur EVM, Tron, NEAR, Stellar, XRP et Solana.</string>
     <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Les adresses Sapling n\'acceptent plus de nouveaux fonds. Demandez au destinataire une adresse unifiée (Unified Address).</string>
     <string name="PrepaidLinkRedeem_Title">Encaisser</string>
+    <string name="PrepaidLinkRedeem_Zillions">Ceci est un lien de paiement Zillions. Unstoppable ne peut pas encore encaisser les liens Zillions : ouvrez-le dans Zillions et réclamez-le vers votre adresse Unstoppable.</string>
+    <string name="PrepaidLinkRedeem_OpenInZillions">Ouvrir dans Zillions</string>
+    <string name="PrepaidLinkRedeem_CopyMyAddress">Copier mon adresse</string>
+    <string name="PrepaidLinkRedeem_NoBrowser">Aucun navigateur pour ouvrir le lien</string>
     <string name="PrepaidLinkRedeem_Message">Message de l\'expéditeur</string>
     <string name="PrepaidLinkRedeem_Fee">Frais de réseau : %s</string>
     <string name="PrepaidLinkRedeem_Checking">Vérification du lien prépayé. Cela peut prendre une minute.</string>

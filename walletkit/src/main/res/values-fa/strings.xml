@@ -1980,6 +1980,10 @@
     <string name="SettingsSecurity_PhishingCheck_Description">آدرس‌ها را پیش از ارسال در EVM، Tron، NEAR، Stellar، XRP و Solana بررسی می‌کند.</string>
     <string name="Send_Address_Error_ZcashSaplingDepositsClosed">آدرس‌های Sapling دیگر وجوه جدید نمی‌پذیرند. از گیرنده یک آدرس یکپارچه (Unified Address) بخواهید.</string>
     <string name="PrepaidLinkRedeem_Title">دریافت</string>
+    <string name="PrepaidLinkRedeem_Zillions">این یک لینک پرداخت Zillions است. Unstoppable هنوز نمی‌تواند لینک‌های Zillions را بازخرید کند: آن را در Zillions باز کنید و به آدرس Unstoppable خود دریافت کنید.</string>
+    <string name="PrepaidLinkRedeem_OpenInZillions">باز کردن در Zillions</string>
+    <string name="PrepaidLinkRedeem_CopyMyAddress">کپی آدرس من</string>
+    <string name="PrepaidLinkRedeem_NoBrowser">مرورگری برای باز کردن لینک وجود ندارد</string>
     <string name="PrepaidLinkRedeem_Message">پیام فرستنده</string>
     <string name="PrepaidLinkRedeem_Fee">کارمزد شبکه: %s</string>
     <string name="PrepaidLinkRedeem_Checking">در حال بررسی لینک پیش‌پرداخت. این کار ممکن است یک دقیقه طول بکشد.</string>

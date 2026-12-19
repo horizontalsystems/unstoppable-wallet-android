@@ -1997,6 +1997,10 @@
     <string name="SettingsSecurity_PhishingCheck_Description">Prüft Adressen vor dem Senden auf EVM, Tron, NEAR, Stellar, XRP und Solana.</string>
     <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Sapling-Adressen nehmen keine neuen Guthaben mehr an. Bitten Sie den Empfänger um eine Unified Address.</string>
     <string name="PrepaidLinkRedeem_Title">Einlösen</string>
+    <string name="PrepaidLinkRedeem_Zillions">Dies ist ein Zillions-Zahlungslink. Unstoppable kann Zillions-Links noch nicht einlösen: Öffne ihn in Zillions und fordere ihn an deine Unstoppable-Adresse an.</string>
+    <string name="PrepaidLinkRedeem_OpenInZillions">In Zillions öffnen</string>
+    <string name="PrepaidLinkRedeem_CopyMyAddress">Meine Adresse kopieren</string>
+    <string name="PrepaidLinkRedeem_NoBrowser">Kein Browser zum Öffnen des Links</string>
     <string name="PrepaidLinkRedeem_Message">Nachricht des Absenders</string>
     <string name="PrepaidLinkRedeem_Fee">Netzwerkgebühr: %s</string>
     <string name="PrepaidLinkRedeem_Checking">Prepaid-Link wird geprüft. Das kann eine Minute dauern.</string>

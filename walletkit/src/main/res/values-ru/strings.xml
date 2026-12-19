@@ -2001,6 +2001,10 @@
     <string name="SettingsSecurity_PhishingCheck_Description">Проверяет адреса перед отправкой в сетях EVM, Tron, NEAR, Stellar, XRP и Solana.</string>
     <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Адреса Sapling больше не принимают новые средства. Попросите у получателя единый адрес (Unified Address).</string>
     <string name="PrepaidLinkRedeem_Title">Активировать</string>
+    <string name="PrepaidLinkRedeem_Zillions">Это платёжная ссылка Zillions. Unstoppable пока не может погашать ссылки Zillions: откройте её в Zillions и получите средства на свой адрес Unstoppable.</string>
+    <string name="PrepaidLinkRedeem_OpenInZillions">Открыть в Zillions</string>
+    <string name="PrepaidLinkRedeem_CopyMyAddress">Скопировать мой адрес</string>
+    <string name="PrepaidLinkRedeem_NoBrowser">Нет браузера, чтобы открыть ссылку</string>
     <string name="PrepaidLinkRedeem_Message">Сообщение отправителя</string>
     <string name="PrepaidLinkRedeem_Fee">Комиссия сети: %s</string>
     <string name="PrepaidLinkRedeem_Checking">Проверяем предоплаченную ссылку. Это может занять минуту.</string>

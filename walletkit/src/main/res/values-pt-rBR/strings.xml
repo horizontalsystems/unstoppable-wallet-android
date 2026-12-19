@@ -1997,6 +1997,10 @@
     <string name="SettingsSecurity_PhishingCheck_Description">Verifica os endereços antes do envio em EVM, Tron, NEAR, Stellar, XRP e Solana.</string>
     <string name="Send_Address_Error_ZcashSaplingDepositsClosed">Endereços Sapling não aceitam mais novos fundos. Peça ao destinatário um endereço unificado (Unified Address).</string>
     <string name="PrepaidLinkRedeem_Title">Resgatar</string>
+    <string name="PrepaidLinkRedeem_Zillions">Este é um link de pagamento do Zillions. O Unstoppable ainda não resgata links do Zillions: abra-o no Zillions e resgate para o seu endereço do Unstoppable.</string>
+    <string name="PrepaidLinkRedeem_OpenInZillions">Abrir no Zillions</string>
+    <string name="PrepaidLinkRedeem_CopyMyAddress">Copiar meu endereço</string>
+    <string name="PrepaidLinkRedeem_NoBrowser">Nenhum navegador para abrir o link</string>
     <string name="PrepaidLinkRedeem_Message">Mensagem do remetente</string>
     <string name="PrepaidLinkRedeem_Fee">Taxa de rede: %s</string>
     <string name="PrepaidLinkRedeem_Checking">Verificando o link pré-pago. Isso pode levar um minuto.</string>

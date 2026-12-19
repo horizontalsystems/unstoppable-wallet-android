@@ -50,16 +50,21 @@ internal fun PrepaidLinkRedeemScreen(navigation: HSNavigation, viewModel: Prepai
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
                 ) {
-                    RedeemButton(
-                        step = viewModel.uiState.step,
-                        rechecking = viewModel.uiState.rechecking,
-                        onRedeem = viewModel::onClickRedeem,
-                        onCheckAgain = viewModel::onClickCheckAgain,
-                        onForward = viewModel::onForward,
-                        onDone = navigation::removeLastOrNull,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    ForwardSecondaryButton(viewModel.uiState.step, viewModel::onForward, Modifier.fillMaxWidth())
+                    val step = viewModel.uiState.step
+                    if (step is RedeemStep.Zillions) {
+                        ZillionsButtons(step, Modifier.fillMaxWidth())
+                    } else {
+                        RedeemButton(
+                            step = step,
+                            rechecking = viewModel.uiState.rechecking,
+                            onRedeem = viewModel::onClickRedeem,
+                            onCheckAgain = viewModel::onClickCheckAgain,
+                            onForward = viewModel::onForward,
+                            onDone = navigation::removeLastOrNull,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        ForwardSecondaryButton(step, viewModel::onForward, Modifier.fillMaxWidth())
+                    }
                 }
             }
         }
@@ -237,6 +242,7 @@ private fun statusText(step: RedeemStep): String? = when (step) {
     is RedeemStep.Redeemed -> step.toName?.let { stringResource(R.string.PrepaidLinkRedeem_SentTo, it) }
         ?: stringResource(R.string.PrepaidLinkRedeem_Redeemed)
     is RedeemStep.Failed -> stringResource(errorText(step.error))
+    is RedeemStep.Zillions -> stringResource(R.string.PrepaidLinkRedeem_Zillions)
     is RedeemStep.Ready, is RedeemStep.ForwardEntry,
     is RedeemStep.Resolving, is RedeemStep.ForwardConfirm -> null
 }
