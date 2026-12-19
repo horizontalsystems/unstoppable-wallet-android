@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.prepaidlinks
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -17,13 +18,13 @@ import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import kotlinx.coroutines.delay
 
-// A code that was never paid makes the SDK rescan from an older checkpoint, which takes minutes.
+// A scan the server can't start at the link's birthday falls back to an older SDK checkpoint and takes minutes.
 @Composable
-internal fun SlowCheckHint(step: RedeemStep) {
+internal fun SlowCheckHint(checking: Boolean, @StringRes text: Int) {
     var slow by remember { mutableStateOf(false) }
-    LaunchedEffect(step == RedeemStep.Checking) {
+    LaunchedEffect(checking) {
         slow = false
-        if (step == RedeemStep.Checking) {
+        if (checking) {
             delay(SLOW_CHECK_MS)
             slow = true
         }
@@ -32,7 +33,7 @@ internal fun SlowCheckHint(step: RedeemStep) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             VSpacer(8.dp)
             Text(
-                text = stringResource(R.string.PrepaidLinkRedeem_SlowHint),
+                text = stringResource(text),
                 style = ComposeAppTheme.typography.subhead,
                 color = ComposeAppTheme.colors.grey,
                 textAlign = TextAlign.Center,

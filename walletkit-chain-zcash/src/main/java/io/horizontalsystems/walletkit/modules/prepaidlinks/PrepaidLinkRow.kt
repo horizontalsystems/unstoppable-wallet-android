@@ -51,7 +51,10 @@ internal fun PrepaidLinkRow(record: PrepaidLinkRecord, onClick: () -> Unit) {
 @Composable
 private fun statusLabel(record: PrepaidLinkRecord): String {
     val confirmations = record.chainConfirmations
-    return if (record.chainStatus == PrepaidLinkChainStatus.Confirming && confirmations != null) {
+    val coin = record.payCoinCode
+    return if (record.state == PrepaidLinkState.Paying && coin != null) {
+        stringResource(R.string.PrepaidLinks_State_Paying, coin)
+    } else if (record.chainStatus == PrepaidLinkChainStatus.Confirming && confirmations != null) {
         stringResource(R.string.PrepaidLinks_State_ConfirmingCount, confirmations, PrepaidLinkConfirmations.REQUIRED)
     } else {
         stringResource(statusText(record))
@@ -63,6 +66,9 @@ private fun statusText(record: PrepaidLinkRecord): Int = when {
     paymentMissing(record) -> R.string.PrepaidLinks_State_NotArrived
     record.state == PrepaidLinkState.Sending -> R.string.PrepaidLinks_State_Sending
     record.state == PrepaidLinkState.NotSent -> R.string.PrepaidLinks_State_NotSent
+    record.state == PrepaidLinkState.Created -> R.string.PrepaidLinks_State_NotPaid
+    record.state == PrepaidLinkState.Paying -> R.string.PrepaidLinks_State_PayingCoin
+    record.state == PrepaidLinkState.PaymentFailed -> R.string.PrepaidLinks_State_PaymentFailed
     else -> when (record.chainStatus) {
         null, PrepaidLinkChainStatus.NoFunds -> R.string.PrepaidLinks_State_Paid
         PrepaidLinkChainStatus.Confirming -> R.string.PrepaidLinks_State_Confirming

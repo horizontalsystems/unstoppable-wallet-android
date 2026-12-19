@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
@@ -54,26 +55,44 @@ internal object PrepaidLinkMempool {
         val client = attempt { LightWalletClient.new(context, endpoint) }
             .onFailure { Timber.w("Prepaid link mempool client failed: %s", it::class.java.simpleName) }
             .getOrNull()
-        return client?.let { watch(it, nullifiers, timeoutMs) }
+        // No match before the deadline is a clean "not spent"; a failed watch is unknown.
+        return client?.let { c -> firstMatch(c, timeoutMs) { raw -> true.takeIf { spends(raw, nullifiers) } }.fold({ it ?: false }, { null }) }
     }
 
-    private suspend fun watch(client: LightWalletClient, nullifiers: List<ByteArray>, timeoutMs: Long): Boolean? {
+    /**
+     * Watches pending transactions for up to [timeoutMs] and returns the id of the first link in
+     * [nullifiersById] that one of them redeems. Null when none does or the watch cannot run.
+     */
+    suspend fun linkBeingRedeemed(
+        context: Context,
+        endpoint: LightWalletEndpoint,
+        torEnabled: Boolean,
+        nullifiersById: Map<String, List<ByteArray>>,
+        timeoutMs: Long,
+    ): String? {
+        if (torEnabled || nullifiersById.isEmpty()) return null
+        val client = attempt { LightWalletClient.new(context, endpoint) }
+            .onFailure { Timber.w("Prepaid link mempool client failed: %s", it::class.java.simpleName) }
+            .getOrNull()
+        return client?.let { c ->
+            firstMatch(c, timeoutMs) { raw -> redeemedLink(raw, nullifiersById) }.getOrNull()
+        }
+    }
+
+    /** The first pending transaction [match] accepts, null at the deadline, or a failure when the watch failed. */
+    private suspend fun <T : Any> firstMatch(client: LightWalletClient, timeoutMs: Long, match: (ByteArray) -> T?): Result<T?> {
         // The stream blocks between transactions and ignores cancellation, so it runs detached
         // and disposing the client is what ends it at the deadline.
         val watch = CoroutineScope(Dispatchers.IO).async {
             runCatching {
-                client.observeMempool().firstOrNull { response ->
-                    response is Response.Success && spends(response.result.data, nullifiers)
-                } != null
+                client.observeMempool().mapNotNull { response ->
+                    (response as? Response.Success)?.let { match(it.result.data) }
+                }.firstOrNull()
             }
         }
         return try {
-            // No match before the deadline is a clean "not spent"; a failed watch is unknown.
-            when (val outcome = withTimeoutOrNull(timeoutMs) { watch.await() }) {
-                null -> false
-                else -> outcome.onFailure { Timber.w("Prepaid link mempool watch failed: %s", it::class.java.simpleName) }
-                    .getOrNull()
-            }
+            (withTimeoutOrNull(timeoutMs) { watch.await() } ?: Result.success(null))
+                .onFailure { Timber.w("Prepaid link mempool watch failed: %s", it::class.java.simpleName) }
         } finally {
             withContext(NonCancellable) {
                 watch.cancel()
@@ -90,6 +109,10 @@ internal object PrepaidLinkMempool {
         endpoint: LightWalletEndpoint,
         torEnabled: Boolean,
     ): Boolean = spendPending(context, endpoint, torEnabled, nullifiers(context, alias, network), QUICK_LOOK_MS) == true
+
+    /** The id of a link in [nullifiersById] whose notes the raw transaction [raw] spends. */
+    fun redeemedLink(raw: ByteArray, nullifiersById: Map<String, List<ByteArray>>): String? =
+        nullifiersById.entries.firstOrNull { spends(raw, it.value) }?.key
 
     /** Whether the raw transaction [raw] contains any of [nullifiers], which are 32 random bytes each. */
     fun spends(raw: ByteArray, nullifiers: List<ByteArray>): Boolean =

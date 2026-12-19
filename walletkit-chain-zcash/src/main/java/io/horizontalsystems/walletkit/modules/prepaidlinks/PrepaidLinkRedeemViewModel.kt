@@ -197,6 +197,14 @@ class PrepaidLinkRedeemViewModel(
             val beingRedeemed = result.getOrNull() is GiftCardRedeemer.Status.Ready && withContext(Dispatchers.IO) {
                 PrepaidLinkMempool.redeemingNow(context, redeemer.alias, PREPAID_LINK_NETWORK, endpoint, isTorEnabled)
             }
+            val depth = if (result.getOrNull() is GiftCardRedeemer.Status.Pending) {
+                withContext(Dispatchers.IO) {
+                    PrepaidLinkConfirmations.read(context, redeemer.alias, PREPAID_LINK_NETWORK) to
+                        PrepaidLinkConfirmations.blockSeconds(context, redeemer.alias, PREPAID_LINK_NETWORK)
+                }
+            } else {
+                null
+            }
             rechecking = false
             result
                 .onSuccess { status ->
@@ -208,7 +216,8 @@ class PrepaidLinkRedeemViewModel(
 
                             status is GiftCardRedeemer.Status.Pending -> RedeemStep.Pending(
                                 pendingAmount(status.balance.total.toZec(), statedAmount),
-                                PrepaidLinkConfirmations.read(context, redeemer.alias, PREPAID_LINK_NETWORK),
+                                depth?.first,
+                                depth?.second,
                             )
 
                             else -> RedeemStep.Empty
@@ -302,7 +311,7 @@ sealed interface RedeemStep {
     data class ForwardEntry(val ready: Ready, val error: ForwardError?) : RedeemStep
     data class Resolving(val ready: Ready) : RedeemStep
     data class ForwardConfirm(val ready: Ready, val target: ForwardTarget) : RedeemStep
-    data class Pending(val amount: BigDecimal, val confirmations: Int?) : RedeemStep
+    data class Pending(val amount: BigDecimal, val confirmations: Int?, val blockSeconds: Int? = null) : RedeemStep
     data object Empty : RedeemStep
     data object Redeeming : RedeemStep
     data class Redeemed(val amount: BigDecimal?, val toName: String?) : RedeemStep

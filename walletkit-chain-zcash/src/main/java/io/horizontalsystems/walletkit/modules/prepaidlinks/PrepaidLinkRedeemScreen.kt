@@ -108,6 +108,9 @@ private fun RedeemContent(
             CircularProgressIndicator(color = ComposeAppTheme.colors.grey)
             VSpacer(16.dp)
         }
+        if (step is RedeemStep.Pending) {
+            step.confirmations?.let { ConfirmationsBar(it) }
+        }
         ForwardSection(step, uiState.nameText, onForward)
         statusText(step)?.let {
             Text(
@@ -118,7 +121,7 @@ private fun RedeemContent(
                 textAlign = TextAlign.Center,
             )
         }
-        SlowCheckHint(step)
+        SlowCheckHint(step == RedeemStep.Checking, R.string.PrepaidLinkRedeem_SlowHint)
         BottomBarShadeSpace()
     }
 }
@@ -223,9 +226,13 @@ private fun statusText(step: RedeemStep): String? = when (step) {
             R.string.PrepaidLinkRedeem_Confirming,
             it,
             PrepaidLinkConfirmations.REQUIRED,
-            PrepaidLinkConfirmations.minutesLeft(it),
+            PrepaidLinkConfirmations.minutesLeft(it, step.blockSeconds),
         )
-    } ?: stringResource(R.string.PrepaidLinkRedeem_Pending, PrepaidLinkConfirmations.REQUIRED, PrepaidLinkConfirmations.minutesLeft(0))
+    } ?: stringResource(
+        R.string.PrepaidLinkRedeem_Pending,
+        PrepaidLinkConfirmations.REQUIRED,
+        PrepaidLinkConfirmations.minutesLeft(0, step.blockSeconds),
+    )
     RedeemStep.Empty -> stringResource(R.string.PrepaidLinkRedeem_Empty)
     is RedeemStep.Redeemed -> step.toName?.let { stringResource(R.string.PrepaidLinkRedeem_SentTo, it) }
         ?: stringResource(R.string.PrepaidLinkRedeem_Redeemed)

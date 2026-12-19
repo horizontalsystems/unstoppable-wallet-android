@@ -3,17 +3,17 @@ package io.horizontalsystems.walletkit.modules.prepaidlinks
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.modules.multiswap.history.SwapStatus
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
@@ -84,6 +85,9 @@ private fun PrepaidLinkShareContent(record: PrepaidLinkRecord, checking: Boolean
             ShareNotice(it)
             VSpacer(16.dp)
         }
+        if (record.chainStatus == PrepaidLinkChainStatus.Confirming) {
+            record.chainConfirmations?.let { ConfirmationsBar(it) }
+        }
         if (canShare(record)) {
             PrepaidLinkShareCode(
                 code = PrepaidLinkCode.fromLink(record.link).orEmpty(),
@@ -96,6 +100,7 @@ private fun PrepaidLinkShareContent(record: PrepaidLinkRecord, checking: Boolean
             VSpacer(16.dp)
             CircularProgressIndicator(modifier = Modifier.size(24.dp), color = ComposeAppTheme.colors.grey, strokeWidth = 2.dp)
         }
+        SlowCheckHint(checking && record.chainStatus == null, R.string.PrepaidLinkShare_SlowHint)
         VSpacer(32.dp)
     }
 }
@@ -111,18 +116,52 @@ internal fun ShareNotice(text: String) {
 }
 
 // A code is shared only while it may still hold funds for its recipient.
+// A CrossPay order's "completed" is the provider's word, so its link waits until the chain shows the funds.
 private fun canShare(record: PrepaidLinkRecord): Boolean = record.state == PrepaidLinkState.Funded &&
+    (record.payCoinCode == null || record.fundsSeen) &&
     record.chainStatus != PrepaidLinkChainStatus.Redeeming && record.chainStatus != PrepaidLinkChainStatus.Redeemed &&
     !paymentMissing(record)
+
+// The running order's step, and the exchange's own estimate of the time left when it gave one.
+@Composable
+private fun orderNotice(record: PrepaidLinkRecord): String {
+    val coin = record.payCoinCode ?: stringResource(R.string.PrepaidLinkShare_YourCoin)
+    val step = when (record.orderStatus) {
+        SwapStatus.Depositing.name -> stringResource(R.string.PrepaidLinkShare_OrderDepositing, coin)
+        SwapStatus.Swapping.name -> stringResource(R.string.PrepaidLinkShare_OrderSwapping, coin)
+        SwapStatus.Sending.name -> stringResource(R.string.PrepaidLinkShare_OrderSending)
+        else -> stringResource(R.string.PrepaidLinkShare_Paying, coin)
+    }
+    val minutesLeft = record.orderExpectedAt?.let { (it - System.currentTimeMillis()) / MILLIS_PER_MINUTE }
+    return if (minutesLeft != null && minutesLeft > 0) {
+        step + "\n" + stringResource(R.string.PrepaidLinkShare_OrderEta, minutesLeft.toInt())
+    } else {
+        step
+    }
+}
+
+private const val MILLIS_PER_MINUTE = 60_000L
+
+// What keeps a link from being shared before its funds were ever seen.
+@Composable
+private fun paymentNotice(record: PrepaidLinkRecord): String? = when {
+    record.state == PrepaidLinkState.Sending -> stringResource(R.string.PrepaidLinkShare_Sending)
+    record.state == PrepaidLinkState.NotSent -> stringResource(R.string.PrepaidLinkShare_NotSent)
+    record.state == PrepaidLinkState.Created -> stringResource(R.string.PrepaidLinkShare_NotPaid)
+    record.state == PrepaidLinkState.Paying -> orderNotice(record)
+    record.state == PrepaidLinkState.PaymentFailed -> stringResource(R.string.PrepaidLinkShare_PaymentFailed)
+    paymentMissing(record) -> stringResource(R.string.PrepaidLinkShare_NotArrived)
+    record.payCoinCode != null && !record.fundsSeen -> stringResource(R.string.PrepaidLinkShare_CoinArriving)
+    else -> null
+}
 
 @Composable
 private fun shareNotice(record: PrepaidLinkRecord, checking: Boolean): String? {
     val confirmations = record.chainConfirmations
+    val paymentNotice = paymentNotice(record)
     return when {
         record.chainStatus == null && checking -> stringResource(R.string.PrepaidLinkShare_Checking)
-        record.state == PrepaidLinkState.Sending -> stringResource(R.string.PrepaidLinkShare_Sending)
-        record.state == PrepaidLinkState.NotSent -> stringResource(R.string.PrepaidLinkShare_NotSent)
-        paymentMissing(record) -> stringResource(R.string.PrepaidLinkShare_NotArrived)
+        paymentNotice != null -> paymentNotice
         record.chainStatus == PrepaidLinkChainStatus.Redeemed -> stringResource(R.string.PrepaidLinkShare_Redeemed)
         record.chainStatus == PrepaidLinkChainStatus.Redeeming -> stringResource(R.string.PrepaidLinkShare_Redeeming)
         record.chainStatus == PrepaidLinkChainStatus.Ready -> null
@@ -130,7 +169,7 @@ private fun shareNotice(record: PrepaidLinkRecord, checking: Boolean): String? {
             R.string.PrepaidLinkRedeem_Confirming,
             confirmations,
             PrepaidLinkConfirmations.REQUIRED,
-            PrepaidLinkConfirmations.minutesLeft(confirmations),
+            PrepaidLinkConfirmations.minutesLeft(confirmations, record.chainBlockSeconds),
         )
         else -> stringResource(R.string.PrepaidLinkShare_NotInBlockYet)
     }

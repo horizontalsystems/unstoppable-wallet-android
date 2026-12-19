@@ -23,10 +23,18 @@ data class PrepaidLinkRecord(
     // The last chain check of the link's wallet; null until one has run. See PrepaidLinkChainCheck.
     val chainStatus: PrepaidLinkChainStatus? = null,
     val chainConfirmations: Int? = null,
+    val chainBlockSeconds: Int? = null,
     // Whether the link's wallet has ever held funds: an empty wallet then means redeemed.
     val fundsSeen: Boolean = false,
     // Hex nullifiers of the link's notes, which a redeeming transaction publishes.
     val nullifiers: List<String>? = null,
+    // The coin a CrossPay order pays the link with; null when it is paid with ZEC.
+    val payCoinCode: String? = null,
+    // When its payment left: the ZEC send, or the completion of the order paying it.
+    val paidAt: Long? = null,
+    // The running CrossPay order's status, and when its exchange expects it done, in epoch millis.
+    val orderStatus: String? = null,
+    val orderExpectedAt: Long? = null,
 )
 
 enum class PrepaidLinkState {
@@ -38,6 +46,15 @@ enum class PrepaidLinkState {
 
     // The wallet reported the funding as not sent. The key is kept in case funds arrive anyway.
     NotSent,
+
+    // Saved before its CrossPay screen opened, with no order placed for it yet.
+    Created,
+
+    // A CrossPay order pays it; the code is shared once the order completes.
+    Paying,
+
+    // Every order paying it ended without paying. A late deposit seen on chain still funds it.
+    PaymentFailed,
 }
 
 /**

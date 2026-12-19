@@ -38,12 +38,37 @@ internal object PrepaidLinkChainCheck {
     suspend fun watchAll(store: PrepaidLinkStore) {
         var firstPass = true
         while (true) {
-            withContext(Dispatchers.IO) { store.all() }
+            withContext(Dispatchers.IO) {
+                attempt { PrepaidLinkCoinPayment.refresh(store) }
+                store.all()
+            }
                 .filter { it.chainStatus != PrepaidLinkChainStatus.Redeemed && (firstPass || keepsChecking(it)) }
                 .forEach { refresh(store, it.id) }
             firstPass = false
-            delay(PrepaidLinkConfirmations.RECHECK_MS)
+            watchListRedemptions(store)
         }
+    }
+
+    /** Until the next block, marks any ready link that a pending, not yet confirmed transaction redeems. */
+    private suspend fun watchListRedemptions(store: PrepaidLinkStore) {
+        val deadline = System.currentTimeMillis() + PrepaidLinkConfirmations.RECHECK_MS
+        var watching = withContext(Dispatchers.IO) { store.all() }
+            .filter { it.chainStatus == PrepaidLinkChainStatus.Ready && !it.nullifiers.isNullOrEmpty() }
+            .associate { record -> record.id to record.nullifiers.orEmpty().map(PrepaidLinkMempool::fromHex) }
+        while (watching.isNotEmpty() && System.currentTimeMillis() < deadline) {
+            val id = PrepaidLinkMempool.linkBeingRedeemed(
+                App.instance,
+                App.zcashEndpointManager.currentEndpoint.toLightWalletEndpoint(),
+                App.localStorage.torEnabled,
+                watching,
+                deadline - System.currentTimeMillis(),
+            ) ?: break
+            withContext(Dispatchers.IO) {
+                attempt { store.update(id) { it.copy(chainStatus = afterWatch(it.chainStatus, true)) } }
+            }
+            watching = watching - id
+        }
+        delay((deadline - System.currentTimeMillis()).coerceAtLeast(0))
     }
 
     /**
@@ -58,6 +83,7 @@ internal object PrepaidLinkChainCheck {
                 continue
             }
             onChecking(true)
+            withContext(Dispatchers.IO) { attempt { PrepaidLinkCoinPayment.refresh(store) } }
             val record = refresh(store, id)
             onChecking(false)
             if (record == null || record.chainStatus == PrepaidLinkChainStatus.Redeemed) return
@@ -73,8 +99,9 @@ internal object PrepaidLinkChainCheck {
      */
     suspend fun refresh(store: PrepaidLinkStore, id: String): PrepaidLinkRecord? = withContext(Dispatchers.IO) {
         val record = store.get(id) ?: return@withContext null
-        // A redeem screen holds the link wallet; the background check skips its turn.
-        if (!PrepaidLinkWallet.lock.tryLock()) return@withContext record
+        // A redeem screen holds the link wallet; the background check skips its turn. A link with no
+        // CrossPay order can hold nothing, and an empty wallet is the slowest to scan.
+        if (record.state == PrepaidLinkState.Created || !PrepaidLinkWallet.lock.tryLock()) return@withContext record
         val scan = try {
             scan(record.link)
         } finally {
@@ -105,7 +132,12 @@ internal object PrepaidLinkChainCheck {
         return found
     }
 
-    internal class Scan(val status: GiftCardRedeemer.Status, val confirmations: Int?, val nullifiers: List<ByteArray>)
+    internal class Scan(
+        val status: GiftCardRedeemer.Status,
+        val confirmations: Int?,
+        val nullifiers: List<ByteArray>,
+        val blockSeconds: Int? = null,
+    )
 
     private suspend fun scan(link: String): Scan? {
         var card: GiftCard? = null
@@ -127,6 +159,7 @@ internal object PrepaidLinkChainCheck {
                     status = opened.check(),
                     confirmations = PrepaidLinkConfirmations.read(App.instance, opened.alias, PREPAID_LINK_NETWORK),
                     nullifiers = PrepaidLinkMempool.nullifiers(App.instance, opened.alias, PREPAID_LINK_NETWORK),
+                    blockSeconds = PrepaidLinkConfirmations.blockSeconds(App.instance, opened.alias, PREPAID_LINK_NETWORK),
                 )
             }.onFailure {
                 if (it is CancellationException) throw it
@@ -163,6 +196,7 @@ internal fun applyScan(current: PrepaidLinkRecord, scan: PrepaidLinkChainCheck.S
         state = if (fundsSeen) PrepaidLinkState.Funded else current.state,
         chainStatus = chainStatus,
         chainConfirmations = scan.confirmations.takeIf { chainStatus == PrepaidLinkChainStatus.Confirming },
+        chainBlockSeconds = scan.blockSeconds ?: current.chainBlockSeconds,
         fundsSeen = fundsSeen,
         nullifiers = scan.nullifiers.map(PrepaidLinkMempool::toHex).ifEmpty { current.nullifiers },
     )
@@ -184,18 +218,23 @@ internal fun afterWatch(current: PrepaidLinkChainStatus?, redemptionPending: Boo
  */
 internal fun keepsChecking(record: PrepaidLinkRecord, now: Long = System.currentTimeMillis()): Boolean = when {
     record.chainStatus == PrepaidLinkChainStatus.Redeemed -> false
-    record.state == PrepaidLinkState.NotSent -> false
+    record.state == PrepaidLinkState.NotSent || record.state == PrepaidLinkState.Created -> false
     record.chainStatus == PrepaidLinkChainStatus.NoFunds || record.chainStatus == null -> paymentMayArrive(record, now)
     else -> true
 }
 
-/** Whether [record]'s funding may still be mined: it is younger than a transaction's expiry, with a margin. */
+/** Whether [record]'s funding may still be mined: it left less than a transaction's expiry ago, with a margin. */
 internal fun paymentMayArrive(record: PrepaidLinkRecord, now: Long = System.currentTimeMillis()): Boolean =
-    now - record.createdAt < FUNDING_WINDOW_MS
+    now - (record.paidAt ?: record.createdAt) < FUNDING_WINDOW_MS
 
-/** A link paid, or maybe paid, whose funds never reached its wallet within the window. */
+/**
+ * A link paid, or maybe paid, with ZEC whose funds never reached its wallet within the window. A
+ * CrossPay link follows its order's status instead.
+ */
 internal fun paymentMissing(record: PrepaidLinkRecord, now: Long = System.currentTimeMillis()): Boolean =
-    record.state != PrepaidLinkState.NotSent && !record.fundsSeen && !paymentMayArrive(record, now)
+    record.state in ZEC_PAYMENT_STATES && !record.fundsSeen && !paymentMayArrive(record, now)
+
+private val ZEC_PAYMENT_STATES = setOf(PrepaidLinkState.Sending, PrepaidLinkState.Funded)
 
 // A Zcash transaction expires 40 blocks after it is made, about 50 minutes.
 private const val FUNDING_WINDOW_MS = 2 * 60 * 60 * 1000L

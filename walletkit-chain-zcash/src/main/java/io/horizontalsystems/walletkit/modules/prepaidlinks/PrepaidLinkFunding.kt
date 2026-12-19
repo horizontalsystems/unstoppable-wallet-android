@@ -13,7 +13,11 @@ internal suspend fun fund(
     store: PrepaidLinkStore,
     confirm: PrepaidLinkCreateStep.Confirm,
 ): PrepaidLinkCreateStep {
-    val record = confirm.record.copy(state = PrepaidLinkState.Sending, networkFee = confirm.fee.toPlainString())
+    val record = confirm.record.copy(
+        state = PrepaidLinkState.Sending,
+        networkFee = confirm.fee.toPlainString(),
+        paidAt = System.currentTimeMillis(),
+    )
     // Unsaved means unsent: without its stored key a paid link could not be recovered.
     if (attempt { store.save(record) }.isFailure) {
         return PrepaidLinkCreateStep.Failed(createErrorOf(PrepaidLinkCreateException.NotSaved))
