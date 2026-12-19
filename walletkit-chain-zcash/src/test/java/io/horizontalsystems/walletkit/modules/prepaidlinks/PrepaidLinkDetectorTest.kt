@@ -1,7 +1,9 @@
 package io.horizontalsystems.walletkit.modules.prepaidlinks
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PrepaidLinkDetectorTest {
@@ -116,5 +118,30 @@ class PrepaidLinkDetectorTest {
         assertNull(PrepaidLinkDetector.normalize("zcash:u1abc?amount=1"))
         assertNull(PrepaidLinkDetector.normalize("not a link"))
         assertNull(PrepaidLinkDetector.normalize(""))
+    }
+
+    @Test
+    fun zillionsClaimLink_passesThroughUnchanged() {
+        assertTrue(PrepaidLinkDetector.isZillionsLink(ZILLIONS_LINK))
+        assertEquals(ZILLIONS_LINK, PrepaidLinkDetector.normalize("Here you go: $ZILLIONS_LINK"))
+    }
+
+    @Test
+    fun zillionsLinksWithoutKeyOrOnOtherPaths_areRejected() {
+        assertFalse(PrepaidLinkDetector.isPrepaidLink("https://app.zillions.money/claim#v=1&a=0.1"))
+        assertFalse(PrepaidLinkDetector.isPrepaidLink("https://app.zillions.money/send#v=1&k=$FAKE_KEY"))
+        assertFalse(PrepaidLinkDetector.isPrepaidLink("http://app.zillions.money/claim#v=1&k=$FAKE_KEY"))
+        assertFalse(PrepaidLinkDetector.isPrepaidLink("https://zillions.money.example/claim#v=1&k=$FAKE_KEY"))
+    }
+
+    @Test
+    fun zip324Link_isNotZillions() {
+        assertFalse(PrepaidLinkDetector.isZillionsLink("https://wallet.example/#v=1&key=zgift1abc&height=1"))
+    }
+
+    private companion object {
+        // Not a real key: links in tests never hold funds.
+        const val FAKE_KEY = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        const val ZILLIONS_LINK = "https://app.zillions.money/claim#v=1&k=$FAKE_KEY&a=0.1&s=1&n=main&t=1"
     }
 }
