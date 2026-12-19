@@ -9,6 +9,9 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,14 +50,16 @@ data class PrepaidLinkSharePage(
         val record by produceState<PrepaidLinkRecord?>(null, linkId, version) {
             value = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.get(linkId) }
         }
+        var checking by remember(linkId) { mutableStateOf(false) }
+        LaunchedEffect(linkId) { PrepaidLinkChainCheck.watchOne(PrepaidLinkStore.instance, linkId) { checking = it } }
         HSScaffold(title = stringResource(R.string.PrepaidLinkShare_Title), onBack = navigation::removeLastOrNull) {
-            record?.let { PrepaidLinkShareContent(it) }
+            record?.let { PrepaidLinkShareContent(it, checking) }
         }
     }
 }
 
 @Composable
-private fun PrepaidLinkShareContent(record: PrepaidLinkRecord) {
+private fun PrepaidLinkShareContent(record: PrepaidLinkRecord, checking: Boolean) {
     var qrShown by rememberSaveable { mutableStateOf(false) }
     Column(
         modifier = Modifier
@@ -75,19 +80,21 @@ private fun PrepaidLinkShareContent(record: PrepaidLinkRecord) {
             PrepaidLinkMessage(it)
         }
         VSpacer(24.dp)
-        when (record.state) {
-            PrepaidLinkState.Sending -> ShareNotice(stringResource(R.string.PrepaidLinkShare_Sending))
-            PrepaidLinkState.NotSent -> ShareNotice(stringResource(R.string.PrepaidLinkShare_NotSent))
-            PrepaidLinkState.Funded -> {
-                ShareNotice(stringResource(R.string.PrepaidLinkShare_NotInBlockYet))
-                VSpacer(16.dp)
-                PrepaidLinkShareCode(
-                    code = PrepaidLinkCode.fromLink(record.link).orEmpty(),
-                    message = record.description,
-                    qrShown = qrShown,
-                    onShowQr = { qrShown = true },
-                )
-            }
+        shareNotice(record, checking)?.let {
+            ShareNotice(it)
+            VSpacer(16.dp)
+        }
+        if (canShare(record)) {
+            PrepaidLinkShareCode(
+                code = PrepaidLinkCode.fromLink(record.link).orEmpty(),
+                message = record.description,
+                qrShown = qrShown,
+                onShowQr = { qrShown = true },
+            )
+        }
+        if (checking) {
+            VSpacer(16.dp)
+            CircularProgressIndicator(modifier = Modifier.size(24.dp), color = ComposeAppTheme.colors.grey, strokeWidth = 2.dp)
         }
         VSpacer(32.dp)
     }
@@ -101,4 +108,30 @@ internal fun ShareNotice(text: String) {
         color = ComposeAppTheme.colors.grey,
         textAlign = TextAlign.Center,
     )
+}
+
+// A code is shared only while it may still hold funds for its recipient.
+private fun canShare(record: PrepaidLinkRecord): Boolean = record.state == PrepaidLinkState.Funded &&
+    record.chainStatus != PrepaidLinkChainStatus.Redeeming && record.chainStatus != PrepaidLinkChainStatus.Redeemed &&
+    !paymentMissing(record)
+
+@Composable
+private fun shareNotice(record: PrepaidLinkRecord, checking: Boolean): String? {
+    val confirmations = record.chainConfirmations
+    return when {
+        record.chainStatus == null && checking -> stringResource(R.string.PrepaidLinkShare_Checking)
+        record.state == PrepaidLinkState.Sending -> stringResource(R.string.PrepaidLinkShare_Sending)
+        record.state == PrepaidLinkState.NotSent -> stringResource(R.string.PrepaidLinkShare_NotSent)
+        paymentMissing(record) -> stringResource(R.string.PrepaidLinkShare_NotArrived)
+        record.chainStatus == PrepaidLinkChainStatus.Redeemed -> stringResource(R.string.PrepaidLinkShare_Redeemed)
+        record.chainStatus == PrepaidLinkChainStatus.Redeeming -> stringResource(R.string.PrepaidLinkShare_Redeeming)
+        record.chainStatus == PrepaidLinkChainStatus.Ready -> null
+        record.chainStatus == PrepaidLinkChainStatus.Confirming && confirmations != null -> stringResource(
+            R.string.PrepaidLinkRedeem_Confirming,
+            confirmations,
+            PrepaidLinkConfirmations.REQUIRED,
+            PrepaidLinkConfirmations.minutesLeft(confirmations),
+        )
+        else -> stringResource(R.string.PrepaidLinkShare_NotInBlockYet)
+    }
 }

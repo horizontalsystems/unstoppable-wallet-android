@@ -41,15 +41,33 @@ internal fun PrepaidLinkRow(record: PrepaidLinkRecord, onClick: () -> Unit) {
             )
         }
         Text(
-            text = stringResource(stateText(record.state)),
+            text = statusLabel(record),
             style = ComposeAppTheme.typography.subhead,
-            color = ComposeAppTheme.colors.grey,
+            color = if (record.chainStatus == PrepaidLinkChainStatus.Ready) ComposeAppTheme.colors.remus else ComposeAppTheme.colors.grey,
         )
     }
 }
 
-private fun stateText(state: PrepaidLinkState): Int = when (state) {
-    PrepaidLinkState.Sending -> R.string.PrepaidLinks_State_Sending
-    PrepaidLinkState.Funded -> R.string.PrepaidLinks_State_Paid
-    PrepaidLinkState.NotSent -> R.string.PrepaidLinks_State_NotSent
+@Composable
+private fun statusLabel(record: PrepaidLinkRecord): String {
+    val confirmations = record.chainConfirmations
+    return if (record.chainStatus == PrepaidLinkChainStatus.Confirming && confirmations != null) {
+        stringResource(R.string.PrepaidLinks_State_ConfirmingCount, confirmations, PrepaidLinkConfirmations.REQUIRED)
+    } else {
+        stringResource(statusText(record))
+    }
+}
+
+// A paid link shows what the chain last showed; before any check it has only been sent.
+private fun statusText(record: PrepaidLinkRecord): Int = when {
+    paymentMissing(record) -> R.string.PrepaidLinks_State_NotArrived
+    record.state == PrepaidLinkState.Sending -> R.string.PrepaidLinks_State_Sending
+    record.state == PrepaidLinkState.NotSent -> R.string.PrepaidLinks_State_NotSent
+    else -> when (record.chainStatus) {
+        null, PrepaidLinkChainStatus.NoFunds -> R.string.PrepaidLinks_State_Paid
+        PrepaidLinkChainStatus.Confirming -> R.string.PrepaidLinks_State_Confirming
+        PrepaidLinkChainStatus.Ready -> R.string.PrepaidLinks_State_Ready
+        PrepaidLinkChainStatus.Redeeming -> R.string.PrepaidLinks_State_Redeeming
+        PrepaidLinkChainStatus.Redeemed -> R.string.PrepaidLinks_State_Redeemed
+    }
 }

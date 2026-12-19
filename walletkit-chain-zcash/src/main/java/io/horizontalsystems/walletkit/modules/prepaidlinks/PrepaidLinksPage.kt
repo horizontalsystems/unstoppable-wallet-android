@@ -56,6 +56,7 @@ data object PrepaidLinksPage : HSPage() {
         LaunchedEffect(version) {
             records = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.all() }
         }
+        LaunchedEffect(Unit) { PrepaidLinkChainCheck.watchAll(PrepaidLinkStore.instance) }
 
         // A copied code opens at once; otherwise the scanner, which also offers Paste, takes one.
         val view = LocalView.current

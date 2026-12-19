@@ -2057,4 +2057,16 @@
     <string name="PrepaidLinkShare_Sending">付款已发送，但结果尚不明确。区块链显示是否到账后，此页面会自动更新。</string>
     <string name="PrepaidLinkShare_NotInBlockYet">付款正在途中，尚未打包进区块。您现在就可以分享代码；确认完成后即可兑换。</string>
     <string name="PrepaidLinkShare_NotSent">此预付链接的付款未发送，因此代码中没有资金。请不要分享。</string>
+    <string name="PrepaidLinks_State_Confirming">确认中</string>
+    <string name="PrepaidLinks_State_ConfirmingCount">确认中 %1$d/%2$d</string>
+    <string name="PrepaidLinks_State_Ready">可以分享</string>
+    <string name="PrepaidLinks_State_Redeeming">兑换中…</string>
+    <string name="PrepaidLinks_State_Redeemed">已兑换</string>
+    <string name="PrepaidLinkShare_Redeeming">有人正在兑换此预付链接。交易进入区块后将显示为已兑换。</string>
+    <string name="PrepaidLinkShare_Redeemed">此预付链接已被兑换：其钱包已清空。</string>
+    <string name="PrepaidLinkRedeem_BeingRedeemed">有人已在兑换此预付链接。交易正在等待被打包进区块。</string>
+    <string name="PrepaidLinkRedeem_SlowHint">仍在检查。从未付款的代码检查时间最长，可能需要几分钟。</string>
+    <string name="PrepaidLinks_State_NotArrived">付款未到账</string>
+    <string name="PrepaidLinkShare_NotArrived">此预付链接的付款从未到账，因此代码中没有资金。请不要分享。如果 ZEC 已离开您的钱包，交易过期后会退回。</string>
+    <string name="PrepaidLinkShare_Checking">正在检查链上状态…</string>
 </resources>

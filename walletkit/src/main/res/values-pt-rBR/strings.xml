@@ -2063,4 +2063,16 @@
     <string name="PrepaidLinkShare_Sending">O pagamento foi enviado, mas o resultado ainda não está claro. Esta página é atualizada quando a blockchain mostrar se ele chegou.</string>
     <string name="PrepaidLinkShare_NotInBlockYet">O pagamento está a caminho e ainda não está em um bloco. Você já pode compartilhar o código; ele poderá ser resgatado após as confirmações.</string>
     <string name="PrepaidLinkShare_NotSent">O pagamento deste link pré-pago não foi enviado, então o código não contém nada. Não o compartilhe.</string>
+    <string name="PrepaidLinks_State_Confirming">Confirmando</string>
+    <string name="PrepaidLinks_State_ConfirmingCount">Confirmando %1$d/%2$d</string>
+    <string name="PrepaidLinks_State_Ready">Pronto para compartilhar</string>
+    <string name="PrepaidLinks_State_Redeeming">Resgatando…</string>
+    <string name="PrepaidLinks_State_Redeemed">Resgatado</string>
+    <string name="PrepaidLinkShare_Redeeming">Alguém está resgatando este link pré-pago agora. Ele aparecerá como resgatado quando a transação estiver em um bloco.</string>
+    <string name="PrepaidLinkShare_Redeemed">Este link pré-pago foi resgatado: a carteira dele está vazia.</string>
+    <string name="PrepaidLinkRedeem_BeingRedeemed">Alguém já está resgatando este link pré-pago. A transação aguarda inclusão em um bloco.</string>
+    <string name="PrepaidLinkRedeem_SlowHint">Ainda verificando. Um código que nunca foi pago é o que mais demora, até alguns minutos.</string>
+    <string name="PrepaidLinks_State_NotArrived">Pagamento não chegou</string>
+    <string name="PrepaidLinkShare_NotArrived">O pagamento deste link pré-pago nunca chegou, então o código não contém nada. Não o compartilhe. Se os ZEC saíram da sua carteira, eles voltam quando a transação expirar.</string>
+    <string name="PrepaidLinkShare_Checking">Verificando a rede…</string>
 </resources>

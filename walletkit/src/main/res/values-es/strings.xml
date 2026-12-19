@@ -2058,4 +2058,16 @@
     <string name="PrepaidLinkShare_Sending">El pago se envió, pero su resultado aún no está claro. Esta página se actualiza cuando la cadena muestre si llegó.</string>
     <string name="PrepaidLinkShare_NotInBlockYet">El pago está en camino y aún no está en un bloque. Ya puedes compartir el código; se podrá canjear tras las confirmaciones.</string>
     <string name="PrepaidLinkShare_NotSent">El pago de este enlace prepago no se envió, así que el código no contiene nada. No lo compartas.</string>
+    <string name="PrepaidLinks_State_Confirming">Confirmando</string>
+    <string name="PrepaidLinks_State_ConfirmingCount">Confirmando %1$d/%2$d</string>
+    <string name="PrepaidLinks_State_Ready">Listo para compartir</string>
+    <string name="PrepaidLinks_State_Redeeming">Canjeando…</string>
+    <string name="PrepaidLinks_State_Redeemed">Canjeado</string>
+    <string name="PrepaidLinkShare_Redeeming">Alguien está canjeando este enlace prepago ahora mismo. Aparecerá como canjeado cuando la transacción esté en un bloque.</string>
+    <string name="PrepaidLinkShare_Redeemed">Este enlace prepago ya se canjeó: su wallet está vacía.</string>
+    <string name="PrepaidLinkRedeem_BeingRedeemed">Alguien ya está canjeando este enlace prepago. La transacción espera a ser incluida en un bloque.</string>
+    <string name="PrepaidLinkRedeem_SlowHint">Seguimos comprobando. Un código que nunca se pagó es el que más tarda, hasta unos minutos.</string>
+    <string name="PrepaidLinks_State_NotArrived">El pago no llegó</string>
+    <string name="PrepaidLinkShare_NotArrived">El pago de este enlace prepago nunca llegó, así que el código no contiene nada. No lo compartas. Si los ZEC salieron de tu billetera, vuelven cuando la transacción caduque.</string>
+    <string name="PrepaidLinkShare_Checking">Comprobando la cadena…</string>
 </resources>

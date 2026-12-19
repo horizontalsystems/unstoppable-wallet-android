@@ -2046,4 +2046,16 @@
     <string name="PrepaidLinkShare_Sending">پرداخت ارسال شد اما نتیجه‌اش هنوز روشن نیست. وقتی زنجیره نشان دهد که رسیده است یا نه، این صفحه به‌روز می‌شود.</string>
     <string name="PrepaidLinkShare_NotInBlockYet">پرداخت در راه است و هنوز در بلاکی ثبت نشده است. می‌توانید کد را همین حالا به اشتراک بگذارید؛ پس از تأییدها قابل دریافت می‌شود.</string>
     <string name="PrepaidLinkShare_NotSent">پرداخت این لینک پیش‌پرداخت ارسال نشد، پس کد چیزی ندارد. آن را به اشتراک نگذارید.</string>
+    <string name="PrepaidLinks_State_Confirming">در حال تأیید</string>
+    <string name="PrepaidLinks_State_ConfirmingCount">در حال تأیید %1$d/%2$d</string>
+    <string name="PrepaidLinks_State_Ready">آماده اشتراک‌گذاری</string>
+    <string name="PrepaidLinks_State_Redeeming">در حال دریافت…</string>
+    <string name="PrepaidLinks_State_Redeemed">دریافت‌شده</string>
+    <string name="PrepaidLinkShare_Redeeming">کسی همین الان در حال دریافت این لینک پیش‌پرداخت است. وقتی تراکنش در یک بلاک قرار گیرد، دریافت‌شده نشان داده می‌شود.</string>
+    <string name="PrepaidLinkShare_Redeemed">این لینک پیش‌پرداخت دریافت شده است: کیف پول آن خالی است.</string>
+    <string name="PrepaidLinkRedeem_BeingRedeemed">کسی در حال دریافت این لینک پیش‌پرداخت است. تراکنش منتظر قرار گرفتن در یک بلاک است.</string>
+    <string name="PrepaidLinkRedeem_SlowHint">هنوز در حال بررسی است. کدی که هرگز پرداخت نشده بیشترین زمان را می‌برد، تا چند دقیقه.</string>
+    <string name="PrepaidLinks_State_NotArrived">پرداخت نرسید</string>
+    <string name="PrepaidLinkShare_NotArrived">پرداخت این لینک پیش‌پرداخت هرگز نرسید، پس کد چیزی ندارد. آن را به اشتراک نگذارید. اگر ZEC از کیف پول شما خارج شده، پس از انقضای تراکنش برمی‌گردد.</string>
+    <string name="PrepaidLinkShare_Checking">در حال بررسی زنجیره…</string>
 </resources>

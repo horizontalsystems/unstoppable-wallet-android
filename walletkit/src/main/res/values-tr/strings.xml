@@ -2059,4 +2059,16 @@
     <string name="PrepaidLinkShare_Sending">Ödeme gönderildi ancak sonucu henüz belli değil. Zincir ödemenin ulaşıp ulaşmadığını gösterdiğinde bu sayfa güncellenir.</string>
     <string name="PrepaidLinkShare_NotInBlockYet">Ödeme yolda ve henüz bir blokta değil. Kodu şimdi paylaşabilirsiniz; onaylardan sonra kullanılabilir.</string>
     <string name="PrepaidLinkShare_NotSent">Bu ön ödemeli bağlantının ödemesi gönderilmedi, bu yüzden kod boş. Paylaşmayın.</string>
+    <string name="PrepaidLinks_State_Confirming">Onaylanıyor</string>
+    <string name="PrepaidLinks_State_ConfirmingCount">Onaylanıyor %1$d/%2$d</string>
+    <string name="PrepaidLinks_State_Ready">Paylaşmaya hazır</string>
+    <string name="PrepaidLinks_State_Redeeming">Kullanılıyor…</string>
+    <string name="PrepaidLinks_State_Redeemed">Kullanıldı</string>
+    <string name="PrepaidLinkShare_Redeeming">Biri şu anda bu ön ödemeli bağlantıyı kullanıyor. İşlem bir bloğa girdiğinde kullanıldı olarak görünecek.</string>
+    <string name="PrepaidLinkShare_Redeemed">Bu ön ödemeli bağlantı kullanıldı: cüzdanı boş.</string>
+    <string name="PrepaidLinkRedeem_BeingRedeemed">Biri bu ön ödemeli bağlantıyı zaten kullanıyor. İşlem bir bloğa eklenmeyi bekliyor.</string>
+    <string name="PrepaidLinkRedeem_SlowHint">Hâlâ kontrol ediliyor. Hiç ödenmemiş bir kodun kontrolü en uzun sürer, birkaç dakikayı bulabilir.</string>
+    <string name="PrepaidLinks_State_NotArrived">Ödeme ulaşmadı</string>
+    <string name="PrepaidLinkShare_NotArrived">Bu ön ödemeli bağlantının ödemesi hiç ulaşmadı, bu yüzden kod boş. Paylaşmayın. ZEC cüzdanınızdan çıktıysa, işlemin süresi dolunca geri döner.</string>
+    <string name="PrepaidLinkShare_Checking">Zincir kontrol ediliyor…</string>
 </resources>

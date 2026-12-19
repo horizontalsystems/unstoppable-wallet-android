@@ -2060,4 +2060,16 @@
     <string name="PrepaidLinkShare_Sending">Le paiement a été envoyé, mais son résultat n\'est pas encore clair. Cette page se met à jour dès que la blockchain montre s\'il est arrivé.</string>
     <string name="PrepaidLinkShare_NotInBlockYet">Le paiement est en route et n\'est pas encore dans un bloc. Vous pouvez déjà partager le code ; il sera encaissable après les confirmations.</string>
     <string name="PrepaidLinkShare_NotSent">Le paiement de ce lien prépayé n\'a pas été envoyé, le code ne contient donc rien. Ne le partagez pas.</string>
+    <string name="PrepaidLinks_State_Confirming">Confirmation en cours</string>
+    <string name="PrepaidLinks_State_ConfirmingCount">Confirmation %1$d/%2$d</string>
+    <string name="PrepaidLinks_State_Ready">Prêt à partager</string>
+    <string name="PrepaidLinks_State_Redeeming">Encaissement…</string>
+    <string name="PrepaidLinks_State_Redeemed">Encaissé</string>
+    <string name="PrepaidLinkShare_Redeeming">Quelqu\'un encaisse ce lien prépayé en ce moment. Il apparaîtra comme encaissé une fois la transaction incluse dans un bloc.</string>
+    <string name="PrepaidLinkShare_Redeemed">Ce lien prépayé a été encaissé : son wallet est vide.</string>
+    <string name="PrepaidLinkRedeem_BeingRedeemed">Quelqu\'un encaisse déjà ce lien prépayé. La transaction attend d\'être incluse dans un bloc.</string>
+    <string name="PrepaidLinkRedeem_SlowHint">Vérification en cours. Un code qui n\'a jamais été payé prend le plus de temps, jusqu\'à quelques minutes.</string>
+    <string name="PrepaidLinks_State_NotArrived">Paiement non arrivé</string>
+    <string name="PrepaidLinkShare_NotArrived">Le paiement de ce lien prépayé n\'est jamais arrivé, le code ne contient donc rien. Ne le partagez pas. Si des ZEC ont quitté votre portefeuille, ils reviennent à l\'expiration de la transaction.</string>
+    <string name="PrepaidLinkShare_Checking">Vérification de la chaîne…</string>
 </resources>

@@ -20,6 +20,13 @@ data class PrepaidLinkRecord(
     val fundingTxId: String? = null,
     // The ZEC network fee of the funding transaction.
     val networkFee: String? = null,
+    // The last chain check of the link's wallet; null until one has run. See PrepaidLinkChainCheck.
+    val chainStatus: PrepaidLinkChainStatus? = null,
+    val chainConfirmations: Int? = null,
+    // Whether the link's wallet has ever held funds: an empty wallet then means redeemed.
+    val fundsSeen: Boolean = false,
+    // Hex nullifiers of the link's notes, which a redeeming transaction publishes.
+    val nullifiers: List<String>? = null,
 )
 
 enum class PrepaidLinkState {

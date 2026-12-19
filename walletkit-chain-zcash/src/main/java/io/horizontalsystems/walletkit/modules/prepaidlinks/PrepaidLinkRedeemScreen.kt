@@ -33,6 +33,7 @@ import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import java.math.BigDecimal
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun PrepaidLinkRedeemScreen(navigation: HSNavigation, viewModel: PrepaidLinkRedeemViewModel) {
@@ -117,6 +118,7 @@ private fun RedeemContent(
                 textAlign = TextAlign.Center,
             )
         }
+        SlowCheckHint(step)
         BottomBarShadeSpace()
     }
 }
@@ -214,6 +216,7 @@ private fun amountOf(uiState: PrepaidLinkRedeemUiState): BigDecimal? = when (val
 @Composable
 private fun statusText(step: RedeemStep): String? = when (step) {
     RedeemStep.Checking -> stringResource(R.string.PrepaidLinkRedeem_Checking)
+    RedeemStep.BeingRedeemed -> stringResource(R.string.PrepaidLinkRedeem_BeingRedeemed)
     RedeemStep.Redeeming -> stringResource(R.string.PrepaidLinkRedeem_Redeeming)
     is RedeemStep.Pending -> step.confirmations?.let {
         stringResource(

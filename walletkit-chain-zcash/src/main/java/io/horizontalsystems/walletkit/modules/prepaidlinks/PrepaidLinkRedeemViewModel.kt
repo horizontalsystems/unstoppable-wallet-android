@@ -62,7 +62,7 @@ class PrepaidLinkRedeemViewModel(
     }
 
     fun onClickCheckAgain() {
-        if (job?.isActive == true && step !is RedeemStep.Pending) return
+        if (job?.isActive == true && step !is RedeemStep.Pending && step != RedeemStep.BeingRedeemed) return
         val previous = job
         previous?.cancel()
         job = viewModelScope.launch {
@@ -193,11 +193,16 @@ class PrepaidLinkRedeemViewModel(
             rechecking = true
             emitState()
             val result = attempt { withContext(Dispatchers.IO) { redeemer.check() } }
+            // Spendable funds an unmined transaction already spends can't be redeemed a second time.
+            val beingRedeemed = result.getOrNull() is GiftCardRedeemer.Status.Ready && withContext(Dispatchers.IO) {
+                PrepaidLinkMempool.redeemingNow(context, redeemer.alias, PREPAID_LINK_NETWORK, endpoint, isTorEnabled)
+            }
             rechecking = false
             result
                 .onSuccess { status ->
                     update(
                         when {
+                            beingRedeemed -> RedeemStep.BeingRedeemed
                             status is GiftCardRedeemer.Status.Ready ->
                                 RedeemStep.Ready(status.redeemable.toZec(), status.fee.toZec()).also { ready = it }
 
@@ -211,7 +216,7 @@ class PrepaidLinkRedeemViewModel(
                     )
                 }
                 .onFailure { update(RedeemStep.Failed(errorOf(it))) }
-            val confirming = step is RedeemStep.Pending
+            val confirming = step is RedeemStep.Pending || step == RedeemStep.BeingRedeemed
             if (confirming) delay(PrepaidLinkConfirmations.RECHECK_MS)
         } while (confirming)
     }
@@ -292,6 +297,7 @@ enum class ForwardError { InvalidName, NotFound, NotShielded, LookupFailed }
 
 sealed interface RedeemStep {
     data object Checking : RedeemStep
+    data object BeingRedeemed : RedeemStep
     data class Ready(val redeemable: BigDecimal, val fee: BigDecimal) : RedeemStep
     data class ForwardEntry(val ready: Ready, val error: ForwardError?) : RedeemStep
     data class Resolving(val ready: Ready) : RedeemStep

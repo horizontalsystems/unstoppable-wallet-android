@@ -2412,4 +2412,16 @@
     <string name="PrepaidLinkShare_Sending">The payment was sent but its outcome is not clear yet. This page updates once the chain shows whether it arrived.</string>
     <string name="PrepaidLinkShare_NotInBlockYet">The payment is on its way and not in a block yet. You can share the code now; it becomes redeemable after confirmations.</string>
     <string name="PrepaidLinkShare_NotSent">The payment for this prepaid link was not sent, so the code holds nothing. Don\'t share it.</string>
+    <string name="PrepaidLinks_State_Confirming">Confirming</string>
+    <string name="PrepaidLinks_State_ConfirmingCount">Confirming %1$d/%2$d</string>
+    <string name="PrepaidLinks_State_Ready">Ready to share</string>
+    <string name="PrepaidLinks_State_Redeeming">Redeeming…</string>
+    <string name="PrepaidLinks_State_Redeemed">Redeemed</string>
+    <string name="PrepaidLinkShare_Redeeming">Someone is redeeming this prepaid link right now. It shows as redeemed once the transaction is in a block.</string>
+    <string name="PrepaidLinkShare_Redeemed">This prepaid link has been redeemed: its wallet is empty.</string>
+    <string name="PrepaidLinkRedeem_BeingRedeemed">Someone is already redeeming this prepaid link. The transaction is waiting to be included in a block.</string>
+    <string name="PrepaidLinkRedeem_SlowHint">Still checking. A code that was never paid takes the longest, up to a few minutes.</string>
+    <string name="PrepaidLinks_State_NotArrived">Payment didn\'t arrive</string>
+    <string name="PrepaidLinkShare_NotArrived">The payment for this prepaid link never arrived, so the code holds nothing. Don\'t share it. If the ZEC left your wallet, it returns once the transaction expires.</string>
+    <string name="PrepaidLinkShare_Checking">Checking the chain…</string>
 </resources>

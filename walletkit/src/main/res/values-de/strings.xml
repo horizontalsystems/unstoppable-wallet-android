@@ -2063,4 +2063,16 @@
     <string name="PrepaidLinkShare_Sending">Die Zahlung wurde gesendet, ihr Ergebnis ist aber noch unklar. Diese Seite aktualisiert sich, sobald die Blockchain zeigt, ob sie angekommen ist.</string>
     <string name="PrepaidLinkShare_NotInBlockYet">Die Zahlung ist unterwegs und noch in keinem Block. Du kannst den Code schon teilen; einlösbar ist er nach den Bestätigungen.</string>
     <string name="PrepaidLinkShare_NotSent">Die Zahlung für diesen Prepaid-Link wurde nicht gesendet, der Code enthält also nichts. Teile ihn nicht.</string>
+    <string name="PrepaidLinks_State_Confirming">Wird bestätigt</string>
+    <string name="PrepaidLinks_State_ConfirmingCount">Bestätigung %1$d/%2$d</string>
+    <string name="PrepaidLinks_State_Ready">Bereit zum Teilen</string>
+    <string name="PrepaidLinks_State_Redeeming">Wird eingelöst…</string>
+    <string name="PrepaidLinks_State_Redeemed">Eingelöst</string>
+    <string name="PrepaidLinkShare_Redeeming">Dieser Prepaid-Link wird gerade eingelöst. Er erscheint als eingelöst, sobald die Transaktion in einem Block ist.</string>
+    <string name="PrepaidLinkShare_Redeemed">Dieser Prepaid-Link wurde eingelöst: Seine Wallet ist leer.</string>
+    <string name="PrepaidLinkRedeem_BeingRedeemed">Dieser Prepaid-Link wird bereits eingelöst. Die Transaktion wartet auf die Aufnahme in einen Block.</string>
+    <string name="PrepaidLinkRedeem_SlowHint">Wird noch geprüft. Ein Code, der nie bezahlt wurde, dauert am längsten, bis zu einigen Minuten.</string>
+    <string name="PrepaidLinks_State_NotArrived">Zahlung nicht angekommen</string>
+    <string name="PrepaidLinkShare_NotArrived">Die Zahlung für diesen Prepaid-Link ist nie angekommen, der Code enthält also nichts. Teile ihn nicht. Falls ZEC deine Wallet verlassen hat, kommen sie zurück, sobald die Transaktion abläuft.</string>
+    <string name="PrepaidLinkShare_Checking">Blockchain wird geprüft…</string>
 </resources>

@@ -2053,4 +2053,16 @@
     <string name="PrepaidLinkShare_Sending">결제가 전송되었지만 결과가 아직 확실하지 않습니다. 블록체인에서 도착 여부가 확인되면 이 화면이 업데이트됩니다.</string>
     <string name="PrepaidLinkShare_NotInBlockYet">결제가 전송 중이며 아직 블록에 포함되지 않았습니다. 지금 코드를 공유할 수 있으며, 확인이 끝나면 교환할 수 있습니다.</string>
     <string name="PrepaidLinkShare_NotSent">이 선불 링크의 결제가 전송되지 않아 코드에 금액이 없습니다. 공유하지 마세요.</string>
+    <string name="PrepaidLinks_State_Confirming">확인 중</string>
+    <string name="PrepaidLinks_State_ConfirmingCount">확인 중 %1$d/%2$d</string>
+    <string name="PrepaidLinks_State_Ready">공유 준비 완료</string>
+    <string name="PrepaidLinks_State_Redeeming">교환 중…</string>
+    <string name="PrepaidLinks_State_Redeemed">교환됨</string>
+    <string name="PrepaidLinkShare_Redeeming">누군가 지금 이 선불 링크를 교환하고 있습니다. 트랜잭션이 블록에 포함되면 교환됨으로 표시됩니다.</string>
+    <string name="PrepaidLinkShare_Redeemed">이 선불 링크는 교환되었습니다: 지갑이 비어 있습니다.</string>
+    <string name="PrepaidLinkRedeem_BeingRedeemed">누군가 이미 이 선불 링크를 교환하고 있습니다. 트랜잭션이 블록에 포함되기를 기다리는 중입니다.</string>
+    <string name="PrepaidLinkRedeem_SlowHint">아직 확인 중입니다. 결제된 적 없는 코드는 확인에 가장 오래 걸리며, 몇 분까지 걸릴 수 있습니다.</string>
+    <string name="PrepaidLinks_State_NotArrived">결제가 도착하지 않음</string>
+    <string name="PrepaidLinkShare_NotArrived">이 선불 링크의 결제가 도착하지 않아 코드에 금액이 없습니다. 공유하지 마세요. ZEC가 지갑에서 나갔다면 거래가 만료될 때 돌아옵니다.</string>
+    <string name="PrepaidLinkShare_Checking">체인 확인 중…</string>
 </resources>

@@ -2067,4 +2067,16 @@
     <string name="PrepaidLinkShare_Sending">Платёж отправлен, но его результат пока неясен. Страница обновится, как только блокчейн покажет, дошёл ли он.</string>
     <string name="PrepaidLinkShare_NotInBlockYet">Платёж в пути и ещё не попал в блок. Код уже можно отправить; активировать его можно будет после подтверждений.</string>
     <string name="PrepaidLinkShare_NotSent">Оплата этой предоплаченной ссылки не отправлена, поэтому код пуст. Не делитесь им.</string>
+    <string name="PrepaidLinks_State_Confirming">Подтверждается</string>
+    <string name="PrepaidLinks_State_ConfirmingCount">Подтверждение %1$d/%2$d</string>
+    <string name="PrepaidLinks_State_Ready">Готов к отправке</string>
+    <string name="PrepaidLinks_State_Redeeming">Активируется…</string>
+    <string name="PrepaidLinks_State_Redeemed">Активирована</string>
+    <string name="PrepaidLinkShare_Redeeming">Кто-то прямо сейчас активирует эту предоплаченную ссылку. Она станет активированной, когда транзакция попадёт в блок.</string>
+    <string name="PrepaidLinkShare_Redeemed">Эта предоплаченная ссылка активирована: её кошелёк пуст.</string>
+    <string name="PrepaidLinkRedeem_BeingRedeemed">Кто-то уже активирует эту предоплаченную ссылку. Транзакция ожидает включения в блок.</string>
+    <string name="PrepaidLinkRedeem_SlowHint">Проверка продолжается. Дольше всего проверяется код, который не был оплачен, — до нескольких минут.</string>
+    <string name="PrepaidLinks_State_NotArrived">Платёж не поступил</string>
+    <string name="PrepaidLinkShare_NotArrived">Оплата этой предоплаченной ссылки так и не поступила, поэтому код пуст. Не делитесь им. Если ZEC ушли из кошелька, они вернутся, когда транзакция истечёт.</string>
+    <string name="PrepaidLinkShare_Checking">Проверка блокчейна…</string>
 </resources>
