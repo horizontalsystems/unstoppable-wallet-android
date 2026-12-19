@@ -23,8 +23,15 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import io.horizontalsystems.designkit.components.ButtonStyle
+import io.horizontalsystems.designkit.components.ButtonVariant
+import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.multiswap.history.SwapStatus
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
@@ -53,7 +60,27 @@ data class PrepaidLinkSharePage(
         }
         var checking by remember(linkId) { mutableStateOf(false) }
         LaunchedEffect(linkId) { PrepaidLinkChainCheck.watchOne(PrepaidLinkStore.instance, linkId) { checking = it } }
-        HSScaffold(title = stringResource(R.string.PrepaidLinkShare_Title), onBack = navigation::removeLastOrNull) {
+        val openTransaction = rememberTransactionOpener(navigation)
+        HSScaffold(
+            title = stringResource(R.string.PrepaidLinkShare_Title),
+            onBack = navigation::removeLastOrNull,
+            bottomBar = {
+                record?.takeIf { it.fundingTxId != null || it.payCoinCode != null }?.let { shown ->
+                    ButtonsGroupWithShade {
+                        HSButton(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp)
+                                .testTag(TestTags.PREPAID_LINK_SHARE_VIEW_TX),
+                            variant = ButtonVariant.Secondary,
+                            style = ButtonStyle.Solid,
+                            title = stringResource(R.string.PrepaidLinkReceipt_ViewTx),
+                            onClick = { openTransaction { findPaymentTransaction(shown) } },
+                        )
+                    }
+                }
+            },
+        ) {
             record?.let { PrepaidLinkShareContent(it, checking) }
         }
     }
@@ -174,5 +201,18 @@ private fun shareNotice(record: PrepaidLinkRecord, checking: Boolean): String? {
             PrepaidLinkConfirmations.minutesLeft(confirmations, record.chainBlockSeconds),
         )
         else -> stringResource(R.string.PrepaidLinkShare_NotInBlockYet)
+    }
+}
+
+// The transaction that paid the link: its ZEC funding send, or the coin payment of its CrossPay order.
+private suspend fun findPaymentTransaction(record: PrepaidLinkRecord): TransactionRecord? {
+    val funding = record.fundingTxId?.takeIf { record.payCoinCode == null }
+    return if (funding != null) {
+        findWalletTransaction(funding, BlockchainType.Zcash)
+    } else {
+        App.swapRecordManager.getAll()
+            .filter { it.recipientAddress == record.address }
+            .maxByOrNull { it.timestamp }
+            ?.let { swap -> swap.transactionHash?.let { findWalletTransaction(it, BlockchainType.fromUid(swap.tokenInBlockchainTypeUid)) } }
     }
 }
