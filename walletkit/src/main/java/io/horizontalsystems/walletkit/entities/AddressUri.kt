@@ -37,8 +37,15 @@ class AddressUri(
     private fun supportedAmount(field: Field): BigDecimal? =
         value<BigDecimal>(field)?.takeIf { isSupportedAmount(it) }
 
+    // `memo` is set only for zcash links (ZIP-321), already decoded from base64url
     val memo: String?
-        get() = value(Field.TxDescription)
+        get() = value(Field.Memo) ?: value(Field.TxDescription)
+
+    val label: String?
+        get() = value(Field.Label)
+
+    val message: String?
+        get() = value(Field.Message)
 
     // The `value` field carries base units (wei, satoshi, lamports) — the token must be known
     // before it can be rendered, so conversion is deferred to where decimals are available.
@@ -62,6 +69,7 @@ class AddressUri(
         Value("value"),
         TxAmount("tx_amount"),
         TxDescription("tx_description"),
+        Memo("memo"),
         Label("label"),
         Message("message"),
         BlockchainUid("blockchain_uid"),
