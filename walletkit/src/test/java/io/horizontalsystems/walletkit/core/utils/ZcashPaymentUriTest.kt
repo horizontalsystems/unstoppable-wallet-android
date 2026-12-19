@@ -121,4 +121,27 @@ class ZcashPaymentUriTest {
         assertNull(parse("bitcoin:bc1qndm0dw0clq4ucr3gnrvpjdculf9xqje3g53gc7?memo=VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg").memo)
         assertTrue(parse("bitcoin:bc1qndm0dw0clq4ucr3gnrvpjdculf9xqje3g53gc7?req-futureparam=1").address.isNotEmpty())
     }
+
+    @Test
+    fun optionalParameterWithoutValue_isIgnored() {
+        assertEquals(sapling, parse("zcash:$sapling?amount=1&futureparam").address)
+    }
+
+    @Test
+    fun emptyQueryComponent_isSkipped() {
+        assertEquals(sapling, parse("zcash:$sapling?amount=1&").address)
+    }
+
+    @Test
+    fun paymentParameterWithoutValue_isRejected() {
+        assertRejected("zcash:$sapling?amount")
+        assertRejected("zcash:$sapling?amount=1&memo")
+        assertRejected("zcash:$sapling?amount=1&req-futureparam")
+    }
+
+    @Test
+    fun missingRecipient_isRejected() {
+        assertRejected("zcash:?amount=1&memo=VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg")
+        assertRejected("zcash:?amount=1")
+    }
 }

@@ -107,9 +107,15 @@ class AddressUriParser(private val blockchainType: BlockchainType?, private val 
         }
 
         if (scheme == "zcash") {
-            // ZIP-321: every parameter is `key=value`. One that cannot be read is not skipped,
-            // so a padded memo (`memo=YQ==`) is refused rather than silently lost.
-            if (query.isNotEmpty() && query.split("&").any { it.split("=").size != 2 }) return AddressUriResult.WrongUri
+            // ZIP-321: a payment parameter is `key=value`. One that cannot be read is not skipped,
+            // so a padded memo (`memo=YQ==`) is refused rather than silently lost. An unknown
+            // optional parameter may come without a value, and empty components are skipped.
+            for (component in query.split("&")) {
+                if (component.isEmpty()) continue
+                val parts = component.split("=")
+                if (parts.size > 2) return AddressUriResult.WrongUri
+                if (parts.size == 1 && isZip321PaymentKey(parts[0])) return AddressUriResult.WrongUri
+            }
             // ZIP-321: a request with a `req-` parameter the wallet does not know is invalid
             if (parameters.keys.any { it.startsWith("req-") }) return AddressUriResult.WrongUri
             // Only single-payment requests are supported. Paying one of several payments
@@ -121,6 +127,8 @@ class AddressUriParser(private val blockchainType: BlockchainType?, private val 
                 if (rawPath.isNotEmpty()) return AddressUriResult.WrongUri
                 rawPath = queryAddress
             }
+            // A payment request without a recipient cannot be paid
+            if (rawPath.isEmpty()) return AddressUriResult.WrongUri
 
             parameters["memo"]?.let { encoded ->
                 // A memo can only be sent to a shielded address
@@ -165,6 +173,11 @@ class AddressUriParser(private val blockchainType: BlockchainType?, private val 
 
         parsedUri.address = fullAddress(scheme, rawPath, parsedUri.value(AddressUri.Field.BlockchainUid))
         return AddressUriResult.Uri(parsedUri)
+    }
+
+    private fun isZip321PaymentKey(key: String): Boolean {
+        val base = key.substringBefore('.')
+        return base in zip321PaymentKeys || base.startsWith("req-")
     }
 
     private fun isEvmAddress(address: String): Boolean {
@@ -224,6 +237,7 @@ class AddressUriParser(private val blockchainType: BlockchainType?, private val 
         private val evmAddressRegex = Regex("^0x[0-9a-fA-F]{40}$")
         private val base64UrlRegex = Regex("^[A-Za-z0-9_-]*$")
         private val zip321IndexRegex = Regex("\\.[0-9]+$")
+        private val zip321PaymentKeys = setOf("address", "amount", "memo", "label", "message")
         private const val ZCASH_MEMO_MAX_BYTES = 512
 
         fun hasUriPrefix(text: String): Boolean {
