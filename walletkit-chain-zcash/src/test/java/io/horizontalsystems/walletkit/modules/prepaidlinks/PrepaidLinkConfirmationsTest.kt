@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.prepaidlinks
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class PrepaidLinkConfirmationsTest {
@@ -16,5 +17,19 @@ class PrepaidLinkConfirmationsTest {
     fun minutesLeft_isZeroOnceSpendable() {
         assertEquals(0, PrepaidLinkConfirmations.minutesLeft(PrepaidLinkConfirmations.REQUIRED))
         assertEquals(0, PrepaidLinkConfirmations.minutesLeft(PrepaidLinkConfirmations.REQUIRED + 3))
+    }
+
+    @Test
+    fun minutesLeft_usesTheMeasuredBlockTime() {
+        assertEquals(4, PrepaidLinkConfirmations.minutesLeft(0, blockSeconds = 21))
+        assertEquals(1, PrepaidLinkConfirmations.minutesLeft(8, blockSeconds = 21))
+    }
+
+    @Test
+    fun averageBlockSeconds_needsEnoughBlocks() {
+        assertEquals(21, PrepaidLinkConfirmations.averageBlockSeconds(heightSpan = 10, timeSpan = 210))
+        assertNull(PrepaidLinkConfirmations.averageBlockSeconds(heightSpan = 2, timeSpan = 40))
+        assertNull(PrepaidLinkConfirmations.averageBlockSeconds(heightSpan = 10, timeSpan = 0))
+        assertEquals(1, PrepaidLinkConfirmations.averageBlockSeconds(heightSpan = 10, timeSpan = 3))
     }
 }

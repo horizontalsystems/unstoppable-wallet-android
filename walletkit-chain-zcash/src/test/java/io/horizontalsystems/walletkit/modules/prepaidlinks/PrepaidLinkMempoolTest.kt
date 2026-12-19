@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.prepaidlinks
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -28,5 +29,21 @@ class PrepaidLinkMempoolTest {
         val hex = PrepaidLinkMempool.toHex(nullifier)
         assertEquals(64, hex.length)
         assertArrayEquals(nullifier, PrepaidLinkMempool.fromHex(hex))
+    }
+
+    @Test
+    fun redeemedLink_namesTheLinkWhoseNoteIsSpent() {
+        val a = ByteArray(32) { 1 }
+        val b = ByteArray(32) { 2 }
+        val links = mapOf("A" to listOf(a), "B" to listOf(b))
+        assertEquals("B", PrepaidLinkMempool.redeemedLink(byteArrayOf(9) + b + byteArrayOf(9), links))
+        assertNull(PrepaidLinkMempool.redeemedLink(ByteArray(80) { 7 }, links))
+        assertTrue(PrepaidLinkMempool.redeemedLink(a + b, links) in setOf("A", "B"))
+    }
+
+    @Test
+    fun redeemedLink_neverMatchesALinkWithoutNullifiers() {
+        val links = mapOf("A" to emptyList<ByteArray>(), "B" to listOf(ByteArray(0)))
+        assertNull(PrepaidLinkMempool.redeemedLink(ByteArray(64) { 3 }, links))
     }
 }

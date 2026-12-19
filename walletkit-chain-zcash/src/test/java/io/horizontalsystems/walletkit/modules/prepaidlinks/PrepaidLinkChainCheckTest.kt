@@ -97,6 +97,24 @@ class PrepaidLinkChainCheckTest {
         assertTrue(paymentMissing(record.copy(createdAt = NOW - 3 * HOUR), NOW))
         assertFalse(paymentMissing(record.copy(createdAt = NOW - 3 * HOUR, fundsSeen = true), NOW))
         assertFalse(paymentMissing(record.copy(createdAt = NOW - 3 * HOUR, state = PrepaidLinkState.NotSent), NOW))
+        // A CrossPay link follows its order's status instead.
+        for (state in listOf(PrepaidLinkState.Created, PrepaidLinkState.Paying, PrepaidLinkState.PaymentFailed)) {
+            assertFalse(paymentMissing(record.copy(createdAt = NOW - 3 * HOUR, state = state), NOW))
+        }
+    }
+
+    @Test
+    fun theWindowRunsFromWhenThePaymentLeft() {
+        // A CrossPay link saved hours before its order completed is still waiting for the payout.
+        val late = record.copy(createdAt = NOW - 5 * HOUR, paidAt = NOW - HOUR, payCoinCode = "SOL")
+        assertFalse(paymentMissing(late, NOW))
+        assertTrue(keepsChecking(late.copy(chainStatus = PrepaidLinkChainStatus.NoFunds), NOW))
+        assertTrue(paymentMissing(late.copy(paidAt = NOW - 3 * HOUR), NOW))
+    }
+
+    @Test
+    fun aLinkWithNoOrderIsNotRescanned() {
+        assertFalse(keepsChecking(record.copy(createdAt = NOW - HOUR, state = PrepaidLinkState.Created), NOW))
     }
 
     @Test
