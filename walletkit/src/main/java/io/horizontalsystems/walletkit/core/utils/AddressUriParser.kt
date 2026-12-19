@@ -110,11 +110,15 @@ class AddressUriParser(private val blockchainType: BlockchainType?, private val 
             // ZIP-321: a payment parameter is `key=value`. One that cannot be read is not skipped,
             // so a padded memo (`memo=YQ==`) is refused rather than silently lost. An unknown
             // optional parameter may come without a value, and empty components are skipped.
+            // A parameter may occur only once: with `amount=1&amount=100` the wallet cannot
+            // know which amount was meant.
+            val seenKeys = mutableSetOf<String>()
             for (component in query.split("&")) {
                 if (component.isEmpty()) continue
                 val parts = component.split("=")
                 if (parts.size > 2) return AddressUriResult.WrongUri
                 if (parts.size == 1 && isZip321PaymentKey(parts[0])) return AddressUriResult.WrongUri
+                if (!seenKeys.add(parts[0])) return AddressUriResult.WrongUri
             }
             // ZIP-321: a request with a `req-` parameter the wallet does not know is invalid
             if (parameters.keys.any { it.startsWith("req-") }) return AddressUriResult.WrongUri

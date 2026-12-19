@@ -144,4 +144,18 @@ class ZcashPaymentUriTest {
         assertRejected("zcash:?amount=1&memo=VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg")
         assertRejected("zcash:?amount=1")
     }
+
+    @Test
+    fun repeatedParameter_isRejected() {
+        assertRejected("zcash:$sapling?amount=1&amount=100")
+        assertRejected("zcash:?address=$sapling&address=$sapling")
+        assertRejected("zcash:$sapling?memo=VGhpcyBpcyBhIHNpbXBsZSBtZW1vLg&memo=YQ")
+        assertRejected("zcash:$sapling?amount=1&futureparam&futureparam")
+    }
+
+    @Test
+    fun txDescription_isNotAZcashMemo() {
+        val uri = parse("zcash:$sapling?tx_description=reference")
+        assertNull(uri.value<String>(AddressUri.Field.Memo))
+    }
 }

@@ -577,7 +577,11 @@ class MainViewModel(
                         amount = addressUri.amount,
                         // Only Zcash (ZIP-321 memo) and Monero (tx_description) links carry a memo
                         // into the send form; other schemes keep their previous behaviour
-                        memo = if (deeplinkString.startsWith("zcash:") || deeplinkString.startsWith("monero:")) addressUri.memo else null,
+                        memo = when {
+                            deeplinkString.startsWith("zcash:") -> addressUri.value<String>(AddressUri.Field.Memo)
+                            deeplinkString.startsWith("monero:") -> addressUri.memo
+                            else -> null
+                        },
                     )
                     emitState()
                 }
