@@ -1,0 +1,295 @@
+package io.horizontalsystems.walletkit.modules.prepaidlinks
+
+import android.content.Context
+import androidx.lifecycle.viewModelScope
+import cash.z.ecc.android.sdk.GiftCardRedeemer
+import cash.z.ecc.android.sdk.exception.GiftCardException
+import cash.z.ecc.android.sdk.ext.convertZatoshiToZec
+import cash.z.ecc.android.sdk.model.GiftCard
+import cash.z.ecc.android.sdk.model.RecipientAddress
+import cash.z.ecc.android.sdk.model.Zatoshi
+import co.electriccoin.lightwallet.client.model.LightWalletEndpoint
+import io.horizontalsystems.walletkit.core.ViewModelUiState
+import io.horizontalsystems.walletkit.core.adapters.zcash.ZcashAdapter
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import timber.log.Timber
+import io.horizontalsystems.walletkit.chain.zcash.ZnsName
+import io.horizontalsystems.walletkit.chain.zcash.ZnsResolver
+import cash.z.ecc.android.sdk.Synchronizer
+import java.math.BigDecimal
+
+class PrepaidLinkRedeemViewModel(
+    private val context: Context,
+    private val link: String?,
+    private val adapter: ZcashAdapter?,
+    private val endpoint: LightWalletEndpoint,
+    private val isTorEnabled: Boolean,
+    private val znsResolver: ZnsResolver,
+) : ViewModelUiState<PrepaidLinkRedeemUiState>() {
+
+    private var card: GiftCard? = null
+    private var redeemer: GiftCardRedeemer? = null
+    private var job: Job? = null
+
+    private var step: RedeemStep = RedeemStep.Checking
+    private var description: String? = null
+    private var ready: RedeemStep.Ready? = null
+    private var nameText = ""
+    private var holdsWalletLock = false
+
+    override fun createState() = PrepaidLinkRedeemUiState(
+        step = step,
+        description = description,
+        nameText = nameText,
+    )
+
+    init {
+        job = viewModelScope.launch { open() }
+    }
+
+    fun onClickCheckAgain() {
+        if (job?.isActive == true && step !is RedeemStep.Pending) return
+        val previous = job
+        previous?.cancel()
+        job = viewModelScope.launch {
+            // A cancelled check keeps blocking on IO until the SDK returns, even if this one is cancelled.
+            withContext(NonCancellable) { previous?.join() }
+            val redeemer = redeemer
+            if (redeemer == null) open() else check(redeemer)
+        }
+    }
+
+    fun onClickRedeem() {
+        val redeemer = redeemer
+        val adapter = adapter
+        if (redeemer == null || adapter == null || job?.isActive == true) return
+        job = viewModelScope.launch { redeemTo(redeemer, adapter.receiveAddress, adapter.redeemDestination, null) }
+    }
+
+    /** Sending to a Zcash name: enter it, look it up, show the address, then send on confirm. */
+    fun onForward(action: ForwardAction) {
+        val ready = ready ?: return
+        if (job?.isActive == true) return
+        when (action) {
+            ForwardAction.Start, ForwardAction.Edit -> update(RedeemStep.ForwardEntry(ready, null))
+            ForwardAction.Cancel -> update(ready)
+            is ForwardAction.NameChange -> {
+                nameText = action.text
+                if (step is RedeemStep.ForwardEntry) update(RedeemStep.ForwardEntry(ready, null))
+            }
+            ForwardAction.LookUp -> job = viewModelScope.launch { lookUp(ready) }
+            ForwardAction.Confirm -> {
+                val redeemer = redeemer
+                // Sends to the address on screen, which the user has checked.
+                val target = (step as? RedeemStep.ForwardConfirm)?.target
+                if (redeemer != null && target != null) {
+                    job = viewModelScope.launch { redeemTo(redeemer, target.address, null, target.name) }
+                }
+            }
+        }
+    }
+
+    private suspend fun lookUp(ready: RedeemStep.Ready) {
+        val name = ZnsName.normalize(nameText)
+        if (name == null) {
+            update(RedeemStep.ForwardEntry(ready, ForwardError.InvalidName))
+            return
+        }
+        update(RedeemStep.Resolving(ready))
+        attempt {
+            withContext(Dispatchers.IO) {
+                znsResolver.resolve(name)?.also { RecipientAddress.new(it, PREPAID_LINK_NETWORK) }
+            }
+        }.onSuccess { address ->
+            update(forwardStepOf(ready, nameText.trim().lowercase(), address))
+        }.onFailure {
+            Timber.w("Prepaid link name lookup failed: %s", it::class.java.simpleName)
+            update(RedeemStep.ForwardEntry(ready, ForwardError.LookupFailed))
+        }
+    }
+
+    // A main-wallet destination lets the main wallet record the incoming transaction at once.
+    private suspend fun redeemTo(
+        redeemer: GiftCardRedeemer,
+        address: String,
+        destination: Synchronizer?,
+        toName: String?,
+    ) {
+        update(RedeemStep.Redeeming)
+        attempt {
+            withContext(Dispatchers.IO) {
+                redeemer.redeem(RecipientAddress.new(address, PREPAID_LINK_NETWORK), destination = destination)
+            }
+        }.onSuccess { redemption ->
+            update(
+                if (redemption.isSubmitted) {
+                    RedeemStep.Redeemed(redemption.amount?.toZec(), toName)
+                } else {
+                    RedeemStep.Failed(RedeemError.NotSubmitted)
+                }
+            )
+        }.onFailure { update(RedeemStep.Failed(errorOf(it))) }
+    }
+
+    private suspend fun open() {
+        update(RedeemStep.Checking)
+        val link = link
+        when {
+            // The link is handed over in memory once, so a restored page has none.
+            link == null -> update(RedeemStep.Failed(RedeemError.Expired))
+            adapter == null -> update(RedeemStep.Failed(RedeemError.NoZcashWallet))
+            else -> attempt { withContext(Dispatchers.IO) { GiftCard.parse(link) } }
+                .onSuccess { openCard(it) }
+                .onFailure { update(RedeemStep.Failed(errorOf(it))) }
+        }
+    }
+
+    private suspend fun openCard(card: GiftCard) {
+        this.card?.wipe()
+        this.card = card
+        if (card.network != PREPAID_LINK_NETWORK) {
+            update(RedeemStep.Failed(RedeemError.WrongNetwork))
+            return
+        }
+        description = card.description?.let(PrepaidLinkText::forDisplay)
+        // GiftCardRedeemers, which runs on the app's engine, is in the SDK incubator, which is
+        // not a dependency; the card wallet is throwaway, so its engine does not matter.
+        if (!holdsWalletLock) {
+            // A background check holds the lock for seconds; anything longer is another screen.
+            if (withTimeoutOrNull(LOCK_WAIT_MS) { PrepaidLinkWallet.lock.lock() } == null) {
+                update(RedeemStep.Failed(RedeemError.InUse))
+                return
+            }
+            holdsWalletLock = true
+        }
+        @Suppress("DEPRECATION")
+        attempt { GiftCardRedeemer.new(context, card, PREPAID_LINK_NETWORK, endpoint, isTorEnabled) }
+            .onSuccess {
+                redeemer = it
+                check(it)
+            }
+            .onFailure { update(RedeemStep.Failed(errorOf(it))) }
+    }
+
+    // While the funds confirm, re-checks every block and keeps the count on screen meanwhile.
+    private suspend fun check(redeemer: GiftCardRedeemer) {
+        do {
+            if (step !is RedeemStep.Pending) update(RedeemStep.Checking)
+            attempt { withContext(Dispatchers.IO) { redeemer.check() } }
+                .onSuccess { status ->
+                    update(
+                        when {
+                            status is GiftCardRedeemer.Status.Ready ->
+                                RedeemStep.Ready(status.redeemable.toZec(), status.fee.toZec()).also { ready = it }
+
+                            status is GiftCardRedeemer.Status.Pending -> RedeemStep.Pending(
+                                status.balance.total.toZec(),
+                                PrepaidLinkConfirmations.read(context, redeemer.alias, PREPAID_LINK_NETWORK),
+                            )
+
+                            else -> RedeemStep.Empty
+                        }
+                    )
+                }
+                .onFailure { update(RedeemStep.Failed(errorOf(it))) }
+            val confirming = step is RedeemStep.Pending
+            if (confirming) delay(PrepaidLinkConfirmations.RECHECK_MS)
+        } while (confirming)
+    }
+
+    private fun update(step: RedeemStep) {
+        this.step = step
+        emitState()
+    }
+
+    override fun onCleared() {
+        val job = job
+        val redeemer = redeemer
+        val card = card
+        // viewModelScope is already cancelled here, and close() must still delete the link's
+        // temporary wallet, but only once a check or redemption still running on IO returns.
+        CoroutineScope(Dispatchers.IO + NonCancellable).launch {
+            try {
+                job?.join()
+                runCatching { redeemer?.close() }
+                    .onFailure { Timber.w("Prepaid link wallet close failed: %s", it::class.java.simpleName) }
+                card?.wipe()
+            } finally {
+                if (holdsWalletLock) PrepaidLinkWallet.lock.unlock()
+            }
+        }
+    }
+
+}
+
+private const val LOCK_WAIT_MS = 30_000L
+
+// By prefix only: mainnet unified and Sapling addresses. A transparent one would make the redemption
+// public; a unified address holding only a transparent receiver is rare and not caught here.
+internal fun isShielded(address: String) = address.startsWith("u1") || address.startsWith("zs1")
+
+/** The step after looking up [name]: confirming its [address], or why it can't be used. */
+internal fun forwardStepOf(ready: RedeemStep.Ready, name: String, address: String?): RedeemStep = when {
+    address == null -> RedeemStep.ForwardEntry(ready, ForwardError.NotFound)
+    !isShielded(address) -> RedeemStep.ForwardEntry(ready, ForwardError.NotShielded)
+    else -> RedeemStep.ForwardConfirm(ready, ForwardTarget(name, address))
+}
+
+private fun Zatoshi.toZec(): BigDecimal = convertZatoshiToZec(PrepaidLinkAmounts.ZEC_DECIMALS)
+
+// The link and the card hold its key: only the error type is logged.
+private fun errorOf(e: Throwable): RedeemError {
+    Timber.w("Prepaid link redeem failed: %s", e::class.java.simpleName)
+    return when (e) {
+        is GiftCardException.InvalidLink -> RedeemError.InvalidLink
+        is GiftCardException.NetworkMismatch -> RedeemError.WrongNetwork
+        is GiftCardException.NothingToRedeem -> RedeemError.NothingToRedeem
+        is GiftCardException.InUse -> RedeemError.InUse
+        is GiftCardException.SyncFailed -> RedeemError.SyncFailed
+        is GiftCardException.RedemptionIncomplete -> RedeemError.NotSubmitted
+        else -> RedeemError.Unknown
+    }
+}
+
+data class PrepaidLinkRedeemUiState(
+    val step: RedeemStep,
+    val description: String?,
+    val nameText: String,
+)
+
+data class ForwardTarget(val name: String, val address: String)
+
+sealed interface ForwardAction {
+    data object Start : ForwardAction
+    data class NameChange(val text: String) : ForwardAction
+    data object LookUp : ForwardAction
+    data object Edit : ForwardAction
+    data object Confirm : ForwardAction
+    data object Cancel : ForwardAction
+}
+
+enum class ForwardError { InvalidName, NotFound, NotShielded, LookupFailed }
+
+sealed interface RedeemStep {
+    data object Checking : RedeemStep
+    data class Ready(val redeemable: BigDecimal, val fee: BigDecimal) : RedeemStep
+    data class ForwardEntry(val ready: Ready, val error: ForwardError?) : RedeemStep
+    data class Resolving(val ready: Ready) : RedeemStep
+    data class ForwardConfirm(val ready: Ready, val target: ForwardTarget) : RedeemStep
+    data class Pending(val amount: BigDecimal, val confirmations: Int?) : RedeemStep
+    data object Empty : RedeemStep
+    data object Redeeming : RedeemStep
+    data class Redeemed(val amount: BigDecimal?, val toName: String?) : RedeemStep
+    data class Failed(val error: RedeemError) : RedeemStep
+}
+
+enum class RedeemError {
+    InvalidLink, Expired, WrongNetwork, NoZcashWallet, NothingToRedeem, InUse, SyncFailed, NotSubmitted, Unknown
+}

@@ -433,6 +433,10 @@ class ZcashAdapter(
         return synchronizer.getCustomUnifiedAddress(zcashAccount, UnifiedAddressRequest.shielded)
     }
 
+    // The SDK's gift card redeemer records a redemption in the destination wallet's synchronizer.
+    internal val redeemDestination: Synchronizer
+        get() = synchronizer
+
     /**
      * Generates and returns an ephemeral transparent address for one-time use.
      * Used for receiving swaps from decentralized exchanges or other single-use scenarios.

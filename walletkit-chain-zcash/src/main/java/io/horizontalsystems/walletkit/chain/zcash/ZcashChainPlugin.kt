@@ -1,6 +1,10 @@
 package io.horizontalsystems.walletkit.chain.zcash
 
 import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
@@ -23,6 +27,10 @@ import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.ChainKeyRow
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.modules.manageaccount.evmaddress.AddressPage
+import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
+import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinkDetector
+import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinkRedeemPage
+import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinkRedeemRequests
 import kotlinx.coroutines.runBlocking
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.address.IAddressHandler
@@ -206,6 +214,26 @@ class ZcashChainPlugin(
         withContext(Dispatchers.IO) {
             adapter?.stop()
             ZcashAdapter.clear(wallet.account.id)
+        }
+    }
+
+    // Zcash is registered before TON, which shares the unstoppable.money scheme, so only prepaid
+    // links are claimed here.
+    override fun isDeepLinkSupported(link: String, fromScanner: Boolean): Boolean =
+        PrepaidLinkDetector.isPrepaidLink(link)
+
+    override suspend fun handleDeepLink(link: String, closeApp: Boolean) {
+        PrepaidLinkRedeemRequests.submit(PrepaidLinkDetector.normalize(link) ?: return)
+    }
+
+    @Composable
+    override fun MainScreenEffects(navigation: HSNavigation) {
+        val openRedeem by PrepaidLinkRedeemRequests.openRedeem.collectAsState()
+        LaunchedEffect(openRedeem) {
+            if (openRedeem) {
+                PrepaidLinkRedeemRequests.onOpened()
+                navigation.slideFromRight(PrepaidLinkRedeemPage)
+            }
         }
     }
 

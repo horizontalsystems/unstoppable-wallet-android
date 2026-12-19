@@ -350,6 +350,18 @@ object TestTags {
     const val CONTACT_ADDRESS_BLOCKCHAIN = "contact_address_blockchain"
 
     const val CONTACTS_ADD = "contacts_add"
+
+    const val PREPAID_LINK_REDEEM_AMOUNT = "prepaid_link_redeem_amount"
+    const val PREPAID_LINK_REDEEM_STATUS = "prepaid_link_redeem_status"
+    const val PREPAID_LINK_REDEEM_MESSAGE = "prepaid_link_redeem_message"
+    const val PREPAID_LINK_REDEEM_TO_WALLET = "prepaid_link_redeem_to_wallet"
+    const val PREPAID_LINK_REDEEM_CHECK_AGAIN = "prepaid_link_redeem_check_again"
+    const val PREPAID_LINK_REDEEM_DONE = "prepaid_link_redeem_done"
+    const val PREPAID_LINK_REDEEM_FORWARD = "prepaid_link_redeem_forward"
+    const val PREPAID_LINK_REDEEM_NAME = "prepaid_link_redeem_name"
+    const val PREPAID_LINK_REDEEM_LOOKUP = "prepaid_link_redeem_lookup"
+    const val PREPAID_LINK_REDEEM_RESOLVED = "prepaid_link_redeem_resolved"
+    const val PREPAID_LINK_REDEEM_SEND_TO_NAME = "prepaid_link_redeem_send_to_name"
 }
 
 // Read once; previews have no App, so they get false
