@@ -22,8 +22,12 @@ class PrepaidLinkChainCheckTest {
     private val balance = GiftCardRedeemer.Balance(Zatoshi(30_000), Zatoshi(30_000), Zatoshi(0))
     private val nullifier = ByteArray(32) { 1 }
 
-    private fun scan(status: GiftCardRedeemer.Status, nullifiers: List<ByteArray> = emptyList(), confirmations: Int? = null) =
-        PrepaidLinkChainCheck.Scan(status, confirmations, nullifiers)
+    private fun scan(
+        status: GiftCardRedeemer.Status,
+        nullifiers: List<ByteArray> = emptyList(),
+        confirmations: Int? = null,
+        spentOnChain: Boolean = false,
+    ) = PrepaidLinkChainCheck.Scan(status, confirmations, nullifiers, spentOnChain = spentOnChain)
 
     @Test
     fun confirmingFunds_keepTheirCount() {
@@ -41,14 +45,22 @@ class PrepaidLinkChainCheckTest {
     }
 
     @Test
-    fun anEmptyWalletThatHeldFunds_isRedeemed() {
-        val after = applyScan(record.copy(fundsSeen = true), scan(GiftCardRedeemer.Status.Empty))
+    fun aMinedSpend_isRedeemedEvenOnTheFirstCheck() {
+        val after = applyScan(record, scan(GiftCardRedeemer.Status.Empty, listOf(nullifier), spentOnChain = true))
         assertEquals(PrepaidLinkChainStatus.Redeemed, after.chainStatus)
     }
 
     @Test
-    fun anEmptyWalletWithSpentNotes_isRedeemedEvenOnTheFirstCheck() {
-        assertEquals(PrepaidLinkChainStatus.Redeemed, applyScan(record, scan(GiftCardRedeemer.Status.Empty, listOf(nullifier))).chainStatus)
+    fun anEmptyWalletThatHeldFunds_withoutAMinedSpend_keepsItsStatus() {
+        val ready = record.copy(fundsSeen = true, chainStatus = PrepaidLinkChainStatus.Ready)
+        assertEquals(PrepaidLinkChainStatus.Ready, applyScan(ready, scan(GiftCardRedeemer.Status.Empty)).chainStatus)
+        assertTrue(keepsChecking(applyScan(ready, scan(GiftCardRedeemer.Status.Empty))))
+    }
+
+    @Test
+    fun anEmptyWalletWithNotesButNoMinedSpend_isNotRedeemed() {
+        val after = applyScan(record, scan(GiftCardRedeemer.Status.Empty, listOf(nullifier)))
+        assertEquals(PrepaidLinkChainStatus.Confirming, after.chainStatus)
     }
 
     @Test

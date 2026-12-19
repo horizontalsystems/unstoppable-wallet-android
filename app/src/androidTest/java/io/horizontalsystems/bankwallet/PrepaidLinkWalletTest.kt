@@ -22,12 +22,12 @@ class PrepaidLinkWalletTest {
     private val link = PrepaidLinkBuilder.build(secret, HEIGHT, null, null)
 
     @Test
-    fun thePaidAddressIsTheOneTheRedeemerReads() = runBlocking {
+    fun thePaidAddressIsTheOneTheRedeemerReads_fromTheSdksPrivateField() = runBlocking {
         val address = PrepaidLinkWallet.fundingAddressOf(link, secret, ZcashNetwork.Mainnet)!!
         assertTrue(address.startsWith("u1"))
         val card = GiftCard.parse(link)
         try {
-            // The redeemer's card keeps its funding address private.
+            // The card keeps its funding address private, so an SDK update that renames it fails here.
             val sdkAddress = GiftCard::class.java.getDeclaredField("fundingAddress")
                 .apply { isAccessible = true }.get(card) as String
             assertEquals(sdkAddress, address)
