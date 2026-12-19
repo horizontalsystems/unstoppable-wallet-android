@@ -23,6 +23,19 @@ class PrepaidLinkCodeTest {
     }
 
     @Test
+    fun appLink_isOnTheSchemeAndOpensAsTheSameLink() {
+        val code = "$key:3000000:hi"
+        val appLink = PrepaidLinkCode.toAppLink(code, "unstoppable-dev")!!
+        assertEquals("unstoppable-dev://prepaid#v=1&key=$key&height=3000000&desc=hi", appLink)
+        assertEquals(PrepaidLinkCode.toLink(code), PrepaidLinkDetector.normalize(appLink))
+    }
+
+    @Test
+    fun appLink_ofNoCode_isNull() {
+        assertNull(PrepaidLinkCode.toAppLink("not a code", "unstoppable"))
+    }
+
+    @Test
     fun message_survivesCodeAndLink() {
         val withMessage = PrepaidLinkBuilder.build(secret, 3_000_000, null, "Happy birthday, Ana. 🎂")
         val rebuilt = PrepaidLinkCode.toLink(PrepaidLinkCode.fromLink(withMessage)!!)!!
