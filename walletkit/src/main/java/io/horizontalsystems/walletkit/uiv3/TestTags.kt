@@ -377,6 +377,7 @@ object TestTags {
     const val PREPAID_LINK_SHARE_QR = "prepaid_link_share_qr"
     const val PREPAID_LINK_SHARE_CODE = "prepaid_link_share_code"
     const val PREPAID_LINK_SHARE_VIEW_TX = "prepaid_link_share_view_tx"
+    const val PREPAID_LINK_SHARE_RECLAIM = "prepaid_link_share_reclaim"
     fun prepaidLinksItem(id: String) = "prepaid_links_item_$id"
     fun prepaidLinksAction(id: String) = "prepaid_links_action_$id"
     fun prepaidLinksTab(name: String) = "prepaid_links_tab_$name"

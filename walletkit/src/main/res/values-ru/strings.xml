@@ -2039,6 +2039,7 @@
     <string name="PrepaidLinks_Create">Создать</string>
     <string name="PrepaidLinks_Redeem">Активировать</string>
     <string name="PrepaidLinks_Empty">Здесь появятся созданные вами предоплаченные ссылки.</string>
+    <string name="PrepaidLinks_Unreadable">Некоторые ссылки нельзя прочитать на этом телефоне: ключа, которым они зашифрованы, больше нет. Их коды не восстановить.</string>
     <string name="PrepaidLinks_TabCreated">Созданные</string>
     <string name="PrepaidLinks_TabReceived">Полученные</string>
     <string name="PrepaidLinks_ReceivedEmpty">Здесь появятся предоплаченные ссылки, которые вы активировали.</string>
@@ -2061,12 +2062,13 @@
     <string name="PrepaidLinkCreate_Title">Новая предоплаченная ссылка</string>
     <string name="PrepaidLinkCreate_AmountHint">Сумма в %s</string>
     <string name="PrepaidLinkCreate_Error_Amount">Введите сумму не менее %s ZEC.</string>
-    <string name="PrepaidLinkCreate_Error_Balance">Недостаточно ZEC с учётом комиссии за активацию.</string>
+    <string name="PrepaidLinkCreate_Error_Balance">Недостаточно ZEC с учётом комиссий за активацию и сети.</string>
     <string name="PrepaidLinkCreate_Available">Доступно: %s</string>
     <string name="PrepaidLinkCreate_UseMax">Использовать максимальную сумму</string>
     <string name="PrepaidLinkCreate_MessageHint">Сообщение (необязательно)</string>
     <string name="PrepaidLinkCreate_MessageFull">Сообщение не может быть длиннее.</string>
     <string name="PrepaidLinkCreate_Explanation">Сумма хранится в приватных ZEC, пока кто-нибудь не активирует код. %s добавляется на сетевую комиссию за активацию, чтобы получатель получил полную сумму.</string>
+    <string name="PrepaidLinkCreate_BackupNotice">Предоплаченные ссылки не входят в резервную копию кошелька. Поделитесь оплаченной ссылкой или активируйте её, прежде чем переустанавливать приложение или менять телефон.</string>
     <string name="PrepaidLinkCreate_Confirm_Amount">Сумма</string>
     <string name="PrepaidLinkCreate_Confirm_RedeemFee">Комиссия за активацию</string>
     <string name="PrepaidLinkCreate_Confirm_NetworkFee">Комиссия сети</string>
@@ -2143,6 +2145,8 @@
     <string name="PrepaidLinksHelp_Redeem">Нажмите «Активировать», затем отсканируйте QR или нажмите «Вставить», чтобы использовать скопированный код. Средства можно активировать после 10 подтверждений в блокчейне, обычно через несколько минут после оплаты. Можно получить их в этот кошелёк или отправить ZEC на имя Zcash.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Как сберечь код</string>
     <string name="PrepaidLinksHelp_Safety">Код и есть деньги: любой, у кого он есть, может активировать ссылку. Отправляйте его только тому, для кого он предназначен. Пока ссылка не активирована, вы можете вернуть средства в свой кошелёк.</string>
+    <string name="PrepaidLinksHelp_BackupTitle">Резервные копии</string>
+    <string name="PrepaidLinksHelp_Backup">Код ссылки хранится в зашифрованном виде только на этом телефоне и не входит ни в фразу восстановления, ни в резервную копию кошелька. Если переустановить приложение или потерять телефон до того, как ссылкой поделились или её активировали, её ZEC не восстановить. Ненужную ссылку активируйте в свой кошелёк.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Комиссии</string>
     <string name="PrepaidLinksHelp_Fees">Создание ссылки стоит комиссию сети Zcash за платёж, она показывается перед оплатой. Кроме того, на ссылке лежит на 0,0001 ZEC больше её суммы, чтобы оплатить комиссию сети при активации, и получатель получает всю сумму. При оплате другой монетой добавляется комиссия биржи, она уже входит в сумму в монете, показанную перед оплатой.</string>
     <string name="PrepaidLinksHelp_StatusesTitle">Статусы</string>

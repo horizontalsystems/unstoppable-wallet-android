@@ -37,10 +37,12 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.TestTags
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 /**
  * A created link and its code. The code spends the link, so screenshots are blocked and the
@@ -49,14 +51,15 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class PrepaidLinkSharePage(
     val linkId: String,
-    val skipAuthorization: Boolean = false,
+    // Set only right after paying; it is not saved, so a restored page asks for the passcode again.
+    @Transient val skipAuthorization: Boolean = false,
 ) : HSPage(screenshotEnabled = false, requireAuthorization = !skipAuthorization) {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {
         val version by PrepaidLinkStore.instance.version.collectAsState()
         val record by produceState<PrepaidLinkRecord?>(null, linkId, version) {
-            value = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.get(linkId) }
+            value = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.visibleLinks().firstOrNull { it.id == linkId } }
         }
         var checking by remember(linkId) { mutableStateOf(false) }
         LaunchedEffect(linkId) { PrepaidLinkChainCheck.watchOne(PrepaidLinkStore.instance, linkId) { checking = it } }
@@ -67,6 +70,21 @@ data class PrepaidLinkSharePage(
             bottomBar = {
                 record?.takeIf { it.fundingTxId != null || it.payCoinCode != null }?.let { shown ->
                     ButtonsGroupWithShade {
+                        // The creator can take back a link nobody has redeemed, through the usual redeem screen.
+                        if (shown.chainStatus == PrepaidLinkChainStatus.Ready) {
+                            HSButton(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp)
+                                    .testTag(TestTags.PREPAID_LINK_SHARE_RECLAIM),
+                                title = stringResource(R.string.PrepaidLinkRedeem_ToWallet),
+                                onClick = {
+                                    PrepaidLinkRedeemRequests.submit(shown.link, openFromMain = false)
+                                    navigation.slideFromRight(PrepaidLinkRedeemPage)
+                                },
+                            )
+                            VSpacer(12.dp)
+                        }
                         HSButton(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -130,7 +148,7 @@ private fun PrepaidLinkShareContent(record: PrepaidLinkRecord, checking: Boolean
         SlowCheckHint(checking && record.chainStatus == null, R.string.PrepaidLinkShare_SlowHint)
         VSpacer(32.dp)
         PrepaidLinkInvoice(record)
-        VSpacer(32.dp)
+        BottomBarShadeSpace()
     }
 }
 

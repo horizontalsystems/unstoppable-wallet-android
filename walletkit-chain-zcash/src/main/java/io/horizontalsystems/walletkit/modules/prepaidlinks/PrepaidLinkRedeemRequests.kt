@@ -1,5 +1,7 @@
 package io.horizontalsystems.walletkit.modules.prepaidlinks
 
+import android.os.Handler
+import android.os.Looper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,6 +17,8 @@ object PrepaidLinkRedeemRequests {
 
     @Volatile
     private var pendingLink: String? = null
+    private val handler = Handler(Looper.getMainLooper())
+    private const val PENDING_LINK_MS = 10 * 60 * 1000L
 
     /**
      * Queues [httpsLink], the output of [PrepaidLinkDetector.normalize], for the redeem screen. With
@@ -24,6 +28,9 @@ object PrepaidLinkRedeemRequests {
     fun submit(httpsLink: String, openFromMain: Boolean = true) {
         pendingLink = httpsLink
         if (openFromMain) _openRedeem.value = true
+        // A link the redeem screen never takes, say behind the lock screen, is dropped from memory.
+        handler.removeCallbacksAndMessages(null)
+        handler.postDelayed({ take() }, PENDING_LINK_MS)
     }
 
     /** Clears the navigation signal once the redeem screen has been opened. */

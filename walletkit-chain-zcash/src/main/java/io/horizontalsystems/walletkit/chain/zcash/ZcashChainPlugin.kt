@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.chain.zcash
 
 import android.content.Context
+import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -237,9 +238,12 @@ class ZcashChainPlugin(
     @Composable
     override fun MainScreenEffects(navigation: HSNavigation) {
         val openRedeem by PrepaidLinkRedeemRequests.openRedeem.collectAsState()
+        val activity = LocalActivity.current
         LaunchedEffect(openRedeem) {
             if (openRedeem) {
                 PrepaidLinkRedeemRequests.onOpened()
+                // The link holds its key, so the intent that brought it doesn't keep a copy.
+                activity?.intent?.takeIf { intent -> intent.dataString?.let(PrepaidLinkDetector::isPrepaidLink) == true }?.data = null
                 navigation.slideFromRight(PrepaidLinkRedeemPage)
             }
         }
@@ -247,7 +251,8 @@ class ZcashChainPlugin(
 
     @Composable
     override fun BalanceActionButtons(navigation: HSNavigation) {
-        if (App.walletManager.activeWallets.any { it.token.blockchainType == BlockchainType.Zcash }) {
+        val wallets by App.walletManager.activeWalletsUpdatedFlow.collectAsState(App.walletManager.activeWallets)
+        if (wallets.any { it.token.blockchainType == BlockchainType.Zcash }) {
             BalanceActionButton(
                 variant = ButtonVariant.Secondary,
                 icon = R.drawable.link_24,

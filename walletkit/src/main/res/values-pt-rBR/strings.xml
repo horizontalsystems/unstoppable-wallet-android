@@ -2035,6 +2035,7 @@
     <string name="PrepaidLinks_Create">Criar</string>
     <string name="PrepaidLinks_Redeem">Resgatar</string>
     <string name="PrepaidLinks_Empty">Os links pré-pagos que você criar aparecem aqui.</string>
+    <string name="PrepaidLinks_Unreadable">Alguns links não podem ser lidos neste celular porque a chave que os criptografou não existe mais. Os códigos deles não podem ser recuperados.</string>
     <string name="PrepaidLinks_TabCreated">Criados</string>
     <string name="PrepaidLinks_TabReceived">Recebidos</string>
     <string name="PrepaidLinks_ReceivedEmpty">Os links pré-pagos que você resgatar aparecem aqui.</string>
@@ -2057,12 +2058,13 @@
     <string name="PrepaidLinkCreate_Title">Novo link pré-pago</string>
     <string name="PrepaidLinkCreate_AmountHint">Valor em %s</string>
     <string name="PrepaidLinkCreate_Error_Amount">Digite um valor de pelo menos %s ZEC.</string>
-    <string name="PrepaidLinkCreate_Error_Balance">ZEC insuficiente, incluindo a taxa de resgate.</string>
+    <string name="PrepaidLinkCreate_Error_Balance">ZEC insuficiente, incluindo as taxas de resgate e de rede.</string>
     <string name="PrepaidLinkCreate_Available">Disponível: %s</string>
     <string name="PrepaidLinkCreate_UseMax">Usar o valor máximo</string>
     <string name="PrepaidLinkCreate_MessageHint">Mensagem (opcional)</string>
     <string name="PrepaidLinkCreate_MessageFull">A mensagem não pode ser maior.</string>
     <string name="PrepaidLinkCreate_Explanation">O valor fica guardado como ZEC privado até alguém resgatar o código. %s é adicionado para a taxa de rede do resgate, assim a pessoa recebe o valor integral.</string>
+    <string name="PrepaidLinkCreate_BackupNotice">Links pré-pagos não fazem parte do backup da sua carteira. Compartilhe ou resgate um link pago antes de reinstalar o app ou trocar de celular.</string>
     <string name="PrepaidLinkCreate_Confirm_Amount">Valor</string>
     <string name="PrepaidLinkCreate_Confirm_RedeemFee">Taxa de resgate</string>
     <string name="PrepaidLinkCreate_Confirm_NetworkFee">Taxa de rede</string>
@@ -2139,6 +2141,8 @@
     <string name="PrepaidLinksHelp_Redeem">Toque em Resgatar e depois escaneie o QR ou toque em Colar para usar um código copiado. Os fundos podem ser resgatados após 10 confirmações na blockchain, normalmente alguns minutos após o pagamento. Você pode resgatar para esta carteira ou enviar o ZEC para um nome Zcash.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Proteger o código</string>
     <string name="PrepaidLinksHelp_Safety">O código é o dinheiro: quem o tiver pode resgatar o link. Compartilhe apenas com a pessoa a quem ele se destina. Enquanto não for resgatado, você pode resgatá-lo de volta na sua carteira.</string>
+    <string name="PrepaidLinksHelp_BackupTitle">Backups</string>
+    <string name="PrepaidLinksHelp_Backup">O código de um link fica guardado, criptografado, apenas neste celular e não está na sua frase de recuperação nem no backup da carteira. Se você reinstalar o app ou perder o celular antes de o link ser compartilhado ou resgatado, os ZEC dele não podem ser recuperados. Resgate para a sua carteira um link de que não precisa mais.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Taxas</string>
     <string name="PrepaidLinksHelp_Fees">Criar um link custa a taxa da rede Zcash pelo pagamento, mostrada antes de pagar. O link também guarda 0,0001 ZEC a mais que o valor para pagar a taxa de rede no resgate, para quem receber ganhar o valor completo. Pagar com outra moeda adiciona a taxa da exchange, que já está incluída no valor da moeda mostrado antes de pagar.</string>
     <string name="PrepaidLinksHelp_StatusesTitle">Status</string>

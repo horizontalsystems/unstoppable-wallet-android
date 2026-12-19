@@ -44,6 +44,8 @@ data object PrepaidLinksHelpPage : HSPage() {
                 InfoBody(R.string.PrepaidLinksHelp_Fees)
                 InfoSubHeader(R.string.PrepaidLinksHelp_SafetyTitle)
                 InfoBody(R.string.PrepaidLinksHelp_Safety)
+                InfoSubHeader(R.string.PrepaidLinksHelp_BackupTitle)
+                InfoBody(R.string.PrepaidLinksHelp_Backup)
                 InfoSubHeader(R.string.PrepaidLinksHelp_StatusesTitle)
                 STATUSES.forEach { (label, meaning) -> StatusRow(label, meaning) }
                 VSpacer(44.dp)

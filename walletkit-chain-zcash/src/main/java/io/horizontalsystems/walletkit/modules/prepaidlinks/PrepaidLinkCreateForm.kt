@@ -79,6 +79,12 @@ internal fun PrepaidLinkCreateForm(
             style = ComposeAppTheme.typography.subhead,
             color = ComposeAppTheme.colors.grey,
         )
+        VSpacer(12.dp)
+        Text(
+            text = stringResource(R.string.PrepaidLinkCreate_BackupNotice),
+            style = ComposeAppTheme.typography.subhead,
+            color = ComposeAppTheme.colors.jacob,
+        )
     }
 }
 

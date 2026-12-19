@@ -12,7 +12,7 @@ part costs.
   `GiftCard.parse` needs https but does not check the host, so a stored link can use any host.
 - The QR on `PrepaidLinkShareCode` holds `<DeeplinkScheme>://prepaid#<fragment>`
   (`PrepaidLinkCode.toAppLink`), using the build's `DeeplinkScheme`: `unstoppable` in release,
-  `unstoppable-dev` in debug, other values in ci and e2e. The app already registers that scheme, so
+  `unstoppable-dev` in debug, other values in other build variants. The app already registers that scheme, so
   a phone camera that opens app-scheme links opens the app on Redeem. A camera that only opens
   http(s) shows it as text. Without the app, nothing opens unless another app claims the scheme (see
   Trade-offs).
@@ -20,10 +20,11 @@ part costs.
   app, and the reverse. Scanning it in the app's Redeem screen works in every build.
 - The https URL is only used inside the app. Nobody sees it, because nothing answers at it: the app
   does not claim `/prepaid`, and the website has no page there.
-- Incoming https links already reach the prepaid code. `MainViewModel.handleDeepLink` asks every
-  chain plugin, and `ZcashChainPlugin.isDeepLinkSupported` accepts any link
-  `PrepaidLinkDetector.isPrepaidLink` recognises. The detector also accepts codes and other wallets'
-  ZIP 324 links.
+- https prepaid links reach Redeem today only through the scanner or its Paste button, since no
+  intent filter delivers them to the app; once `/prepaid` is claimed (step 1 below), App Links
+  would deliver them too. `MainViewModel.handleDeepLink` asks every chain plugin, and
+  `ZcashChainPlugin.isDeepLinkSupported` accepts any link `PrepaidLinkDetector.isPrepaidLink`
+  recognises. The detector also accepts codes and other wallets' ZIP 324 links.
 - The stored `PrepaidLinkRecord.link` holds the full link; the code is derived from it. Switching
   the share page to links therefore changes only what is shown, and old records still redeem. A link
   stored on the other build's host opens that build or the web page when tapped.
@@ -39,8 +40,8 @@ A small change:
 1. **Claim the path.** Add `<data android:pathPrefix="/prepaid" />` to the existing App Links intent
    filter in `app/src/main/AndroidManifest.xml`, the one with `autoVerify` that serves `/referral`.
    Its host is already set per build type by `manifestPlaceholders["appLinksHost"]` in
-   `app/build.gradle.kts`: `dev.unstoppable.money` for debug and ci, `unstoppable.money` for
-   release.
+   `app/build.gradle.kts`: `dev.unstoppable.money` for the debug build type and the `ci` flavor,
+   and `unstoppable.money` for the release build type, which wins over the flavor in `ciRelease`.
 2. **Build links on the same host.** In `PrepaidLinkBuilder`, build links on
    `https://${App.appConfigProvider.appLinksHost}/prepaid` instead of the fixed `SDK_PARSE_URL`.
    `appLinksHost` is `BuildConfig.APP_LINKS_HOST` (see `AppConfigProvider`), and `PasskeyManager`
@@ -62,7 +63,7 @@ Only the owner of the domain can do this, and the site's source is not in a publ
 1. **Verification.** `assetlinks/assetlinks.json` and `assetlinks/assetlinks-dev.json` in this repo
    list the app packages, and both domains serve matching files, so this part is already in place.
 2. **A page at `/prepaid`** for people without the app, on `unstoppable.money` for release links and
-   on `dev.unstoppable.money` for debug and ci links. It says they received Zcash and links to the
+   on `dev.unstoppable.money` for links from builds on that host. It says they received Zcash and links to the
    app stores. It must:
    - load no analytics or outside scripts;
    - never read or send the part after `#`, which holds the key;

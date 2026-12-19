@@ -2035,6 +2035,7 @@
     <string name="PrepaidLinks_Create">Erstellen</string>
     <string name="PrepaidLinks_Redeem">Einlösen</string>
     <string name="PrepaidLinks_Empty">Prepaid-Links, die du erstellst, erscheinen hier.</string>
+    <string name="PrepaidLinks_Unreadable">Einige Links können auf diesem Telefon nicht gelesen werden, weil der Schlüssel, mit dem sie verschlüsselt wurden, fehlt. Ihre Codes lassen sich nicht wiederherstellen.</string>
     <string name="PrepaidLinks_TabCreated">Erstellt</string>
     <string name="PrepaidLinks_TabReceived">Empfangen</string>
     <string name="PrepaidLinks_ReceivedEmpty">Prepaid-Links, die du einlöst, erscheinen hier.</string>
@@ -2057,12 +2058,13 @@
     <string name="PrepaidLinkCreate_Title">Neuer Prepaid-Link</string>
     <string name="PrepaidLinkCreate_AmountHint">Betrag in %s</string>
     <string name="PrepaidLinkCreate_Error_Amount">Gib einen Betrag von mindestens %s ZEC ein.</string>
-    <string name="PrepaidLinkCreate_Error_Balance">Nicht genug ZEC, einschließlich der Einlösegebühr.</string>
+    <string name="PrepaidLinkCreate_Error_Balance">Nicht genug ZEC, einschließlich Einlöse- und Netzwerkgebühr.</string>
     <string name="PrepaidLinkCreate_Available">Verfügbar: %s</string>
     <string name="PrepaidLinkCreate_UseMax">Höchstbetrag verwenden</string>
     <string name="PrepaidLinkCreate_MessageHint">Nachricht (optional)</string>
     <string name="PrepaidLinkCreate_MessageFull">Die Nachricht kann nicht länger werden.</string>
     <string name="PrepaidLinkCreate_Explanation">Der Betrag wird als privates ZEC gehalten, bis jemand den Code einlöst. %s wird für die Netzwerkgebühr beim Einlösen hinzugefügt, damit der volle Betrag ankommt.</string>
+    <string name="PrepaidLinkCreate_BackupNotice">Prepaid-Links sind nicht Teil deines Wallet-Backups. Teile oder löse einen bezahlten Link ein, bevor du die App neu installierst oder das Telefon wechselst.</string>
     <string name="PrepaidLinkCreate_Confirm_Amount">Betrag</string>
     <string name="PrepaidLinkCreate_Confirm_RedeemFee">Einlösegebühr</string>
     <string name="PrepaidLinkCreate_Confirm_NetworkFee">Netzwerkgebühr</string>
@@ -2139,6 +2141,8 @@
     <string name="PrepaidLinksHelp_Redeem">Tippe auf Einlösen und scanne dann den QR-Code oder tippe auf Einfügen, um einen kopierten Code zu verwenden. Das Guthaben kann nach 10 Bestätigungen in der Blockchain eingelöst werden, meist wenige Minuten nach der Bezahlung. Du kannst in diese Wallet einlösen oder das ZEC an einen Zcash-Namen weitersenden.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Den Code schützen</string>
     <string name="PrepaidLinksHelp_Safety">Der Code ist das Geld: Wer ihn hat, kann den Link einlösen. Teile ihn nur mit der Person, für die er bestimmt ist. Solange er nicht eingelöst ist, kannst du ihn in deine eigene Wallet zurück einlösen.</string>
+    <string name="PrepaidLinksHelp_BackupTitle">Backups</string>
+    <string name="PrepaidLinksHelp_Backup">Der Code eines Links wird nur verschlüsselt auf diesem Telefon gespeichert und ist weder in deiner Wiederherstellungsphrase noch in deinem Wallet-Backup. Wenn du die App neu installierst oder das Telefon verlierst, bevor der Link geteilt oder eingelöst ist, lassen sich seine ZEC nicht wiederherstellen. Löse einen Link, den du nicht mehr brauchst, in dein Wallet ein.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Gebühren</string>
     <string name="PrepaidLinksHelp_Fees">Das Erstellen eines Links kostet die Zcash-Netzwerkgebühr für die Zahlung, die vor dem Bezahlen angezeigt wird. Der Link hält außerdem 0,0001 ZEC mehr als seinen Betrag, um beim Einlösen die Netzwerkgebühr zu bezahlen, damit der Empfänger den vollen Betrag erhält. Wer mit einer anderen Münze bezahlt, zahlt zusätzlich die Gebühr der Börse, die bereits im vor dem Bezahlen angezeigten Münzbetrag enthalten ist.</string>
     <string name="PrepaidLinksHelp_StatusesTitle">Status</string>

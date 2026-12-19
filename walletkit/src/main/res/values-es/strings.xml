@@ -2030,6 +2030,7 @@
     <string name="PrepaidLinks_Create">Crear</string>
     <string name="PrepaidLinks_Redeem">Canjear</string>
     <string name="PrepaidLinks_Empty">Los enlaces prepago que crees aparecerán aquí.</string>
+    <string name="PrepaidLinks_Unreadable">Algunos enlaces no se pueden leer en este teléfono porque ya no existe la clave que los cifró. Sus códigos no se pueden recuperar.</string>
     <string name="PrepaidLinks_TabCreated">Creados</string>
     <string name="PrepaidLinks_TabReceived">Recibidos</string>
     <string name="PrepaidLinks_ReceivedEmpty">Los enlaces prepago que canjees aparecen aquí.</string>
@@ -2052,12 +2053,13 @@
     <string name="PrepaidLinkCreate_Title">Nuevo enlace prepago</string>
     <string name="PrepaidLinkCreate_AmountHint">Cantidad en %s</string>
     <string name="PrepaidLinkCreate_Error_Amount">Introduce una cantidad de al menos %s ZEC.</string>
-    <string name="PrepaidLinkCreate_Error_Balance">No hay suficiente ZEC, incluida la comisión de canje.</string>
+    <string name="PrepaidLinkCreate_Error_Balance">No hay suficiente ZEC, incluidas las comisiones de canje y de red.</string>
     <string name="PrepaidLinkCreate_Available">Disponible: %s</string>
     <string name="PrepaidLinkCreate_UseMax">Usar el importe máximo</string>
     <string name="PrepaidLinkCreate_MessageHint">Mensaje (opcional)</string>
     <string name="PrepaidLinkCreate_MessageFull">El mensaje no puede ser más largo.</string>
     <string name="PrepaidLinkCreate_Explanation">La cantidad se guarda como ZEC privado hasta que alguien canjee el código. Se añaden %s para la comisión de red del canje, así quien lo reciba obtiene la cantidad completa.</string>
+    <string name="PrepaidLinkCreate_BackupNotice">Los enlaces prepagados no forman parte de la copia de seguridad de tu billetera. Comparte o canjea un enlace pagado antes de reinstalar la app o cambiar de teléfono.</string>
     <string name="PrepaidLinkCreate_Confirm_Amount">Cantidad</string>
     <string name="PrepaidLinkCreate_Confirm_RedeemFee">Comisión de canje</string>
     <string name="PrepaidLinkCreate_Confirm_NetworkFee">Comisión de red</string>
@@ -2134,6 +2136,8 @@
     <string name="PrepaidLinksHelp_Redeem">Toca Canjear y luego escanea el QR o toca Pegar para usar un código copiado. Los fondos se pueden canjear tras 10 confirmaciones en la blockchain, normalmente unos minutos después del pago. Puedes canjearlos a esta billetera o enviar los ZEC a un nombre de Zcash.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Proteger el código</string>
     <string name="PrepaidLinksHelp_Safety">El código es el dinero: quien lo tenga puede canjear el enlace. Compártelo solo con la persona a la que va dirigido. Mientras no se canjee, puedes canjearlo de vuelta a tu propia billetera.</string>
+    <string name="PrepaidLinksHelp_BackupTitle">Copias de seguridad</string>
+    <string name="PrepaidLinksHelp_Backup">El código de un enlace se guarda cifrado solo en este teléfono y no está en tu frase de recuperación ni en la copia de seguridad de la billetera. Si reinstalas la app o pierdes el teléfono antes de compartir o canjear el enlace, su ZEC no se puede recuperar. Canjea en tu billetera los enlaces que ya no necesites.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Comisiones</string>
     <string name="PrepaidLinksHelp_Fees">Crear un enlace cuesta la comisión de la red Zcash por el pago, que se muestra antes de pagar. El enlace además guarda 0,0001 ZEC más que su importe para pagar la comisión de red al canjearlo, así quien lo reciba obtiene el importe completo. Pagar con otra moneda suma la comisión del exchange, que ya está incluida en el importe en esa moneda mostrado antes de pagar.</string>
     <string name="PrepaidLinksHelp_StatusesTitle">Estados</string>

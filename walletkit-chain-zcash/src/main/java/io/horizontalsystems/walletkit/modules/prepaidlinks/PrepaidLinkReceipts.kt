@@ -26,6 +26,7 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.TestTags
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import java.math.BigDecimal
 import java.text.DateFormat
@@ -102,7 +103,7 @@ data class PrepaidLinkReceiptPage(val receiptId: String) : HSPage() {
     @Composable
     override fun GetContent(navigation: HSNavigation) {
         val receipt by produceState<PrepaidLinkReceipt?>(null, receiptId) {
-            value = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.receipt(receiptId) }
+            value = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.visibleReceipts().firstOrNull { it.id == receiptId } }
         }
         val openTransaction = rememberTransactionOpener(navigation)
         HSScaffold(
@@ -134,7 +135,7 @@ data class PrepaidLinkReceiptPage(val receiptId: String) : HSPage() {
                     val to = it.toName ?: it.accountName ?: stringResource(R.string.PrepaidLinkReceipt_ThisWallet)
                     InvoiceTable(receiptLines(it, formatDate(it.redeemedAt), to), Modifier.testTag(TestTags.PREPAID_LINK_RECEIPT))
                 }
-                VSpacer(32.dp)
+                BottomBarShadeSpace()
             }
         }
     }

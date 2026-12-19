@@ -2029,6 +2029,7 @@
     <string name="PrepaidLinks_Create">创建</string>
     <string name="PrepaidLinks_Redeem">兑换</string>
     <string name="PrepaidLinks_Empty">您创建的预付链接会显示在这里。</string>
+    <string name="PrepaidLinks_Unreadable">部分链接无法在这部手机上读取，因为加密它们的密钥已不存在。这些代码无法找回。</string>
     <string name="PrepaidLinks_TabCreated">已创建</string>
     <string name="PrepaidLinks_TabReceived">已收到</string>
     <string name="PrepaidLinks_ReceivedEmpty">您兑换的预付链接会显示在这里。</string>
@@ -2051,12 +2052,13 @@
     <string name="PrepaidLinkCreate_Title">新建预付链接</string>
     <string name="PrepaidLinkCreate_AmountHint">%s 金额</string>
     <string name="PrepaidLinkCreate_Error_Amount">请输入至少 %s ZEC 的金额。</string>
-    <string name="PrepaidLinkCreate_Error_Balance">ZEC 不足（含兑换费用）。</string>
+    <string name="PrepaidLinkCreate_Error_Balance">ZEC 不足（含兑换费用和网络费用）。</string>
     <string name="PrepaidLinkCreate_Available">可用：%s</string>
     <string name="PrepaidLinkCreate_UseMax">使用最大金额</string>
     <string name="PrepaidLinkCreate_MessageHint">留言（可选）</string>
     <string name="PrepaidLinkCreate_MessageFull">留言不能再长了。</string>
     <string name="PrepaidLinkCreate_Explanation">在有人兑换代码之前，金额以隐私 ZEC 形式保存。会额外加上 %s 作为兑换的网络费用，确保对方收到全额。</string>
+    <string name="PrepaidLinkCreate_BackupNotice">预付链接不包含在钱包备份中。重新安装应用或更换手机前，请先分享或兑换已付款的链接。</string>
     <string name="PrepaidLinkCreate_Confirm_Amount">金额</string>
     <string name="PrepaidLinkCreate_Confirm_RedeemFee">兑换费用</string>
     <string name="PrepaidLinkCreate_Confirm_NetworkFee">网络费用</string>
@@ -2133,6 +2135,8 @@
     <string name="PrepaidLinksHelp_Redeem">点击兑换，然后扫描二维码，或点击粘帖以使用已复制的代码。资金在区块链上获得 10 次确认后即可兑换，通常在付款后几分钟。您可以兑换到此钱包，或把 ZEC 发送到某个 Zcash 名称。</string>
     <string name="PrepaidLinksHelp_SafetyTitle">保管好代码</string>
     <string name="PrepaidLinksHelp_Safety">代码就是钱：任何持有它的人都能兑换链接。只分享给对应的人。在被兑换之前，您也可以把它兑换回自己的钱包。</string>
+    <string name="PrepaidLinksHelp_BackupTitle">备份</string>
+    <string name="PrepaidLinksHelp_Backup">链接的代码仅以加密形式保存在这部手机上，不在助记词或钱包备份中。如果在链接被分享或兑换之前重新安装应用或丢失手机，其中的 ZEC 将无法找回。不再需要的链接，请兑换回自己的钱包。</string>
     <string name="PrepaidLinksHelp_FeesTitle">费用</string>
     <string name="PrepaidLinksHelp_Fees">创建链接需要支付这笔付款的 Zcash 网络费，付款前会显示。链接还会比其金额多存 0.0001 ZEC，用于兑换时支付网络费，让收款人收到全额。用其他币支付会产生交易所费用，已包含在付款前显示的币金额中。</string>
     <string name="PrepaidLinksHelp_StatusesTitle">状态说明</string>

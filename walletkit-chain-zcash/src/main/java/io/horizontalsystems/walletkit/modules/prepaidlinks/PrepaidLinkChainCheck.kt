@@ -4,6 +4,8 @@ import cash.z.ecc.android.sdk.GiftCardRedeemer
 import cash.z.ecc.android.sdk.model.GiftCard
 import io.horizontalsystems.walletkit.chain.zcash.toLightWalletEndpoint
 import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.hexToByteArray
+import io.horizontalsystems.walletkit.core.toRawHexString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -36,6 +38,7 @@ internal object PrepaidLinkChainCheck {
      * The first pass covers every link not yet redeemed; later passes only those still moving.
      */
     suspend fun watchAll(store: PrepaidLinkStore) {
+        withContext(Dispatchers.IO) { PrepaidLinkWallet.eraseLeftovers(App.instance) }
         var firstPass = true
         while (true) {
             withContext(Dispatchers.IO) {
@@ -54,7 +57,7 @@ internal object PrepaidLinkChainCheck {
         val deadline = System.currentTimeMillis() + PrepaidLinkConfirmations.RECHECK_MS
         var watching = withContext(Dispatchers.IO) { store.all() }
             .filter { it.chainStatus == PrepaidLinkChainStatus.Ready && !it.nullifiers.isNullOrEmpty() }
-            .associate { record -> record.id to record.nullifiers.orEmpty().map(PrepaidLinkMempool::fromHex) }
+            .associate { record -> record.id to record.nullifiers.orEmpty().map(String::hexToByteArray) }
         while (watching.isNotEmpty() && System.currentTimeMillis() < deadline) {
             val id = PrepaidLinkMempool.linkBeingRedeemed(
                 App.instance,
@@ -118,7 +121,7 @@ internal object PrepaidLinkChainCheck {
      * Redeeming, or Ready again once a reported redemption is gone. Null when the watch cannot run.
      */
     suspend fun watchRedemption(store: PrepaidLinkStore, id: String, timeoutMs: Long): Boolean? {
-        val nullifiers = withContext(Dispatchers.IO) { store.get(id) }?.nullifiers.orEmpty().map(PrepaidLinkMempool::fromHex)
+        val nullifiers = withContext(Dispatchers.IO) { store.get(id) }?.nullifiers.orEmpty().map(String::hexToByteArray)
         val found = PrepaidLinkMempool.spendPending(
             App.instance,
             App.zcashEndpointManager.currentEndpoint.toLightWalletEndpoint(),
@@ -137,6 +140,8 @@ internal object PrepaidLinkChainCheck {
         val confirmations: Int?,
         val nullifiers: List<ByteArray>,
         val blockSeconds: Int? = null,
+        // A mined transaction spent the link's notes.
+        val spentOnChain: Boolean = false,
     )
 
     private suspend fun scan(link: String): Scan? {
@@ -145,12 +150,9 @@ internal object PrepaidLinkChainCheck {
         return try {
             runCatching {
                 card = GiftCard.parse(link)
-                // The redeem screen opens its redeemer the same way; see its note on the deprecation.
-                @Suppress("DEPRECATION")
-                val opened = GiftCardRedeemer.new(
+                val opened = PrepaidLinkWallet.openRedeemer(
                     App.instance,
                     checkNotNull(card),
-                    PREPAID_LINK_NETWORK,
                     App.zcashEndpointManager.currentEndpoint.toLightWalletEndpoint(),
                     App.localStorage.torEnabled,
                 )
@@ -160,6 +162,7 @@ internal object PrepaidLinkChainCheck {
                     confirmations = PrepaidLinkConfirmations.read(App.instance, opened.alias, PREPAID_LINK_NETWORK),
                     nullifiers = PrepaidLinkMempool.nullifiers(App.instance, opened.alias, PREPAID_LINK_NETWORK),
                     blockSeconds = PrepaidLinkConfirmations.blockSeconds(App.instance, opened.alias, PREPAID_LINK_NETWORK),
+                    spentOnChain = PrepaidLinkMempool.spentOnChain(App.instance, opened.alias, PREPAID_LINK_NETWORK),
                 )
             }.onFailure {
                 if (it is CancellationException) throw it
@@ -176,9 +179,9 @@ internal object PrepaidLinkChainCheck {
 }
 
 /**
- * The record after a scan. A wallet with notes has received funds even if they are spent now, so
- * an empty wallet reads as redeemed. A redemption already spotted stays until the pending
- * transaction watch or a mined block settles it.
+ * The record after a scan. Only a mined spend of the link's notes makes it redeemed; an empty
+ * wallet that held funds may just be behind, so it keeps its last status and is checked again.
+ * A redemption already spotted stays until the pending transaction watch or a mined block settles it.
  */
 internal fun applyScan(current: PrepaidLinkRecord, scan: PrepaidLinkChainCheck.Scan): PrepaidLinkRecord {
     val status = scan.status
@@ -189,7 +192,8 @@ internal fun applyScan(current: PrepaidLinkRecord, scan: PrepaidLinkChainCheck.S
             PrepaidLinkChainStatus.Redeeming
         status is GiftCardRedeemer.Status.Ready -> PrepaidLinkChainStatus.Ready
         status is GiftCardRedeemer.Status.Pending -> PrepaidLinkChainStatus.Confirming
-        fundsSeen -> PrepaidLinkChainStatus.Redeemed
+        scan.spentOnChain -> PrepaidLinkChainStatus.Redeemed
+        fundsSeen -> current.chainStatus?.takeUnless { it == PrepaidLinkChainStatus.NoFunds } ?: PrepaidLinkChainStatus.Confirming
         else -> PrepaidLinkChainStatus.NoFunds
     }
     return current.copy(
@@ -198,7 +202,7 @@ internal fun applyScan(current: PrepaidLinkRecord, scan: PrepaidLinkChainCheck.S
         chainConfirmations = scan.confirmations.takeIf { chainStatus == PrepaidLinkChainStatus.Confirming },
         chainBlockSeconds = scan.blockSeconds ?: current.chainBlockSeconds,
         fundsSeen = fundsSeen,
-        nullifiers = scan.nullifiers.map(PrepaidLinkMempool::toHex).ifEmpty { current.nullifiers },
+        nullifiers = scan.nullifiers.map(ByteArray::toRawHexString).ifEmpty { current.nullifiers },
     )
 }
 

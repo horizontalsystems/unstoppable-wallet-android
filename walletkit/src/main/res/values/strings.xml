@@ -2384,6 +2384,7 @@
     <string name="PrepaidLinks_Create">Create</string>
     <string name="PrepaidLinks_Redeem">Redeem</string>
     <string name="PrepaidLinks_Empty">Prepaid links you create appear here.</string>
+    <string name="PrepaidLinks_Unreadable">Some links can\'t be read on this phone because the key that encrypted them is gone. Their codes can\'t be recovered.</string>
     <string name="PrepaidLinks_TabCreated">Created</string>
     <string name="PrepaidLinks_TabReceived">Received</string>
     <string name="PrepaidLinks_ReceivedEmpty">Prepaid links you redeem appear here.</string>
@@ -2406,12 +2407,13 @@
     <string name="PrepaidLinkCreate_Title">New Prepaid Link</string>
     <string name="PrepaidLinkCreate_AmountHint">Amount in %s</string>
     <string name="PrepaidLinkCreate_Error_Amount">Enter an amount of at least %s ZEC.</string>
-    <string name="PrepaidLinkCreate_Error_Balance">Not enough ZEC, including the redeem fee.</string>
+    <string name="PrepaidLinkCreate_Error_Balance">Not enough ZEC, including the redeem and network fees.</string>
     <string name="PrepaidLinkCreate_Available">Available: %s</string>
     <string name="PrepaidLinkCreate_UseMax">Use the maximum amount</string>
     <string name="PrepaidLinkCreate_MessageHint">Message (optional)</string>
     <string name="PrepaidLinkCreate_MessageFull">The message can\'t be any longer.</string>
     <string name="PrepaidLinkCreate_Explanation">The amount is held as private ZEC until someone redeems the code. %s is added for the redeem network fee, so they receive the full amount.</string>
+    <string name="PrepaidLinkCreate_BackupNotice">Prepaid links are not part of your wallet backup. Share or redeem a paid link before you reinstall the app or move to a new phone.</string>
     <string name="PrepaidLinkCreate_Confirm_Amount">Amount</string>
     <string name="PrepaidLinkCreate_Confirm_RedeemFee">Redeem fee</string>
     <string name="PrepaidLinkCreate_Confirm_NetworkFee">Network fee</string>
@@ -2488,6 +2490,8 @@
     <string name="PrepaidLinksHelp_Redeem">Tap Redeem, then scan the QR or tap Paste to use a copied code. Funds can be redeemed after 10 confirmations on the blockchain, usually a few minutes after the link is paid. You can redeem to this wallet or send the ZEC on to a Zcash name.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Keeping the code safe</string>
     <string name="PrepaidLinksHelp_Safety">The code is the money: anyone who has it can redeem the link. Share it only with the person it is for. Until it is redeemed, you can redeem it back to your own wallet.</string>
+    <string name="PrepaidLinksHelp_BackupTitle">Backups</string>
+    <string name="PrepaidLinksHelp_Backup">A link\'s code is kept only on this phone, encrypted, and is not in your recovery phrase or wallet backup. If you reinstall the app or lose the phone before the link is shared or redeemed, its ZEC can\'t be recovered. Redeem a link you no longer need back to your wallet.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Fees</string>
     <string name="PrepaidLinksHelp_Fees">Creating a link costs the Zcash network fee for the payment, shown before you pay. The link also holds 0.0001 ZEC more than its amount to pay the network fee when it is redeemed, so the person you send it to receives the full amount. Paying with another coin adds the exchange\'s fee, which is already in the coin amount shown before you pay.</string>
     <string name="PrepaidLinksHelp_StatusesTitle">Statuses</string>

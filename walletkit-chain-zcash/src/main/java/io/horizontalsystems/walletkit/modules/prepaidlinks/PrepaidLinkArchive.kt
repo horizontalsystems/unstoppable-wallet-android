@@ -44,7 +44,7 @@ data object PrepaidLinkArchivePage : HSPage() {
         var records by remember { mutableStateOf<List<PrepaidLinkRecord>?>(null) }
         val version by PrepaidLinkStore.instance.version.collectAsState()
         LaunchedEffect(version) {
-            records = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.all().filter { it.archived } }
+            records = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.visibleLinks().filter { it.archived } }
         }
         val scope = rememberCoroutineScope()
         val unarchive = PrepaidLinkRowAction(R.drawable.box_24, stringResource(R.string.PrepaidLinks_Unarchive)) {

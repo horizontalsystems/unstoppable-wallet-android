@@ -2031,6 +2031,7 @@
     <string name="PrepaidLinks_Create">Oluştur</string>
     <string name="PrepaidLinks_Redeem">Kullan</string>
     <string name="PrepaidLinks_Empty">Oluşturduğunuz ön ödemeli bağlantılar burada görünür.</string>
+    <string name="PrepaidLinks_Unreadable">Bazı bağlantılar, onları şifreleyen anahtar artık olmadığı için bu telefonda okunamıyor. Kodları kurtarılamaz.</string>
     <string name="PrepaidLinks_TabCreated">Oluşturulanlar</string>
     <string name="PrepaidLinks_TabReceived">Alınanlar</string>
     <string name="PrepaidLinks_ReceivedEmpty">Kullandığınız ön ödemeli bağlantılar burada görünür.</string>
@@ -2053,12 +2054,13 @@
     <string name="PrepaidLinkCreate_Title">Yeni Ön Ödemeli Bağlantı</string>
     <string name="PrepaidLinkCreate_AmountHint">%s miktarı</string>
     <string name="PrepaidLinkCreate_Error_Amount">En az %s ZEC girin.</string>
-    <string name="PrepaidLinkCreate_Error_Balance">Kullanım ücreti dahil yeterli ZEC yok.</string>
+    <string name="PrepaidLinkCreate_Error_Balance">Kullanım ve ağ ücretleri dahil yeterli ZEC yok.</string>
     <string name="PrepaidLinkCreate_Available">Kullanılabilir: %s</string>
     <string name="PrepaidLinkCreate_UseMax">En yüksek tutarı kullan</string>
     <string name="PrepaidLinkCreate_MessageHint">Mesaj (isteğe bağlı)</string>
     <string name="PrepaidLinkCreate_MessageFull">Mesaj daha uzun olamaz.</string>
     <string name="PrepaidLinkCreate_Explanation">Tutar, biri kodu kullanana kadar özel ZEC olarak tutulur. Kullanım ağ ücreti için %s eklenir, böylece alıcı tutarın tamamını alır.</string>
+    <string name="PrepaidLinkCreate_BackupNotice">Ön ödemeli bağlantılar cüzdan yedeğinize dahil değildir. Uygulamayı yeniden yüklemeden veya telefon değiştirmeden önce ödenmiş bir bağlantıyı paylaşın ya da kullanın.</string>
     <string name="PrepaidLinkCreate_Confirm_Amount">Tutar</string>
     <string name="PrepaidLinkCreate_Confirm_RedeemFee">Kullanım ücreti</string>
     <string name="PrepaidLinkCreate_Confirm_NetworkFee">Ağ ücreti</string>
@@ -2135,6 +2137,8 @@
     <string name="PrepaidLinksHelp_Redeem">Kullan\'a dokunun, ardından QR\'ı tarayın ya da kopyaladığınız kodu kullanmak için Yapıştır\'a dokunun. Fonlar blokzincirde 10 onaydan sonra, genellikle ödemeden birkaç dakika sonra kullanılabilir. Bu cüzdana alabilir ya da ZEC\'i bir Zcash adına gönderebilirsiniz.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Kodu güvende tutma</string>
     <string name="PrepaidLinksHelp_Safety">Kod paranın kendisidir: kodu olan herkes bağlantıyı kullanabilir. Yalnızca kime yönelikse onunla paylaşın. Kullanılana kadar kendi cüzdanınıza geri alabilirsiniz.</string>
+    <string name="PrepaidLinksHelp_BackupTitle">Yedekler</string>
+    <string name="PrepaidLinksHelp_Backup">Bir bağlantının kodu yalnızca bu telefonda şifreli olarak saklanır; kurtarma ifadenizde veya cüzdan yedeğinizde yer almaz. Bağlantı paylaşılmadan veya kullanılmadan önce uygulamayı yeniden yüklerseniz ya da telefonu kaybederseniz ZEC\'si kurtarılamaz. Artık gerekmeyen bir bağlantıyı kendi cüzdanınıza kullanın.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Ücretler</string>
     <string name="PrepaidLinksHelp_Fees">Bağlantı oluşturmak, ödeme için ödemeden önce gösterilen Zcash ağ ücretine mal olur. Bağlantı ayrıca kullanıldığında ağ ücretini ödemek için tutarından 0,0001 ZEC fazla tutar, böylece alıcı tutarın tamamını alır. Başka bir kriptoyla ödemek borsanın ücretini ekler; bu ücret ödemeden önce gösterilen kripto tutarına zaten dahildir.</string>
     <string name="PrepaidLinksHelp_StatusesTitle">Durumlar</string>

@@ -31,8 +31,8 @@ https://app.zillions.money/claim#v=1&k=<base64url>&a=<ZEC>&s=<tree size>&n=main&
 
 Zillions' own code defines the format ([anoma/zillions](https://github.com/anoma/zillions)).
 
-- **`k`** is 32 bytes that make a **raw Orchard spending key**, not a seed. The link's funds are one
-  note at that key's default address, which has only an Orchard receiver.
+- **`k`** is 32 bytes that make a **raw spending key**, derived the Orchard way, not a seed. The
+  link's funds are one Ironwood note at that key's default address.
 - **`s`** is the size of the note commitment tree when the link was made, not a block height.
 - **`a`** is the amount the sender stated, **`t`** the creation time and **`d`** an optional message.
   The link also holds the 10,000-zat fee its claim pays.
@@ -42,18 +42,11 @@ Zillions' own code defines the format ([anoma/zillions](https://github.com/anoma
 1. **The SDK can't parse them.** `GiftCard.parse` reads only the formats above, so a Zillions link
    is not a gift card to the SDK.
 2. **The SDK can't spend from a bare key.** It signs only with a `UnifiedSpendingKey` derived
-   from a seed. An Orchard key on its own can't be turned into one, and no seed can be recovered
+   from a seed. A raw spending key on its own can't be turned into one, and no seed can be recovered
    from it.
-3. **Doing it in the app would mean new native crypto code.** The SDK can watch an account
-   imported from a viewing key (`importAccountByUfvk`), and it can build and prove a spend for an
-   outside signer (`createPcztFromProposal`, `addProofsToPczt`, `createTransactionFromPczt`). The
-   app would still have to:
-   - derive the viewing key from the raw key (Pallas curve arithmetic);
-   - make the RedPallas spend authorization signature and write it into the PCZT.
-
-   Neither can be done in Kotlin with the libraries the app has. That means a native library built
-   on the same `orchard` and `pczt` crates the SDK uses, whose versions must match the SDK's fork
-   exactly, plus wallet signing code that needs its own security review.
+3. **Doing it in the app would mean new native crypto code.** Deriving the viewing key from the raw
+   key and signing the spend need Pallas curve arithmetic and RedPallas signatures, which the app
+   has no Kotlin library for. See [What full support would take](#what-full-support-would-take).
 
 ### What the app does instead
 

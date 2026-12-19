@@ -48,6 +48,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.TestTags
+import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -63,12 +64,14 @@ data object PrepaidLinksPage : HSPage() {
         // Null until the first read, so an empty list never flashes before the records load.
         var records by remember { mutableStateOf<List<PrepaidLinkRecord>?>(null) }
         var receipts by remember { mutableStateOf<List<PrepaidLinkReceipt>?>(null) }
+        var unreadable by remember { mutableStateOf(false) }
         var tab by rememberSaveable { mutableStateOf(PrepaidLinksTab.Created) }
         val version by PrepaidLinkStore.instance.version.collectAsState()
         val canCreate = remember { App.walletManager.activeWallets.any(::canFundPrepaidLinks) }
         LaunchedEffect(version) {
-            records = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.all() }
-            receipts = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.receipts() }
+            records = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.visibleLinks() }
+            receipts = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.visibleReceipts() }
+            unreadable = withContext(Dispatchers.IO) { PrepaidLinkStore.instance.hasUnreadableLinks() }
         }
         LaunchedEffect(Unit) { PrepaidLinkChainCheck.watchAll(PrepaidLinkStore.instance) }
 
@@ -97,6 +100,7 @@ data object PrepaidLinksPage : HSPage() {
             tab = tab,
             onSelectTab = { tab = it },
             records = records?.filter { !it.archived },
+            unreadable = unreadable,
             receipts = receipts,
             onOpenReceipt = { navigation.slideFromRight(PrepaidLinkReceiptPage(it.id)) },
             archive = archive,
@@ -132,6 +136,7 @@ private fun PrepaidLinksScreen(
     tab: PrepaidLinksTab,
     onSelectTab: (PrepaidLinksTab) -> Unit,
     records: List<PrepaidLinkRecord>?,
+    unreadable: Boolean,
     receipts: List<PrepaidLinkReceipt>?,
     onOpenReceipt: (PrepaidLinkReceipt) -> Unit,
     archive: PrepaidLinkRowAction,
@@ -164,6 +169,11 @@ private fun PrepaidLinksScreen(
                 VSpacer(12.dp)
                 when (tab) {
                     PrepaidLinksTab.Created -> when {
+                        unreadable -> {
+                            EmptyText(R.string.PrepaidLinks_Unreadable)
+                            VSpacer(12.dp)
+                            records?.let { GroupedPrepaidLinks(it, archive, onOpen) }
+                        }
                         records == null -> Unit
                         records.isEmpty() -> EmptyText(R.string.PrepaidLinks_Empty)
                         else -> GroupedPrepaidLinks(records, archive, onOpen)
@@ -174,7 +184,7 @@ private fun PrepaidLinksScreen(
                         else -> PrepaidLinkReceiptList(receipts, onOpenReceipt)
                     }
                 }
-                VSpacer(32.dp)
+                BottomBarShadeSpace()
             }
         }
     }

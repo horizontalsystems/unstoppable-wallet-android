@@ -39,6 +39,20 @@ internal object PrepaidLinkMempool {
             }
         }.orEmpty()
 
+    /** Whether a mined transaction spends a note of the link wallet for [alias], which means it was redeemed. */
+    fun spentOnChain(context: Context, alias: String, network: ZcashNetwork): Boolean =
+        PrepaidLinkWalletDatabase.read(context, alias, network) { db ->
+            NOTE_TABLES.any { table ->
+                runCatching {
+                    db.rawQuery(
+                        "SELECT 1 FROM ${table.removeSuffix("s")}_spends s JOIN transactions t ON t.id_tx = s.transaction_id " +
+                            "WHERE t.mined_height IS NOT NULL LIMIT 1",
+                        null,
+                    ).use { it.moveToFirst() }
+                }.getOrDefault(false)
+            }
+        } == true
+
     /**
      * Watches pending transactions for up to [timeoutMs] and returns true as soon as one spends a
      * note in [nullifiers]. Returns null when it cannot look: with Tor on, since this client
@@ -52,9 +66,7 @@ internal object PrepaidLinkMempool {
         timeoutMs: Long,
     ): Boolean? {
         if (torEnabled || nullifiers.isEmpty()) return null
-        val client = attempt { LightWalletClient.new(context, endpoint) }
-            .onFailure { Timber.w("Prepaid link mempool client failed: %s", it::class.java.simpleName) }
-            .getOrNull()
+        val client = clientOf(context, endpoint)
         // No match before the deadline is a clean "not spent"; a failed watch is unknown.
         return client?.let { c -> firstMatch(c, timeoutMs) { raw -> true.takeIf { spends(raw, nullifiers) } }.fold({ it ?: false }, { null }) }
     }
@@ -71,9 +83,7 @@ internal object PrepaidLinkMempool {
         timeoutMs: Long,
     ): String? {
         if (torEnabled || nullifiersById.isEmpty()) return null
-        val client = attempt { LightWalletClient.new(context, endpoint) }
-            .onFailure { Timber.w("Prepaid link mempool client failed: %s", it::class.java.simpleName) }
-            .getOrNull()
+        val client = clientOf(context, endpoint)
         return client?.let { c ->
             firstMatch(c, timeoutMs) { raw -> redeemedLink(raw, nullifiersById) }.getOrNull()
         }
@@ -118,9 +128,10 @@ internal object PrepaidLinkMempool {
     fun spends(raw: ByteArray, nullifiers: List<ByteArray>): Boolean =
         nullifiers.any { nf -> nf.isNotEmpty() && contains(raw, nf) }
 
-    fun toHex(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(it) }
-
-    fun fromHex(hex: String): ByteArray = ByteArray(hex.length / 2) { hex.substring(it * 2, it * 2 + 2).toInt(16).toByte() }
+    private fun clientOf(context: Context, endpoint: LightWalletEndpoint): LightWalletClient? =
+        attempt { LightWalletClient.new(context, endpoint) }
+            .onFailure { Timber.w("Prepaid link mempool client failed: %s", it::class.java.simpleName) }
+            .getOrNull()
 
     private fun contains(haystack: ByteArray, needle: ByteArray): Boolean =
         (0..haystack.size - needle.size).any { i -> needle.indices.all { haystack[i + it] == needle[it] } }

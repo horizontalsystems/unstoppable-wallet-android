@@ -139,14 +139,13 @@ class PrepaidLinkRedeemViewModel(
         toName: String?,
     ) {
         update(RedeemStep.Redeeming)
-        attempt {
-            withContext(Dispatchers.IO) {
-                redeemer.redeem(RecipientAddress.new(address, PREPAID_LINK_NETWORK), destination = destination)
-            }
+        // A sent redemption keeps its receipt even if the screen goes away meanwhile.
+        withContext(Dispatchers.IO + NonCancellable) {
+            attempt { redeemer.redeem(RecipientAddress.new(address, PREPAID_LINK_NETWORK), destination = destination) }
+                .onSuccess { if (it.wasSent) keepReceipt(saveReceipt, it, description, toName, account) }
         }.onSuccess { redemption ->
-            if (redemption.isSubmitted) keepReceipt(saveReceipt, redemption, description, toName, account)
             update(
-                if (redemption.isSubmitted) {
+                if (redemption.wasSent) {
                     RedeemStep.Redeemed(redemption.amount?.toZec(), toName)
                 } else {
                     RedeemStep.Failed(RedeemError.NotSubmitted)
@@ -182,8 +181,6 @@ class PrepaidLinkRedeemViewModel(
         }
         description = card.description?.let(PrepaidLinkText::forDisplay)
         statedAmount = card.statedAmount?.toZec()
-        // GiftCardRedeemers, which runs on the app's engine, is in the SDK incubator, which is
-        // not a dependency; the card wallet is throwaway, so its engine does not matter.
         if (!holdsWalletLock) {
             // A background check holds the lock for seconds; anything longer is another screen.
             if (withTimeoutOrNull(LOCK_WAIT_MS) { PrepaidLinkWallet.lock.lock() } == null) {
@@ -192,8 +189,7 @@ class PrepaidLinkRedeemViewModel(
             }
             holdsWalletLock = true
         }
-        @Suppress("DEPRECATION")
-        attempt { GiftCardRedeemer.new(context, card, PREPAID_LINK_NETWORK, endpoint, isTorEnabled) }
+        attempt { PrepaidLinkWallet.openRedeemer(context, card, endpoint, isTorEnabled) }
             .onSuccess {
                 redeemer = it
                 check(it)
@@ -223,21 +219,9 @@ class PrepaidLinkRedeemViewModel(
             rechecking = false
             result
                 .onSuccess { status ->
-                    update(
-                        when {
-                            beingRedeemed -> RedeemStep.BeingRedeemed
-                            status is GiftCardRedeemer.Status.Ready ->
-                                RedeemStep.Ready(status.redeemable.toZec(), status.fee.toZec()).also { ready = it }
-
-                            status is GiftCardRedeemer.Status.Pending -> RedeemStep.Pending(
-                                pendingAmount(status.balance.total.toZec(), statedAmount),
-                                depth?.first,
-                                depth?.second,
-                            )
-
-                            else -> RedeemStep.Empty
-                        }
-                    )
+                    val next = checkedStep(status, beingRedeemed, depth?.first, depth?.second, statedAmount)
+                    if (next is RedeemStep.Ready) ready = next
+                    update(next)
                 }
                 .onFailure { update(RedeemStep.Failed(errorOf(it))) }
             val confirming = step is RedeemStep.Pending || step == RedeemStep.BeingRedeemed
@@ -276,6 +260,24 @@ private const val ADAPTER_WAIT_MS = 15_000L
 private const val ADAPTER_POLL_MS = 500L
 
 // A receipt that fails to save must not turn a sent redemption into an error.
+/** The step a check of the link's wallet leads to. Spendable funds an unmined redemption already spends are not offered. */
+internal fun checkedStep(
+    status: GiftCardRedeemer.Status,
+    beingRedeemed: Boolean,
+    confirmations: Int?,
+    blockSeconds: Int?,
+    statedAmount: BigDecimal?,
+): RedeemStep = when {
+    beingRedeemed -> RedeemStep.BeingRedeemed
+    status is GiftCardRedeemer.Status.Ready -> RedeemStep.Ready(status.redeemable.toZec(), status.fee.toZec())
+    status is GiftCardRedeemer.Status.Pending ->
+        RedeemStep.Pending(pendingAmount(status.balance.total.toZec(), statedAmount), confirmations, blockSeconds)
+    else -> RedeemStep.Empty
+}
+
+// The SDK reports a redemption with no transactions as submitted, but nothing was sent.
+internal val GiftCardRedeemer.Redemption.wasSent get() = isSubmitted && results.isNotEmpty()
+
 private suspend fun keepReceipt(
     save: (PrepaidLinkReceipt) -> Unit,
     redemption: GiftCardRedeemer.Redemption,

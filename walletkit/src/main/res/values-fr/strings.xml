@@ -2032,6 +2032,7 @@
     <string name="PrepaidLinks_Create">Créer</string>
     <string name="PrepaidLinks_Redeem">Encaisser</string>
     <string name="PrepaidLinks_Empty">Les liens prépayés que vous créez apparaissent ici.</string>
+    <string name="PrepaidLinks_Unreadable">Certains liens ne peuvent pas être lus sur ce téléphone, car la clé qui les a chiffrés n\'existe plus. Leurs codes ne peuvent pas être récupérés.</string>
     <string name="PrepaidLinks_TabCreated">Créés</string>
     <string name="PrepaidLinks_TabReceived">Reçus</string>
     <string name="PrepaidLinks_ReceivedEmpty">Les liens prépayés que vous encaissez apparaissent ici.</string>
@@ -2054,12 +2055,13 @@
     <string name="PrepaidLinkCreate_Title">Nouveau lien prépayé</string>
     <string name="PrepaidLinkCreate_AmountHint">Montant en %s</string>
     <string name="PrepaidLinkCreate_Error_Amount">Saisissez un montant d\'au moins %s ZEC.</string>
-    <string name="PrepaidLinkCreate_Error_Balance">ZEC insuffisants, frais d\'encaissement compris.</string>
+    <string name="PrepaidLinkCreate_Error_Balance">ZEC insuffisants, frais d\'encaissement et de réseau compris.</string>
     <string name="PrepaidLinkCreate_Available">Disponible : %s</string>
     <string name="PrepaidLinkCreate_UseMax">Utiliser le montant maximal</string>
     <string name="PrepaidLinkCreate_MessageHint">Message (facultatif)</string>
     <string name="PrepaidLinkCreate_MessageFull">Le message ne peut pas être plus long.</string>
     <string name="PrepaidLinkCreate_Explanation">Le montant est conservé en ZEC privés jusqu\'à ce que quelqu\'un encaisse le code. %s est ajouté pour couvrir les frais de réseau de l\'encaissement, afin que le destinataire reçoive le montant complet.</string>
+    <string name="PrepaidLinkCreate_BackupNotice">Les liens prépayés ne font pas partie de la sauvegarde de votre portefeuille. Partagez ou encaissez un lien payé avant de réinstaller l\'application ou de changer de téléphone.</string>
     <string name="PrepaidLinkCreate_Confirm_Amount">Montant</string>
     <string name="PrepaidLinkCreate_Confirm_RedeemFee">Frais d\'encaissement</string>
     <string name="PrepaidLinkCreate_Confirm_NetworkFee">Frais de réseau</string>
@@ -2136,6 +2138,8 @@
     <string name="PrepaidLinksHelp_Redeem">Touchez Encaisser, puis scannez le QR ou touchez Coller pour utiliser un code copié. Les fonds peuvent être encaissés après 10 confirmations sur la blockchain, généralement quelques minutes après le paiement. Vous pouvez encaisser dans ce portefeuille ou envoyer les ZEC à un nom Zcash.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Protéger le code</string>
     <string name="PrepaidLinksHelp_Safety">Le code est l\'argent : quiconque le possède peut encaisser le lien. Ne le partagez qu\'avec la personne à qui il est destiné. Tant qu\'il n\'est pas encaissé, vous pouvez l\'encaisser dans votre propre portefeuille.</string>
+    <string name="PrepaidLinksHelp_BackupTitle">Sauvegardes</string>
+    <string name="PrepaidLinksHelp_Backup">Le code d\'un lien est conservé chiffré uniquement sur ce téléphone, et ne figure ni dans votre phrase de récupération ni dans la sauvegarde du portefeuille. Si vous réinstallez l\'application ou perdez le téléphone avant que le lien soit partagé ou encaissé, ses ZEC sont perdus. Encaissez dans votre portefeuille un lien dont vous n\'avez plus besoin.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Frais</string>
     <string name="PrepaidLinksHelp_Fees">Créer un lien coûte les frais du réseau Zcash pour le paiement, affichés avant de payer. Le lien contient aussi 0,0001 ZEC de plus que son montant pour payer les frais de réseau lors de l\'encaissement, afin que le destinataire reçoive le montant complet. Payer avec une autre crypto ajoute les frais de la plateforme, déjà compris dans le montant affiché avant de payer.</string>
     <string name="PrepaidLinksHelp_StatusesTitle">Statuts</string>

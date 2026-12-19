@@ -2018,6 +2018,7 @@
     <string name="PrepaidLinks_Create">ایجاد</string>
     <string name="PrepaidLinks_Redeem">دریافت</string>
     <string name="PrepaidLinks_Empty">لینک‌های پیش‌پرداختی که ایجاد می‌کنید اینجا نمایش داده می‌شوند.</string>
+    <string name="PrepaidLinks_Unreadable">برخی لینک‌ها روی این گوشی خوانده نمی‌شوند، چون کلیدی که آن‌ها را رمزگذاری کرده دیگر وجود ندارد. کدهای آن‌ها قابل بازیابی نیست.</string>
     <string name="PrepaidLinks_TabCreated">ساخته‌شده</string>
     <string name="PrepaidLinks_TabReceived">دریافت‌شده</string>
     <string name="PrepaidLinks_ReceivedEmpty">لینک‌های پیش‌پرداختی که دریافت می‌کنید اینجا نمایش داده می‌شوند.</string>
@@ -2040,12 +2041,13 @@
     <string name="PrepaidLinkCreate_Title">لینک پیش‌پرداخت جدید</string>
     <string name="PrepaidLinkCreate_AmountHint">مقدار به %s</string>
     <string name="PrepaidLinkCreate_Error_Amount">مقداری حداقل %s ZEC وارد کنید.</string>
-    <string name="PrepaidLinkCreate_Error_Balance">ZEC کافی نیست، با احتساب کارمزد دریافت.</string>
+    <string name="PrepaidLinkCreate_Error_Balance">ZEC کافی نیست، با احتساب کارمزد دریافت و کارمزد شبکه.</string>
     <string name="PrepaidLinkCreate_Available">موجودی: %s</string>
     <string name="PrepaidLinkCreate_UseMax">استفاده از حداکثر مبلغ</string>
     <string name="PrepaidLinkCreate_MessageHint">پیام (اختیاری)</string>
     <string name="PrepaidLinkCreate_MessageFull">پیام نمی‌تواند طولانی‌تر شود.</string>
     <string name="PrepaidLinkCreate_Explanation">مبلغ تا زمانی که کسی کد را دریافت کند به‌صورت ZEC خصوصی نگه داشته می‌شود. %s برای کارمزد شبکه دریافت اضافه می‌شود تا گیرنده کل مبلغ را دریافت کند.</string>
+    <string name="PrepaidLinkCreate_BackupNotice">لینک‌های پیش‌پرداخت بخشی از نسخه پشتیبان کیف پول شما نیستند. پیش از نصب دوباره برنامه یا رفتن به گوشی جدید، لینک پرداخت‌شده را به اشتراک بگذارید یا دریافت کنید.</string>
     <string name="PrepaidLinkCreate_Confirm_Amount">مبلغ</string>
     <string name="PrepaidLinkCreate_Confirm_RedeemFee">کارمزد دریافت</string>
     <string name="PrepaidLinkCreate_Confirm_NetworkFee">کارمزد شبکه</string>
@@ -2122,6 +2124,8 @@
     <string name="PrepaidLinksHelp_Redeem">روی دریافت بزنید، سپس QR را اسکن کنید یا برای استفاده از کد کپی‌شده روی چسباندن بزنید. وجه پس از 10 تأیید در بلاک‌چین قابل دریافت است، معمولاً چند دقیقه پس از پرداخت. می‌توانید آن را به این کیف پول دریافت کنید یا ZEC را به یک نام Zcash بفرستید.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">حفاظت از کد</string>
     <string name="PrepaidLinksHelp_Safety">کد همان پول است: هر کس آن را داشته باشد می‌تواند لینک را دریافت کند. آن را فقط با شخص مورد نظر به اشتراک بگذارید. تا زمانی که دریافت نشده، می‌توانید آن را به کیف پول خودتان برگردانید.</string>
+    <string name="PrepaidLinksHelp_BackupTitle">نسخه پشتیبان</string>
+    <string name="PrepaidLinksHelp_Backup">کد هر لینک فقط روی همین گوشی و به‌صورت رمزگذاری‌شده نگه داشته می‌شود و در عبارت بازیابی یا نسخه پشتیبان کیف پول نیست. اگر پیش از اشتراک‌گذاری یا دریافت لینک، برنامه را دوباره نصب کنید یا گوشی را گم کنید، ZEC آن قابل بازیابی نیست. لینکی را که دیگر لازم ندارید به کیف پول خودتان دریافت کنید.</string>
     <string name="PrepaidLinksHelp_FeesTitle">کارمزدها</string>
     <string name="PrepaidLinksHelp_Fees">ساخت لینک کارمزد شبکه Zcash برای پرداخت را دارد که پیش از پرداخت نمایش داده می‌شود. لینک همچنین 0.0001 ZEC بیشتر از مبلغ خود نگه می‌دارد تا کارمزد شبکه هنگام دریافت پرداخت شود و گیرنده کل مبلغ را دریافت کند. پرداخت با ارز دیگر کارمزد صرافی را اضافه می‌کند که از قبل در مبلغ ارز نمایش‌داده‌شده پیش از پرداخت گنجانده شده است.</string>
     <string name="PrepaidLinksHelp_StatusesTitle">وضعیت‌ها</string>

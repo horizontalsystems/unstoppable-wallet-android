@@ -37,6 +37,8 @@ data class PrepaidLinkRecord(
     val orderExpectedAt: Long? = null,
     // Hidden from the main list only: an archived link keeps its code and can still be redeemed.
     val archived: Boolean = false,
+    // The wallet account that created it; a link shows only while its account is visible.
+    val accountId: String? = null,
 )
 
 /**
@@ -81,7 +83,12 @@ enum class PrepaidLinkState {
  * Created prepaid links, each encrypted with the app's key store key. A link is saved before its
  * funding is sent, so its key survives a crash between broadcasting and showing the code.
  */
-class PrepaidLinkStore(context: Context, private val encryption: IEncryptionManager) {
+class PrepaidLinkStore(
+    context: Context,
+    private val encryption: IEncryptionManager,
+    // What the current PIN shows: a duress PIN shows fewer accounts, and their links only.
+    private val visibility: () -> PrepaidLinkVisibility,
+) {
 
     private val preferences = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
     private val gson = Gson()
@@ -120,15 +127,27 @@ class PrepaidLinkStore(context: Context, private val encryption: IEncryptionMana
     }
 
     @Synchronized
-    fun receipt(id: String): PrepaidLinkReceipt? =
-        preferences.getString(RECEIPT_PREFIX + id, null)?.let { decode(it, PrepaidLinkReceipt::class.java) }
-
-    @Synchronized
     fun receipts(): List<PrepaidLinkReceipt> = preferences.all
         .filterKeys { it.startsWith(RECEIPT_PREFIX) }
         .values
         .mapNotNull { (it as? String)?.let { value -> decode(value, PrepaidLinkReceipt::class.java) } }
         .sortedByDescending { it.redeemedAt }
+
+    /**
+     * Whether a saved link can't be decrypted, as after the key store was reset; its key is lost.
+     * Only the main PIN is told, since such a link may belong to an account a duress PIN hides.
+     */
+    @Synchronized
+    fun hasUnreadableLinks(): Boolean = visibility().mainPin && preferences.all
+        .filterKeys { it.startsWith(KEY_PREFIX) }
+        .values
+        .any { (it as? String)?.let(::decode) == null }
+
+    /** The links of the accounts the current PIN shows. */
+    fun visibleLinks(): List<PrepaidLinkRecord> = visibility().let { v -> all().filter { v.shows(it.accountId) } }
+
+    /** The receipts of the accounts the current PIN shows. */
+    fun visibleReceipts(): List<PrepaidLinkReceipt> = visibility().let { v -> receipts().filter { v.shows(it.accountId) } }
 
     private fun decode(encrypted: String): PrepaidLinkRecord? = decode(encrypted, PrepaidLinkRecord::class.java)
 
@@ -140,6 +159,18 @@ class PrepaidLinkStore(context: Context, private val encryption: IEncryptionMana
         private const val KEY_PREFIX = "link_"
         private const val RECEIPT_PREFIX = "receipt_"
 
-        val instance by lazy { PrepaidLinkStore(App.instance, App.encryptionManager) }
+        val instance by lazy {
+            PrepaidLinkStore(App.instance, App.encryptionManager) {
+                PrepaidLinkVisibility(App.accountManager.accounts.mapTo(HashSet()) { it.id }, App.userManager.getUserLevel() == 0)
+            }
+        }
     }
+}
+
+/**
+ * The accounts the current PIN shows, and whether it is the main PIN (level 0). A link or receipt
+ * saved without its account can't be placed, so only the main PIN shows it, never a duress PIN.
+ */
+data class PrepaidLinkVisibility(val accountIds: Set<String>, val mainPin: Boolean) {
+    fun shows(accountId: String?): Boolean = if (accountId == null) mainPin else accountId in accountIds
 }

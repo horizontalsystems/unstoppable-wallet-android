@@ -2025,6 +2025,7 @@
     <string name="PrepaidLinks_Create">만들기</string>
     <string name="PrepaidLinks_Redeem">교환</string>
     <string name="PrepaidLinks_Empty">내가 만든 선불 링크가 여기에 표시됩니다.</string>
+    <string name="PrepaidLinks_Unreadable">일부 링크를 암호화한 키가 없어져 이 휴대폰에서 읽을 수 없습니다. 해당 코드는 복구할 수 없습니다.</string>
     <string name="PrepaidLinks_TabCreated">만든 링크</string>
     <string name="PrepaidLinks_TabReceived">받은 링크</string>
     <string name="PrepaidLinks_ReceivedEmpty">교환한 선불 링크가 여기에 표시됩니다.</string>
@@ -2047,12 +2048,13 @@
     <string name="PrepaidLinkCreate_Title">새 선불 링크</string>
     <string name="PrepaidLinkCreate_AmountHint">%s 금액</string>
     <string name="PrepaidLinkCreate_Error_Amount">최소 %s ZEC 이상을 입력하세요.</string>
-    <string name="PrepaidLinkCreate_Error_Balance">교환 수수료를 포함한 ZEC가 부족합니다.</string>
+    <string name="PrepaidLinkCreate_Error_Balance">교환 수수료와 네트워크 수수료를 포함한 ZEC가 부족합니다.</string>
     <string name="PrepaidLinkCreate_Available">사용 가능: %s</string>
     <string name="PrepaidLinkCreate_UseMax">최대 금액 사용</string>
     <string name="PrepaidLinkCreate_MessageHint">메시지 (선택)</string>
     <string name="PrepaidLinkCreate_MessageFull">메시지를 더 길게 쓸 수 없습니다.</string>
     <string name="PrepaidLinkCreate_Explanation">누군가 코드를 교환할 때까지 금액은 비공개 ZEC로 보관됩니다. 교환 네트워크 수수료로 %s이(가) 추가되므로 받는 사람은 전체 금액을 받습니다.</string>
+    <string name="PrepaidLinkCreate_BackupNotice">선불 링크는 지갑 백업에 포함되지 않습니다. 앱을 다시 설치하거나 휴대폰을 바꾸기 전에 결제된 링크를 공유하거나 교환하세요.</string>
     <string name="PrepaidLinkCreate_Confirm_Amount">금액</string>
     <string name="PrepaidLinkCreate_Confirm_RedeemFee">교환 수수료</string>
     <string name="PrepaidLinkCreate_Confirm_NetworkFee">네트워크 수수료</string>
@@ -2129,6 +2131,8 @@
     <string name="PrepaidLinksHelp_Redeem">교환을 누른 뒤 QR을 스캔하거나, 복사한 코드를 쓰려면 붙여넣기를 누르세요. 자금은 블록체인에서 10번 확인된 뒤 교환할 수 있으며, 보통 결제 후 몇 분이 걸립니다. 이 지갑으로 교환하거나 ZEC를 Zcash 이름으로 보낼 수 있습니다.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">코드 안전하게 지키기</string>
     <string name="PrepaidLinksHelp_Safety">코드가 곧 돈입니다. 코드를 가진 사람은 누구나 링크를 교환할 수 있습니다. 받을 사람에게만 공유하세요. 교환되기 전까지는 내 지갑으로 다시 교환할 수 있습니다.</string>
+    <string name="PrepaidLinksHelp_BackupTitle">백업</string>
+    <string name="PrepaidLinksHelp_Backup">링크의 코드는 이 휴대폰에만 암호화되어 저장되며, 복구 문구나 지갑 백업에 포함되지 않습니다. 링크를 공유하거나 교환하기 전에 앱을 다시 설치하거나 휴대폰을 잃어버리면 그 ZEC는 복구할 수 없습니다. 더 이상 필요 없는 링크는 내 지갑으로 교환하세요.</string>
     <string name="PrepaidLinksHelp_FeesTitle">수수료</string>
     <string name="PrepaidLinksHelp_Fees">링크를 만들 때는 결제에 대한 Zcash 네트워크 수수료가 들며, 결제 전에 표시됩니다. 링크에는 교환할 때 네트워크 수수료를 내도록 금액보다 0.0001 ZEC가 더 들어 있어, 받는 사람이 전액을 받습니다. 다른 코인으로 결제하면 거래소 수수료가 더해지며, 이는 결제 전에 표시되는 코인 금액에 이미 포함되어 있습니다.</string>
     <string name="PrepaidLinksHelp_StatusesTitle">상태</string>

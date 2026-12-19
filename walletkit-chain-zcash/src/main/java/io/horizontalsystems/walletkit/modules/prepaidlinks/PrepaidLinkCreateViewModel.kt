@@ -55,8 +55,7 @@ class PrepaidLinkCreateViewModel(
     private val zecAvailable get() = if (payWallet == null) adapter?.availableBalance else null
     private val prices get() = pricesOf(zecWallet?.token, payWallet?.token)
     private val typedZec: BigDecimal?
-        get() = switched?.takeIf { it.first == amountText }?.second
-            ?: PrepaidLinkAmounts.toZec(amountText, amountUnit, prices)
+        get() = typedZecOf(amountText, switched, amountUnit, prices)
 
     override fun createState(): PrepaidLinkCreateUiState {
         val prices = prices
@@ -123,7 +122,15 @@ class PrepaidLinkCreateViewModel(
         val adapter = adapter
         if (adapter == null || !canFillMax) return
         job = viewModelScope.launch {
-            val max = attempt { withContext(Dispatchers.IO) { maxLinkAmount(adapter) } }.getOrNull()
+            val max = attempt {
+                withContext(Dispatchers.IO) {
+                    maxLinkAmount(adapter.availableBalance) { amount ->
+                        attempt { adapter.fee(PrepaidLinkAmounts.fundingAmount(amount), adapter.receiveAddress, "") }
+                            .onFailure { Timber.w("Prepaid link max fee proposal failed: %s", it::class.java.simpleName) }
+                            .getOrNull()
+                    }
+                }
+            }.getOrNull()
             if (max != null && max >= PrepaidLinkAmounts.MIN_AMOUNT) {
                 amountUnit = PrepaidLinkAmountUnit.Zec
                 amountText = max.toPlainString()
@@ -145,9 +152,9 @@ class PrepaidLinkCreateViewModel(
             step = attempt {
                 withContext(Dispatchers.IO) {
                     if (payWallet != null && zecWallet != null) {
-                        coinPaymentStep(adapter, store, LinkDraft(amount, message), payWallet, zecWallet)
+                        coinPaymentStep(adapter, store, LinkDraft(amount, message, zecWallet.account.id), payWallet, zecWallet)
                     } else {
-                        confirmStep(adapter, amount, message)
+                        confirmStep(adapter, LinkDraft(amount, message, zecWallet?.account?.id))
                     }
                 }
             }.getOrElse { PrepaidLinkCreateStep.Failed(createErrorOf(it)) }
@@ -210,7 +217,7 @@ class PrepaidLinkCreateViewModel(
     }
 }
 
-private class LinkDraft(val amount: BigDecimal, val message: String?)
+private class LinkDraft(val amount: BigDecimal, val message: String?, val accountId: String?)
 
 /**
  * Saves the link before its CrossPay screen opens, since an order placed there pays this address
@@ -225,7 +232,7 @@ private suspend fun coinPaymentStep(
 ): PrepaidLinkCreateStep.PayWithCoin {
     val funding = PrepaidLinkAmounts.fundingAmount(draft.amount)
     routeError(PrepaidLinkCoinPayment.route(payWallet.token, zecWallet.token, funding))?.let { throw it }
-    val record = newLink(adapter, draft.amount, draft.message, PrepaidLinkState.Created)
+    val record = newLink(adapter, draft, PrepaidLinkState.Created)
         .copy(payCoinCode = payWallet.token.coin.code)
     attempt { store.save(record) }.getOrElse { throw PrepaidLinkCreateException.NotSaved }
     return PrepaidLinkCreateStep.PayWithCoin(record.id, CrossPayConfirmationPage.Input(payWallet, zecWallet.token, record.address, funding))
@@ -242,51 +249,61 @@ private fun routeError(route: PrepaidLinkCoinPayment.Route): PrepaidLinkCreateEx
 }
 
 // Nothing is saved yet: the record is written when the user pays, so backing out leaves no trace.
-private suspend fun confirmStep(adapter: ZcashAdapter, amount: BigDecimal, message: String?): PrepaidLinkCreateStep.Confirm {
-    val record = newLink(adapter, amount, message, PrepaidLinkState.Sending)
+private suspend fun confirmStep(adapter: ZcashAdapter, draft: LinkDraft): PrepaidLinkCreateStep.Confirm {
+    val amount = draft.amount
+    val record = newLink(adapter, draft, PrepaidLinkState.Sending)
     val proposal = adapter.proposeTransfer(PrepaidLinkAmounts.fundingAmount(amount), record.address, "")
     val fee = proposal.totalFeeRequired().convertZatoshiToZec(PrepaidLinkAmounts.ZEC_DECIMALS)
     return PrepaidLinkCreateStep.Confirm(record, amount, PrepaidLinkAmounts.REDEEM_FEE_RESERVE, fee, proposal)
 }
 
-private suspend fun newLink(adapter: ZcashAdapter, amount: BigDecimal, message: String?, state: PrepaidLinkState): PrepaidLinkRecord {
+private suspend fun newLink(adapter: ZcashAdapter, draft: LinkDraft, state: PrepaidLinkState): PrepaidLinkRecord {
     // The birthday is the tip before funding, so the recipient's scan starts below the payment.
     val birthday = adapter.networkHeight ?: throw PrepaidLinkCreateException.NotSynced
     val secret = PrepaidLinkSecret.generate()
     try {
-        val link = PrepaidLinkBuilder.build(secret.bytes, birthday, amount, message)
+        val link = PrepaidLinkBuilder.build(secret.bytes, birthday, draft.amount, draft.message)
         val address = PrepaidLinkWallet.fundingAddressOf(link, secret.bytes, PREPAID_LINK_NETWORK)
             ?: throw PrepaidLinkCreateException.LinkMismatch
         return PrepaidLinkRecord(
             id = UUID.randomUUID().toString(),
             link = link,
             address = address,
-            amount = amount.toPlainString(),
-            description = message,
+            amount = draft.amount.toPlainString(),
+            description = draft.message,
             createdAt = System.currentTimeMillis(),
             state = state,
+            accountId = draft.accountId,
         )
     } finally {
         secret.wipe()
     }
 }
 
+/**
+ * The ZEC amount [text] stands for. Right after a unit switch the field shows a rounded figure, so
+ * the exact amount the switch kept is used while the text is unchanged.
+ */
+internal fun typedZecOf(
+    text: String,
+    switched: Pair<String, BigDecimal>?,
+    unit: PrepaidLinkAmountUnit,
+    prices: PrepaidLinkPrices,
+): BigDecimal? = switched?.takeIf { it.first == text }?.second ?: PrepaidLinkAmounts.toZec(text, unit, prices)
+
 // A wallet's fee grows with the notes a transfer spends, so the fee is re-proposed until the
 // largest link and its fee agree. A proposal the balance cannot cover raises the fee by one action.
-private suspend fun maxLinkAmount(adapter: ZcashAdapter): BigDecimal? {
-    val available = adapter.availableBalance
-    var fee = MIN_TRANSFER_FEE
+internal suspend fun maxLinkAmount(available: BigDecimal, feeFor: suspend (BigDecimal) -> BigDecimal?): BigDecimal? {
+    var fee = PrepaidLinkAmounts.MIN_TRANSFER_FEE
     var max: BigDecimal? = null
     var rounds = 0
     while (max == null && rounds < MAX_FEE_ROUNDS) {
         val amount = (available - PrepaidLinkAmounts.REDEEM_FEE_RESERVE - fee)
             .setScale(PrepaidLinkAmounts.ZEC_DECIMALS, RoundingMode.DOWN)
         if (amount < PrepaidLinkAmounts.MIN_AMOUNT) break
-        val proposedFee = attempt { adapter.fee(PrepaidLinkAmounts.fundingAmount(amount), adapter.receiveAddress, "") }
-            .onFailure { Timber.w("Prepaid link max fee proposal failed: %s", it::class.java.simpleName) }
-            .getOrNull()
+        val proposedFee = feeFor(amount)
         when {
-            proposedFee == null -> fee += ACTION_FEE
+            proposedFee == null -> fee += PrepaidLinkAmounts.ACTION_FEE
             proposedFee <= fee -> max = amount
             else -> fee = proposedFee
         }
@@ -322,16 +339,14 @@ private fun mostValuableOtherWallet(zecWallet: Wallet?): Wallet? {
         ?.first
 }
 
-// ZIP 317: 5,000 zats per logical action, and never fewer than two actions.
-private val ACTION_FEE = BigDecimal("0.00005")
-private val MIN_TRANSFER_FEE = BigDecimal("0.0001")
 private const val MAX_FEE_ROUNDS = 6
 
-private fun amountErrorOf(text: String, amount: BigDecimal?, available: BigDecimal?): PrepaidLinkAmountError? =
+internal fun amountErrorOf(text: String, amount: BigDecimal?, available: BigDecimal?): PrepaidLinkAmountError? =
     when {
         text.isBlank() -> null
         amount == null -> PrepaidLinkAmountError.Invalid
-        available != null && PrepaidLinkAmounts.fundingAmount(amount) > available -> PrepaidLinkAmountError.InsufficientBalance
+        // The funding transaction's own fee is at least the ZIP 317 minimum; confirm shows the real one.
+        available != null && PrepaidLinkAmounts.fundingAmount(amount) + PrepaidLinkAmounts.MIN_TRANSFER_FEE > available -> PrepaidLinkAmountError.InsufficientBalance
         else -> null
     }
 
