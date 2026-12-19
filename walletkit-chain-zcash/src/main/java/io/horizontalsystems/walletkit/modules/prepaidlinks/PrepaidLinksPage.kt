@@ -16,6 +16,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -34,12 +35,15 @@ import io.horizontalsystems.walletkit.helpers.HudHelper
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.qrscanner.QRScannerActivity
+import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
+import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.helpers.TextHelper
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 
@@ -80,8 +84,27 @@ data object PrepaidLinksPage : HSPage() {
             if (copied != null) openRedeem(copied) else scanLauncher.launch(QRScannerActivity.getScanQrIntent(context, true))
         }
 
+        val scope = rememberCoroutineScope()
+        val archive = PrepaidLinkRowAction(R.drawable.box_24, stringResource(R.string.PrepaidLinks_Archive)) {
+            scope.launch { setArchived(it.id, true) }
+        }
         PrepaidLinksScreen(
-            records = records,
+            records = records?.filter { !it.archived },
+            archive = archive,
+            menuItems = listOf(
+                MenuItem(
+                    title = TranslatableString.ResString(R.string.PrepaidLinks_Help),
+                    icon = R.drawable.info_24,
+                    testTag = TestTags.PREPAID_LINKS_HELP,
+                    onClick = { navigation.slideFromRight(PrepaidLinksHelpPage) },
+                ),
+                MenuItem(
+                    title = TranslatableString.ResString(R.string.PrepaidLinks_Archived),
+                    icon = R.drawable.box_24,
+                    testTag = TestTags.PREPAID_LINKS_ARCHIVE,
+                    onClick = { navigation.slideFromRight(PrepaidLinkArchivePage) },
+                ),
+            ),
             onCreate = { navigation.slideFromRight(PrepaidLinkCreatePage) }.takeIf { canCreate },
             onRedeem = onRedeem,
             onOpen = { navigation.slideFromRight(PrepaidLinkSharePage(it.id)) },
@@ -93,12 +116,14 @@ data object PrepaidLinksPage : HSPage() {
 @Composable
 private fun PrepaidLinksScreen(
     records: List<PrepaidLinkRecord>?,
+    archive: PrepaidLinkRowAction,
+    menuItems: List<MenuItem>,
     onCreate: (() -> Unit)?,
     onRedeem: () -> Unit,
     onOpen: (PrepaidLinkRecord) -> Unit,
     onBack: () -> Unit,
 ) {
-    HSScaffold(title = stringResource(R.string.PrepaidLinks_Title), onBack = onBack) {
+    HSScaffold(title = stringResource(R.string.PrepaidLinks_Title), menuItems = menuItems, onBack = onBack) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -141,7 +166,7 @@ private fun PrepaidLinksScreen(
                     style = ComposeAppTheme.typography.subhead,
                     color = ComposeAppTheme.colors.grey,
                 )
-                else -> records.forEach { record -> PrepaidLinkRow(record, onClick = { onOpen(record) }) }
+                else -> SwipeablePrepaidLinkList(records, archive, onOpen)
             }
             VSpacer(32.dp)
         }

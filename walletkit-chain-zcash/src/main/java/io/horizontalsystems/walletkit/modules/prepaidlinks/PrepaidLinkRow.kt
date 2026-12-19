@@ -49,7 +49,7 @@ internal fun PrepaidLinkRow(record: PrepaidLinkRecord, onClick: () -> Unit) {
 }
 
 @Composable
-private fun statusLabel(record: PrepaidLinkRecord): String {
+internal fun statusLabel(record: PrepaidLinkRecord): String {
     val confirmations = record.chainConfirmations
     val coin = record.payCoinCode
     return if (record.state == PrepaidLinkState.Paying && coin != null) {

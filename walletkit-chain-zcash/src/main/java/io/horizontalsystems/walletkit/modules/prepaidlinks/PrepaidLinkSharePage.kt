@@ -102,6 +102,8 @@ private fun PrepaidLinkShareContent(record: PrepaidLinkRecord, checking: Boolean
         }
         SlowCheckHint(checking && record.chainStatus == null, R.string.PrepaidLinkShare_SlowHint)
         VSpacer(32.dp)
+        PrepaidLinkInvoice(record)
+        VSpacer(32.dp)
     }
 }
 

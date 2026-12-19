@@ -42,7 +42,7 @@ internal object PrepaidLinkChainCheck {
                 attempt { PrepaidLinkCoinPayment.refresh(store) }
                 store.all()
             }
-                .filter { it.chainStatus != PrepaidLinkChainStatus.Redeemed && (firstPass || keepsChecking(it)) }
+                .filter { !it.archived && it.chainStatus != PrepaidLinkChainStatus.Redeemed && (firstPass || keepsChecking(it)) }
                 .forEach { refresh(store, it.id) }
             firstPass = false
             watchListRedemptions(store)

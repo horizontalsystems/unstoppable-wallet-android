@@ -35,6 +35,8 @@ data class PrepaidLinkRecord(
     // The running CrossPay order's status, and when its exchange expects it done, in epoch millis.
     val orderStatus: String? = null,
     val orderExpectedAt: Long? = null,
+    // Hidden from the main list only: an archived link keeps its code and can still be redeemed.
+    val archived: Boolean = false,
 )
 
 enum class PrepaidLinkState {
