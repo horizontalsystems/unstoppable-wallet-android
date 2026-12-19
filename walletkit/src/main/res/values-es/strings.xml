@@ -2113,7 +2113,7 @@
     <string name="PrepaidLinksHelp_CreateTitle">Crear un enlace</string>
     <string name="PrepaidLinksHelp_Create">Elige un importe y paga con ZEC u otra moneda de tu billetera. Otra moneda se cambia primero a ZEC. Los ZEC van a una billetera nueva y privada que solo el código puede abrir, con 0,0001 ZEC más para la comisión de canje, así quien lo reciba obtiene el importe completo. Comparte el código o su QR cuando el enlace esté pagado.</string>
     <string name="PrepaidLinksHelp_RedeemTitle">Canjear un enlace</string>
-    <string name="PrepaidLinksHelp_Redeem">Toca Canjear y escanea el QR, o copia antes el código. Los fondos se pueden canjear tras 10 confirmaciones en la blockchain, normalmente unos minutos después del pago. Puedes canjearlos a esta billetera o enviar los ZEC a un nombre de Zcash.</string>
+    <string name="PrepaidLinksHelp_Redeem">Toca Canjear y luego escanea el QR o toca Pegar para usar un código copiado. Los fondos se pueden canjear tras 10 confirmaciones en la blockchain, normalmente unos minutos después del pago. Puedes canjearlos a esta billetera o enviar los ZEC a un nombre de Zcash.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Proteger el código</string>
     <string name="PrepaidLinksHelp_Safety">El código es el dinero: quien lo tenga puede canjear el enlace. Compártelo solo con la persona a la que va dirigido. Mientras no se canjee, puedes canjearlo de vuelta a tu propia billetera.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Comisiones</string>

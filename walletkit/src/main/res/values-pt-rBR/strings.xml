@@ -2118,7 +2118,7 @@
     <string name="PrepaidLinksHelp_CreateTitle">Criar um link</string>
     <string name="PrepaidLinksHelp_Create">Escolha um valor e pague com ZEC ou outra moeda da sua carteira. Outra moeda é trocada primeiro por ZEC. O ZEC vai para uma carteira nova e privada que só o código abre, com 0,0001 ZEC a mais para a taxa de resgate, para quem receber ganhar o valor completo. Compartilhe o código ou o QR depois que o link for pago.</string>
     <string name="PrepaidLinksHelp_RedeemTitle">Resgatar um link</string>
-    <string name="PrepaidLinksHelp_Redeem">Toque em Resgatar e escaneie o QR, ou copie o código antes. Os fundos podem ser resgatados após 10 confirmações na blockchain, normalmente alguns minutos após o pagamento. Você pode resgatar para esta carteira ou enviar o ZEC para um nome Zcash.</string>
+    <string name="PrepaidLinksHelp_Redeem">Toque em Resgatar e depois escaneie o QR ou toque em Colar para usar um código copiado. Os fundos podem ser resgatados após 10 confirmações na blockchain, normalmente alguns minutos após o pagamento. Você pode resgatar para esta carteira ou enviar o ZEC para um nome Zcash.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Proteger o código</string>
     <string name="PrepaidLinksHelp_Safety">O código é o dinheiro: quem o tiver pode resgatar o link. Compartilhe apenas com a pessoa a quem ele se destina. Enquanto não for resgatado, você pode resgatá-lo de volta na sua carteira.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Taxas</string>

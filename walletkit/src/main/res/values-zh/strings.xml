@@ -2112,7 +2112,7 @@
     <string name="PrepaidLinksHelp_CreateTitle">创建链接</string>
     <string name="PrepaidLinksHelp_Create">选择金额，并用钱包中的 ZEC 或其他币支付。其他币会先兑换成 ZEC。ZEC 会进入一个只有代码能打开的新私密钱包，并额外加 0.0001 ZEC 作为兑换手续费，让收款人收到全额。链接付款后，分享代码或其二维码。</string>
     <string name="PrepaidLinksHelp_RedeemTitle">兑换链接</string>
-    <string name="PrepaidLinksHelp_Redeem">点击兑换并扫描二维码，或先复制代码。资金在区块链上获得 10 次确认后即可兑换，通常在付款后几分钟。您可以兑换到此钱包，或把 ZEC 发送到某个 Zcash 名称。</string>
+    <string name="PrepaidLinksHelp_Redeem">点击兑换，然后扫描二维码，或点击粘帖以使用已复制的代码。资金在区块链上获得 10 次确认后即可兑换，通常在付款后几分钟。您可以兑换到此钱包，或把 ZEC 发送到某个 Zcash 名称。</string>
     <string name="PrepaidLinksHelp_SafetyTitle">保管好代码</string>
     <string name="PrepaidLinksHelp_Safety">代码就是钱：任何持有它的人都能兑换链接。只分享给对应的人。在被兑换之前，您也可以把它兑换回自己的钱包。</string>
     <string name="PrepaidLinksHelp_FeesTitle">费用</string>

@@ -2467,7 +2467,7 @@
     <string name="PrepaidLinksHelp_CreateTitle">Creating a link</string>
     <string name="PrepaidLinksHelp_Create">Choose an amount and pay with ZEC or another coin in your wallet. Another coin is swapped to ZEC first. The ZEC goes to a new, private wallet that only the code can open, with 0.0001 ZEC more for the redeem fee, so the person you send it to receives the full amount. Share the code or its QR once the link is paid.</string>
     <string name="PrepaidLinksHelp_RedeemTitle">Redeeming a link</string>
-    <string name="PrepaidLinksHelp_Redeem">Tap Redeem and scan the QR, or copy the code first. Funds can be redeemed after 10 confirmations on the blockchain, usually a few minutes after the link is paid. You can redeem to this wallet or send the ZEC on to a Zcash name.</string>
+    <string name="PrepaidLinksHelp_Redeem">Tap Redeem, then scan the QR or tap Paste to use a copied code. Funds can be redeemed after 10 confirmations on the blockchain, usually a few minutes after the link is paid. You can redeem to this wallet or send the ZEC on to a Zcash name.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Keeping the code safe</string>
     <string name="PrepaidLinksHelp_Safety">The code is the money: anyone who has it can redeem the link. Share it only with the person it is for. Until it is redeemed, you can redeem it back to your own wallet.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Fees</string>

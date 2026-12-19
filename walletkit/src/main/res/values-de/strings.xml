@@ -2118,7 +2118,7 @@
     <string name="PrepaidLinksHelp_CreateTitle">Link erstellen</string>
     <string name="PrepaidLinksHelp_Create">Wähle einen Betrag und bezahle mit ZEC oder einer anderen Münze aus deiner Wallet. Eine andere Münze wird zuerst in ZEC getauscht. Das ZEC geht in eine neue, private Wallet, die nur der Code öffnen kann, plus 0,0001 ZEC für die Einlösegebühr, damit der Empfänger den vollen Betrag erhält. Teile den Code oder seinen QR-Code, sobald der Link bezahlt ist.</string>
     <string name="PrepaidLinksHelp_RedeemTitle">Link einlösen</string>
-    <string name="PrepaidLinksHelp_Redeem">Tippe auf Einlösen und scanne den QR-Code oder kopiere vorher den Code. Das Guthaben kann nach 10 Bestätigungen in der Blockchain eingelöst werden, meist wenige Minuten nach der Bezahlung. Du kannst in diese Wallet einlösen oder das ZEC an einen Zcash-Namen weitersenden.</string>
+    <string name="PrepaidLinksHelp_Redeem">Tippe auf Einlösen und scanne dann den QR-Code oder tippe auf Einfügen, um einen kopierten Code zu verwenden. Das Guthaben kann nach 10 Bestätigungen in der Blockchain eingelöst werden, meist wenige Minuten nach der Bezahlung. Du kannst in diese Wallet einlösen oder das ZEC an einen Zcash-Namen weitersenden.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Den Code schützen</string>
     <string name="PrepaidLinksHelp_Safety">Der Code ist das Geld: Wer ihn hat, kann den Link einlösen. Teile ihn nur mit der Person, für die er bestimmt ist. Solange er nicht eingelöst ist, kannst du ihn in deine eigene Wallet zurück einlösen.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Gebühren</string>

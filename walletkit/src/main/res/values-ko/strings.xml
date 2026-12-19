@@ -2108,7 +2108,7 @@
     <string name="PrepaidLinksHelp_CreateTitle">링크 만들기</string>
     <string name="PrepaidLinksHelp_Create">금액을 정하고 지갑의 ZEC나 다른 코인으로 결제하세요. 다른 코인은 먼저 ZEC로 교환됩니다. ZEC는 코드로만 열 수 있는 새 비공개 지갑으로 가며, 받는 사람이 전액을 받도록 교환 수수료 0.0001 ZEC가 더해집니다. 링크가 결제되면 코드나 QR을 공유하세요.</string>
     <string name="PrepaidLinksHelp_RedeemTitle">링크 교환하기</string>
-    <string name="PrepaidLinksHelp_Redeem">교환을 누르고 QR을 스캔하거나 먼저 코드를 복사하세요. 자금은 블록체인에서 10번 확인된 뒤 교환할 수 있으며, 보통 결제 후 몇 분이 걸립니다. 이 지갑으로 교환하거나 ZEC를 Zcash 이름으로 보낼 수 있습니다.</string>
+    <string name="PrepaidLinksHelp_Redeem">교환을 누른 뒤 QR을 스캔하거나, 복사한 코드를 쓰려면 붙여넣기를 누르세요. 자금은 블록체인에서 10번 확인된 뒤 교환할 수 있으며, 보통 결제 후 몇 분이 걸립니다. 이 지갑으로 교환하거나 ZEC를 Zcash 이름으로 보낼 수 있습니다.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">코드 안전하게 지키기</string>
     <string name="PrepaidLinksHelp_Safety">코드가 곧 돈입니다. 코드를 가진 사람은 누구나 링크를 교환할 수 있습니다. 받을 사람에게만 공유하세요. 교환되기 전까지는 내 지갑으로 다시 교환할 수 있습니다.</string>
     <string name="PrepaidLinksHelp_FeesTitle">수수료</string>

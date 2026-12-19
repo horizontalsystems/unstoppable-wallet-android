@@ -39,7 +39,6 @@ import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
-import io.horizontalsystems.walletkit.ui.helpers.TextHelper
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.coroutines.Dispatchers
@@ -62,7 +61,7 @@ data object PrepaidLinksPage : HSPage() {
         }
         LaunchedEffect(Unit) { PrepaidLinkChainCheck.watchAll(PrepaidLinkStore.instance) }
 
-        // A copied code opens at once; otherwise the scanner, which also offers Paste, takes one.
+        // The scanner takes a code by camera, or by its Paste button; the clipboard is never read unasked.
         val view = LocalView.current
         val context = LocalContext.current
         val openRedeem: (String) -> Unit = { link ->
@@ -77,12 +76,7 @@ data object PrepaidLinksPage : HSPage() {
                 else -> openRedeem(link)
             }
         }
-        // A code the user just copied from one of their own links is not opened from the clipboard.
-        val onRedeem = {
-            val copied = TextHelper.getCopiedText()?.let(PrepaidLinkDetector::normalize)
-                ?.takeIf { !isOwnLink(it, records.orEmpty()) }
-            if (copied != null) openRedeem(copied) else scanLauncher.launch(QRScannerActivity.getScanQrIntent(context, true))
-        }
+        val onRedeem = { scanLauncher.launch(QRScannerActivity.getScanQrIntent(context, true)) }
 
         val scope = rememberCoroutineScope()
         val archive = PrepaidLinkRowAction(R.drawable.box_24, stringResource(R.string.PrepaidLinks_Archive)) {
@@ -171,9 +165,4 @@ private fun PrepaidLinksScreen(
             VSpacer(32.dp)
         }
     }
-}
-
-private fun isOwnLink(link: String, records: List<PrepaidLinkRecord>): Boolean {
-    val secret = PrepaidLinkBuilder.secretOf(link) ?: return false
-    return records.any { PrepaidLinkBuilder.secretOf(it.link)?.contentEquals(secret) == true }
 }

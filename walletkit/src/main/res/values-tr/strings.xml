@@ -2114,7 +2114,7 @@
     <string name="PrepaidLinksHelp_CreateTitle">Bağlantı oluşturma</string>
     <string name="PrepaidLinksHelp_Create">Bir tutar seçin ve cüzdanınızdaki ZEC ya da başka bir kripto ile ödeyin. Başka bir kripto önce ZEC\'e takas edilir. ZEC, yalnızca kodun açabildiği yeni ve özel bir cüzdana gider; alıcı tutarın tamamını alsın diye kullanım ücreti için 0,0001 ZEC eklenir. Bağlantı ödendikten sonra kodu veya QR\'ını paylaşın.</string>
     <string name="PrepaidLinksHelp_RedeemTitle">Bağlantıyı kullanma</string>
-    <string name="PrepaidLinksHelp_Redeem">Kullan\'a dokunup QR\'ı tarayın ya da önce kodu kopyalayın. Fonlar blokzincirde 10 onaydan sonra, genellikle ödemeden birkaç dakika sonra kullanılabilir. Bu cüzdana alabilir ya da ZEC\'i bir Zcash adına gönderebilirsiniz.</string>
+    <string name="PrepaidLinksHelp_Redeem">Kullan\'a dokunun, ardından QR\'ı tarayın ya da kopyaladığınız kodu kullanmak için Yapıştır\'a dokunun. Fonlar blokzincirde 10 onaydan sonra, genellikle ödemeden birkaç dakika sonra kullanılabilir. Bu cüzdana alabilir ya da ZEC\'i bir Zcash adına gönderebilirsiniz.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Kodu güvende tutma</string>
     <string name="PrepaidLinksHelp_Safety">Kod paranın kendisidir: kodu olan herkes bağlantıyı kullanabilir. Yalnızca kime yönelikse onunla paylaşın. Kullanılana kadar kendi cüzdanınıza geri alabilirsiniz.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Ücretler</string>

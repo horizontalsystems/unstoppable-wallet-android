@@ -2115,7 +2115,7 @@
     <string name="PrepaidLinksHelp_CreateTitle">Créer un lien</string>
     <string name="PrepaidLinksHelp_Create">Choisissez un montant et payez en ZEC ou avec une autre crypto de votre portefeuille. Une autre crypto est d\'abord échangée contre des ZEC. Les ZEC vont dans un nouveau portefeuille privé que seul le code peut ouvrir, avec 0,0001 ZEC de plus pour les frais d\'encaissement, afin que le destinataire reçoive le montant complet. Partagez le code ou son QR une fois le lien payé.</string>
     <string name="PrepaidLinksHelp_RedeemTitle">Encaisser un lien</string>
-    <string name="PrepaidLinksHelp_Redeem">Touchez Encaisser et scannez le QR, ou copiez d\'abord le code. Les fonds peuvent être encaissés après 10 confirmations sur la blockchain, généralement quelques minutes après le paiement. Vous pouvez encaisser dans ce portefeuille ou envoyer les ZEC à un nom Zcash.</string>
+    <string name="PrepaidLinksHelp_Redeem">Touchez Encaisser, puis scannez le QR ou touchez Coller pour utiliser un code copié. Les fonds peuvent être encaissés après 10 confirmations sur la blockchain, généralement quelques minutes après le paiement. Vous pouvez encaisser dans ce portefeuille ou envoyer les ZEC à un nom Zcash.</string>
     <string name="PrepaidLinksHelp_SafetyTitle">Protéger le code</string>
     <string name="PrepaidLinksHelp_Safety">Le code est l\'argent : quiconque le possède peut encaisser le lien. Ne le partagez qu\'avec la personne à qui il est destiné. Tant qu\'il n\'est pas encaissé, vous pouvez l\'encaisser dans votre propre portefeuille.</string>
     <string name="PrepaidLinksHelp_FeesTitle">Frais</string>
