@@ -55,4 +55,13 @@ class PrepaidLinkTextTest {
     fun forDisplay_ofOnlyInvisibleText_isNull() {
         assertNull(PrepaidLinkText.forDisplay(" \u202E\n "))
     }
+
+    @Test
+    fun fits_countsTheEncodedLength() {
+        assertTrue(PrepaidLinkText.fits("a".repeat(PrepaidLinkText.MAX_ENCODED_LENGTH)))
+        assertTrue(!PrepaidLinkText.fits("a".repeat(PrepaidLinkText.MAX_ENCODED_LENGTH + 1)))
+        // Each Cyrillic letter is two UTF-8 bytes, so six encoded characters.
+        assertTrue(PrepaidLinkText.fits("\u0436".repeat(PrepaidLinkText.MAX_ENCODED_LENGTH / 6)))
+        assertTrue(!PrepaidLinkText.fits("\u0436".repeat(PrepaidLinkText.MAX_ENCODED_LENGTH / 6 + 1)))
+    }
 }
