@@ -54,6 +54,7 @@ import io.horizontalsystems.designkit.components.HSIconButton
 import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.managers.FaqManager
 import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.core.stats.StatEvent
@@ -309,6 +310,7 @@ fun BalanceItems(
                                         }
                                     )
                                 }
+                                ChainRegistry.all.forEach { it.BalanceActionButtons(navigation) }
                             }
                         }
                     }

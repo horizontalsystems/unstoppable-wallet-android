@@ -409,6 +409,10 @@ interface ChainPlugin {
     /** Handles a deep link previously accepted by [isDeepLinkSupported]. */
     suspend fun handleDeepLink(link: String, closeApp: Boolean) = Unit
 
+    /** Extra action buttons in the Wallet tab's button row, after the built-in ones. */
+    @Composable
+    fun BalanceActionButtons(navigation: HSNavigation) = Unit
+
     /** Effects composed on the main screen (e.g. chain-specific request sheets). */
     @Composable
     fun MainScreenEffects(navigation: HSNavigation) = Unit

@@ -40,14 +40,21 @@ class PrepaidLinkRedeemViewModel(
 
     private var step: RedeemStep = RedeemStep.Checking
     private var description: String? = null
+
+    // What the sender says the link gives, an upper bound on what a confirming link shows.
+    private var statedAmount: BigDecimal? = null
     private var ready: RedeemStep.Ready? = null
     private var nameText = ""
     private var holdsWalletLock = false
+
+    // A re-check of a confirming link keeps the Pending step on screen, so it is shown by itself.
+    private var rechecking = false
 
     override fun createState() = PrepaidLinkRedeemUiState(
         step = step,
         description = description,
         nameText = nameText,
+        rechecking = rechecking,
     )
 
     init {
@@ -159,6 +166,7 @@ class PrepaidLinkRedeemViewModel(
             return
         }
         description = card.description?.let(PrepaidLinkText::forDisplay)
+        statedAmount = card.statedAmount?.toZec()
         // GiftCardRedeemers, which runs on the app's engine, is in the SDK incubator, which is
         // not a dependency; the card wallet is throwaway, so its engine does not matter.
         if (!holdsWalletLock) {
@@ -182,7 +190,11 @@ class PrepaidLinkRedeemViewModel(
     private suspend fun check(redeemer: GiftCardRedeemer) {
         do {
             if (step !is RedeemStep.Pending) update(RedeemStep.Checking)
-            attempt { withContext(Dispatchers.IO) { redeemer.check() } }
+            rechecking = true
+            emitState()
+            val result = attempt { withContext(Dispatchers.IO) { redeemer.check() } }
+            rechecking = false
+            result
                 .onSuccess { status ->
                     update(
                         when {
@@ -190,7 +202,7 @@ class PrepaidLinkRedeemViewModel(
                                 RedeemStep.Ready(status.redeemable.toZec(), status.fee.toZec()).also { ready = it }
 
                             status is GiftCardRedeemer.Status.Pending -> RedeemStep.Pending(
-                                status.balance.total.toZec(),
+                                pendingAmount(status.balance.total.toZec(), statedAmount),
                                 PrepaidLinkConfirmations.read(context, redeemer.alias, PREPAID_LINK_NETWORK),
                             )
 
@@ -262,6 +274,7 @@ data class PrepaidLinkRedeemUiState(
     val step: RedeemStep,
     val description: String?,
     val nameText: String,
+    val rechecking: Boolean,
 )
 
 data class ForwardTarget(val name: String, val address: String)
@@ -292,4 +305,13 @@ sealed interface RedeemStep {
 
 enum class RedeemError {
     InvalidLink, Expired, WrongNetwork, NoZcashWallet, NothingToRedeem, InUse, SyncFailed, NotSubmitted, Unknown
+}
+
+/**
+ * What a confirming link will give: its funds less the redeem fee, and no more than the sender
+ * stated. The exact fee is known only once the funds are spendable.
+ */
+internal fun pendingAmount(total: BigDecimal, stated: BigDecimal?): BigDecimal {
+    val afterFee = (total - PrepaidLinkAmounts.REDEEM_FEE_RESERVE).max(BigDecimal.ZERO)
+    return if (stated != null && stated.signum() > 0) stated.min(afterFee) else afterFee
 }

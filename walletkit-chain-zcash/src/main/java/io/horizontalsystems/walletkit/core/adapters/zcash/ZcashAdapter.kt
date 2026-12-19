@@ -437,6 +437,10 @@ class ZcashAdapter(
     internal val redeemDestination: Synchronizer
         get() = synchronizer
 
+    // The chain tip as last seen by the wallet: a new prepaid link's birthday height.
+    internal val networkHeight: Long?
+        get() = synchronizer.networkHeight.value?.value
+
     /**
      * Generates and returns an ephemeral transparent address for one-time use.
      * Used for receiving swaps from decentralized exchanges or other single-use scenarios.

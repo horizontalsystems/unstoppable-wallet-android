@@ -6,6 +6,10 @@ import java.net.URLDecoder
 internal object PrepaidLinkText {
 
     const val MAX_LENGTH = 200
+
+    // A message of non-Latin letters or emoji encodes to several times its length, so the limit is
+    // on the encoded form, which is what lengthens the code and thickens its QR.
+    const val MAX_ENCODED_LENGTH = 300
     private const val ASCII_LIMIT = 0x80
     private const val BYTE_MASK = 0xff
 
@@ -23,6 +27,9 @@ internal object PrepaidLinkText {
             if (value < ASCII_LIMIT && char.isLetterOrDigit()) append(char) else append("%%%02X".format(value))
         }
     }
+
+    /** Whether [text], trimmed, fits in a code as a message. */
+    fun fits(text: String): Boolean = encode(text.trim()).length <= MAX_ENCODED_LENGTH
 
     /** The text of percent-encoded [encoded]; a literal '+' stays a '+'. Null when it is not valid. */
     fun decode(encoded: String): String? = runCatching {

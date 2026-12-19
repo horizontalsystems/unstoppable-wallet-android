@@ -5,6 +5,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import io.horizontalsystems.designkit.components.ButtonVariant
+import io.horizontalsystems.walletkit.modules.balance.ui.BalanceActionButton
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
@@ -31,6 +36,9 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinkDetector
 import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinkRedeemPage
 import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinkRedeemRequests
+import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinksCell
+import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinksPage
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import kotlinx.coroutines.runBlocking
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.address.IAddressHandler
@@ -235,6 +243,24 @@ class ZcashChainPlugin(
                 navigation.slideFromRight(PrepaidLinkRedeemPage)
             }
         }
+    }
+
+    @Composable
+    override fun BalanceActionButtons(navigation: HSNavigation) {
+        if (App.walletManager.activeWallets.any { it.token.blockchainType == BlockchainType.Zcash }) {
+            BalanceActionButton(
+                variant = ButtonVariant.Secondary,
+                icon = R.drawable.link_24,
+                title = stringResource(R.string.PrepaidLinks_Title),
+                modifier = Modifier.testTag(TestTags.BALANCE_PREPAID_LINKS),
+                onClick = { navigation.slideFromRight(PrepaidLinksPage) },
+            )
+        }
+    }
+
+    @Composable
+    override fun TokenBalanceExtraCells(wallet: Wallet, navigation: HSNavigation) {
+        PrepaidLinksCell(navigation)
     }
 
     override fun addressHandlers(): List<IAddressHandler> = listOf(addressHandler)

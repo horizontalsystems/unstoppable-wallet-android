@@ -51,6 +51,7 @@ internal fun PrepaidLinkRedeemScreen(navigation: HSNavigation, viewModel: Prepai
                 ) {
                     RedeemButton(
                         step = viewModel.uiState.step,
+                        rechecking = viewModel.uiState.rechecking,
                         onRedeem = viewModel::onClickRedeem,
                         onCheckAgain = viewModel::onClickCheckAgain,
                         onForward = viewModel::onForward,
@@ -258,6 +259,7 @@ private val finalErrors = setOf(
 @Composable
 private fun RedeemButton(
     step: RedeemStep,
+    rechecking: Boolean,
     onRedeem: () -> Unit,
     onCheckAgain: () -> Unit,
     onForward: (ForwardAction) -> Unit,
@@ -310,7 +312,8 @@ private fun RedeemButton(
         else -> HSButton(
             modifier = modifier.testTag(TestTags.PREPAID_LINK_REDEEM_CHECK_AGAIN),
             title = stringResource(R.string.PrepaidLinkRedeem_CheckAgain),
-            enabled = step != RedeemStep.Checking,
+            enabled = step != RedeemStep.Checking && !rechecking,
+            loadingIndicator = rechecking,
             onClick = onCheckAgain,
         )
     }

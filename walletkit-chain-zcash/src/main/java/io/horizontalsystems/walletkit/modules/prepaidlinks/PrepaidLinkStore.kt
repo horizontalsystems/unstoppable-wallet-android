@@ -1,0 +1,81 @@
+package io.horizontalsystems.walletkit.modules.prepaidlinks
+
+import android.content.Context
+import com.google.gson.Gson
+import io.horizontalsystems.walletkit.IEncryptionManager
+import io.horizontalsystems.walletkit.core.App
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/** A prepaid link this wallet created. [link] holds the key that spends it. */
+data class PrepaidLinkRecord(
+    val id: String,
+    val link: String,
+    val address: String,
+    val amount: String,
+    val description: String?,
+    val createdAt: Long,
+    val state: PrepaidLinkState,
+    val fundingTxId: String? = null,
+    // The ZEC network fee of the funding transaction.
+    val networkFee: String? = null,
+)
+
+enum class PrepaidLinkState {
+    // Saved before its funding was handed to the network, with no clear outcome yet.
+    Sending,
+
+    // The funding transaction is broadcast: the code can be shared.
+    Funded,
+
+    // The wallet reported the funding as not sent. The key is kept in case funds arrive anyway.
+    NotSent,
+}
+
+/**
+ * Created prepaid links, each encrypted with the app's key store key. A link is saved before its
+ * funding is sent, so its key survives a crash between broadcasting and showing the code.
+ */
+class PrepaidLinkStore(context: Context, private val encryption: IEncryptionManager) {
+
+    private val preferences = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+    private val gson = Gson()
+    private val _version = MutableStateFlow(0)
+
+    /** Changes on every write, so screens know to read the records again. */
+    val version: StateFlow<Int> = _version.asStateFlow()
+
+    @Synchronized
+    fun save(record: PrepaidLinkRecord) {
+        val encrypted = encryption.encrypt(gson.toJson(record))
+        // commit, not apply: the record must be on disk before the caller broadcasts.
+        check(preferences.edit().putString(KEY_PREFIX + record.id, encrypted).commit())
+        _version.value++
+    }
+
+    @Synchronized
+    fun get(id: String): PrepaidLinkRecord? = preferences.getString(KEY_PREFIX + id, null)?.let(::decode)
+
+    @Synchronized
+    fun all(): List<PrepaidLinkRecord> = preferences.all
+        .filterKeys { it.startsWith(KEY_PREFIX) }
+        .values
+        .mapNotNull { (it as? String)?.let(::decode) }
+        .sortedByDescending { it.createdAt }
+
+    @Synchronized
+    fun update(id: String, transform: (PrepaidLinkRecord) -> PrepaidLinkRecord) {
+        get(id)?.let { save(transform(it)) }
+    }
+
+    private fun decode(encrypted: String): PrepaidLinkRecord? =
+        runCatching { gson.fromJson(encryption.decrypt(encrypted), PrepaidLinkRecord::class.java) }.getOrNull()
+
+    companion object {
+        private const val PREFERENCES = "prepaid_links"
+        private const val KEY_PREFIX = "link_"
+
+        val instance by lazy { PrepaidLinkStore(App.instance, App.encryptionManager) }
+    }
+}
