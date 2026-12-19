@@ -48,7 +48,8 @@ internal fun PrepaidLinkShareCode(code: String, message: String?, qrShown: Boole
         CodeActions(code, message)
         VSpacer(24.dp)
         if (qrShown) {
-            CodeQr(code)
+            // The QR holds an app-scheme link so a phone camera opens the app; see docs/prepaid-links-real-links.md.
+            CodeQr(PrepaidLinkCode.toAppLink(code, stringResource(R.string.DeeplinkScheme)) ?: code)
             VSpacer(16.dp)
             Text(
                 modifier = Modifier.testTag(TestTags.PREPAID_LINK_SHARE_CODE),
@@ -72,8 +73,8 @@ internal fun PrepaidLinkShareCode(code: String, message: String?, qrShown: Boole
 }
 
 @Composable
-private fun CodeQr(code: String) {
-    val qrPainter = rememberQrCodePainter(code) {
+private fun CodeQr(content: String) {
+    val qrPainter = rememberQrCodePainter(content) {
         errorCorrectionLevel = QrErrorCorrectionLevel.Medium
     }
     Box(

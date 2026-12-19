@@ -28,12 +28,14 @@ import java.math.BigDecimal
 class PrepaidLinkRedeemViewModel(
     private val context: Context,
     private val link: String?,
-    private val adapter: ZcashAdapter?,
+    private val hasZcashWallet: suspend () -> Boolean,
+    private val findAdapter: () -> ZcashAdapter?,
     private val endpoint: LightWalletEndpoint,
     private val isTorEnabled: Boolean,
     private val znsResolver: ZnsResolver,
 ) : ViewModelUiState<PrepaidLinkRedeemUiState>() {
 
+    private var adapter: ZcashAdapter? = null
     private var card: GiftCard? = null
     private var redeemer: GiftCardRedeemer? = null
     private var job: Job? = null
@@ -148,6 +150,7 @@ class PrepaidLinkRedeemViewModel(
     private suspend fun open() {
         update(RedeemStep.Checking)
         val link = link
+        if (link != null) adapter = awaitAdapter(hasZcashWallet, findAdapter)
         when {
             // The link is handed over in memory once, so a restored page has none.
             link == null -> update(RedeemStep.Failed(RedeemError.Expired))
@@ -256,6 +259,27 @@ class PrepaidLinkRedeemViewModel(
 }
 
 private const val LOCK_WAIT_MS = 30_000L
+// A link opened from a camera can cold-start the app: the adapter is built just after the wallets load.
+private const val ADAPTER_WAIT_MS = 15_000L
+private const val ADAPTER_POLL_MS = 500L
+
+/** Null at once without a Zcash wallet; otherwise the adapter once [find] has it, or null after [timeoutMs]. */
+internal suspend fun <T : Any> awaitAdapter(
+    hasWallet: suspend () -> Boolean,
+    find: () -> T?,
+    timeoutMs: Long = ADAPTER_WAIT_MS,
+    pollMs: Long = ADAPTER_POLL_MS,
+): T? {
+    if (!hasWallet()) return null
+    return withTimeoutOrNull(timeoutMs) {
+        var found = find()
+        while (found == null) {
+            delay(pollMs)
+            found = find()
+        }
+        found
+    }
+}
 
 // By prefix only: mainnet unified and Sapling addresses. A transparent one would make the redemption
 // public; a unified address holding only a transparent receiver is rare and not caught here.

@@ -8,6 +8,8 @@ package io.horizontalsystems.walletkit.modules.prepaidlinks
 object PrepaidLinkCode {
 
     private const val SEPARATOR = ":"
+    // An app-scheme link opens the app from a phone camera: `<scheme>://prepaid#<ZIP 324 fragment>`.
+    private const val APP_LINK_PATH = "prepaid"
     private val codePattern = Regex(
         "^(${PrepaidLinkBuilder.KEY_HRP}1[a-z0-9]+)$SEPARATOR(\\d+)(?:$SEPARATOR([A-Za-z0-9%]+))?$",
         RegexOption.IGNORE_CASE,
@@ -24,6 +26,10 @@ object PrepaidLinkCode {
             ?.let { "$SEPARATOR${PrepaidLinkText.encode(it)}" }.orEmpty()
         return if (key != null && height != null) "${key.lowercase()}$SEPARATOR$height$message" else null
     }
+
+    /** [code] as a link on the app's own [scheme], or null when [toLink] rejects it. */
+    fun toAppLink(code: String, scheme: String): String? =
+        toLink(code)?.let { "$scheme://$APP_LINK_PATH#${it.substringAfter('#')}" }
 
     /** The https link of [code], or null when it is no code or its key fails its checksum. */
     fun toLink(code: String): String? {
