@@ -112,6 +112,17 @@ class AddressUriParser(private val blockchainType: BlockchainType?, private val 
             // optional parameter may come without a value, and empty components are skipped.
             // A parameter may occur only once: with `amount=1&amount=100` the wallet cannot
             // know which amount was meant.
+            // `schemeSpecificPart` is already percent-decoded, so `amount=1%30` would read as 10.
+            // ZIP-321 allows percent-encoding only in `qchar` values (label, message, unknown
+            // parameters), never in names, addresses, amounts or memos: check the raw text.
+            val rawQuery = uri.rawSchemeSpecificPart.substringAfter('?', "")
+            for (component in rawQuery.split("&")) {
+                val key = component.substringBefore('=')
+                if ('%' in key) return AddressUriResult.WrongUri
+                if ('%' in component.substringAfter('=', "") && key in zip321NonQcharKeys) {
+                    return AddressUriResult.WrongUri
+                }
+            }
             val seenKeys = mutableSetOf<String>()
             for (component in query.split("&")) {
                 if (component.isEmpty()) continue
@@ -189,6 +200,8 @@ class AddressUriParser(private val blockchainType: BlockchainType?, private val 
     }
 
     // ZIP-321 memo: base64url (RFC 4648 §5) without padding, at most 512 bytes, read as UTF-8 text
+    private val zip321NonQcharKeys = setOf("address", "amount", "memo")
+
     private fun decodeZcashMemo(encoded: String): String? =
         encoded.takeIf { base64UrlRegex.matches(it) }
             ?.let { runCatching { Base64.getUrlDecoder().decode(it) }.getOrNull() }

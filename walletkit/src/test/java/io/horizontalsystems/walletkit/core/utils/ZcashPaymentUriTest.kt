@@ -154,6 +154,18 @@ class ZcashPaymentUriTest {
     }
 
     @Test
+    fun percentEncoding_isRejectedInNamesAddressesAmountsAndMemos() {
+        // decoded, `1%30` would read as 10 ZEC
+        assertRejected("zcash:$sapling?amount=1%30")
+        assertRejected("zcash:?address=%7A$sapling")
+        assertRejected("zcash:$sapling?amount=1&%6Demo=YQ")
+        val uri = parse("zcash:$sapling?amount=1&message=Thank%20you")
+        assertEquals("Thank you", uri.value<String>(AddressUri.Field.Message))
+        // an unknown optional parameter is a qchar value too
+        parse("zcash:$sapling?amount=1&futureparam=a%20b")
+    }
+
+    @Test
     fun txDescription_isNotAZcashMemo() {
         val uri = parse("zcash:$sapling?tx_description=reference")
         assertNull(uri.value<String>(AddressUri.Field.Memo))
