@@ -1,6 +1,10 @@
 package io.horizontalsystems.walletkit.chain.zcash
 
 import android.content.Context
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
@@ -29,10 +33,14 @@ import io.horizontalsystems.walletkit.modules.address.IAddressHandler
 import io.horizontalsystems.walletkit.modules.blockchainsettings.BlockchainSettingsModule
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.AbstractSendTransactionService
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceZcash
+import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.receive.ReceivePage
 import io.horizontalsystems.walletkit.modules.receive.ZcashAddressTypeSelectPage
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
+import io.horizontalsystems.walletkit.modules.zcashgiftcard.GiftCardInbox
+import io.horizontalsystems.walletkit.modules.zcashgiftcard.GiftCardLink
+import io.horizontalsystems.walletkit.modules.zcashgiftcard.ZcashGiftCardRedeemPage
 import io.horizontalsystems.walletkit.modules.zcashmigration.ZcashMigrationPage
 import io.horizontalsystems.walletkit.modules.zcashnetwork.ZcashNetworkPage
 import io.horizontalsystems.marketkit.models.BlockchainType
@@ -291,6 +299,22 @@ class ZcashChainPlugin(
             ReceivePage(ReceivePage.Input(wallet, entryPoint, isTransparentAddress = false))
         } else {
             ZcashAddressTypeSelectPage(ZcashAddressTypeSelectPage.Input(wallet, entryPoint))
+        }
+    }
+
+    // A ZIP 324 gift link (or a legacy payment link) made by another wallet, scanned or opened
+    // as a deep link: the redeem page takes it from the inbox, never from saved navigation state
+    override fun isDeepLinkSupported(link: String, fromScanner: Boolean): Boolean = GiftCardLink.parse(link) != null
+
+    override suspend fun handleDeepLink(link: String, closeApp: Boolean) {
+        GiftCardLink.parse(link)?.let(GiftCardInbox::put)
+    }
+
+    @Composable
+    override fun MainScreenEffects(navigation: HSNavigation) {
+        val giftCard by GiftCardInbox.pending.collectAsState()
+        LaunchedEffect(giftCard) {
+            if (giftCard != null) navigation.slideFromRight(ZcashGiftCardRedeemPage)
         }
     }
 

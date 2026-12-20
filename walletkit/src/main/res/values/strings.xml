@@ -466,6 +466,17 @@
     <string name="Balance_Zcash_Migration_Description">Zcash has upgraded to a new shielded pool. Your shielded balance must be migrated to that new pool to remain fully anonymous in future transactions.\n\nPlease note that migration transactions aren\'t fully anonymous and expose the amounts involved.\n\nTo maintain a high level of privacy you may consider using VPN or TOR when making migration transactions.</string>
     <string name="Balance_Zcash_Migration_Migrate">Migrate</string>
     <string name="Zcash_Migration_Confirm_Title">Confirm Migration</string>
+    <string name="Zcash_GiftCard_Title">Redeem Gift Link</string>
+    <string name="Zcash_GiftCard_NoWallet">Add a Zcash wallet to this account to redeem the link.</string>
+    <string name="Zcash_GiftCard_Check">Check Again</string>
+    <string name="Zcash_GiftCard_Checking">Checking the link\'s balance…</string>
+    <string name="Zcash_GiftCard_Empty">Nothing to redeem: the link was not funded yet or was already redeemed.</string>
+    <string name="Zcash_GiftCard_Pending">%1$s ZEC is waiting for confirmations.</string>
+    <string name="Zcash_GiftCard_Ready">You receive %1$s ZEC (fee %2$s ZEC).</string>
+    <string name="Zcash_GiftCard_Redeem">Redeem to This Wallet</string>
+    <string name="Zcash_GiftCard_Redeeming">Redeeming…</string>
+    <string name="Zcash_GiftCard_Redeemed">Sent to your wallet. Transaction: %1$s</string>
+    <string name="Zcash_GiftCard_Failed">Could not redeem the link (%1$s).</string>
     <string name="Transactions_Migrate">Migrate</string>
     <string name="Transactions_Migrate_ToIronwood">to Ironwood</string>
     <string name="Zcash_Migration_PubliclyVisible_Title">Publicly Visible Amount</string>
