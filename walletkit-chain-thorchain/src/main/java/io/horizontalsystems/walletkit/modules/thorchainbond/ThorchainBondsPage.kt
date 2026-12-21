@@ -16,6 +16,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -31,6 +32,7 @@ import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.ConcealOnScroll
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
@@ -100,14 +102,14 @@ private fun ThorchainBondsScreen(
                 // Bonding needs a node that has whitelisted this address. The list is where
                 // to find one and ask; the address entry is for a node arranged elsewhere.
                 HSButton(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_FIND_NODE),
                     title = stringResource(R.string.Thorchain_Bond_FindNode),
                     onClick = { navigation.slideFromRight(ThorchainBondNodesPage(wallet)) }
                 )
                 if (uiState.canAct) {
                     VSpacer(12.dp)
                     HSButton(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_ENTER_NODE),
                         title = stringResource(R.string.Thorchain_Bond_EnterNode),
                         variant = ButtonVariant.Secondary,
                         onClick = { open(BondAction.Bond, null) }
@@ -130,7 +132,7 @@ private fun ThorchainBondsScreen(
                             CellMiddleInfo(eyebrow = stringResource(R.string.Transactions_Bonded).hs)
                         },
                         right = {
-                            CellRightInfo(title = uiState.total.hs)
+                            CellRightInfo(title = uiState.total.hs, modifier = Modifier.testTag(TestTags.THORCHAIN_BONDS_TOTAL))
                         },
                         backgroundColor = ComposeAppTheme.colors.lawrence,
                     )
@@ -143,7 +145,7 @@ private fun ThorchainBondsScreen(
                             CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_Earned).hs)
                         },
                         right = {
-                            CellRightInfo(title = uiState.earned.hs)
+                            CellRightInfo(title = uiState.earned.hs, modifier = Modifier.testTag(TestTags.THORCHAIN_BONDS_EARNED))
                         },
                         backgroundColor = ComposeAppTheme.colors.lawrence,
                     )
@@ -156,7 +158,7 @@ private fun ThorchainBondsScreen(
                             CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_NextReward).hs)
                         },
                         right = {
-                            CellRightInfo(title = uiState.nextReward.hs)
+                            CellRightInfo(title = uiState.nextReward.hs, modifier = Modifier.testTag(TestTags.THORCHAIN_BONDS_NEXT_REWARD))
                         },
                         backgroundColor = ComposeAppTheme.colors.lawrence,
                     )
@@ -169,7 +171,7 @@ private fun ThorchainBondsScreen(
                             CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_NetApr).hs)
                         },
                         right = {
-                            CellRightInfo(title = uiState.netApr.hs)
+                            CellRightInfo(title = uiState.netApr.hs, modifier = Modifier.testTag(TestTags.THORCHAIN_BONDS_NET_APR))
                         },
                         backgroundColor = ComposeAppTheme.colors.lawrence,
                     )
@@ -192,6 +194,7 @@ private fun ThorchainBondsScreen(
                         onConceal = { if (revealed == bond.nodeAddress) revealed = null },
                         actions = {
                             HSCellButton(
+                                modifier = Modifier.testTag(TestTags.thorchainBondsNodeHide(bond.nodeAddress)),
                                 icon = painterResource(R.drawable.eye_off_24),
                                 contentDescription = stringResource(R.string.Button_Hide),
                                 onClick = {
@@ -220,6 +223,7 @@ private fun ThorchainBondsScreen(
                                             CellRightInfo(title = bond.amount.hs)
                                         }
                                     },
+                                    modifier = Modifier.testTag(TestTags.thorchainBondsNode(bond.nodeAddress)),
                                     backgroundColor = ComposeAppTheme.colors.lawrence,
                                     onClick = if (uiState.canAct) {
                                         {
@@ -250,6 +254,7 @@ private fun ThorchainBondsScreen(
                                     titleSubheadSb = stringResource(R.string.Button_Show).hs(color = ComposeAppTheme.colors.jacob),
                                 )
                             },
+                            modifier = Modifier.testTag(TestTags.THORCHAIN_BONDS_SHOW_HIDDEN),
                             backgroundColor = ComposeAppTheme.colors.lawrence,
                             onClick = viewModel::onShowHidden,
                         )
@@ -273,6 +278,7 @@ private fun ThorchainBondsScreen(
                             right = {
                                 CellRightNavigation(subtitle = request.amount.hs(color = ComposeAppTheme.colors.leah))
                             },
+                            modifier = Modifier.testTag(TestTags.thorchainBondsRequest(request.nodeAddress)),
                             backgroundColor = ComposeAppTheme.colors.lawrence,
                             onClick = {
                                 // an approved request is waiting for its bond; any other is
@@ -346,12 +352,12 @@ private fun ThorchainBondsScreen(
             }
             ButtonsStack {
                 HSButton(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_SHEET_BOND_MORE),
                     title = stringResource(R.string.Thorchain_Bond_BondMore),
                     onClick = { close { open(BondAction.Bond, bond.nodeAddress) } }
                 )
                 HSButton(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_SHEET_UNBOND),
                     title = stringResource(R.string.Transactions_Unbond),
                     variant = ButtonVariant.Secondary,
                     onClick = { close { open(BondAction.Unbond, bond.nodeAddress) } }

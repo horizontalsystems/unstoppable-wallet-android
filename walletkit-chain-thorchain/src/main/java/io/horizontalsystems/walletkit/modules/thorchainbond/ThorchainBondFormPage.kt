@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -22,6 +23,7 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.send.v2.SendAddressPage
 import io.horizontalsystems.walletkit.serializers.BigDecimalSerializer
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.AlertCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
@@ -96,7 +98,7 @@ private fun ThorchainBondFormScreen(
         bottomBar = {
             ButtonsGroupVertical {
                 HSButton(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BOND_FORM_NEXT),
                     title = buttonTitle,
                     loadingIndicator = uiState.nodeLoading,
                     enabled = uiState.canProceed,
@@ -123,6 +125,8 @@ private fun ThorchainBondFormScreen(
                 },
                 onClearClick = { viewModel.onEnterAmount(null) },
                 showClear = uiState.amount != null,
+                percentTestTag = TestTags::thorchainBondFormPercent,
+                clearTestTag = TestTags.THORCHAIN_BOND_FORM_CLEAR,
             )
             TokenAmountInput(
                 token = token,
@@ -135,6 +139,7 @@ private fun ThorchainBondFormScreen(
                 onFiatValueChange = viewModel::onEnterFiatAmount,
                 amountExceedsBalance = uiState.error == BondError.InsufficientBalance,
                 onTokenClick = null,
+                amountInputModifier = Modifier.testTag(TestTags.THORCHAIN_BOND_FORM_AMOUNT_INPUT),
             )
             NodeRow(
                 nodeAddress = uiState.nodeAddress,
@@ -143,7 +148,9 @@ private fun ThorchainBondFormScreen(
             )
             bondErrorText(uiState.error, token.decimals)?.let {
                 AlertCard(
-                    modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
+                    modifier = Modifier
+                        .padding(start = 16.dp, top = 16.dp, end = 16.dp)
+                        .testTag(TestTags.THORCHAIN_BOND_FORM_ERROR),
                     format = AlertFormat.Inline,
                     type = AlertType.Critical,
                     text = it,
@@ -170,14 +177,19 @@ private fun NodeRow(
                 )
             },
             right = onClick?.let { { CellRightNavigation() } },
+            modifier = Modifier.testTag(TestTags.THORCHAIN_BOND_FORM_NODE),
             backgroundColor = ComposeAppTheme.colors.lawrence,
             onClick = onClick,
         )
     }
     // the same rows, under the same names, as the node's own page
     node?.let {
-        InfoRow(R.string.Thorchain_Bond_Node_Status, stringResource(it.status.title))
-        InfoRow(R.string.Thorchain_Bond_Node_OperatorFee, "${it.operatorFeePercent.stripTrailingZeros().toPlainString()}%")
+        InfoRow(R.string.Thorchain_Bond_Node_Status, stringResource(it.status.title), TestTags.THORCHAIN_BOND_FORM_NODE_STATUS)
+        InfoRow(
+            title = R.string.Thorchain_Bond_Node_OperatorFee,
+            value = "${it.operatorFeePercent.stripTrailingZeros().toPlainString()}%",
+            valueTestTag = TestTags.THORCHAIN_BOND_FORM_OPERATOR_FEE,
+        )
     }
 }
 

@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -27,6 +28,7 @@ import io.horizontalsystems.walletkit.modules.send.SendConfirmationScreen
 import io.horizontalsystems.walletkit.modules.send.rememberConfirmationData
 import io.horizontalsystems.walletkit.ui.compose.components.ListErrorView
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.AlertCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
@@ -98,7 +100,7 @@ private fun ThorchainWhitelistRequestScreen(
             {
                 ButtonsGroupVertical {
                     HSButton(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_NEXT),
                         title = buttonTitle,
                         enabled = uiState.canProceed,
                         onClick = {
@@ -136,6 +138,8 @@ private fun ThorchainWhitelistRequestScreen(
                     },
                     onClearClick = { viewModel.onEnterAmount(null) },
                     showClear = uiState.amount != null,
+                    percentTestTag = TestTags::thorchainWhitelistRequestPercent,
+                    clearTestTag = TestTags.THORCHAIN_WHITELIST_REQUEST_CLEAR,
                 )
                 TokenAmountInput(
                     token = token,
@@ -148,6 +152,7 @@ private fun ThorchainWhitelistRequestScreen(
                     onFiatValueChange = viewModel::onEnterFiatAmount,
                     amountExceedsBalance = false,
                     onTokenClick = null,
+                    amountInputModifier = Modifier.testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_AMOUNT_INPUT),
                 )
                 minBond?.let {
                     BoxBordered(bottom = true) {
@@ -158,6 +163,7 @@ private fun ThorchainWhitelistRequestScreen(
                             right = {
                                 CellRightInfo(title = it.hs)
                             },
+                            modifier = Modifier.testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_MIN_BOND),
                             backgroundColor = ComposeAppTheme.colors.lawrence,
                             // the minimum is what most requests ask for
                             onClick = {
@@ -169,7 +175,9 @@ private fun ThorchainWhitelistRequestScreen(
                 }
                 requestErrorText(uiState.error, token.decimals)?.let {
                     AlertCard(
-                        modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
+                        modifier = Modifier
+                            .padding(start = 16.dp, top = 16.dp, end = 16.dp)
+                            .testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_ERROR),
                         format = AlertFormat.Inline,
                         type = AlertType.Critical,
                         text = it,
@@ -177,7 +185,9 @@ private fun ThorchainWhitelistRequestScreen(
                 }
                 if (uiState.exceedsBalance && uiState.error == null) {
                     AlertCard(
-                        modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
+                        modifier = Modifier
+                            .padding(start = 16.dp, top = 16.dp, end = 16.dp)
+                            .testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_WARNING),
                         format = AlertFormat.Inline,
                         type = AlertType.Caution,
                         text = stringResource(R.string.Thorchain_Bond_Request_ExceedsBalance),

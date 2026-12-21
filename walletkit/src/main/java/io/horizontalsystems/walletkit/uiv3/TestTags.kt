@@ -378,6 +378,52 @@ object TestTags {
 
     const val MARKET_FAVORITES_EDIT = "market_favorites_edit"
     fun marketFavoritesMoveUp(coinUid: String) = "market_favorites_move_up_$coinUid"
+
+    // THORChain node bonding. A node is picked by its address: names are the operator's to change.
+    const val TOKEN_BONDED = "token_bonded"
+
+    const val THORCHAIN_BONDS_TOTAL = "thorchain_bonds_total"
+    const val THORCHAIN_BONDS_EARNED = "thorchain_bonds_earned"
+    const val THORCHAIN_BONDS_NEXT_REWARD = "thorchain_bonds_next_reward"
+    const val THORCHAIN_BONDS_NET_APR = "thorchain_bonds_net_apr"
+    fun thorchainBondsNode(nodeAddress: String) = "thorchain_bonds_node_$nodeAddress"
+    fun thorchainBondsNodeHide(nodeAddress: String) = "thorchain_bonds_node_hide_$nodeAddress"
+    const val THORCHAIN_BONDS_SHOW_HIDDEN = "thorchain_bonds_show_hidden"
+    fun thorchainBondsRequest(nodeAddress: String) = "thorchain_bonds_request_$nodeAddress"
+    const val THORCHAIN_BONDS_FIND_NODE = "thorchain_bonds_find_node"
+    const val THORCHAIN_BONDS_ENTER_NODE = "thorchain_bonds_enter_node"
+    const val THORCHAIN_BONDS_SHEET_BOND_MORE = "thorchain_bonds_sheet_bond_more"
+    const val THORCHAIN_BONDS_SHEET_UNBOND = "thorchain_bonds_sheet_unbond"
+
+    fun thorchainBondNodesItem(nodeAddress: String) = "thorchain_bond_nodes_item_$nodeAddress"
+
+    const val THORCHAIN_BOND_NODE_COPY_ADDRESS = "thorchain_bond_node_copy_address"
+    const val THORCHAIN_BOND_NODE_STATUS = "thorchain_bond_node_status"
+    const val THORCHAIN_BOND_NODE_OPERATOR_FEE = "thorchain_bond_node_operator_fee"
+    const val THORCHAIN_BOND_NODE_MIN_BOND = "thorchain_bond_node_min_bond"
+    const val THORCHAIN_BOND_NODE_TOTAL_BOND = "thorchain_bond_node_total_bond"
+    const val THORCHAIN_BOND_NODE_TARGET_BOND = "thorchain_bond_node_target_bond"
+    const val THORCHAIN_BOND_NODE_PROFILE = "thorchain_bond_node_profile"
+    const val THORCHAIN_BOND_NODE_BOND = "thorchain_bond_node_bond"
+    const val THORCHAIN_BOND_NODE_REQUEST = "thorchain_bond_node_request"
+    const val THORCHAIN_BOND_NODE_REQUEST_PENDING = "thorchain_bond_node_request_pending"
+
+    const val THORCHAIN_BOND_FORM_AMOUNT_INPUT = "thorchain_bond_form_amount_input"
+    fun thorchainBondFormPercent(percent: Int) = "thorchain_bond_form_percent_$percent"
+    const val THORCHAIN_BOND_FORM_CLEAR = "thorchain_bond_form_clear"
+    const val THORCHAIN_BOND_FORM_NODE = "thorchain_bond_form_node"
+    const val THORCHAIN_BOND_FORM_NODE_STATUS = "thorchain_bond_form_node_status"
+    const val THORCHAIN_BOND_FORM_OPERATOR_FEE = "thorchain_bond_form_operator_fee"
+    const val THORCHAIN_BOND_FORM_ERROR = "thorchain_bond_form_error"
+    const val THORCHAIN_BOND_FORM_NEXT = "thorchain_bond_form_next"
+
+    const val THORCHAIN_WHITELIST_REQUEST_AMOUNT_INPUT = "thorchain_whitelist_request_amount_input"
+    fun thorchainWhitelistRequestPercent(percent: Int) = "thorchain_whitelist_request_percent_$percent"
+    const val THORCHAIN_WHITELIST_REQUEST_CLEAR = "thorchain_whitelist_request_clear"
+    const val THORCHAIN_WHITELIST_REQUEST_MIN_BOND = "thorchain_whitelist_request_min_bond"
+    const val THORCHAIN_WHITELIST_REQUEST_ERROR = "thorchain_whitelist_request_error"
+    const val THORCHAIN_WHITELIST_REQUEST_WARNING = "thorchain_whitelist_request_warning"
+    const val THORCHAIN_WHITELIST_REQUEST_NEXT = "thorchain_whitelist_request_next"
 }
 
 // Read once; previews have no App, so they get false

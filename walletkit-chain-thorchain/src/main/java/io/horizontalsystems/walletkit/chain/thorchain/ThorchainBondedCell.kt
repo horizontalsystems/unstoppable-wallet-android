@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
@@ -12,6 +14,7 @@ import io.horizontalsystems.walletkit.core.adapters.ThorchainAdapter
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainBondsPage
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellPrimary
@@ -56,6 +59,7 @@ internal fun ThorchainBondedCell(
                     subtitle = amount.hs(color = ComposeAppTheme.colors.leah)
                 )
             },
+            modifier = Modifier.testTag(TestTags.TOKEN_BONDED),
             backgroundColor = ComposeAppTheme.colors.lawrence,
             onClick = {
                 navigation.slideFromRight(ThorchainBondsPage(wallet))

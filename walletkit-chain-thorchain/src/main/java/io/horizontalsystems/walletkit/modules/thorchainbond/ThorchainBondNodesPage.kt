@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -19,6 +20,7 @@ import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.ui.compose.components.HsImageCircle
 import io.horizontalsystems.walletkit.ui.compose.components.ListErrorView
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
@@ -74,6 +76,7 @@ data class ThorchainBondNodesPage(val wallet: Wallet) : HSPage() {
                                     )
                                 },
                                 right = { CellRightNavigation() },
+                                modifier = Modifier.testTag(TestTags.thorchainBondNodesItem(node.nodeAddress)),
                                 backgroundColor = ComposeAppTheme.colors.lawrence,
                                 onClick = {
                                     navigation.slideFromRight(ThorchainBondNodePage(wallet, node.nodeAddress))
