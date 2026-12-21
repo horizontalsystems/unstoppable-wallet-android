@@ -127,25 +127,25 @@ def stage_link(stage, code):
 
 # The messages are sent as Telegram HTML. The tag matches TAG_PATTERN and the
 # code is a number, so neither needs escaping.
-def title(tag, code):
-    return f"🤖 <b>F-Droid</b> · {tag} ({code})"
+def message(mark, tag, code, state, details, link):
+    summary = f"{mark} 🧩 <b>F-Droid {tag} ({code}) {state}</b>"
+    blocks = [summary, details, link] if details else [summary, link]
+    return "\n\n".join(blocks)
 
 
 def describe(stage, tag, code):
-    link = stage_link(stage, code)
-    if stage == "failed":
-        return f"❌ {title(tag, code)} failed\n{link}"
-    mark, text = {
-        "waiting": ("⏳", "Tagged, not yet picked up into fdroiddata"),
-        "queued": ("📦", "In fdroiddata, waiting for a build cycle"),
-        "built": ("✅", "Built, waiting for signing and publishing"),
-        "published": ("🚀", "Published"),
+    mark, state, details = {
+        "waiting": ("⏳", "tagged", "Not yet picked up into fdroiddata"),
+        "queued": ("⏳", "queued", "In fdroiddata, waiting for a build cycle"),
+        "built": ("⏳", "built", "Waiting for signing and publishing"),
+        "failed": ("❌", "build failed", ""),
+        "published": ("✅", "published", ""),
     }[stage]
-    return f"{title(tag, code)} {mark}\n{text}\n{link}"
+    return message(mark, tag, code, state, details, stage_link(stage, code))
 
 
 def describe_stale(stage, tag, code, days):
-    return f"⚠️ {title(tag, code)}\nIn stage '{stage}' for {days} days\n{stage_link(stage, code)}"
+    return message("⚠️", tag, code, "stuck", f'In stage "{stage}" for {days} days', stage_link(stage, code))
 
 
 def load_state(raw):

@@ -61,18 +61,15 @@ jobs:
           # Telegram action unescapes HTML entities once before it sends
           SUBJECT=$(printf '%s' "$MESSAGE" | sed -e 's/&/\&amp;amp;/g' -e 's/</\&amp;lt;/g' -e 's/>/\&amp;gt;/g')
           REPO_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          # Second line of the message: pull request, issue and author, without
-          # the first two when the commit has none
-          BYLINE="$GITHUB_ACTOR"
-          if [ -n "$ISSUE" ]; then BYLINE="<a href=\"$REPO_URL/issues/$ISSUE\">#$ISSUE</a> · $BYLINE"; fi
-          if [ -n "$PR" ]; then BYLINE="<a href=\"$REPO_URL/pull/$PR\">#$PR</a> · $BYLINE"; fi
           # A marker made per run, so that no commit title can equal it and end
           # the output early
           DETAILS_END="details_end_$(openssl rand -hex 8)"
           {
             echo "details<<$DETAILS_END"
             printf '%s\n' "$SUBJECT"
-            echo "$BYLINE"
+            if [ -n "$PR" ]; then echo "PR: <a href=\"$REPO_URL/pull/$PR\">#$PR</a>"; fi
+            if [ -n "$ISSUE" ]; then echo "Issue: <a href=\"$REPO_URL/issues/$ISSUE\">#$ISSUE</a>"; fi
+            echo "Author: $GITHUB_ACTOR"
             echo "$DETAILS_END"
           } >> $GITHUB_OUTPUT
 
@@ -127,8 +124,10 @@ jobs:
           format: html
           disable_web_page_preview: true
           message: |
-            🛠 <b>Develop</b> · ${{ needs.build.outputs.build_number }} ✅
+            ✅ 🛠 <b>Develop build ${{ needs.build.outputs.build_number }}</b>
+
             ${{ needs.build.outputs.details }}
+
             <a href="${{ needs.build.outputs.ci_testing_uri }}">Standard</a> | <a href="${{ needs.build.outputs.fdroid_testing_uri }}">F-Droid</a>
 
       - name: Notify Telegram on failure
@@ -140,6 +139,8 @@ jobs:
           format: html
           disable_web_page_preview: true
           message: |
-            ❌ 🛠 <b>Develop</b> · ${{ needs.build.outputs.build_number }} failed
+            ❌ 🛠 <b>Develop build ${{ needs.build.outputs.build_number }} failed</b>
+
             ${{ needs.build.outputs.details }}
+
             <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Run log</a>

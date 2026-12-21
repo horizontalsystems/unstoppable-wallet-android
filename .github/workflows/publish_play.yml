@@ -78,8 +78,9 @@ jobs:
           format: html
           disable_web_page_preview: true
           message: |
-            ▶️ <b>Google Play</b> · ${{ steps.ref.outputs.name }} ✅
-            ${{ github.actor }}
+            ✅ ▶️ <b>Google Play upload ${{ steps.ref.outputs.name }}</b>
+
+            Author: ${{ github.actor }}
 
       - name: Notify Telegram on failure
         if: needs.publish.result == 'failure'
@@ -90,5 +91,8 @@ jobs:
           format: html
           disable_web_page_preview: true
           message: |
-            ❌ ▶️ <b>Google Play</b> · ${{ steps.ref.outputs.name }} failed
-            ${{ github.actor }} · <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Run log</a>
+            ❌ ▶️ <b>Google Play upload ${{ steps.ref.outputs.name }} failed</b>
+
+            Author: ${{ github.actor }}
+
+            <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Run log</a>

@@ -89,8 +89,11 @@ jobs:
           format: html
           disable_web_page_preview: true
           message: |
-            🏷 <b>Release APK</b> · ${{ github.ref_name }} ✅
-            ${{ github.actor }} · <a href="${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }}">GitHub release</a>
+            ✅ 📦 <b>Release APK ${{ github.ref_name }}</b>
+
+            Author: ${{ github.actor }}
+
+            <a href="${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ github.ref_name }}">GitHub release</a>
 
       - name: Notify Telegram on failure
         if: needs.build.result == 'failure'
@@ -101,5 +104,8 @@ jobs:
           format: html
           disable_web_page_preview: true
           message: |
-            ❌ 🏷 <b>Release APK</b> · ${{ github.ref_name }} failed
-            ${{ github.actor }} · <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Run log</a>
+            ❌ 📦 <b>Release APK ${{ github.ref_name }} failed</b>
+
+            Author: ${{ github.actor }}
+
+            <a href="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}">Run log</a>
