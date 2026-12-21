@@ -33,7 +33,7 @@ import java.math.BigDecimal
 class ThorchainAdapter(
     thorchainKitWrapper: ThorchainKitWrapper,
     private val wallet: Wallet,
-) : IAdapter, IBalanceAdapter, IReceiveAdapter, ISendThorchainAdapter {
+) : IAdapter, IBalanceAdapter, IReceiveAdapter, ISendThorchainAdapter, IThorchainBondAdapter {
 
     private val thorchainKit = thorchainKitWrapper.thorchainKit
     private val coroutineScope = CoroutineScope(Dispatchers.Default)
@@ -158,7 +158,7 @@ class ThorchainAdapter(
     val bondingSupported: Boolean
         get() = isNativeCoin && thorchainKit.network.supportsBonding
 
-    val bonds: List<ThorchainBond>
+    override val bonds: List<ThorchainBond>
         get() = if (bondingSupported) thorchainKit.bonds.map { it.toThorchainBond() } else emptyList()
 
     val bondsFlow: Flow<List<ThorchainBond>>
@@ -168,7 +168,7 @@ class ThorchainAdapter(
         get() = if (bondingSupported) thorchainKit.totalBonded.toBigDecimal().movePointLeft(thorchainKit.decimals) else BigDecimal.ZERO
 
     // null when the address is not a node
-    suspend fun nodeInfo(nodeAddress: String): ThorchainNode? {
+    override suspend fun nodeInfo(nodeAddress: String): ThorchainNode? {
         val node = thorchainKit.fetchNode(Address.fromString(nodeAddress, thorchainKit.network)) ?: return null
 
         return ThorchainNode(
@@ -187,7 +187,7 @@ class ThorchainAdapter(
 
     // Both conversions are exact: an amount that is not a whole number of base units throws
     // instead of being cut, see ThorchainBondAmounts.
-    suspend fun bond(nodeAddress: String, amount: BigDecimal): String {
+    override suspend fun bond(nodeAddress: String, amount: BigDecimal): String {
         return thorchainKit.bond(
             nodeAddress = Address.fromString(nodeAddress, thorchainKit.network),
             amount = ThorchainBondAmounts.baseUnits(amount, thorchainKit.decimals),
@@ -196,7 +196,7 @@ class ThorchainAdapter(
     }
 
     // amount zero returns the whole bond
-    suspend fun unbond(nodeAddress: String, amount: BigDecimal): String {
+    override suspend fun unbond(nodeAddress: String, amount: BigDecimal): String {
         return thorchainKit.unbond(
             nodeAddress = Address.fromString(nodeAddress, thorchainKit.network),
             amount = ThorchainBondAmounts.baseUnits(amount, thorchainKit.decimals),

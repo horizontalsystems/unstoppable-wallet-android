@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.modules.thorchainbond
 
 import io.horizontalsystems.walletkit.core.ServiceState
-import io.horizontalsystems.walletkit.core.adapters.ThorchainAdapter
+import io.horizontalsystems.walletkit.core.adapters.IThorchainBondAdapter
 import io.horizontalsystems.walletkit.core.adapters.ThorchainNode
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -18,7 +18,7 @@ import java.math.BigDecimal
  * why instead of paying to find out.
  */
 class ThorchainBondService(
-    private val adapter: ThorchainAdapter,
+    private val adapter: IThorchainBondAdapter,
     private val action: BondAction,
     nodeAddress: String?,
     private val decimals: Int,
