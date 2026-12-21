@@ -96,6 +96,7 @@ object RunebondMapper {
     private const val RUNE_DECIMALS = 8
     private const val ADDRESS_PREFIX = "thor1"
     private const val MAX_BASIS_POINTS = 10_000
+    private const val MAX_NAME_LENGTH = 40
 
     /**
      * Null when the answer cannot be trusted with a payment: it names another address than the
@@ -127,7 +128,7 @@ object RunebondMapper {
         return RunebondNode(
             nodeAddress = nodeAddress,
             operatorAddress = address(node.operatorAddress),
-            name = node.name?.trim()?.takeIf { it.isNotEmpty() },
+            name = name(node.name),
             description = node.description?.trim()?.takeIf { it.isNotEmpty() },
             logoUrl = httpsUrl(node.logoUrl),
             profileUrl = httpsUrl(node.profileUrl),
@@ -195,6 +196,15 @@ object RunebondMapper {
 
     private fun address(value: String?): String? =
         value?.takeIf { it.startsWith(ADDRESS_PREFIX) && it.all { char -> char.isLetterOrDigit() } }
+
+    // The operator writes the name. It titles a row the user taps to bond, so it is kept to
+    // one short line that cannot push the rest of the row away or imitate another line.
+    private fun name(value: String?): String? = value
+        ?.replace(Regex("[\\s\\p{Cc}\\p{Cf}]+"), " ")
+        ?.trim()
+        ?.take(MAX_NAME_LENGTH)
+        ?.trim()
+        ?.takeIf { it.isNotEmpty() }
 
     private fun httpsUrl(value: String?): String? = value?.takeIf { it.startsWith("https://") }
 

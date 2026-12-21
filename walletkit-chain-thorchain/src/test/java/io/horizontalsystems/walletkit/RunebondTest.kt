@@ -151,6 +151,26 @@ class RunebondTest {
         assertTrue(RunebondMapper.nodes(parse("{}")).isEmpty())
     }
 
+    private fun nodeJson(name: String?, logoUrl: String?, profileUrl: String?): String {
+        fun quoted(value: String?) = value?.let { gson.toJson(it) } ?: "null"
+
+        return """{"nodes":[{"nodeAddress":"$node","name":${quoted(name)},"logoUrl":${quoted(logoUrl)},
+            "profileUrl":${quoted(profileUrl)},"minBond":"100","feeBps":100}]}"""
+    }
+
+    // the operator writes the name, and it titles a row the user taps to bond
+    @Test
+    fun nodeName_isKeptToOneShortLine() {
+        fun name(value: String) = RunebondMapper.nodes(parse(nodeJson(value, null, null))).single().name
+
+        assertEquals("Valhalla", name("  Valhalla\n"))
+        assertEquals("Real Node Active", name("Real Node\n\n\tActive"))
+        // a zero-width character, used to make two names look alike, does not survive
+        assertEquals("a b", name("a\u200Bb"))
+        assertEquals(40, name("x".repeat(500))!!.length)
+        assertNull(name("\n \t"))
+    }
+
     private fun requestJson(status: String, nodeAddress: String = node, provider: String = user, expiresAt: String? = null) =
         """{"id":538,"nodeAddress":"$nodeAddress","providerAddress":"$provider","intendedBond":"280000000000",
         "realBond":"673299960134","status":"$status","requestedAt":"2026-12-15T21:50:29.386Z","height":29112187,
