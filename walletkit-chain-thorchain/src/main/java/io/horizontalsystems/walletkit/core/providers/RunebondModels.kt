@@ -138,8 +138,8 @@ object RunebondMapper {
             RunebondNode(
                 nodeAddress = nodeAddress,
                 operatorAddress = address(node.operatorAddress),
-                name = name(node.name),
-                description = node.description?.trim()?.takeIf { it.isNotEmpty() },
+                name = text(node.name, MAX_NAME_LENGTH, singleLine = true),
+                description = text(node.description, MAX_DESCRIPTION_LENGTH, singleLine = false),
                 logoUrl = runebondUrl(node.logoUrl),
                 profileUrl = runebondUrl(node.profileUrl),
                 minBond = minBond,
@@ -209,14 +209,20 @@ object RunebondMapper {
         null
     }
 
-    // The operator writes the name. It titles a row the user taps to bond, so it is kept to
-    // one short line that cannot push the rest of the row away or imitate another line.
-    private fun name(value: String?): String? = value
-        ?.replace(Regex("[\\s\\p{Cc}\\p{Cf}]+"), " ")
-        ?.trim()
-        ?.take(MAX_NAME_LENGTH)
-        ?.trim()
-        ?.takeIf { it.isNotEmpty() }
+    // The operator writes the name and the description. The name titles a row the user taps to
+    // bond, so it is one short line that cannot push the rest of the row away or imitate
+    // another line. The description keeps its paragraphs, but no control or invisible
+    // formatting characters (they can reorder what is read), and no length that buries the
+    // app's own notes under it.
+    private fun text(value: String?, maxLength: Int, singleLine: Boolean): String? {
+        val cleaned = if (singleLine) {
+            value?.replace(Regex("[\\s\\p{Cc}\\p{Cf}]+"), " ")
+        } else {
+            value?.replace(Regex("[\\p{Cc}\\p{Cf}&&[^\\n]]"), "")?.replace(Regex("\\n{3,}"), "\n\n")
+        }
+
+        return cleaned?.trim()?.take(maxLength)?.trim()?.takeIf { it.isNotEmpty() }
+    }
 
     // Logos are loaded, and the profile opened, without asking: only from RUNEBond's own hosts,
     // so a listing cannot point the app at an address of the operator's choosing.

@@ -179,6 +179,20 @@ class RunebondTest {
             "profileUrl":${quoted(profileUrl)},"minBond":"100","feeBps":100}]}"""
     }
 
+    // the operator writes the description too; it is shown above the app's own notes
+    @Test
+    fun nodeDescription_keepsItsParagraphs_butNoHiddenCharactersOrEndlessLength() {
+        fun description(value: String) = RunebondMapper.nodes(
+            parse(nodeJson("N", null, null).replace("\"feeBps\"", "\"description\":${gson.toJson(value)},\"feeBps\""))
+        ).single().description
+
+        assertEquals("First.\n\nSecond.", description("  First.\n\n\n\n\nSecond.\n"))
+        // a right-to-left override reorders what is read; a zero-width space hides a difference
+        assertEquals("Send to thor1abc", description("Send to \u202Ethor1\u200Babc"))
+        assertEquals(600, description("x".repeat(5000))!!.length)
+        assertNull(description("\u200B\n"))
+    }
+
     // the operator writes the name, and it titles a row the user taps to bond
     @Test
     fun nodeName_isKeptToOneShortLine() {
