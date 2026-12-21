@@ -1,5 +1,7 @@
 package io.horizontalsystems.walletkit.modules.thorchainbond
 
+import io.horizontalsystems.walletkit.ui.compose.TranslatableString
+import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.ServiceState
 import io.horizontalsystems.walletkit.core.adapters.IThorchainBondAdapter
 import io.horizontalsystems.walletkit.core.adapters.ThorchainNode
@@ -67,9 +69,21 @@ class ThorchainBondService(
         emitState()
     }
 
+    /**
+     * @throws BondRefusedException when the node, read again, no longer allows what the form
+     * allowed. The rules were checked when the form opened; a churn since can have made the node
+     * active or ready, or the operator can have taken the address off its list. THORNode keeps
+     * the fee of a transaction it refuses, so nothing is signed on the old answer.
+     */
     suspend fun send(): String {
         val nodeAddress = checkNotNull(nodeAddress)
         val amount = checkNotNull(amount)
+
+        val current = adapter.nodeInfo(nodeAddress)
+        node = current
+        nodeState = if (current == null) NodeState.NotANode else NodeState.Loaded
+        emitState()
+        error()?.let { throw BondRefusedException(it) }
 
         return when (action) {
             BondAction.Bond -> adapter.bond(nodeAddress, amount)
@@ -177,6 +191,22 @@ private fun bondRefusal(node: ThorchainNode): BondError? = when {
 // a bond is locked while the node secures the vaults
 private fun unbondRefusal(node: ThorchainNode): BondError? =
     if (node.status.canUnbond) null else BondError.NodeActive
+
+/** The transaction was not signed: the chain would refuse it. */
+class BondRefusedException(val error: BondError) : Exception(error.name)
+
+// the sentence for an error, where it needs one in the form: the balance errors are told there
+// by the button and the amount field
+fun BondError.message(decimals: Int): TranslatableString? = when (this) {
+    BondError.NotANode -> TranslatableString.ResString(R.string.Thorchain_Bond_Error_NotANode)
+    BondError.NodeUnavailable -> TranslatableString.ResString(R.string.Thorchain_Bond_Error_NodeUnavailable)
+    BondError.NotWhitelisted -> TranslatableString.ResString(R.string.Thorchain_Bond_Error_NotWhitelisted)
+    BondError.NodeReady -> TranslatableString.ResString(R.string.Thorchain_Bond_Error_NodeReady)
+    BondError.NodeActive -> TranslatableString.ResString(R.string.Thorchain_Bond_Error_NodeActive)
+    BondError.InsufficientFee -> TranslatableString.ResString(R.string.Thorchain_Bond_Error_Fee)
+    BondError.TooPrecise -> TranslatableString.ResString(R.string.Thorchain_Bond_Error_Precision, decimals)
+    BondError.InsufficientBalance -> null
+}
 
 enum class BondError {
     NotANode,

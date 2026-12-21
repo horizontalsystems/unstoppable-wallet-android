@@ -19,6 +19,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import io.horizontalsystems.walletkit.modules.thorchainbond.BondRefusedException
 import org.junit.Test
 import java.math.BigDecimal
 
@@ -149,5 +151,49 @@ class ThorchainBondServiceTest {
         assertNull(error(node(), BondAction.Bond, amount = "4.98"))
         // bonding more to an active node is allowed
         assertNull(error(node(status = NodeStatus.Active), BondAction.Bond))
+    }
+
+    // The form was checked while the node was on standby. A churn made it active before the
+    // user confirmed: THORNode would refuse the unbond and keep the fee, so it is not signed.
+    @Test
+    fun aNodeThatTurnedActiveSinceTheFormOpened_isNotUnbondedFrom() {
+        val adapter = FakeAdapter(availableBalance = BigDecimal("5"), node = node(bonded = "3"))
+
+        withService(adapter, BondAction.Unbond) { service ->
+            service.setAmount(BigDecimal.ONE)
+            assertTrue(service.stateFlow.value.canProceed)
+
+            adapter.node = node(status = NodeStatus.Active, bonded = "3")
+            try {
+                service.send()
+                fail("expected the unbond to be refused")
+            } catch (expected: BondRefusedException) {
+                assertEquals(BondError.NodeActive, expected.error)
+            }
+
+            assertTrue(adapter.unbonded.isEmpty())
+            // the form the user returns to says why
+            assertEquals(BondError.NodeActive, service.stateFlow.value.error)
+        }
+    }
+
+    // the operator took the address off the node's list after the form opened
+    @Test
+    fun aNodeThatNoLongerListsTheWallet_isNotBondedTo() {
+        val adapter = FakeAdapter(availableBalance = BigDecimal("5"), node = node())
+
+        withService(adapter, BondAction.Bond) { service ->
+            service.setAmount(BigDecimal.ONE)
+
+            adapter.node = node(canBond = false)
+            try {
+                service.send()
+                fail("expected the bond to be refused")
+            } catch (expected: BondRefusedException) {
+                assertEquals(BondError.NotWhitelisted, expected.error)
+            }
+
+            assertTrue(adapter.bonded.isEmpty())
+        }
     }
 }

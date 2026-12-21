@@ -35,7 +35,7 @@ class ThorchainBondViewModel(
     private var fiatState = fiatService.stateFlow.value
     private var coinRate = xRateService.getRate(wallet.coin.uid)
     private var sendResult: SendResult? = null
-    private val sendFailures = ThorchainSendFailures()
+    private val sendFailures = ThorchainSendFailures(wallet.decimal)
 
     init {
         fiatService.setCurrency(currency)

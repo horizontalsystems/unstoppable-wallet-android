@@ -19,7 +19,7 @@ import java.net.UnknownHostException
  * stays, and [sendEnabled] turns false for as long as the screen lives. The user sends again
  * only by starting over, after the history has shown what became of the first (checklist TX-4).
  */
-class ThorchainSendFailures {
+class ThorchainSendFailures(private val decimals: Int) {
 
     var maybeSentCaution: CautionViewItem? = null
         private set
@@ -38,6 +38,15 @@ class ThorchainSendFailures {
             // the caution above says it, and stays; it is not announced a second time
             SendResult.Failed(HSCaution(TranslatableString.PlainString(text)), expected = true, shownOnScreen = true)
         }
+
+        // not signed: the node no longer allows it, and the form now says why
+        error is BondRefusedException -> SendResult.Failed(
+            HSCaution(
+                error.error.message(decimals)
+                    ?: TranslatableString.ResString(R.string.Swap_ErrorInsufficientBalance)
+            ),
+            expected = true,
+        )
 
         error is UnknownHostException ->
             SendResult.Failed(HSCaution(TranslatableString.ResString(R.string.Hud_Text_NoInternet)))

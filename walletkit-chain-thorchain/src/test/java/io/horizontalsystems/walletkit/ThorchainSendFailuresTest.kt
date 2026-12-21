@@ -26,6 +26,6 @@ class ThorchainSendFailuresTest {
 
     @Test
     fun sendingIsOn_untilAnOutcomeIsUnknown() {
-        assertTrue(ThorchainSendFailures().sendEnabled)
+        assertTrue(ThorchainSendFailures(8).sendEnabled)
     }
 }
