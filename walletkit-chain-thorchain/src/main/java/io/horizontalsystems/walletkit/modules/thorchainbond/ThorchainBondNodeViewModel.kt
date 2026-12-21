@@ -54,7 +54,9 @@ class ThorchainBondNodeViewModel(
             description = listing?.description,
             logoUrl = listing?.logoUrl,
             profileUrl = listing?.profileUrl,
-            feePercent = listing?.feePercent?.stripTrailingZeros()?.toPlainString(),
+            // What the chain takes, not what the listing advertises: this is the page the user
+            // decides on, and the two need not agree.
+            feePercent = node?.operatorFeePercent?.stripTrailingZeros()?.toPlainString(),
             minBond = listing?.minBond?.let(::formatted),
             targetTotalBond = listing?.targetTotalBond?.let(::formatted),
             totalBond = node?.totalBond?.let(::formatted),
