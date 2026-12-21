@@ -128,9 +128,12 @@ object RunebondMapper {
         )
     }
 
-    /** Requests of [address] only: an answer about another address is not taken as this one's. */
-    fun requests(address: String, response: RunebondApi.WhitelistRequestsResponse): List<WhitelistRequest> {
-        if (response.address != address) return emptyList()
+    /**
+     * Requests of [address] only. Null when the answer is about another address: that is not
+     * "no requests", which would let the user pay for one that is already waiting.
+     */
+    fun requests(address: String, response: RunebondApi.WhitelistRequestsResponse): List<WhitelistRequest>? {
+        if (response.address != address) return null
 
         return response.requests.orEmpty().mapNotNull { it?.let { request -> request(address, request) } }
     }

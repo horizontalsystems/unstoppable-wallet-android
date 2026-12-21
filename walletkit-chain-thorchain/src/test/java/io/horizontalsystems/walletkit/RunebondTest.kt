@@ -159,13 +159,13 @@ class RunebondTest {
     fun requests_areRead_withEachStatus() {
         val requests = RunebondMapper.requests(
             user,
-            parse(
+            parse<RunebondApi.WhitelistRequestsResponse>(
                 """{"address":"$user","counts":{"pending":1},"requests":[
                 ${requestJson("pending", expiresAt = "2026-12-30T21:50:29.386Z")},
                 ${requestJson("approved")},${requestJson("bonded")},${requestJson("rejected")},${requestJson("on hold")}
                 ],"pagination":{"limit":50,"offset":0,"total":5}}"""
             )
-        )
+        )!!
 
         assertEquals(
             listOf(Status.Pending, Status.Approved, Status.Bonded, Status.Rejected, Status.Unknown),
@@ -184,14 +184,18 @@ class RunebondTest {
     fun requests_ofAnotherAddress_areNotTaken() {
         val other = "thor1mr4ewx6dnsd07n39cg2grujxl54l4zty2g7ywa"
 
-        // the whole answer is about someone else
-        assertTrue(RunebondMapper.requests(user, parse("""{"address":"$other","requests":[${requestJson("pending")}]}""")).isEmpty())
+        // The whole answer is about someone else. That is an answer gone wrong, not "no
+        // requests": an empty list would let the user pay for a request that is already waiting.
+        assertNull(RunebondMapper.requests(user, parse("""{"address":"$other","requests":[${requestJson("pending")}]}""")))
+        assertNull(RunebondMapper.requests(user, parse("""{"requests":[]}""")))
         // one entry is
         val mixed = RunebondMapper.requests(
             user,
             parse("""{"address":"$user","requests":[${requestJson("pending", provider = other)},${requestJson("approved")}]}""")
-        )
+        )!!
         assertEquals(listOf(Status.Approved), mixed.map { it.status })
+        // an address with no requests is an empty list
+        assertTrue(RunebondMapper.requests(user, parse("""{"address":"$user","requests":[]}"""))!!.isEmpty())
     }
 
     @Test
@@ -356,6 +360,7 @@ class RunebondTest {
         var requests: List<RunebondApi.Request> = emptyList()
         var failure: Throwable? = null
         var config: (() -> RunebondApi.ConfigResponse)? = null
+        var answerAbout: String? = null
 
         override suspend fun config(): RunebondApi.ConfigResponse = config?.invoke() ?: throw IOException("offline")
 
@@ -370,7 +375,7 @@ class RunebondTest {
         override suspend fun whitelistRequests(address: String, limit: Int): RunebondApi.WhitelistRequestsResponse {
             requestsCalls++
             failure?.let { throw it }
-            return RunebondApi.WhitelistRequestsResponse(address, requests)
+            return RunebondApi.WhitelistRequestsResponse(answerAbout ?: address, requests)
         }
 
         override suspend fun rewards(address: String, churns: Int, limit: Int) =
@@ -441,6 +446,18 @@ class RunebondTest {
             } catch (error: RunebondError.UntrustedConfig) {
                 // expected
             }
+        }
+    }
+
+    @Test
+    fun provider_refusesRequestsAboutAnotherAddress() = runBlocking {
+        val provider = RunebondProvider(FakeApi().apply { answerAbout = otherNode })
+
+        try {
+            provider.whitelistRequests(user)
+            fail("expected InvalidResponse")
+        } catch (error: RunebondError.InvalidResponse) {
+            // expected
         }
     }
 

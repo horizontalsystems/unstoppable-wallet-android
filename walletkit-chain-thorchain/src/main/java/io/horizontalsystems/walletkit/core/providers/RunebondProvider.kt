@@ -67,6 +67,7 @@ class RunebondProvider(
     suspend fun whitelistRequests(address: String, refresh: Boolean = false): List<WhitelistRequest> {
         val reported = requests.getOrPut(address) { Cached(ADDRESS_TTL) }.get(refresh) {
             RunebondMapper.requests(address, api.whitelistRequests(address, REQUESTS_LIMIT))
+                ?: throw RunebondError.InvalidResponse
         }
         val reportedTxIds = reported.mapNotNull { it.txId?.uppercase() }.toSet()
         val unreported = sentRequests[address].orEmpty().filter {
