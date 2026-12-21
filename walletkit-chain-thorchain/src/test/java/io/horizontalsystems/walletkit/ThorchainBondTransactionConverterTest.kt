@@ -19,6 +19,7 @@ import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.Thor
 import io.horizontalsystems.walletkit.entities.transactionrecords.thorchain.ThorchainOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -293,6 +294,57 @@ class ThorchainBondTransactionConverterTest {
 
         assertFalse(toRunebond.whitelistRequest)
         assertFalse(withMemo.whitelistRequest)
+    }
+
+    // Mainnet tx B0717583FA…: a node operator returns a provider's whole bond. Midgard lists
+    // it under the operator's address with the amount that went to the provider.
+    @Test
+    fun unbondAnOperatorMadeForAnotherProvider_namesWhereTheRuneWent() {
+        val provider = "thor12mpnw4stg9fw8yngs3rpzzc6zdprepev3e0346"
+
+        val record = converter.convert(
+            transaction(
+                type = "unbond",
+                memo = "UNBOND:$node:0:$provider",
+                incoming = emptyList(),
+                outgoing = listOf(rune(bondModule, "6774236")),
+            )
+        ).single() as ThorchainBondTransactionRecord
+
+        assertEquals(Direction.Unbond, record.direction)
+        assertEquals(provider, record.recipient)
+        assertEquals(0, BigDecimal("0.06774236").compareTo(record.value.decimalValue))
+    }
+
+    // the same memo form naming the wallet itself is an unbond of its own bond
+    @Test
+    fun unbondNamingTheWalletItself_isItsOwn() {
+        val record = converter.convert(
+            transaction(
+                type = "unbond",
+                memo = "UNBOND:$node:2115591440:${user.uppercase()}",
+                incoming = emptyList(),
+                outgoing = listOf(rune(bondModule, "2115591440")),
+            )
+        ).single() as ThorchainBondTransactionRecord
+
+        assertNull(record.recipient)
+    }
+
+    // an operator's bond that whitelists a provider is the operator's own RUNE
+    @Test
+    fun bondThatNamesAProvider_isStillTheWalletsOwnBond() {
+        val record = converter.convert(
+            transaction(
+                type = "bond",
+                memo = "BOND:$node:thor1m24nuaxr5g42qec3mc73ucdk7zwf9qsrmkjhx6:500",
+                incoming = listOf(rune(user, "100000000")),
+                outgoing = listOf(rune(bondModule, "100000000")),
+            )
+        ).single() as ThorchainBondTransactionRecord
+
+        assertEquals(Direction.Bond, record.direction)
+        assertNull(record.recipient)
     }
 
     // Maya action at height 19195939. Its memo is UNBOND:<asset>:<liquidity units>:<node>, and

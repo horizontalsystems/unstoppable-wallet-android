@@ -642,9 +642,22 @@ class TransactionInfoViewItemFactory(
                     )
                 )
                 // the node is the counterparty: RUNE goes to its bond, or comes back from it
+                val returnedTo = transaction.recipient
                 itemSections.add(
-                    when (transaction.direction) {
-                        ThorchainBondTransactionRecord.Direction.Bond ->
+                    when {
+                        // An operator's unbond for another provider: the amount went to that
+                        // provider. Unsigned, with the address it went to, not as received.
+                        returnedTo != null ->
+                            TransactionViewItemFactoryHelper.getSendSectionItems(
+                                value = transaction.value,
+                                toAddress = returnedTo,
+                                coinPrice = rates[transaction.value.coinUid],
+                                hideAmount = transactionItem.hideAmount,
+                                sentToSelf = true,
+                                blockchainType = blockchainType,
+                            )
+
+                        transaction.direction == ThorchainBondTransactionRecord.Direction.Bond ->
                             TransactionViewItemFactoryHelper.getSendSectionItems(
                                 value = transaction.value,
                                 toAddress = transaction.nodeAddress,
@@ -653,7 +666,7 @@ class TransactionInfoViewItemFactory(
                                 blockchainType = blockchainType,
                             )
 
-                        ThorchainBondTransactionRecord.Direction.Unbond ->
+                        else ->
                             TransactionViewItemFactoryHelper.getReceiveSectionItems(
                                 value = transaction.value,
                                 fromAddress = transaction.nodeAddress,

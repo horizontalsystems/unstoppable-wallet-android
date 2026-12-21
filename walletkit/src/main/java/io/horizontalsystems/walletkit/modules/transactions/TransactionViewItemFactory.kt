@@ -659,7 +659,10 @@ class TransactionViewItemFactory(
 
                     ThorchainBondTransactionRecord.Direction.Unbond -> {
                         type = TransactionViewItem.Type.Unbond
-                        completedSubtitle = Translator.getString(R.string.Transactions_Unbonded)
+                        // returned to another provider: said so, as the amount is not this wallet's
+                        completedSubtitle = record.recipient
+                            ?.let { Translator.getString(R.string.Transactions_To, mapped(it, record.source.blockchain.type)) }
+                            ?: Translator.getString(R.string.Transactions_Unbonded)
                     }
                 }
                 // neutral, unsigned: bonded RUNE moves between spendable and bonded, and

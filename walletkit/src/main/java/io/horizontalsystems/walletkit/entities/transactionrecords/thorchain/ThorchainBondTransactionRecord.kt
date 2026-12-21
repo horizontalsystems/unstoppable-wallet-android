@@ -15,6 +15,9 @@ class ThorchainBondTransactionRecord(
     val value: TransactionValue,
     val nodeAddress: String,
     val direction: Direction,
+    // An unbond a node operator made for another bond provider: the address the RUNE was
+    // returned to. Null when the wallet acted on its own bond.
+    val recipient: String? = null,
     memo: String?,
     source: TransactionSource
 ) : ThorchainTransactionRecord(

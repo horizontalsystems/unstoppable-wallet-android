@@ -144,6 +144,11 @@ class ThorchainTransactionConverter(
                 value = TransactionValue.CoinValue(baseToken, amount.toBigDecimal().movePointLeft(network.decimals)),
                 nodeAddress = memo.nodeAddress,
                 direction = direction,
+                // An operator can unbond a provider it names in the memo. The RUNE then goes
+                // to that provider, and none of it is this wallet's.
+                recipient = memo.providerAddress.takeIf {
+                    direction == ThorchainBondTransactionRecord.Direction.Unbond && it != userAddress
+                },
                 memo = transaction.memo,
                 source = source
             )
