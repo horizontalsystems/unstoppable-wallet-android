@@ -211,6 +211,9 @@ class ThorchainBondsViewModel(
     private suspend fun loadYield() = yieldMutex.withLock {
         attempt {
             val bonded = adapter.bonds.filter { it.amount.signum() > 0 }
+            // Null is THORNode's answer that the address is no longer a node, and such a node
+            // owes nothing: zero is its reward, not a stand-in for "unknown". A read that fails
+            // throws, the attempt is dropped and the last values stay (checklist NET-4).
             val loaded = bonded.associate { it.nodeAddress to (adapter.nodeInfo(it.nodeAddress)?.pendingReward ?: BigDecimal.ZERO) }
             // only a period to stretch to a year makes a rate; no bonds, no need to ask
             if (bonded.isNotEmpty()) lastChurn = adapter.lastChurnTimestamp()
