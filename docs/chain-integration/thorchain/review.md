@@ -11,8 +11,10 @@ verifier for every finding rated High or Medium.
   reported each (A-2, A-6, A-9, C-8, R-7) and the rows are corrected.
 - `test-vectors.md` did not exist when the reviewers ran. It was written the
   same day and its result is part of this file (T-1, C-4).
-- Fixes named below are commits made after the review, up to app `06e310ef1`
-  and kit `7c93c9f`. They were not reviewed a second time.
+- Fixes named below are commits made after the review, up to app `4bb0570be`
+  and kit `165fcb0`. They were not reviewed a second time by this process; the
+  pull request's automated reviewer read them and found four defects in them,
+  listed at the end of section 2.
 
 Paths: `APP` = `walletkit-chain-thorchain/src/main/java/io/horizontalsystems/walletkit/`,
 `KIT` = `thorchainkit/src/main/java/io/horizontalsystems/thorchainkit/` in
@@ -129,6 +131,17 @@ node as zero reward (`f52fbb059`, NET-4).
 After it, from the same pass over the declined comments: the node is read again
 before a whitelist request is paid for, and nothing is sent when it already
 lists the wallet (`06e310ef1`).
+
+Found in the fixes above by the pull request's automated reviewer, and fixed:
+
+- The re-read before signing (R-5) measured "the whole bond" against the fresh
+  figure, so a bond that had grown was unbonded in part (`bc5aef17b`).
+- `bondsKnownFlow` (R-3) turned true before the list was published, so a
+  wallet with bonds showed zero while its nodes were read (kit `165fcb0`).
+- A list holding only the node just bonded to was taken for the total
+  (`011e2a2d7`).
+- A time too far off to fit in milliseconds failed the whole request list; the
+  narrowed catch came from the Detekt cleanup (`4bb0570be`).
 
 ## 3. Refuted, and severities lowered by a verifier
 
