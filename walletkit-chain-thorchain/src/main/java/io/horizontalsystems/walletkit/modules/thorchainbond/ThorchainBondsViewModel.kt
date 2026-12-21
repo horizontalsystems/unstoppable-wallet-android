@@ -163,7 +163,7 @@ class ThorchainBondsViewModel(
                 )
             },
             runebondUnavailable = runebondFailed,
-            bondsKnown = bondsKnown || bonds.isNotEmpty(),
+            bondsKnown = bondsKnown,
             canAct = canAct,
         )
     }

@@ -62,7 +62,7 @@ class ThorchainBondAmountsTest {
         assertNull(ThorchainBondAmounts.total(emptyList(), known = false))
         assertEquals(0, BigDecimal.ZERO.compareTo(ThorchainBondAmounts.total(emptyList(), known = true)))
         assertEquals(0, BigDecimal("3.5").compareTo(ThorchainBondAmounts.total(listOf(bond("1.5"), bond("2")), known = true)))
-        // a list with nodes in it was read at some time
-        assertEquals(0, BigDecimal("1.5").compareTo(ThorchainBondAmounts.total(listOf(bond("1.5")), known = false)))
+        // Only the node the wallet just bonded to by typed address: a part, not the total
+        assertNull(ThorchainBondAmounts.total(listOf(bond("1.5")), known = false))
     }
 }

@@ -18,11 +18,12 @@ object ThorchainBondAmounts {
 
     /**
      * What is bonded on [bonds] in all, or null when that is not known: the nodes that list the
-     * wallet have never been read, so the empty list is the lack of an answer and not "nothing
-     * bonded" (checklist NET-1). A list with nodes in it was read at some time, and stands.
+     * wallet have never been read (checklist NET-1). An empty list is then the lack of an
+     * answer and not "nothing bonded". A list with a node in it is no total either: it holds
+     * only the node the wallet just bonded to, and there may be others.
      */
     fun total(bonds: List<ThorchainBond>, known: Boolean): BigDecimal? =
-        if (!known && bonds.isEmpty()) null else bonds.fold(BigDecimal.ZERO) { total, bond -> total + bond.amount }
+        if (known) bonds.fold(BigDecimal.ZERO) { total, bond -> total + bond.amount } else null
 
     /** @throws ArithmeticException when [amount] is not a whole number of base units */
     fun baseUnits(amount: BigDecimal, decimals: Int): BigInteger =
