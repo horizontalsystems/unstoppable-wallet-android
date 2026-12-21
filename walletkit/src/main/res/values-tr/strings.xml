@@ -2061,4 +2061,5 @@
     <string name="Thorchain_Bond_Request_Send">Talep Gönder</string>
     <string name="Thorchain_Bond_Request_Sending">Talep Gönderiliyor…</string>
     <string name="Transactions_WhitelistRequest">Beyaz liste talebi</string>
+    <string name="Thorchain_Bond_Error_Unsettled">Bu düğüme gönderilen önceki bir bond veya bond geri alma işlemi henüz onaylanmadı. Yenisini göndermeden önce sonucunu bekleyin.</string>
 </resources>

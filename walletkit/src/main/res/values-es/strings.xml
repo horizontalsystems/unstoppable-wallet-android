@@ -2049,4 +2049,5 @@
     <string name="Thorchain_Bond_Request_Send">Enviar solicitud</string>
     <string name="Thorchain_Bond_Request_Sending">Enviando solicitud…</string>
     <string name="Transactions_WhitelistRequest">Solicitud de whitelist</string>
+    <string name="Thorchain_Bond_Error_Unsettled">Un bond o unbond anterior con este nodo aún no se ha confirmado. Espere el resultado antes de enviar otro.</string>
 </resources>

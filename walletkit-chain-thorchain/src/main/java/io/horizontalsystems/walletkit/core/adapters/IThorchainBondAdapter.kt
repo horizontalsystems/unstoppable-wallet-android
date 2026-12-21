@@ -15,6 +15,15 @@ interface IThorchainBondAdapter {
     val bonds: List<ThorchainBond>
     val balanceUpdatedFlow: Flow<Unit>
 
+    /** Emits when the wallet's history changed: a sent transaction was confirmed, failed or added. */
+    val transactionsUpdatedFlow: Flow<Unit>
+
+    /**
+     * True while a bond or an unbond this wallet sent to the node is neither confirmed nor failed.
+     * Reads the stored history: not to be called on the main thread.
+     */
+    fun hasUnsettledBond(nodeAddress: String): Boolean
+
     /** Null when the address is not a node. */
     suspend fun nodeInfo(nodeAddress: String): ThorchainNode?
     suspend fun bond(nodeAddress: String, amount: BigDecimal): String

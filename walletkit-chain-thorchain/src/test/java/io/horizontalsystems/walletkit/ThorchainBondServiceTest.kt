@@ -35,6 +35,10 @@ class ThorchainBondServiceTest {
         override val fee = BigDecimal("0.02")
         override var bonds: List<ThorchainBond> = emptyList()
         override val balanceUpdatedFlow = MutableSharedFlow<Unit>(replay = 1).apply { tryEmit(Unit) }
+        override val transactionsUpdatedFlow = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+        var unsettled = false
+
+        override fun hasUnsettledBond(nodeAddress: String): Boolean = unsettled
 
         val bonded = mutableListOf<BigDecimal>()
         val unbonded = mutableListOf<BigDecimal>()
@@ -191,6 +195,48 @@ class ThorchainBondServiceTest {
                 fail("expected the bond to be refused")
             } catch (expected: BondRefusedException) {
                 assertEquals(BondError.NotWhitelisted, expected.error)
+            }
+
+            assertTrue(adapter.bonded.isEmpty())
+        }
+    }
+
+    // The first bond's answer was lost and the form that said so is closed. Opened again, the
+    // form must not let a second bond through while the first has no outcome.
+    @Test
+    fun anEarlierBondWithoutAnOutcome_holdsTheForm_untilItSettles() {
+        val adapter = FakeAdapter(availableBalance = BigDecimal("5"), node = node()).apply { unsettled = true }
+
+        withService(adapter, BondAction.Bond) { service ->
+            service.setAmount(BigDecimal.ONE)
+            val held = service.stateFlow.value
+            assertEquals(BondError.Unsettled, held.error)
+            assertFalse(held.canProceed)
+
+            adapter.unsettled = false
+            // the flow replays nothing: wait for the service to be listening
+            withTimeout(5_000) { adapter.transactionsUpdatedFlow.subscriptionCount.first { it > 0 } }
+            adapter.transactionsUpdatedFlow.emit(Unit)
+
+            val free = withTimeout(5_000) { service.stateFlow.first { it.canProceed } }
+            assertNull(free.error)
+        }
+    }
+
+    // sent from elsewhere after this form was checked: looked at again at the moment of sending
+    @Test
+    fun aBondThatBecameUnsettledSinceTheFormOpened_stopsTheSend() {
+        val adapter = FakeAdapter(availableBalance = BigDecimal("5"), node = node())
+
+        withService(adapter, BondAction.Bond) { service ->
+            service.setAmount(BigDecimal.ONE)
+
+            adapter.unsettled = true
+            try {
+                service.send()
+                fail("expected the bond to be held back")
+            } catch (expected: BondRefusedException) {
+                assertEquals(BondError.Unsettled, expected.error)
             }
 
             assertTrue(adapter.bonded.isEmpty())

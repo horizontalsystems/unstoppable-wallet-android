@@ -2055,4 +2055,5 @@
     <string name="Thorchain_Bond_Request_Send">요청 보내기</string>
     <string name="Thorchain_Bond_Request_Sending">요청 보내는 중…</string>
     <string name="Transactions_WhitelistRequest">화이트리스트 요청</string>
+    <string name="Thorchain_Bond_Error_Unsettled">이 노드에 보낸 이전 본딩 또는 언본딩이 아직 확인되지 않았습니다. 결과를 기다린 후 다시 보내세요.</string>
 </resources>

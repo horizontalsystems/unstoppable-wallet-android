@@ -2414,4 +2414,5 @@
     <string name="Thorchain_Bond_Request_Send">Send Request</string>
     <string name="Thorchain_Bond_Request_Sending">Sending Request…</string>
     <string name="Transactions_WhitelistRequest">Whitelist request</string>
+    <string name="Thorchain_Bond_Error_Unsettled">An earlier bond or unbond to this node has not been confirmed yet. Wait for its outcome before sending another.</string>
 </resources>

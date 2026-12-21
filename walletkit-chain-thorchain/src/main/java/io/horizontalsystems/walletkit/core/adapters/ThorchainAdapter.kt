@@ -12,6 +12,7 @@ import io.horizontalsystems.walletkit.core.UnsupportedAccountException
 import io.horizontalsystems.walletkit.core.managers.ThorchainKitWrapper
 import io.horizontalsystems.walletkit.core.managers.toAdapterState
 import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainBondAmounts
+import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainUnsettledBonds
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.marketkit.models.TokenType
@@ -209,6 +210,16 @@ class ThorchainAdapter(
             signer = signer
         )
     }
+
+    override val transactionsUpdatedFlow: Flow<Unit>
+        get() = thorchainKit.transactionsFlow.map { }
+
+    override fun hasUnsettledBond(nodeAddress: String): Boolean =
+        bondingSupported && ThorchainUnsettledBonds.exists(
+            pending = thorchainKit.getPendingTransactions(),
+            nodeAddress = nodeAddress,
+            now = System.currentTimeMillis() / 1000,
+        )
 
     /**
      * The whitelist requests this wallet sent to RUNEBond, newest first, read from its own

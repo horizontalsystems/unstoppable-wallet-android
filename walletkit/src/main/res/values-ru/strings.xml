@@ -2055,4 +2055,5 @@
     <string name="Thorchain_Bond_Request_Send">Отправить запрос</string>
     <string name="Thorchain_Bond_Request_Sending">Отправка запроса…</string>
     <string name="Transactions_WhitelistRequest">Запрос на вайтлист</string>
+    <string name="Thorchain_Bond_Error_Unsettled">Предыдущий ввод в бонд или вывод из бонда для этой ноды ещё не подтверждён. Дождитесь результата, прежде чем отправлять новый.</string>
 </resources>

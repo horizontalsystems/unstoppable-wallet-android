@@ -43,6 +43,10 @@ class ThorchainBondService(
     @Volatile
     private var amount: BigDecimal? = null
 
+    // an earlier bond or unbond of this wallet to the node is still without an outcome
+    @Volatile
+    private var unsettled = false
+
     fun start(coroutineScope: CoroutineScope) {
         this.coroutineScope = coroutineScope
         loadNode()
@@ -52,6 +56,13 @@ class ThorchainBondService(
         // having to retype the amount.
         coroutineScope.launch {
             adapter.balanceUpdatedFlow.collect { emitState() }
+        }
+        // an earlier transaction to the node that has got its outcome no longer stands in the way
+        coroutineScope.launch(Dispatchers.IO) {
+            adapter.transactionsUpdatedFlow.collect {
+                readUnsettled()
+                emitState()
+            }
         }
     }
 
@@ -82,6 +93,7 @@ class ThorchainBondService(
         val current = adapter.nodeInfo(nodeAddress)
         node = current
         nodeState = if (current == null) NodeState.NotANode else NodeState.Loaded
+        readUnsettled()
         emitState()
         error()?.let { throw BondRefusedException(it) }
 
@@ -107,6 +119,7 @@ class ThorchainBondService(
 
         nodeJob = coroutineScope?.launch(Dispatchers.IO) {
             try {
+                readUnsettled()
                 val loaded = adapter.nodeInfo(nodeAddress)
                 node = loaded
                 nodeState = if (loaded == null) NodeState.NotANode else NodeState.Loaded
@@ -117,6 +130,10 @@ class ThorchainBondService(
             }
             emitState()
         }
+    }
+
+    private fun readUnsettled() {
+        unsettled = nodeAddress?.let(adapter::hasUnsettledBond) ?: false
     }
 
     // what the amount is taken from: spendable RUNE less the fee, or the bond on the node
@@ -132,6 +149,7 @@ class ThorchainBondService(
             nodeState == NodeState.NotANode -> BondError.NotANode
             nodeState == NodeState.Failed -> BondError.NodeUnavailable
             node == null -> null
+            unsettled -> BondError.Unsettled
             action == BondAction.Bond -> bondRefusal(node)
             else -> unbondRefusal(node)
         }
@@ -205,6 +223,7 @@ fun BondError.message(decimals: Int): TranslatableString? = when (this) {
     BondError.NodeActive -> TranslatableString.ResString(R.string.Thorchain_Bond_Error_NodeActive)
     BondError.InsufficientFee -> TranslatableString.ResString(R.string.Thorchain_Bond_Error_Fee)
     BondError.TooPrecise -> TranslatableString.ResString(R.string.Thorchain_Bond_Error_Precision, decimals)
+    BondError.Unsettled -> TranslatableString.ResString(R.string.Thorchain_Bond_Error_Unsettled)
     BondError.InsufficientBalance -> null
 }
 
@@ -214,6 +233,7 @@ enum class BondError {
     NotWhitelisted,
     NodeReady,
     NodeActive,
+    Unsettled,
     InsufficientFee,
     InsufficientBalance,
     TooPrecise,
