@@ -1,11 +1,9 @@
 package io.horizontalsystems.walletkit.modules.thorchainbond
 
 import androidx.lifecycle.viewModelScope
-import io.horizontalsystems.thorchainkit.transaction.TransactionSender
-import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.AppLogger
-import io.horizontalsystems.walletkit.core.HSCaution
 import io.horizontalsystems.walletkit.core.ViewModelUiState
+import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.core.adapters.ThorchainAdapter
 import io.horizontalsystems.walletkit.core.providers.RunebondConfig
 import io.horizontalsystems.walletkit.core.providers.RunebondMemo
@@ -21,14 +19,12 @@ import io.horizontalsystems.walletkit.modules.multiswap.FiatService
 import io.horizontalsystems.walletkit.modules.send.SendConfirmationData
 import io.horizontalsystems.walletkit.modules.send.SendResult
 import io.horizontalsystems.walletkit.modules.xrate.XRateService
-import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.math.RoundingMode
-import java.net.UnknownHostException
 
 /**
  * Asks a node operator, through RUNEBond, to add this wallet's address as a bond provider.
@@ -57,6 +53,7 @@ class ThorchainWhitelistRequestViewModel(
     private var fiatState = fiatService.stateFlow.value
     private var coinRate = xRateService.getRate(wallet.coin.uid)
     private var sendResult: SendResult? = null
+    private val sendFailures = ThorchainSendFailures()
     private var loadJob: Job? = null
 
     init {
@@ -118,6 +115,8 @@ class ThorchainWhitelistRequestViewModel(
             fee = adapter.fee,
             coinRate = coinRate,
             sendResult = sendResult,
+            cautions = listOfNotNull(sendFailures.maybeSentCaution),
+            sendEnabled = sendFailures.sendEnabled,
         )
     }
 
@@ -166,7 +165,7 @@ class ThorchainWhitelistRequestViewModel(
     }
 
     fun onClickSend() {
-        if (sendResult is SendResult.Sending) return
+        if (sendResult is SendResult.Sending || !sendFailures.sendEnabled) return
         val config = config ?: return
         val amount = fiatState.amount ?: return
         val memo = memo() ?: return
@@ -186,7 +185,7 @@ class ThorchainWhitelistRequestViewModel(
                 SendResult.Sent()
             } catch (error: Throwable) {
                 logger.warning("failed", error)
-                SendResult.Failed(createCaution(error))
+                sendFailures.result(error)
             }
             emitState()
         }
@@ -241,13 +240,6 @@ class ThorchainWhitelistRequestViewModel(
         }
     }
 
-    private fun createCaution(error: Throwable) = when (error) {
-        is UnknownHostException -> HSCaution(TranslatableString.ResString(R.string.Hud_Text_NoInternet))
-        // the transaction may be on its way: sending again could pay for the request twice
-        is TransactionSender.SendError.PossiblyAccepted -> HSCaution(TranslatableString.ResString(R.string.Thorchain_Bond_MaybeSent))
-        else -> HSCaution(TranslatableString.PlainString(error.message ?: error.javaClass.simpleName))
-    }
-
     override fun onCleared() {
         fiatService.clear()
     }
@@ -270,4 +262,7 @@ data class ThorchainWhitelistRequestUiState(
     val fee: BigDecimal,
     val coinRate: CurrencyValue?,
     val sendResult: SendResult?,
+    // set by a broadcast whose outcome is unknown: it is told in a caution, and sending stays off
+    val cautions: List<CautionViewItem>,
+    val sendEnabled: Boolean,
 )

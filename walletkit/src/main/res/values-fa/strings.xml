@@ -1994,7 +1994,6 @@
     <string name="Thorchain_Bond_Error_Precision">مقدار می‌تواند حداکثر %d رقم اعشار داشته باشد.</string>
     <string name="Thorchain_Bond_ConfirmBond">تأیید باند</string>
     <string name="Thorchain_Bond_ConfirmUnbond">تأیید آنباند</string>
-    <string name="Thorchain_Bond_MaybeSent">ممکن است تراکنش ارسال شده باشد. پیش از تلاش دوباره، تاریخچهٔ تراکنش‌ها را بررسی کنید.</string>
     <string name="Transactions_Bond">باند</string>
     <string name="Transactions_Unbond">آنباند</string>
     <string name="Transactions_Bonded">باند شد</string>

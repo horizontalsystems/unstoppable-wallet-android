@@ -2007,7 +2007,6 @@
     <string name="Thorchain_Bond_Error_Precision">Tutar en fazla %d ondalık basamak içerebilir.</string>
     <string name="Thorchain_Bond_ConfirmBond">Bond\'u Onayla</string>
     <string name="Thorchain_Bond_ConfirmUnbond">Unbond\'u Onayla</string>
-    <string name="Thorchain_Bond_MaybeSent">İşlem gönderilmiş olabilir. Tekrar denemeden önce işlem geçmişini kontrol edin.</string>
     <string name="Transactions_Bond">Bond Et</string>
     <string name="Transactions_Unbond">Bond\'u Geri Al</string>
     <string name="Transactions_Bonded">Bond edildi</string>

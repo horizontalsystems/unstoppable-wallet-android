@@ -2001,7 +2001,6 @@
     <string name="Thorchain_Bond_Error_Precision">В сумме может быть не более %d знаков после запятой.</string>
     <string name="Thorchain_Bond_ConfirmBond">Подтвердите бонд</string>
     <string name="Thorchain_Bond_ConfirmUnbond">Подтвердите вывод из бонда</string>
-    <string name="Thorchain_Bond_MaybeSent">Возможно, транзакция была отправлена. Проверьте историю транзакций, прежде чем повторять попытку.</string>
     <string name="Transactions_Bond">Внести в бонд</string>
     <string name="Transactions_Unbond">Вывести из бонда</string>
     <string name="Transactions_Bonded">В бонде</string>

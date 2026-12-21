@@ -2006,7 +2006,6 @@
     <string name="Thorchain_Bond_Error_Precision">Le montant peut avoir au maximum %d décimales.</string>
     <string name="Thorchain_Bond_ConfirmBond">Confirmer le bond</string>
     <string name="Thorchain_Bond_ConfirmUnbond">Confirmer le retrait</string>
-    <string name="Thorchain_Bond_MaybeSent">La transaction a peut-être été envoyée. Vérifiez l\'historique des transactions avant de réessayer.</string>
     <string name="Transactions_Bond">Bond</string>
     <string name="Transactions_Unbond">Retirer le bond</string>
     <string name="Transactions_Bonded">En bond</string>

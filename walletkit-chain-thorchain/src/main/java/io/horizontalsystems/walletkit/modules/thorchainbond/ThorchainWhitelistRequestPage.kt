@@ -243,6 +243,8 @@ data class ThorchainWhitelistRequestConfirmPage(val input: ThorchainWhitelistReq
             title = stringResource(R.string.Thorchain_Bond_Request_Confirm),
             sendButtonTitle = stringResource(R.string.Thorchain_Bond_Request_Send),
             sendingButtonTitle = stringResource(R.string.Thorchain_Bond_Request_Sending),
+            cautions = uiState.cautions,
+            sendEnabled = uiState.sendEnabled,
             onFailureShown = viewModel::onFailureShown,
         )
     }

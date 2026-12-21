@@ -2009,7 +2009,6 @@
     <string name="Thorchain_Bond_Error_Precision">O valor pode ter no máximo %d casas decimais.</string>
     <string name="Thorchain_Bond_ConfirmBond">Confirmar bond</string>
     <string name="Thorchain_Bond_ConfirmUnbond">Confirmar unbond</string>
-    <string name="Thorchain_Bond_MaybeSent">A transação pode ter sido enviada. Verifique o histórico de transações antes de tentar novamente.</string>
     <string name="Transactions_Bond">Bond</string>
     <string name="Transactions_Unbond">Unbond</string>
     <string name="Transactions_Bonded">Em bond</string>

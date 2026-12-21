@@ -1,11 +1,9 @@
 package io.horizontalsystems.walletkit.modules.thorchainbond
 
 import androidx.lifecycle.viewModelScope
-import io.horizontalsystems.thorchainkit.transaction.TransactionSender
-import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.AppLogger
-import io.horizontalsystems.walletkit.core.HSCaution
 import io.horizontalsystems.walletkit.core.ViewModelUiState
+import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.core.adapters.ThorchainNode
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.Currency
@@ -15,12 +13,10 @@ import io.horizontalsystems.walletkit.modules.multiswap.FiatService
 import io.horizontalsystems.walletkit.modules.send.SendConfirmationData
 import io.horizontalsystems.walletkit.modules.send.SendResult
 import io.horizontalsystems.walletkit.modules.xrate.XRateService
-import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.math.RoundingMode
-import java.net.UnknownHostException
 
 class ThorchainBondViewModel(
     val wallet: Wallet,
@@ -39,6 +35,7 @@ class ThorchainBondViewModel(
     private var fiatState = fiatService.stateFlow.value
     private var coinRate = xRateService.getRate(wallet.coin.uid)
     private var sendResult: SendResult? = null
+    private val sendFailures = ThorchainSendFailures()
 
     init {
         fiatService.setCurrency(currency)
@@ -83,6 +80,8 @@ class ThorchainBondViewModel(
         fee = serviceState.fee,
         coinRate = coinRate,
         sendResult = sendResult,
+        cautions = listOfNotNull(sendFailures.maybeSentCaution),
+        sendEnabled = sendFailures.sendEnabled,
     )
 
     fun onSelectNode(nodeAddress: String) {
@@ -130,7 +129,7 @@ class ThorchainBondViewModel(
     }
 
     fun onClickSend() {
-        if (sendResult is SendResult.Sending) return
+        if (sendResult is SendResult.Sending || !sendFailures.sendEnabled) return
 
         sendResult = SendResult.Sending
         emitState()
@@ -145,7 +144,7 @@ class ThorchainBondViewModel(
                 SendResult.Sent()
             } catch (error: Throwable) {
                 logger.warning("failed", error)
-                SendResult.Failed(createCaution(error))
+                sendFailures.result(error)
             }
             emitState()
         }
@@ -157,13 +156,6 @@ class ThorchainBondViewModel(
             sendResult = null
             emitState()
         }
-    }
-
-    private fun createCaution(error: Throwable) = when (error) {
-        is UnknownHostException -> HSCaution(TranslatableString.ResString(R.string.Hud_Text_NoInternet))
-        // the transaction may be on its way: sending again could bond twice
-        is TransactionSender.SendError.PossiblyAccepted -> HSCaution(TranslatableString.ResString(R.string.Thorchain_Bond_MaybeSent))
-        else -> HSCaution(TranslatableString.PlainString(error.message ?: error.javaClass.simpleName))
     }
 
     override fun onCleared() {
@@ -186,4 +178,7 @@ data class ThorchainBondUiState(
     val fee: BigDecimal,
     val coinRate: CurrencyValue?,
     val sendResult: SendResult?,
+    // set by a broadcast whose outcome is unknown: it is told in a caution, and sending stays off
+    val cautions: List<CautionViewItem>,
+    val sendEnabled: Boolean,
 )

@@ -49,6 +49,8 @@ data class ThorchainBondConfirmPage(val input: ThorchainBondFormPage.Input) : HS
             title = stringResource(if (bond) R.string.Thorchain_Bond_ConfirmBond else R.string.Thorchain_Bond_ConfirmUnbond),
             sendButtonTitle = stringResource(if (bond) R.string.Transactions_Bond else R.string.Transactions_Unbond),
             sendingButtonTitle = stringResource(if (bond) R.string.Transactions_Status_Bonding else R.string.Transactions_Status_Unbonding),
+            cautions = uiState.cautions,
+            sendEnabled = uiState.sendEnabled,
             onFailureShown = viewModel::onFailureShown,
         )
     }
