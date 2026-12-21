@@ -70,6 +70,19 @@ class ThorchainBondNodeViewModel(
         load(refresh = true)
     }
 
+    /**
+     * The page is in front again. Whether the wallet may bond is decided by the operator, in
+     * their own time, often while the app is away: the node is read again so an approval turns
+     * "Request Pending" into "Bond" without the page having to be reopened. Nothing is asked
+     * while the page is not in front.
+     */
+    fun onShown() {
+        // the first load, or one already under way, covers it
+        if (loadJob?.isActive == true) return
+
+        load(refresh = false)
+    }
+
     // The node decides whether the address may bond; a request matters only until it does.
     private fun action(node: ThorchainNode?): NodeAction = when {
         !canAct || node == null -> NodeAction.None
@@ -108,7 +121,9 @@ class ThorchainBondNodeViewModel(
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Throwable) {
-                viewState = ViewState.Error(error)
+                // A failed re-read leaves the page as it was. The request form reads the node
+                // again itself and does not open on what it cannot confirm.
+                if (listing == null) viewState = ViewState.Error(error)
             }
             emitState()
         }

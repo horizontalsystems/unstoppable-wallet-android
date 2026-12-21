@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.ButtonSize
 import io.horizontalsystems.designkit.components.ButtonVariant
@@ -67,6 +68,11 @@ data class ThorchainBondNodePage(
         val context = LocalContext.current
         val view = LocalView.current
         val loaded = uiState.viewState == ViewState.Success
+
+        LifecycleResumeEffect(Unit) {
+            viewModel.onShown()
+            onPauseOrDispose { }
+        }
 
         HSScaffold(
             title = if (loaded) uiState.name ?: nodeAddress.shorten() else stringResource(R.string.Thorchain_Bond_Node),
