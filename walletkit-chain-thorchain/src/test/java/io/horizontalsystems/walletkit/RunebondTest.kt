@@ -451,6 +451,7 @@ class RunebondTest {
 
     private class FakeApi : RunebondApi {
         var nodesCalls = 0
+        var nodesListed = true
         var requestsCalls = 0
         var requests: List<RunebondApi.Request> = emptyList()
         var failure: Throwable? = null
@@ -463,7 +464,7 @@ class RunebondTest {
             nodesCalls++
             failure?.let { throw it }
             return RunebondApi.ListedNodesResponse(
-                listOf(RunebondApi.Node(NODE, null, "Node", null, null, null, "100", null, 1000))
+                listOf(RunebondApi.Node(NODE, null, "Node", null, null, null, "100", null, 1000)).takeIf { nodesListed }
             )
         }
 
@@ -541,6 +542,19 @@ class RunebondTest {
             } catch (expected: RunebondError.UntrustedConfig) {
                 // expected
             }
+        }
+    }
+
+    // checklist NET-4: "no data" is not "no nodes"
+    @Test
+    fun provider_doesNotTakeAnAnswerWithoutTheListForAnEmptyDirectory() = runBlocking {
+        val provider = RunebondProvider(FakeApi().apply { nodesListed = false })
+
+        try {
+            provider.listedNodes()
+            fail("expected InvalidResponse")
+        } catch (expected: RunebondError.InvalidResponse) {
+            // expected
         }
     }
 

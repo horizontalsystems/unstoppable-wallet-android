@@ -56,7 +56,9 @@ class RunebondProvider(
     }
 
     suspend fun listedNodes(refresh: Boolean = false): List<RunebondNode> = nodes.get(refresh) {
-        RunebondMapper.nodes(api.listedNodes())
+        // An answer without the list is not an empty directory. Kept as one it would say "no
+        // nodes" and "this node is not listed" for as long as the answer is cached.
+        api.listedNodes().takeIf { it.nodes != null }?.let(RunebondMapper::nodes) ?: throw RunebondError.InvalidResponse
     }
 
     /**
