@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.thorchainbond
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -13,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -63,7 +65,6 @@ data class ThorchainBondsPage(val wallet: Wallet) : HSPage() {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThorchainBondsScreen(
     navigation: HSNavigation,
@@ -71,8 +72,6 @@ private fun ThorchainBondsScreen(
 ) {
     val uiState = viewModel.uiState
     val wallet = viewModel.wallet
-    val coroutineScope = rememberCoroutineScope()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     // The node whose sheet is open, by address. What the sheet shows is read from the current
     // state each time, not kept from the tap: amounts that are hidden while the sheet is up
     // (balance auto-hide) must be hidden in it too.
@@ -98,271 +97,299 @@ private fun ThorchainBondsScreen(
         title = stringResource(R.string.Thorchain_Bond_Title),
         onBack = navigation::removeLastOrNull,
         bottomBar = {
-            ButtonsGroupVertical {
-                // Bonding needs a node that has whitelisted this address. The list is where
-                // to find one and ask; the address entry is for a node arranged elsewhere.
-                HSButton(
-                    modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_FIND_NODE),
-                    title = stringResource(R.string.Thorchain_Bond_FindNode),
-                    onClick = { navigation.slideFromRight(ThorchainBondNodesPage(wallet)) }
-                )
-                if (uiState.canAct) {
-                    VSpacer(12.dp)
-                    HSButton(
-                        modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_ENTER_NODE),
-                        title = stringResource(R.string.Thorchain_Bond_EnterNode),
-                        variant = ButtonVariant.Secondary,
-                        onClick = { open(BondAction.Bond, null) }
-                    )
-                }
-            }
+            BondsButtons(
+                canAct = uiState.canAct,
+                onFindNode = { navigation.slideFromRight(ThorchainBondNodesPage(wallet)) },
+                onEnterNode = { open(BondAction.Bond, null) },
+            )
         },
     ) {
         LazyColumn(modifier = Modifier.fillMaxWidth(), state = listState) {
             item {
                 TextBlock(text = stringResource(R.string.Thorchain_Bond_Description))
             }
-
-            // Both totals are always there, so nothing below them moves when RUNEBond answers
-            // or the first bond arrives.
-            item {
-                BoxBordered(top = true, bottom = true) {
-                    CellPrimary(
-                        middle = {
-                            CellMiddleInfo(eyebrow = stringResource(R.string.Transactions_Bonded).hs)
-                        },
-                        right = {
-                            CellRightInfo(title = uiState.total.hs, modifier = Modifier.testTag(TestTags.THORCHAIN_BONDS_TOTAL))
-                        },
-                        backgroundColor = ComposeAppTheme.colors.lawrence,
-                    )
+            totals(uiState)
+            nodes(
+                uiState = uiState,
+                revealed = revealed,
+                onReveal = { revealed = it },
+                onHide = {
+                    revealed = null
+                    viewModel.onHide(it)
+                },
+                // with nothing bonded there is one thing to do, so no sheet to choose from
+                onClick = { if (it.hasBond) selected = it.nodeAddress else open(BondAction.Bond, it.nodeAddress) },
+            )
+            hiddenNodes(uiState.hiddenCount, viewModel::onShowHidden)
+            requests(uiState.requests) { request ->
+                // an approved request is waiting for its bond; any other is read, or made
+                // again, on the node's page
+                if (request.status == WhitelistRequest.Status.Approved) {
+                    open(BondAction.Bond, request.nodeAddress, request.intendedBond)
+                } else {
+                    navigation.slideFromRight(ThorchainBondNodePage(wallet, request.nodeAddress, fromList = false))
                 }
             }
-            item {
-                BoxBordered(bottom = true) {
-                    CellPrimary(
-                        middle = {
-                            CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_Earned).hs)
-                        },
-                        right = {
-                            CellRightInfo(title = uiState.earned.hs, modifier = Modifier.testTag(TestTags.THORCHAIN_BONDS_EARNED))
-                        },
-                        backgroundColor = ComposeAppTheme.colors.lawrence,
-                    )
-                }
-            }
-            item {
-                BoxBordered(bottom = true) {
-                    CellPrimary(
-                        middle = {
-                            CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_NextReward).hs)
-                        },
-                        right = {
-                            CellRightInfo(title = uiState.nextReward.hs, modifier = Modifier.testTag(TestTags.THORCHAIN_BONDS_NEXT_REWARD))
-                        },
-                        backgroundColor = ComposeAppTheme.colors.lawrence,
-                    )
-                }
-            }
-            item {
-                BoxBordered(bottom = true) {
-                    CellPrimary(
-                        middle = {
-                            CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_NetApr).hs)
-                        },
-                        right = {
-                            CellRightInfo(title = uiState.netApr.hs, modifier = Modifier.testTag(TestTags.THORCHAIN_BONDS_NET_APR))
-                        },
-                        backgroundColor = ComposeAppTheme.colors.lawrence,
-                    )
-                }
-            }
-
-            if (uiState.bonds.isEmpty()) {
-                item {
-                    TextBlock(text = stringResource(R.string.Thorchain_Bond_Empty))
-                }
-            } else {
-                items(uiState.bonds, key = { it.nodeAddress }) { bond ->
-                    // A node stays here for as long as it lists the wallet, which only its
-                    // operator can end. Swiping one that holds no bond lets the user put it away.
-                    HSSwipeToReveal(
-                        modifier = Modifier.background(ComposeAppTheme.colors.tyler),
-                        revealed = revealed == bond.nodeAddress,
-                        enabled = !bond.hasBond,
-                        onReveal = { revealed = bond.nodeAddress },
-                        onConceal = { if (revealed == bond.nodeAddress) revealed = null },
-                        actions = {
-                            HSCellButton(
-                                modifier = Modifier.testTag(TestTags.thorchainBondsNodeHide(bond.nodeAddress)),
-                                icon = painterResource(R.drawable.eye_off_24),
-                                contentDescription = stringResource(R.string.Button_Hide),
-                                onClick = {
-                                    revealed = null
-                                    viewModel.onHide(bond.nodeAddress)
-                                }
-                            )
-                        },
-                        content = {
-                            BoxBordered(bottom = true) {
-                                CellPrimary(
-                                    middle = {
-                                        CellMiddleInfo(
-                                            title = bond.title.hs,
-                                            subtitle = (
-                                                bond.netApr
-                                                    ?.let { stringResource(R.string.Thorchain_Bond_NodeApr, bond.status, it) }
-                                                    ?: bond.status
-                                                ).hs,
-                                        )
-                                    },
-                                    right = {
-                                        if (uiState.canAct) {
-                                            CellRightNavigation(subtitle = bond.amount.hs(color = ComposeAppTheme.colors.leah))
-                                        } else {
-                                            CellRightInfo(title = bond.amount.hs)
-                                        }
-                                    },
-                                    modifier = Modifier.testTag(TestTags.thorchainBondsNode(bond.nodeAddress)),
-                                    backgroundColor = ComposeAppTheme.colors.lawrence,
-                                    onClick = if (uiState.canAct) {
-                                        {
-                                            // with nothing bonded there is one thing to do, so no sheet to choose from
-                                            if (bond.hasBond) selected = bond.nodeAddress else open(BondAction.Bond, bond.nodeAddress)
-                                        }
-                                    } else {
-                                        null
-                                    },
-                                )
-                            }
-                        }
-                    )
-                }
-            }
-
-            if (uiState.hiddenCount > 0) {
-                item {
-                    BoxBordered(bottom = true) {
-                        CellPrimary(
-                            middle = {
-                                CellMiddleInfo(
-                                    subtitle = stringResource(R.string.Thorchain_Bond_HiddenNodes, uiState.hiddenCount).hs,
-                                )
-                            },
-                            right = {
-                                CellRightInfo(
-                                    titleSubheadSb = stringResource(R.string.Button_Show).hs(color = ComposeAppTheme.colors.jacob),
-                                )
-                            },
-                            modifier = Modifier.testTag(TestTags.THORCHAIN_BONDS_SHOW_HIDDEN),
-                            backgroundColor = ComposeAppTheme.colors.lawrence,
-                            onClick = viewModel::onShowHidden,
-                        )
-                    }
-                }
-            }
-
-            if (uiState.requests.isNotEmpty()) {
-                item {
-                    SectionHeader(title = stringResource(R.string.Thorchain_Bond_Requests))
-                }
-                items(uiState.requests, key = { "request-${it.nodeAddress}" }) { request ->
-                    BoxBordered(bottom = true) {
-                        CellPrimary(
-                            middle = {
-                                CellMiddleInfo(
-                                    title = request.title.hs,
-                                    subtitle = request.subtitle.hs,
-                                )
-                            },
-                            right = {
-                                CellRightNavigation(subtitle = request.amount.hs(color = ComposeAppTheme.colors.leah))
-                            },
-                            modifier = Modifier.testTag(TestTags.thorchainBondsRequest(request.nodeAddress)),
-                            backgroundColor = ComposeAppTheme.colors.lawrence,
-                            onClick = {
-                                // an approved request is waiting for its bond; any other is
-                                // read, or made again, on the node's page
-                                if (request.status == WhitelistRequest.Status.Approved) {
-                                    open(BondAction.Bond, request.nodeAddress, request.intendedBond)
-                                } else {
-                                    navigation.slideFromRight(ThorchainBondNodePage(wallet, request.nodeAddress, fromList = false))
-                                }
-                            },
-                        )
-                    }
-                }
-            }
-
-            if (uiState.runebondUnavailable) {
-                item {
-                    TextBlock(text = stringResource(R.string.Thorchain_Bond_RunebondUnavailable))
-                }
-            }
-
-            item {
-                VSpacer(32.dp)
-            }
+            footer(uiState.runebondUnavailable)
         }
     }
 
-    val selectedBond = selected?.let { nodeAddress -> uiState.bonds.firstOrNull { it.nodeAddress == nodeAddress } }
-    // the node left the list while its sheet was open: nothing to show, and nothing to reopen later
-    LaunchedEffect(selected, selectedBond == null) {
-        if (selectedBond == null) selected = null
+    SelectedNodeSheet(
+        bond = selected?.let { nodeAddress -> uiState.bonds.firstOrNull { it.nodeAddress == nodeAddress } },
+        selected = selected,
+        onDismiss = { selected = null },
+        onAction = { action, nodeAddress -> open(action, nodeAddress) },
+    )
+}
+
+// The sheet of the node picked by [selected], while that node is in the list. When it has left
+// the list the pick is dropped: nothing to show, and nothing to reopen later.
+@Composable
+private fun SelectedNodeSheet(
+    bond: ThorchainBondViewItem?,
+    selected: String?,
+    onDismiss: () -> Unit,
+    onAction: (BondAction, String) -> Unit,
+) {
+    val currentOnDismiss by rememberUpdatedState(onDismiss)
+    LaunchedEffect(selected, bond == null) {
+        if (bond == null && selected != null) currentOnDismiss()
     }
 
-    selectedBond?.let { bond ->
-        fun close(then: () -> Unit = {}) {
-            coroutineScope.launch {
-                sheetState.hide()
-                selected = null
-                then()
-            }
-        }
+    if (bond != null) {
+        NodeSheet(
+            bond = bond,
+            onDismiss = onDismiss,
+            onAction = { onAction(it, bond.nodeAddress) },
+        )
+    }
+}
 
-        BottomSheetContent(
-            onDismissRequest = { selected = null },
-            sheetState = sheetState,
-        ) {
-            BottomSheetHeaderV3(
-                image72 = painterResource(R.drawable.lock_24),
-                title = bond.title,
+// Bonding needs a node that has whitelisted this address. The list is where to find one and
+// ask; the address entry is for a node arranged elsewhere.
+@Composable
+private fun BondsButtons(canAct: Boolean, onFindNode: () -> Unit, onEnterNode: () -> Unit) {
+    ButtonsGroupVertical {
+        HSButton(
+            modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_FIND_NODE),
+            title = stringResource(R.string.Thorchain_Bond_FindNode),
+            onClick = onFindNode,
+        )
+        if (canAct) {
+            VSpacer(12.dp)
+            HSButton(
+                modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_ENTER_NODE),
+                title = stringResource(R.string.Thorchain_Bond_EnterNode),
+                variant = ButtonVariant.Secondary,
+                onClick = onEnterNode,
             )
-            // the row shows a name or a few characters; this is the node the buttons act on
+        }
+    }
+}
+
+// All four are always there, so nothing below them moves when RUNEBond answers or the first
+// bond arrives.
+private fun LazyListScope.totals(uiState: ThorchainBondsUiState) {
+    item {
+        InfoRow(R.string.Transactions_Bonded, uiState.total, TestTags.THORCHAIN_BONDS_TOTAL, top = true)
+    }
+    item {
+        InfoRow(R.string.Thorchain_Bond_Earned, uiState.earned, TestTags.THORCHAIN_BONDS_EARNED)
+    }
+    item {
+        InfoRow(R.string.Thorchain_Bond_NextReward, uiState.nextReward, TestTags.THORCHAIN_BONDS_NEXT_REWARD)
+    }
+    item {
+        InfoRow(R.string.Thorchain_Bond_NetApr, uiState.netApr, TestTags.THORCHAIN_BONDS_NET_APR)
+    }
+}
+
+private fun LazyListScope.nodes(
+    uiState: ThorchainBondsUiState,
+    revealed: String?,
+    onReveal: (String?) -> Unit,
+    onHide: (String) -> Unit,
+    onClick: (ThorchainBondViewItem) -> Unit,
+) {
+    if (uiState.bonds.isEmpty()) {
+        item {
+            TextBlock(text = stringResource(R.string.Thorchain_Bond_Empty))
+        }
+    }
+    items(uiState.bonds, key = { it.nodeAddress }) { bond ->
+        // A node stays here for as long as it lists the wallet, which only its operator can
+        // end. Swiping one that holds no bond lets the user put it away.
+        HSSwipeToReveal(
+            modifier = Modifier.background(ComposeAppTheme.colors.tyler),
+            revealed = revealed == bond.nodeAddress,
+            enabled = !bond.hasBond,
+            onReveal = { onReveal(bond.nodeAddress) },
+            onConceal = { if (revealed == bond.nodeAddress) onReveal(null) },
+            actions = {
+                HSCellButton(
+                    modifier = Modifier.testTag(TestTags.thorchainBondsNodeHide(bond.nodeAddress)),
+                    icon = painterResource(R.drawable.eye_off_24),
+                    contentDescription = stringResource(R.string.Button_Hide),
+                    onClick = { onHide(bond.nodeAddress) },
+                )
+            },
+            content = {
+                NodeRow(bond, uiState.canAct) { onClick(bond) }
+            }
+        )
+    }
+}
+
+@Composable
+private fun NodeRow(bond: ThorchainBondViewItem, canAct: Boolean, onClick: () -> Unit) {
+    BoxBordered(bottom = true) {
+        CellPrimary(
+            middle = {
+                CellMiddleInfo(
+                    title = bond.title.hs,
+                    subtitle = (
+                        bond.netApr
+                            ?.let { stringResource(R.string.Thorchain_Bond_NodeApr, bond.status, it) }
+                            ?: bond.status
+                        ).hs,
+                )
+            },
+            right = {
+                if (canAct) {
+                    CellRightNavigation(subtitle = bond.amount.hs(color = ComposeAppTheme.colors.leah))
+                } else {
+                    CellRightInfo(title = bond.amount.hs)
+                }
+            },
+            modifier = Modifier.testTag(TestTags.thorchainBondsNode(bond.nodeAddress)),
+            backgroundColor = ComposeAppTheme.colors.lawrence,
+            // a watch account can look, but has nothing to do with a node
+            onClick = onClick.takeIf { canAct },
+        )
+    }
+}
+
+// says when RUNEBond did not answer, so that missing requests and earnings are not read as none
+private fun LazyListScope.footer(runebondUnavailable: Boolean) {
+    if (runebondUnavailable) {
+        item {
+            TextBlock(text = stringResource(R.string.Thorchain_Bond_RunebondUnavailable))
+        }
+    }
+    item {
+        VSpacer(32.dp)
+    }
+}
+
+private fun LazyListScope.hiddenNodes(hiddenCount: Int, onShow: () -> Unit) {
+    if (hiddenCount == 0) return
+
+    item {
+        BoxBordered(bottom = true) {
+            CellPrimary(
+                middle = {
+                    CellMiddleInfo(
+                        subtitle = stringResource(R.string.Thorchain_Bond_HiddenNodes, hiddenCount).hs,
+                    )
+                },
+                right = {
+                    CellRightInfo(
+                        titleSubheadSb = stringResource(R.string.Button_Show).hs(color = ComposeAppTheme.colors.jacob),
+                    )
+                },
+                modifier = Modifier.testTag(TestTags.THORCHAIN_BONDS_SHOW_HIDDEN),
+                backgroundColor = ComposeAppTheme.colors.lawrence,
+                onClick = onShow,
+            )
+        }
+    }
+}
+
+private fun LazyListScope.requests(
+    requests: List<ThorchainBondRequestViewItem>,
+    onClick: (ThorchainBondRequestViewItem) -> Unit,
+) {
+    if (requests.isEmpty()) return
+
+    item {
+        SectionHeader(title = stringResource(R.string.Thorchain_Bond_Requests))
+    }
+    items(requests, key = { "request-${it.nodeAddress}" }) { request ->
+        BoxBordered(bottom = true) {
+            CellPrimary(
+                middle = {
+                    CellMiddleInfo(
+                        title = request.title.hs,
+                        subtitle = request.subtitle.hs,
+                    )
+                },
+                right = {
+                    CellRightNavigation(subtitle = request.amount.hs(color = ComposeAppTheme.colors.leah))
+                },
+                modifier = Modifier.testTag(TestTags.thorchainBondsRequest(request.nodeAddress)),
+                backgroundColor = ComposeAppTheme.colors.lawrence,
+                onClick = { onClick(request) },
+            )
+        }
+    }
+}
+
+// what can be done with a node that holds a bond; [onAction] runs once the sheet has closed
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun NodeSheet(bond: ThorchainBondViewItem, onDismiss: () -> Unit, onAction: (BondAction) -> Unit) {
+    val coroutineScope = rememberCoroutineScope()
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+
+    fun close(action: BondAction) {
+        coroutineScope.launch {
+            sheetState.hide()
+            onDismiss()
+            onAction(action)
+        }
+    }
+
+    BottomSheetContent(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+    ) {
+        BottomSheetHeaderV3(
+            image72 = painterResource(R.drawable.lock_24),
+            title = bond.title,
+        )
+        // the row shows a name or a few characters; this is the node the buttons act on
+        TextBlock(
+            text = bond.nodeAddress,
+            textAlign = TextAlign.Center,
+        )
+        TextBlock(
+            text = "${bond.status} · ${bond.amount}",
+            textAlign = TextAlign.Center,
+        )
+        bond.earned?.let {
             TextBlock(
-                text = bond.nodeAddress,
+                text = stringResource(R.string.Thorchain_Bond_EarnedOnNode, it),
                 textAlign = TextAlign.Center,
             )
+        }
+        bond.nextReward?.let {
             TextBlock(
-                text = "${bond.status} · ${bond.amount}",
+                text = stringResource(R.string.Thorchain_Bond_NextRewardOnNode, it),
                 textAlign = TextAlign.Center,
             )
-            bond.earned?.let {
-                TextBlock(
-                    text = stringResource(R.string.Thorchain_Bond_EarnedOnNode, it),
-                    textAlign = TextAlign.Center,
-                )
-            }
-            bond.nextReward?.let {
-                TextBlock(
-                    text = stringResource(R.string.Thorchain_Bond_NextRewardOnNode, it),
-                    textAlign = TextAlign.Center,
-                )
-            }
-            ButtonsStack {
-                HSButton(
-                    modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_SHEET_BOND_MORE),
-                    title = stringResource(R.string.Thorchain_Bond_BondMore),
-                    onClick = { close { open(BondAction.Bond, bond.nodeAddress) } }
-                )
-                HSButton(
-                    modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_SHEET_UNBOND),
-                    title = stringResource(R.string.Transactions_Unbond),
-                    variant = ButtonVariant.Secondary,
-                    onClick = { close { open(BondAction.Unbond, bond.nodeAddress) } }
-                )
-            }
+        }
+        ButtonsStack {
+            HSButton(
+                modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_SHEET_BOND_MORE),
+                title = stringResource(R.string.Thorchain_Bond_BondMore),
+                onClick = { close(BondAction.Bond) }
+            )
+            HSButton(
+                modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BONDS_SHEET_UNBOND),
+                title = stringResource(R.string.Transactions_Unbond),
+                variant = ButtonVariant.Secondary,
+                onClick = { close(BondAction.Unbond) }
+            )
         }
     }
 }

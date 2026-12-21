@@ -120,26 +120,30 @@ class ThorchainTransactionConverter(
         // Midgard also lists a bond under the NODE's address. When this wallet is the node
         // (an operator bonding from the node's own address), other providers' bonds to it
         // show up here with none of this wallet's RUNE in them: not its transactions.
-        if (direction == ThorchainBondTransactionRecord.Direction.Bond && transfers.isEmpty()) return null
+        val ownAction = direction != ThorchainBondTransactionRecord.Direction.Bond || transfers.isNotEmpty()
         val amount = transfers.fold(BigInteger.ZERO) { total, transfer -> total + transfer.amount }
             .takeIf { it.signum() > 0 }
             // nothing moved: a failed unbond, shown with the amount it asked for
             ?: memo.amount
             ?: BigInteger.ZERO
 
-        return ThorchainBondTransactionRecord(
-            uid = "${transaction.hash}-bond",
-            transactionHash = transaction.hash,
-            blockHeight = blockHeight,
-            timestamp = transaction.timestamp,
-            fee = null,
-            failed = failed,
-            value = TransactionValue.CoinValue(baseToken, amount.toBigDecimal().movePointLeft(network.decimals)),
-            nodeAddress = memo.nodeAddress,
-            direction = direction,
-            memo = transaction.memo,
-            source = source
-        )
+        return if (!ownAction) {
+            null
+        } else {
+            ThorchainBondTransactionRecord(
+                uid = "${transaction.hash}-bond",
+                transactionHash = transaction.hash,
+                blockHeight = blockHeight,
+                timestamp = transaction.timestamp,
+                fee = null,
+                failed = failed,
+                value = TransactionValue.CoinValue(baseToken, amount.toBigDecimal().movePointLeft(network.decimals)),
+                nodeAddress = memo.nodeAddress,
+                direction = direction,
+                memo = transaction.memo,
+                source = source
+            )
+        }
     }
 
     fun token(midgardAsset: String): Token? {

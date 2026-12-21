@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.core.providers
 
+import io.horizontalsystems.thorchainkit.models.Transaction
 import java.util.concurrent.TimeUnit
 
 /**
@@ -14,6 +15,26 @@ object RunebondRequests {
     // A request RUNEBond still does not report after this long is not coming. The user is let
     // through to ask again rather than held until the request would have expired.
     private val UNREPORTED_WAIT = TimeUnit.HOURS.toMillis(24)
+
+    /**
+     * The whitelist requests among [transactions], the wallet's own history: transfers from
+     * [walletAddress] to RUNEBond's address whose memo is a request. A failed one is left out;
+     * one still on its way counts, it is the reason not to send another.
+     */
+    fun sent(transactions: List<Transaction>, walletAddress: String, decimals: Int): List<SentWhitelistRequest> =
+        transactions
+            .filter { !it.isFailed && it.incoming.any { transfer -> transfer.address == walletAddress } }
+            .filter { it.outgoing.any { transfer -> transfer.address == RunebondConfig.ADDRESS } }
+            .mapNotNull { transaction ->
+                RunebondMemo.parse(transaction.memo)?.let { (nodeAddress, amount) ->
+                    SentWhitelistRequest(
+                        nodeAddress = nodeAddress,
+                        intendedBond = amount.toBigDecimal().movePointLeft(decimals),
+                        txId = transaction.hash,
+                        sentAt = TimeUnit.SECONDS.toMillis(transaction.timestamp),
+                    )
+                }
+            }
 
     fun merge(reported: List<WhitelistRequest>, sent: List<SentWhitelistRequest>, now: Long): List<WhitelistRequest> {
         val reportedTxIds = reported.mapNotNull { it.txId?.uppercase() }.toSet()

@@ -48,7 +48,7 @@ class RunebondProvider(
             config.get(false) { api.config() }
         } catch (error: CancellationException) {
             throw error
-        } catch (error: Throwable) {
+        } catch (_: Throwable) {
             return RunebondConfig.Default
         }
 

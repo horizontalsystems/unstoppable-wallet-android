@@ -57,8 +57,8 @@ class ThorchainBondNodesViewModel(
                 viewState = ViewState.Success
             } catch (error: CancellationException) {
                 throw error
-            } catch (error: Throwable) {
-                viewState = ViewState.Error(error)
+            } catch (expected: Throwable) {
+                viewState = ViewState.Error(expected)
             }
             emitState()
         }

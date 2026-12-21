@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.Address
@@ -77,31 +78,17 @@ private fun ThorchainWhitelistRequestScreen(
 ) {
     val uiState = viewModel.uiState
     val token = viewModel.wallet.token
-    val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
-    val loaded = uiState.viewState == ViewState.Success
-
-    fun formatted(amount: BigDecimal) = App.numberFormatter.formatCoinFull(amount, token.coin.code, token.decimals)
-
-    val minBond = uiState.minBond?.let { formatted(it) }
-    val buttonTitle = when {
-        uiState.error == WhitelistRequestError.InsufficientBalance -> stringResource(R.string.Swap_ErrorInsufficientBalance)
-        uiState.error == WhitelistRequestError.BelowMinimum && minBond != null ->
-            stringResource(R.string.Thorchain_Bond_Request_Minimum, minBond)
-
-        uiState.amount == null || uiState.amount.signum() == 0 -> stringResource(R.string.Send_EnterAmount)
-        else -> stringResource(R.string.Button_Next)
-    }
 
     HSScaffold(
         title = stringResource(R.string.Thorchain_Bond_Request_Title),
         onBack = navigation::removeLastOrNull,
-        bottomBar = if (loaded) {
+        bottomBar = if (uiState.viewState == ViewState.Success) {
             {
                 ButtonsGroupVertical {
                     HSButton(
                         modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_NEXT),
-                        title = buttonTitle,
+                        title = requestButtonTitle(uiState, token),
                         enabled = uiState.canProceed,
                         onClick = {
                             focusManager.clearFocus()
@@ -119,7 +106,7 @@ private fun ThorchainWhitelistRequestScreen(
 
             is ViewState.Error -> ListErrorView(
                 errorText = stringResource(R.string.Thorchain_Bond_Node_Error),
-                onClick = viewModel::onRetry,
+                onClick = { viewModel.load(refresh = true) },
             )
 
             ViewState.Success -> Column(
@@ -127,77 +114,129 @@ private fun ThorchainWhitelistRequestScreen(
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
             ) {
-                TextBlock(text = stringResource(R.string.Thorchain_Bond_Request_Description, uiState.nodeName))
-                AvailableBalanceRow(
-                    balanceToken = token,
-                    availableBalance = uiState.availableBalance,
-                    showPlaceholder = true,
-                    onPercentClick = {
-                        focusManager.clearFocus()
-                        viewModel.onEnterAmountPercentage(it)
-                    },
-                    onClearClick = { viewModel.onEnterAmount(null) },
-                    showClear = uiState.amount != null,
-                    percentTestTag = TestTags::thorchainWhitelistRequestPercent,
-                    clearTestTag = TestTags.THORCHAIN_WHITELIST_REQUEST_CLEAR,
-                )
-                TokenAmountInput(
+                RequestAmountInput(
+                    uiState = uiState,
                     token = token,
-                    amount = uiState.amount,
-                    fiatAmount = uiState.fiatAmount,
-                    fiatAmountInputEnabled = uiState.fiatAmountInputEnabled,
-                    currency = uiState.currency,
-                    focusRequester = focusRequester,
-                    onValueChange = viewModel::onEnterAmount,
-                    onFiatValueChange = viewModel::onEnterFiatAmount,
-                    amountExceedsBalance = false,
-                    onTokenClick = null,
-                    amountInputModifier = Modifier.testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_AMOUNT_INPUT),
+                    onAmount = viewModel::onEnterAmount,
+                    onFiatAmount = viewModel::onEnterFiatAmount,
+                    onPercent = viewModel::onEnterAmountPercentage,
                 )
-                minBond?.let {
-                    BoxBordered(bottom = true) {
-                        CellPrimary(
-                            middle = {
-                                CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_Node_MinBond).hs)
-                            },
-                            right = {
-                                CellRightInfo(title = it.hs)
-                            },
-                            modifier = Modifier.testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_MIN_BOND),
-                            backgroundColor = ComposeAppTheme.colors.lawrence,
-                            // the minimum is what most requests ask for
-                            onClick = {
-                                focusManager.clearFocus()
-                                viewModel.onClickMinimum()
-                            },
-                        )
-                    }
-                }
-                requestErrorText(uiState.error, token.decimals)?.let {
-                    AlertCard(
-                        modifier = Modifier
-                            .padding(start = 16.dp, top = 16.dp, end = 16.dp)
-                            .testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_ERROR),
-                        format = AlertFormat.Inline,
-                        type = AlertType.Critical,
-                        text = it,
-                    )
-                }
-                if (uiState.exceedsBalance && uiState.error == null) {
-                    AlertCard(
-                        modifier = Modifier
-                            .padding(start = 16.dp, top = 16.dp, end = 16.dp)
-                            .testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_WARNING),
-                        format = AlertFormat.Inline,
-                        type = AlertType.Caution,
-                        text = stringResource(R.string.Thorchain_Bond_Request_ExceedsBalance),
-                    )
-                }
-                uiState.requestAmount?.let {
-                    TextBlock(text = stringResource(R.string.Thorchain_Bond_Request_Cost, formatted(it)))
-                }
+                RequestNotes(uiState, token, viewModel::onClickMinimum)
                 VSpacer(32.dp)
             }
+        }
+    }
+}
+
+private fun formatted(token: Token, amount: BigDecimal): String =
+    App.numberFormatter.formatCoinFull(amount, token.coin.code, token.decimals)
+
+// what stands between the user and the next step, or "Next"
+@Composable
+private fun requestButtonTitle(uiState: ThorchainWhitelistRequestUiState, token: Token): String {
+    val minBond = uiState.minBond
+
+    return when {
+        uiState.error == WhitelistRequestError.InsufficientBalance -> stringResource(R.string.Swap_ErrorInsufficientBalance)
+        uiState.error == WhitelistRequestError.BelowMinimum && minBond != null ->
+            stringResource(R.string.Thorchain_Bond_Request_Minimum, formatted(token, minBond))
+
+        uiState.amount == null || uiState.amount.signum() == 0 -> stringResource(R.string.Send_EnterAmount)
+        else -> stringResource(R.string.Button_Next)
+    }
+}
+
+// the bond the user intends to make, in RUNE or fiat
+@Composable
+private fun RequestAmountInput(
+    uiState: ThorchainWhitelistRequestUiState,
+    token: Token,
+    onAmount: (BigDecimal?) -> Unit,
+    onFiatAmount: (BigDecimal?) -> Unit,
+    onPercent: (Int) -> Unit,
+) {
+    val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+
+    Column {
+        TextBlock(text = stringResource(R.string.Thorchain_Bond_Request_Description, uiState.nodeName))
+        AvailableBalanceRow(
+            balanceToken = token,
+            availableBalance = uiState.availableBalance,
+            showPlaceholder = true,
+            onPercentClick = {
+                focusManager.clearFocus()
+                onPercent(it)
+            },
+            onClearClick = { onAmount(null) },
+            showClear = uiState.amount != null,
+            percentTestTag = TestTags::thorchainWhitelistRequestPercent,
+            clearTestTag = TestTags.THORCHAIN_WHITELIST_REQUEST_CLEAR,
+        )
+        TokenAmountInput(
+            token = token,
+            amount = uiState.amount,
+            fiatAmount = uiState.fiatAmount,
+            fiatAmountInputEnabled = uiState.fiatAmountInputEnabled,
+            currency = uiState.currency,
+            focusRequester = focusRequester,
+            onValueChange = onAmount,
+            onFiatValueChange = onFiatAmount,
+            amountExceedsBalance = false,
+            onTokenClick = null,
+            amountInputModifier = Modifier.testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_AMOUNT_INPUT),
+        )
+    }
+}
+
+// the node's minimum, what is wrong with the amount, and what the request costs
+@Composable
+private fun RequestNotes(uiState: ThorchainWhitelistRequestUiState, token: Token, onClickMinimum: () -> Unit) {
+    val focusManager = LocalFocusManager.current
+    val minBond = uiState.minBond?.let { formatted(token, it) }
+
+    Column {
+        minBond?.let {
+            BoxBordered(bottom = true) {
+                CellPrimary(
+                    middle = {
+                        CellMiddleInfo(eyebrow = stringResource(R.string.Thorchain_Bond_Node_MinBond).hs)
+                    },
+                    right = {
+                        CellRightInfo(title = it.hs)
+                    },
+                    modifier = Modifier.testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_MIN_BOND),
+                    backgroundColor = ComposeAppTheme.colors.lawrence,
+                    // the minimum is what most requests ask for
+                    onClick = {
+                        focusManager.clearFocus()
+                        onClickMinimum()
+                    },
+                )
+            }
+        }
+        requestErrorText(uiState.error, token.decimals)?.let {
+            AlertCard(
+                modifier = Modifier
+                    .padding(start = 16.dp, top = 16.dp, end = 16.dp)
+                    .testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_ERROR),
+                format = AlertFormat.Inline,
+                type = AlertType.Critical,
+                text = it,
+            )
+        }
+        if (uiState.exceedsBalance && uiState.error == null) {
+            AlertCard(
+                modifier = Modifier
+                    .padding(start = 16.dp, top = 16.dp, end = 16.dp)
+                    .testTag(TestTags.THORCHAIN_WHITELIST_REQUEST_WARNING),
+                format = AlertFormat.Inline,
+                type = AlertType.Caution,
+                text = stringResource(R.string.Thorchain_Bond_Request_ExceedsBalance),
+            )
+        }
+        uiState.requestAmount?.let {
+            TextBlock(text = stringResource(R.string.Thorchain_Bond_Request_Cost, formatted(token, it)))
         }
     }
 }

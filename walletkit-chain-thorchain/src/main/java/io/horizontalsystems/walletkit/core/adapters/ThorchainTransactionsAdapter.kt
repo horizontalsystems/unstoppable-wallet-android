@@ -81,17 +81,15 @@ class ThorchainTransactionsAdapter(
             return false
         }
 
-        if (address != null) {
-            val counterparty = when (record) {
-                is ThorchainIncomingTransactionRecord -> record.from
-                is ThorchainOutgoingTransactionRecord -> record.to
-                is ThorchainBondTransactionRecord -> record.nodeAddress
-                else -> null
-            }
-            if (!counterparty.equals(address, ignoreCase = true)) return false
-        }
+        return address == null || counterparty(record).equals(address, ignoreCase = true)
+    }
 
-        return true
+    // the other side of the record: who paid, who was paid, or the node bonded to
+    private fun counterparty(record: TransactionRecord): String? = when (record) {
+        is ThorchainIncomingTransactionRecord -> record.from
+        is ThorchainOutgoingTransactionRecord -> record.to
+        is ThorchainBondTransactionRecord -> record.nodeAddress
+        else -> null
     }
 
     override fun getTransactionUrl(transactionHash: String): String {

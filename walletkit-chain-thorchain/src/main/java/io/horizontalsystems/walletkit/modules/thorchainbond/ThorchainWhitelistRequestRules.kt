@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.thorchainbond
 
+import io.horizontalsystems.walletkit.core.providers.RunebondMemo
 import io.horizontalsystems.walletkit.core.providers.WhitelistRequest
 import java.math.BigDecimal
 
@@ -39,6 +40,20 @@ object ThorchainWhitelistRequestRules {
      */
     fun exceedsBalance(amount: BigDecimal?, spendable: BigDecimal, cost: BigDecimal): Boolean =
         amount != null && amount > (spendable - cost).coerceAtLeast(BigDecimal.ZERO)
+
+    /**
+     * The request's memo for an intended bond of [amount], or null when that is not a positive
+     * whole number of base units.
+     */
+    fun memo(amount: BigDecimal?, nodeAddress: String, providerAddress: String, decimals: Int): String? {
+        val units = try {
+            amount?.let { ThorchainBondAmounts.baseUnits(it, decimals) }
+        } catch (_: ArithmeticException) {
+            null
+        }
+
+        return units?.takeIf { it.signum() > 0 }?.let { RunebondMemo.whitelistRequest(nodeAddress, providerAddress, it) }
+    }
 
     /** The request that decides what can be done with [nodeAddress] now: the latest one sent to it. */
     fun latest(requests: List<WhitelistRequest>, nodeAddress: String): WhitelistRequest? =

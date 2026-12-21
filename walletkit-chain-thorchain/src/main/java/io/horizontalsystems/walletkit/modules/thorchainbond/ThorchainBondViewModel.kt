@@ -113,19 +113,22 @@ class ThorchainBondViewModel(
      * stack finds an empty form. Null sends the user back to it instead of confirming nothing.
      */
     fun getConfirmationData(): SendConfirmationData? {
-        if (!serviceState.canProceed) return null
-        val nodeAddress = serviceState.nodeAddress ?: return null
-        val amount = serviceState.amount ?: return null
+        val nodeAddress = serviceState.nodeAddress
+        val amount = serviceState.amount
 
-        return SendConfirmationData(
-            amount = amount,
-            fee = serviceState.fee,
-            address = Address(nodeAddress),
-            contact = null,
-            token = wallet.token,
-            feeCoin = wallet.coin,
-            memo = null,
-        )
+        return if (!serviceState.canProceed || nodeAddress == null || amount == null) {
+            null
+        } else {
+            SendConfirmationData(
+                amount = amount,
+                fee = serviceState.fee,
+                address = Address(nodeAddress),
+                contact = null,
+                token = wallet.token,
+                feeCoin = wallet.coin,
+                memo = null,
+            )
+        }
     }
 
     fun onClickSend() {
@@ -142,9 +145,9 @@ class ThorchainBondViewModel(
                 service.send()
                 logger.info("success")
                 SendResult.Sent()
-            } catch (error: Throwable) {
-                logger.warning("failed", error)
-                sendFailures.result(error)
+            } catch (expected: Throwable) {
+                logger.warning("failed", expected)
+                sendFailures.result(expected)
             }
             emitState()
         }

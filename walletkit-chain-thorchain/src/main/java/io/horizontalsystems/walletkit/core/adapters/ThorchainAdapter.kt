@@ -1,7 +1,6 @@
 package io.horizontalsystems.walletkit.core.adapters
 
-import io.horizontalsystems.walletkit.core.providers.RunebondConfig
-import io.horizontalsystems.walletkit.core.providers.RunebondMemo
+import io.horizontalsystems.walletkit.core.providers.RunebondRequests
 import io.horizontalsystems.walletkit.core.providers.SentWhitelistRequest
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.BalanceData
@@ -159,10 +158,10 @@ class ThorchainAdapter(
         get() = isNativeCoin && thorchainKit.network.supportsBonding
 
     override val bonds: List<ThorchainBond>
-        get() = if (bondingSupported) thorchainKit.bonds.map { it.toThorchainBond() } else emptyList()
+        get() = if (bondingSupported) thorchainKit.bonds.map { it.toThorchainBond(thorchainKit.decimals) } else emptyList()
 
     val bondsFlow: Flow<List<ThorchainBond>>
-        get() = thorchainKit.bondsFlow.map { bonds -> bonds.map { it.toThorchainBond() } }
+        get() = thorchainKit.bondsFlow.map { bonds -> bonds.map { it.toThorchainBond(thorchainKit.decimals) } }
 
     val bondedBalance: BigDecimal
         get() = if (bondingSupported) thorchainKit.totalBonded.toBigDecimal().movePointLeft(thorchainKit.decimals) else BigDecimal.ZERO
@@ -205,33 +204,19 @@ class ThorchainAdapter(
     }
 
     /**
-     * The whitelist requests this wallet sent to RUNEBond, newest first, from its own history:
-     * transfers to RUNEBond's address whose memo is a request. A failed one is left out; one
-     * still on its way counts, it is the reason not to send another.
+     * The whitelist requests this wallet sent to RUNEBond, newest first, read from its own
+     * history: see [RunebondRequests.sent].
      */
-    fun sentWhitelistRequests(): List<SentWhitelistRequest> {
-        if (!bondingSupported) return emptyList()
-
-        return thorchainKit.getTransactions(limit = SENT_REQUESTS_LOOKBACK).mapNotNull { transaction ->
-            if (transaction.isFailed) return@mapNotNull null
-            if (transaction.incoming.none { it.address == receiveAddress }) return@mapNotNull null
-            if (transaction.outgoing.none { it.address == RunebondConfig.ADDRESS }) return@mapNotNull null
-            val (nodeAddress, amount) = RunebondMemo.parse(transaction.memo) ?: return@mapNotNull null
-
-            SentWhitelistRequest(
-                nodeAddress = nodeAddress,
-                intendedBond = amount.toBigDecimal().movePointLeft(thorchainKit.decimals),
-                txId = transaction.hash,
-                sentAt = transaction.timestamp * 1000,
+    val sentWhitelistRequests: List<SentWhitelistRequest>
+        get() = if (bondingSupported) {
+            RunebondRequests.sent(
+                transactions = thorchainKit.getTransactions(limit = SENT_REQUESTS_LOOKBACK),
+                walletAddress = receiveAddress,
+                decimals = thorchainKit.decimals,
             )
+        } else {
+            emptyList()
         }
-    }
-
-    private fun io.horizontalsystems.thorchainkit.models.Bond.toThorchainBond() = ThorchainBond(
-        nodeAddress = nodeAddress,
-        amount = amount.toBigDecimal().movePointLeft(thorchainKit.decimals),
-        status = nodeStatus,
-    )
 
     suspend fun deposit(asset: String, amount: BigDecimal, memo: String): String {
         return thorchainKit.deposit(
@@ -246,6 +231,12 @@ class ThorchainAdapter(
 // A request matters here for a day after it was sent, see RunebondRequests. This many of the
 // latest transactions covers that for any wallet a person uses by hand.
 private const val SENT_REQUESTS_LOOKBACK = 200
+
+private fun io.horizontalsystems.thorchainkit.models.Bond.toThorchainBond(decimals: Int) = ThorchainBond(
+    nodeAddress = nodeAddress,
+    amount = amount.toBigDecimal().movePointLeft(decimals),
+    status = nodeStatus,
+)
 
 // the wallet's bond on one node
 data class ThorchainBond(

@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.adapters.ThorchainNode
 import io.horizontalsystems.walletkit.entities.Wallet
@@ -68,7 +69,6 @@ private fun ThorchainBondFormScreen(
 ) {
     val uiState = viewModel.uiState
     val token = viewModel.wallet.token
-    val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
 
     val openNodeAddress = navigation.slideFromBottomForResult<SendAddressPage.Result>(
@@ -77,29 +77,16 @@ private fun ThorchainBondFormScreen(
         viewModel.onSelectNode(it.address.hex)
     }
 
-    val actionTitle = stringResource(
-        when (viewModel.action) {
-            BondAction.Bond -> R.string.Transactions_Bond
-            BondAction.Unbond -> R.string.Transactions_Unbond
-        }
-    )
-    val buttonTitle = when {
-        uiState.nodeAddress == null -> stringResource(R.string.Thorchain_Bond_EnterNode)
-        uiState.error == BondError.InsufficientBalance || uiState.error == BondError.InsufficientFee ->
-            stringResource(R.string.Swap_ErrorInsufficientBalance)
-
-        uiState.amount == null || uiState.amount.signum() == 0 -> stringResource(R.string.Send_EnterAmount)
-        else -> stringResource(R.string.Button_Next)
-    }
-
     HSScaffold(
-        title = actionTitle,
+        title = stringResource(
+            if (viewModel.action == BondAction.Bond) R.string.Transactions_Bond else R.string.Transactions_Unbond
+        ),
         onBack = navigation::removeLastOrNull,
         bottomBar = {
             ButtonsGroupVertical {
                 HSButton(
                     modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BOND_FORM_NEXT),
-                    title = buttonTitle,
+                    title = nextButtonTitle(uiState),
                     loadingIndicator = uiState.nodeLoading,
                     enabled = uiState.canProceed,
                     onClick = {
@@ -115,31 +102,12 @@ private fun ThorchainBondFormScreen(
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
         ) {
-            AvailableBalanceRow(
-                balanceToken = token,
-                availableBalance = uiState.availableBalance,
-                showPlaceholder = true,
-                onPercentClick = {
-                    focusManager.clearFocus()
-                    viewModel.onEnterAmountPercentage(it)
-                },
-                onClearClick = { viewModel.onEnterAmount(null) },
-                showClear = uiState.amount != null,
-                percentTestTag = TestTags::thorchainBondFormPercent,
-                clearTestTag = TestTags.THORCHAIN_BOND_FORM_CLEAR,
-            )
-            TokenAmountInput(
+            BondAmountInput(
+                uiState = uiState,
                 token = token,
-                amount = uiState.amount,
-                fiatAmount = uiState.fiatAmount,
-                fiatAmountInputEnabled = uiState.fiatAmountInputEnabled,
-                currency = uiState.currency,
-                focusRequester = focusRequester,
-                onValueChange = viewModel::onEnterAmount,
-                onFiatValueChange = viewModel::onEnterFiatAmount,
-                amountExceedsBalance = uiState.error == BondError.InsufficientBalance,
-                onTokenClick = null,
-                amountInputModifier = Modifier.testTag(TestTags.THORCHAIN_BOND_FORM_AMOUNT_INPUT),
+                onAmount = viewModel::onEnterAmount,
+                onFiatAmount = viewModel::onEnterFiatAmount,
+                onPercent = viewModel::onEnterAmountPercentage,
             )
             NodeRow(
                 nodeAddress = uiState.nodeAddress,
@@ -157,6 +125,59 @@ private fun ThorchainBondFormScreen(
                 )
             }
         }
+    }
+}
+
+// what stands between the user and the next step, or "Next"
+@Composable
+private fun nextButtonTitle(uiState: ThorchainBondUiState): String = when {
+    uiState.nodeAddress == null -> stringResource(R.string.Thorchain_Bond_EnterNode)
+    uiState.error == BondError.InsufficientBalance || uiState.error == BondError.InsufficientFee ->
+        stringResource(R.string.Swap_ErrorInsufficientBalance)
+
+    uiState.amount == null || uiState.amount.signum() == 0 -> stringResource(R.string.Send_EnterAmount)
+    else -> stringResource(R.string.Button_Next)
+}
+
+// the amount, in RUNE or fiat, with what it can be taken from above it
+@Composable
+private fun BondAmountInput(
+    uiState: ThorchainBondUiState,
+    token: Token,
+    onAmount: (BigDecimal?) -> Unit,
+    onFiatAmount: (BigDecimal?) -> Unit,
+    onPercent: (Int) -> Unit,
+) {
+    val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+
+    Column {
+        AvailableBalanceRow(
+            balanceToken = token,
+            availableBalance = uiState.availableBalance,
+            showPlaceholder = true,
+            onPercentClick = {
+                focusManager.clearFocus()
+                onPercent(it)
+            },
+            onClearClick = { onAmount(null) },
+            showClear = uiState.amount != null,
+            percentTestTag = TestTags::thorchainBondFormPercent,
+            clearTestTag = TestTags.THORCHAIN_BOND_FORM_CLEAR,
+        )
+        TokenAmountInput(
+            token = token,
+            amount = uiState.amount,
+            fiatAmount = uiState.fiatAmount,
+            fiatAmountInputEnabled = uiState.fiatAmountInputEnabled,
+            currency = uiState.currency,
+            focusRequester = focusRequester,
+            onValueChange = onAmount,
+            onFiatValueChange = onFiatAmount,
+            amountExceedsBalance = uiState.error == BondError.InsufficientBalance,
+            onTokenClick = null,
+            amountInputModifier = Modifier.testTag(TestTags.THORCHAIN_BOND_FORM_AMOUNT_INPUT),
+        )
     }
 }
 

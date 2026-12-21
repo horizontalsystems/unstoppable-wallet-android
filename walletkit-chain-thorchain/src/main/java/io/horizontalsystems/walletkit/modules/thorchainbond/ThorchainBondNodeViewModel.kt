@@ -114,13 +114,13 @@ class ThorchainBondNodeViewModel(
         loadJob = viewModelScope.launch(Dispatchers.IO) {
             try {
                 val listed = runebond.listedNodes(refresh).firstOrNull { it.nodeAddress == nodeAddress }
-                    ?: throw NodeNotListed()
                 // Both must be known before a request can be offered: sending one to a node that
                 // already whitelisted the address, or that has one waiting, costs RUNE for nothing.
-                val loadedNode = adapter.nodeInfo(nodeAddress) ?: throw NodeNotListed()
+                val loadedNode = listed?.let { adapter.nodeInfo(nodeAddress) }
+                if (listed == null || loadedNode == null) throw NodeNotListed()
                 val loadedRequest = if (canAct) {
                     ThorchainWhitelistRequestRules.latest(
-                        runebond.whitelistRequests(adapter.receiveAddress, adapter.sentWhitelistRequests(), freshRequests),
+                        runebond.whitelistRequests(adapter.receiveAddress, adapter.sentWhitelistRequests, freshRequests),
                         nodeAddress
                     )
                 } else {
@@ -133,10 +133,10 @@ class ThorchainBondNodeViewModel(
                 viewState = ViewState.Success
             } catch (error: CancellationException) {
                 throw error
-            } catch (error: Throwable) {
+            } catch (expected: Throwable) {
                 // A failed re-read leaves the page as it was. The request form reads the node
                 // again itself and does not open on what it cannot confirm.
-                if (listing == null) viewState = ViewState.Error(error)
+                if (listing == null) viewState = ViewState.Error(expected)
             }
             emitState()
 

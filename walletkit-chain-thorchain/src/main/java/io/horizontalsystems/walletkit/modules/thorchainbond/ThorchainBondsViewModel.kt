@@ -200,7 +200,7 @@ class ThorchainBondsViewModel(
 
         val address = adapter.receiveAddress
         if (canAct) {
-            failed = !attempt { requests = runebond.whitelistRequests(address, adapter.sentWhitelistRequests(), refresh) } || failed
+            failed = !attempt { requests = runebond.whitelistRequests(address, adapter.sentWhitelistRequests, refresh) } || failed
         }
         failed = !attempt { rewards = runebond.rewards(address, refresh) } || failed
 
@@ -220,25 +220,7 @@ class ThorchainBondsViewModel(
         emitState()
     }
 
-    private suspend fun attempt(block: suspend () -> Unit): Boolean = try {
-        block()
-        true
-    } catch (error: CancellationException) {
-        throw error
-    } catch (error: Throwable) {
-        false
-    }
-
     private fun title(nodeAddress: String) = nodeNames[nodeAddress] ?: nodeAddress.shorten()
-
-    private fun subtitle(request: WhitelistRequest): String = when (request.status) {
-        WhitelistRequest.Status.Approved -> Translator.getString(R.string.Thorchain_Bond_Request_Approved)
-        WhitelistRequest.Status.Rejected -> Translator.getString(R.string.Thorchain_Bond_Request_Rejected)
-        else -> request.expiresAt
-            // a request lasts days, never a year: the year would only make the line wrap
-            ?.let { Translator.getString(R.string.Thorchain_Bond_Request_PendingUntil, DateHelper.formatDate(Date(it), "MMM d")) }
-            ?: Translator.getString(R.string.Thorchain_Bond_Request_Pending)
-    }
 
     private fun formatted(amount: BigDecimal) = if (balanceHidden) {
         "*****"
@@ -251,6 +233,26 @@ class ThorchainBondsViewModel(
         private val YIELD_REFRESH = TimeUnit.MINUTES.toMillis(1)
         private const val UNKNOWN = "---"
     }
+}
+
+// True when [block] ran through. A failure leaves what was loaded before in place.
+private suspend fun attempt(block: suspend () -> Unit): Boolean = try {
+    block()
+    true
+} catch (error: CancellationException) {
+    throw error
+} catch (_: Throwable) {
+    false
+}
+
+// what the user is waiting for, or can do, about a request
+private fun subtitle(request: WhitelistRequest): String = when (request.status) {
+    WhitelistRequest.Status.Approved -> Translator.getString(R.string.Thorchain_Bond_Request_Approved)
+    WhitelistRequest.Status.Rejected -> Translator.getString(R.string.Thorchain_Bond_Request_Rejected)
+    else -> request.expiresAt
+        // a request lasts days, never a year: the year would only make the line wrap
+        ?.let { Translator.getString(R.string.Thorchain_Bond_Request_PendingUntil, DateHelper.formatDate(Date(it), "MMM d")) }
+        ?: Translator.getString(R.string.Thorchain_Bond_Request_Pending)
 }
 
 /** Which whitelist requests the Bonding page shows. */

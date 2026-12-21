@@ -1,6 +1,8 @@
 package io.horizontalsystems.walletkit
 
 import com.google.gson.Gson
+import io.horizontalsystems.thorchainkit.models.CoinTransfer
+import io.horizontalsystems.thorchainkit.models.Transaction
 import io.horizontalsystems.walletkit.core.providers.RunebondApi
 import io.horizontalsystems.walletkit.core.providers.RunebondConfig
 import io.horizontalsystems.walletkit.core.providers.RunebondError
@@ -498,7 +500,7 @@ class RunebondTest {
             try {
                 provider.config()
                 fail("expected UntrustedConfig for $answer")
-            } catch (error: RunebondError.UntrustedConfig) {
+            } catch (expected: RunebondError.UntrustedConfig) {
                 // expected
             }
         }
@@ -511,7 +513,7 @@ class RunebondTest {
         try {
             provider.whitelistRequests(user, sent = emptyList())
             fail("expected InvalidResponse")
-        } catch (error: RunebondError.InvalidResponse) {
+        } catch (expected: RunebondError.InvalidResponse) {
             // expected
         }
     }
@@ -569,6 +571,62 @@ class RunebondTest {
         assertEquals(listOf(node to Status.Rejected, otherNode to Status.Pending), merged.map { it.nodeAddress to it.status })
     }
 
+    private fun transfer(
+        hash: String,
+        memo: String?,
+        to: String = RunebondConfig.ADDRESS,
+        from: String = user,
+        status: String = "success",
+    ) = Transaction(
+        hash = hash,
+        blockHeight = 29146663,
+        timestamp = 1_798_000_000,
+        type = "send",
+        status = status,
+        memo = memo,
+        incoming = listOf(CoinTransfer(from, "THOR.RUNE", BigInteger("10000000"))),
+        outgoing = listOf(CoinTransfer(to, "THOR.RUNE", BigInteger("10000000"))),
+    )
+
+    // the wallet's history is the record of a request until RUNEBond reports it
+    @Test
+    fun sentRequests_areTheWalletsTransfersToRunebond_withARequestMemo() {
+        val memo = "TB:WHT:$node:$user:100000000000"
+
+        val sent = RunebondRequests.sent(
+            transactions = listOf(
+                transfer("AA", memo),
+                // still on its way: it is the reason not to send another
+                transfer("BB", "TB:WHT:$otherNode:$user:250000000000", status = "pending"),
+                // not requests
+                transfer("CC", "thanks"),
+                transfer("DD", memo, to = otherNode),
+                transfer("EE", memo, from = otherNode),
+                transfer("FF", memo, status = "failed"),
+                transfer("GG", null),
+            ),
+            walletAddress = user,
+            decimals = 8,
+        )
+
+        assertEquals(listOf("AA" to node, "BB" to otherNode), sent.map { it.txId to it.nodeAddress })
+        assertAmount("1000", sent[0].intendedBond)
+        assertAmount("2500", sent[1].intendedBond)
+        assertEquals(1_798_000_000_000L, sent[0].sentAt)
+    }
+
+    @Test
+    fun requestMemo_isBuiltFromAnExactAmountOnly() {
+        fun memo(amount: String?) = ThorchainWhitelistRequestRules.memo(amount?.let(::BigDecimal), node, user, 8)
+
+        assertEquals("TB:WHT:$node:$user:100000000000", memo("1000"))
+        assertEquals("TB:WHT:$node:$user:1", memo("0.00000001"))
+        assertNull(memo("0"))
+        assertNull(memo(null))
+        // digits below a base unit are not cut off to make it fit
+        assertNull(memo("1000.000000001"))
+    }
+
     @Test
     fun provider_addsTheWalletsOwnRequests_toWhatRunebondReports() = runBlocking {
         var now = TimeUnit.DAYS.toMillis(100)
@@ -604,7 +662,7 @@ class RunebondTest {
         try {
             provider.whitelistRequests(user, sent = emptyList())
             fail("expected RateLimited")
-        } catch (error: RunebondError.RateLimited) {
+        } catch (expected: RunebondError.RateLimited) {
             assertEquals(0, api.requestsCalls)
         }
 

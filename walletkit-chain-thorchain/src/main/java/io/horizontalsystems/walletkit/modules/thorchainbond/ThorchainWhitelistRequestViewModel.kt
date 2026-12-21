@@ -6,7 +6,6 @@ import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.core.adapters.ThorchainAdapter
 import io.horizontalsystems.walletkit.core.providers.RunebondConfig
-import io.horizontalsystems.walletkit.core.providers.RunebondMemo
 import io.horizontalsystems.walletkit.core.providers.RunebondNode
 import io.horizontalsystems.walletkit.core.providers.RunebondProvider
 import io.horizontalsystems.walletkit.core.shorten
@@ -120,10 +119,6 @@ class ThorchainWhitelistRequestViewModel(
         )
     }
 
-    fun onRetry() {
-        load(refresh = true)
-    }
-
     fun onEnterAmount(amount: BigDecimal?) {
         fiatService.setAmount(amount)
     }
@@ -150,25 +145,29 @@ class ThorchainWhitelistRequestViewModel(
 
     /** Null when there is nothing to confirm, as after the screen was restored without its input. */
     fun getConfirmationData(): SendConfirmationData? {
-        if (!uiState.canProceed) return null
-        val config = config ?: return null
+        val config = config
+        val memo = memo()
 
-        return SendConfirmationData(
-            amount = config.minAmount,
-            fee = adapter.fee,
-            address = Address(config.address),
-            contact = null,
-            token = wallet.token,
-            feeCoin = wallet.coin,
-            memo = memo() ?: return null,
-        )
+        return if (!uiState.canProceed || config == null || memo == null) {
+            null
+        } else {
+            SendConfirmationData(
+                amount = config.minAmount,
+                fee = adapter.fee,
+                address = Address(config.address),
+                contact = null,
+                token = wallet.token,
+                feeCoin = wallet.coin,
+                memo = memo,
+            )
+        }
     }
 
     fun onClickSend() {
-        if (sendResult is SendResult.Sending || !sendFailures.sendEnabled) return
-        val config = config ?: return
-        val amount = fiatState.amount ?: return
-        val memo = memo() ?: return
+        val config = config
+        val memo = memo()
+        val idle = sendResult !is SendResult.Sending && sendFailures.sendEnabled
+        if (!idle || config == null || memo == null) return
 
         sendResult = SendResult.Sending
         emitState()
@@ -183,9 +182,9 @@ class ThorchainWhitelistRequestViewModel(
                 runebond.notifyRequestSent()
                 logger.info("success")
                 SendResult.Sent()
-            } catch (error: Throwable) {
-                logger.warning("failed", error)
-                sendFailures.result(error)
+            } catch (expected: Throwable) {
+                logger.warning("failed", expected)
+                sendFailures.result(expected)
             }
             emitState()
         }
@@ -199,22 +198,12 @@ class ThorchainWhitelistRequestViewModel(
         }
     }
 
-    private fun memo(): String? {
-        // in base units, exactly: the rules refuse an amount that would have to be cut
-        val amount = try {
-            fiatState.amount?.let { ThorchainBondAmounts.baseUnits(it, wallet.decimal) }?.takeIf { it.signum() > 0 }
-        } catch (error: ArithmeticException) {
-            null
-        } ?: return null
+    // in base units, exactly: the rules refuse an amount that would have to be cut
+    private fun memo() =
+        ThorchainWhitelistRequestRules.memo(fiatState.amount, nodeAddress, adapter.receiveAddress, wallet.decimal)
 
-        return RunebondMemo.whitelistRequest(
-            nodeAddress = nodeAddress,
-            providerAddress = adapter.receiveAddress,
-            amount = amount,
-        )
-    }
-
-    private fun load(refresh: Boolean) {
+    /** Reads the node, the request's cost and the wallet's requests; [refresh] asks RUNEBond again. */
+    fun load(refresh: Boolean) {
         loadJob?.cancel()
         viewState = ViewState.Loading
         emitState()
@@ -222,9 +211,9 @@ class ThorchainWhitelistRequestViewModel(
         loadJob = viewModelScope.launch(Dispatchers.IO) {
             try {
                 val listed = runebond.listedNodes(refresh).firstOrNull { it.nodeAddress == nodeAddress }
-                    ?: throw ThorchainBondNodeViewModel.NodeNotListed()
-                val nodeInfo = adapter.nodeInfo(nodeAddress) ?: throw ThorchainBondNodeViewModel.NodeNotListed()
-                val requests = runebond.whitelistRequests(adapter.receiveAddress, adapter.sentWhitelistRequests(), refresh)
+                val nodeInfo = listed?.let { adapter.nodeInfo(nodeAddress) }
+                if (listed == null || nodeInfo == null) throw ThorchainBondNodeViewModel.NodeNotListed()
+                val requests = runebond.whitelistRequests(adapter.receiveAddress, adapter.sentWhitelistRequests, refresh)
 
                 node = listed
                 config = runebond.config()
@@ -233,8 +222,8 @@ class ThorchainWhitelistRequestViewModel(
                 viewState = ViewState.Success
             } catch (error: CancellationException) {
                 throw error
-            } catch (error: Throwable) {
-                viewState = ViewState.Error(error)
+            } catch (expected: Throwable) {
+                viewState = ViewState.Error(expected)
             }
             emitState()
         }

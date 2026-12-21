@@ -67,8 +67,6 @@ data class ThorchainBondNodePage(
             factory = ThorchainBondModule.NodeFactory(wallet, nodeAddress)
         )
         val uiState = viewModel.uiState
-        val context = LocalContext.current
-        val view = LocalView.current
         val loaded = uiState.viewState == ViewState.Success
 
         LifecycleResumeEffect(Unit) {
@@ -80,49 +78,7 @@ data class ThorchainBondNodePage(
             title = if (loaded) uiState.name ?: nodeAddress.shorten() else stringResource(R.string.Thorchain_Bond_Node),
             onBack = navigation::removeLastOrNull,
             bottomBar = if (loaded && uiState.action != NodeAction.None) {
-                {
-                    ButtonsGroupVertical {
-                        when (uiState.action) {
-                            NodeAction.Bond -> HSButton(
-                                modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BOND_NODE_BOND),
-                                title = stringResource(R.string.Transactions_Bond),
-                                onClick = {
-                                    navigation.slideFromRight(
-                                        ThorchainBondFormPage(
-                                            ThorchainBondFormPage.Input(
-                                                wallet = wallet,
-                                                action = BondAction.Bond,
-                                                nodeAddress = nodeAddress,
-                                                amount = uiState.intendedBond,
-                                            )
-                                        )
-                                    )
-                                }
-                            )
-
-                            NodeAction.RequestPending -> HSButton(
-                                modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BOND_NODE_REQUEST_PENDING),
-                                title = stringResource(R.string.Thorchain_Bond_RequestPending),
-                                enabled = false,
-                                onClick = {}
-                            )
-
-                            NodeAction.RequestWhitelist -> HSButton(
-                                modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BOND_NODE_REQUEST),
-                                title = stringResource(R.string.Thorchain_Bond_RequestWhitelist),
-                                onClick = {
-                                    navigation.slideFromRight(
-                                        ThorchainWhitelistRequestPage(
-                                            ThorchainWhitelistRequestPage.Input(wallet, nodeAddress, fromList)
-                                        )
-                                    )
-                                }
-                            )
-
-                            NodeAction.None -> Unit
-                        }
-                    }
-                }
+                { ButtonsGroupVertical { NodeActionButton(this@ThorchainBondNodePage, uiState, navigation) } }
             } else {
                 null
             },
@@ -135,77 +91,140 @@ data class ThorchainBondNodePage(
                     onClick = viewModel::onRetry,
                 )
 
-                ViewState.Success -> Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                ) {
-                    BoxBordered(bottom = true) {
-                        CellPrimary(
-                            left = {
-                                HsImageCircle(
-                                    modifier = Modifier.size(32.dp),
-                                    url = uiState.logoUrl,
-                                )
-                            },
-                            middle = {
-                                // The address in full: it is what identifies the node, and what
-                                // the user compares with the operator's own pages before bonding.
-                                CellMiddleInfo(
-                                    title = (uiState.name ?: stringResource(R.string.Thorchain_Bond_Node)).hs,
-                                    subtitle = nodeAddress.hs,
-                                )
-                            },
-                            right = {
-                                HSIconButton(
-                                    modifier = Modifier.testTag(TestTags.THORCHAIN_BOND_NODE_COPY_ADDRESS),
-                                    variant = ButtonVariant.Secondary,
-                                    size = ButtonSize.Small,
-                                    icon = painterResource(R.drawable.copy_24),
-                                    onClick = {
-                                        TextHelper.copyText(nodeAddress)
-                                        HudHelper.showSuccessMessage(view, R.string.Hud_Text_Copied)
-                                    }
-                                )
-                            },
-                            backgroundColor = ComposeAppTheme.colors.lawrence,
-                        )
-                    }
-                    uiState.description?.let {
-                        TextBlock(text = it)
-                    }
-
-                    InfoRow(R.string.Thorchain_Bond_Node_Status, uiState.status, TestTags.THORCHAIN_BOND_NODE_STATUS, top = true)
-                    InfoRow(R.string.Thorchain_Bond_Node_OperatorFee, uiState.feePercent?.let { "$it%" }, TestTags.THORCHAIN_BOND_NODE_OPERATOR_FEE)
-                    InfoRow(R.string.Thorchain_Bond_Node_MinBond, uiState.minBond, TestTags.THORCHAIN_BOND_NODE_MIN_BOND)
-                    InfoRow(R.string.Thorchain_Bond_Node_TotalBond, uiState.totalBond, TestTags.THORCHAIN_BOND_NODE_TOTAL_BOND)
-                    InfoRow(R.string.Thorchain_Bond_Node_TargetBond, uiState.targetTotalBond, TestTags.THORCHAIN_BOND_NODE_TARGET_BOND)
-
-                    uiState.profileUrl?.let { url ->
-                        BoxBordered(bottom = true) {
-                            CellPrimary(
-                                middle = {
-                                    CellMiddleInfo(title = stringResource(R.string.Thorchain_Bond_Node_Profile).hs)
-                                },
-                                right = { CellRightNavigation() },
-                                modifier = Modifier.testTag(TestTags.THORCHAIN_BOND_NODE_PROFILE),
-                                backgroundColor = ComposeAppTheme.colors.lawrence,
-                                onClick = { LinkHelper.openLinkInAppBrowser(context, url) },
-                            )
-                        }
-                    }
-
-                    AlertCard(
-                        modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
-                        format = AlertFormat.Inline,
-                        type = AlertType.Caution,
-                        text = stringResource(R.string.Thorchain_Bond_Node_ExitCaution),
-                    )
-                    TextBlock(text = stringResource(R.string.Thorchain_Bond_Node_ListingNote))
-                    VSpacer(32.dp)
-                }
+                ViewState.Success -> NodeDetails(nodeAddress, uiState)
             }
         }
+    }
+}
+
+// the one step the wallet can take with the node now
+@Composable
+private fun NodeActionButton(page: ThorchainBondNodePage, uiState: ThorchainBondNodeUiState, navigation: HSNavigation) {
+    when (uiState.action) {
+        NodeAction.Bond -> HSButton(
+            modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BOND_NODE_BOND),
+            title = stringResource(R.string.Transactions_Bond),
+            onClick = {
+                navigation.slideFromRight(
+                    ThorchainBondFormPage(
+                        ThorchainBondFormPage.Input(
+                            wallet = page.wallet,
+                            action = BondAction.Bond,
+                            nodeAddress = page.nodeAddress,
+                            amount = uiState.intendedBond,
+                        )
+                    )
+                )
+            }
+        )
+
+        NodeAction.RequestPending -> HSButton(
+            modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BOND_NODE_REQUEST_PENDING),
+            title = stringResource(R.string.Thorchain_Bond_RequestPending),
+            enabled = false,
+            onClick = {}
+        )
+
+        NodeAction.RequestWhitelist -> HSButton(
+            modifier = Modifier.fillMaxWidth().testTag(TestTags.THORCHAIN_BOND_NODE_REQUEST),
+            title = stringResource(R.string.Thorchain_Bond_RequestWhitelist),
+            onClick = {
+                navigation.slideFromRight(
+                    ThorchainWhitelistRequestPage(
+                        ThorchainWhitelistRequestPage.Input(page.wallet, page.nodeAddress, page.fromList)
+                    )
+                )
+            }
+        )
+
+        NodeAction.None -> Unit
+    }
+}
+
+@Composable
+private fun NodeDetails(nodeAddress: String, uiState: ThorchainBondNodeUiState) {
+    val context = LocalContext.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+    ) {
+        NodeHeader(nodeAddress, uiState)
+        uiState.description?.let {
+            TextBlock(text = it)
+        }
+
+        InfoRow(R.string.Thorchain_Bond_Node_Status, uiState.status, TestTags.THORCHAIN_BOND_NODE_STATUS, top = true)
+        InfoRow(
+            title = R.string.Thorchain_Bond_Node_OperatorFee,
+            value = uiState.feePercent?.let { "$it%" },
+            valueTestTag = TestTags.THORCHAIN_BOND_NODE_OPERATOR_FEE,
+        )
+        InfoRow(R.string.Thorchain_Bond_Node_MinBond, uiState.minBond, TestTags.THORCHAIN_BOND_NODE_MIN_BOND)
+        InfoRow(R.string.Thorchain_Bond_Node_TotalBond, uiState.totalBond, TestTags.THORCHAIN_BOND_NODE_TOTAL_BOND)
+        InfoRow(R.string.Thorchain_Bond_Node_TargetBond, uiState.targetTotalBond, TestTags.THORCHAIN_BOND_NODE_TARGET_BOND)
+
+        uiState.profileUrl?.let { url ->
+            BoxBordered(bottom = true) {
+                CellPrimary(
+                    middle = {
+                        CellMiddleInfo(title = stringResource(R.string.Thorchain_Bond_Node_Profile).hs)
+                    },
+                    right = { CellRightNavigation() },
+                    modifier = Modifier.testTag(TestTags.THORCHAIN_BOND_NODE_PROFILE),
+                    backgroundColor = ComposeAppTheme.colors.lawrence,
+                    onClick = { LinkHelper.openLinkInAppBrowser(context, url) },
+                )
+            }
+        }
+
+        AlertCard(
+            modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
+            format = AlertFormat.Inline,
+            type = AlertType.Caution,
+            text = stringResource(R.string.Thorchain_Bond_Node_ExitCaution),
+        )
+        TextBlock(text = stringResource(R.string.Thorchain_Bond_Node_ListingNote))
+        VSpacer(32.dp)
+    }
+}
+
+// logo, name and the address in full, with a button to copy it
+@Composable
+private fun NodeHeader(nodeAddress: String, uiState: ThorchainBondNodeUiState) {
+    val view = LocalView.current
+
+    BoxBordered(bottom = true) {
+        CellPrimary(
+            left = {
+                HsImageCircle(
+                    modifier = Modifier.size(32.dp),
+                    url = uiState.logoUrl,
+                )
+            },
+            middle = {
+                // The address in full: it is what identifies the node, and what the user
+                // compares with the operator's own pages before bonding.
+                CellMiddleInfo(
+                    title = (uiState.name ?: stringResource(R.string.Thorchain_Bond_Node)).hs,
+                    subtitle = nodeAddress.hs,
+                )
+            },
+            right = {
+                HSIconButton(
+                    modifier = Modifier.testTag(TestTags.THORCHAIN_BOND_NODE_COPY_ADDRESS),
+                    variant = ButtonVariant.Secondary,
+                    size = ButtonSize.Small,
+                    icon = painterResource(R.drawable.copy_24),
+                    onClick = {
+                        TextHelper.copyText(nodeAddress)
+                        HudHelper.showSuccessMessage(view, R.string.Hud_Text_Copied)
+                    }
+                )
+            },
+            backgroundColor = ComposeAppTheme.colors.lawrence,
+        )
     }
 }
 

@@ -98,7 +98,7 @@ class ThorchainBondService(
                 nodeState = if (loaded == null) NodeState.NotANode else NodeState.Loaded
             } catch (error: CancellationException) {
                 throw error
-            } catch (error: Throwable) {
+            } catch (_: Throwable) {
                 nodeState = NodeState.Failed
             }
             emitState()
@@ -114,15 +114,22 @@ class ThorchainBondService(
 
     private fun error(): BondError? {
         val node = node
+        val nodeError = when {
+            nodeState == NodeState.NotANode -> BondError.NotANode
+            nodeState == NodeState.Failed -> BondError.NodeUnavailable
+            node == null -> null
+            action == BondAction.Bond -> bondRefusal(node)
+            else -> unbondRefusal(node)
+        }
+
+        return nodeError ?: amountError()
+    }
+
+    private fun amountError(): BondError? {
         val amount = amount
         val availableBalance = availableBalance()
 
         return when {
-            nodeState == NodeState.NotANode -> BondError.NotANode
-            nodeState == NodeState.Failed -> BondError.NodeUnavailable
-            node != null && action == BondAction.Bond && !node.canBond -> BondError.NotWhitelisted
-            node != null && action == BondAction.Bond && !node.status.canBond -> BondError.NodeReady
-            node != null && action == BondAction.Unbond && !node.status.canUnbond -> BondError.NodeActive
             // cut to fit, an unbond of less than one base unit would ask for the whole bond
             ThorchainBondAmounts.isTooPrecise(amount, decimals) -> BondError.TooPrecise
             // an unbond moves no coins, but still pays the fee from spendable RUNE
@@ -159,6 +166,17 @@ class ThorchainBondService(
         val canProceed: Boolean,
     )
 }
+
+// only the operator and the providers it whitelisted may bond, and not while the node is ready
+private fun bondRefusal(node: ThorchainNode): BondError? = when {
+    !node.canBond -> BondError.NotWhitelisted
+    !node.status.canBond -> BondError.NodeReady
+    else -> null
+}
+
+// a bond is locked while the node secures the vaults
+private fun unbondRefusal(node: ThorchainNode): BondError? =
+    if (node.status.canUnbond) null else BondError.NodeActive
 
 enum class BondError {
     NotANode,

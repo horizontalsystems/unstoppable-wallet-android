@@ -3,7 +3,9 @@ package io.horizontalsystems.walletkit.core.providers
 import java.math.BigDecimal
 import java.math.BigInteger
 import java.net.URI
+import java.net.URISyntaxException
 import java.time.Instant
+import java.time.format.DateTimeParseException
 
 /** Where whitelist requests are sent, and what one costs. */
 data class RunebondConfig(
@@ -106,38 +108,42 @@ object RunebondMapper {
      * is only compared; the one used is always [RunebondConfig.ADDRESS].
      */
     fun config(response: RunebondApi.ConfigResponse): RunebondConfig? {
-        if (response.listingAddress != RunebondConfig.ADDRESS) return null
         val minAmount = amount(response.listingMinAmount)
             ?.takeIf { it.signum() > 0 && it <= RunebondConfig.MAX_REQUEST_AMOUNT }
-            ?: return null
 
-        return RunebondConfig(
-            address = RunebondConfig.ADDRESS,
-            minAmount = minAmount,
-            requestExpiryDays = response.whitelistRequestExpiryDays?.takeIf { it > 0 }
-                ?: RunebondConfig.Default.requestExpiryDays,
-        )
+        return minAmount?.takeIf { response.listingAddress == RunebondConfig.ADDRESS }?.let {
+            RunebondConfig(
+                address = RunebondConfig.ADDRESS,
+                minAmount = it,
+                requestExpiryDays = response.whitelistRequestExpiryDays?.takeIf { days -> days > 0 }
+                    ?: RunebondConfig.Default.requestExpiryDays,
+            )
+        }
     }
 
     fun nodes(response: RunebondApi.ListedNodesResponse): List<RunebondNode> =
         response.nodes.orEmpty().mapNotNull { it?.let(::node) }.distinctBy { it.nodeAddress }
 
     private fun node(node: RunebondApi.Node): RunebondNode? {
-        val nodeAddress = address(node.nodeAddress) ?: return null
-        val minBond = amount(node.minBond) ?: return null
-        val feeBps = node.feeBps?.takeIf { it in 0..MAX_BASIS_POINTS } ?: return null
+        val nodeAddress = address(node.nodeAddress)
+        val minBond = amount(node.minBond)
+        val feeBps = node.feeBps?.takeIf { it in 0..MAX_BASIS_POINTS }
 
-        return RunebondNode(
-            nodeAddress = nodeAddress,
-            operatorAddress = address(node.operatorAddress),
-            name = name(node.name),
-            description = node.description?.trim()?.takeIf { it.isNotEmpty() },
-            logoUrl = runebondUrl(node.logoUrl),
-            profileUrl = runebondUrl(node.profileUrl),
-            minBond = minBond,
-            targetTotalBond = amount(node.targetTotalBond)?.takeIf { it.signum() > 0 },
-            feePercent = BigDecimal(feeBps).movePointLeft(2),
-        )
+        return if (nodeAddress == null || minBond == null || feeBps == null) {
+            null
+        } else {
+            RunebondNode(
+                nodeAddress = nodeAddress,
+                operatorAddress = address(node.operatorAddress),
+                name = name(node.name),
+                description = node.description?.trim()?.takeIf { it.isNotEmpty() },
+                logoUrl = runebondUrl(node.logoUrl),
+                profileUrl = runebondUrl(node.profileUrl),
+                minBond = minBond,
+                targetTotalBond = amount(node.targetTotalBond)?.takeIf { it.signum() > 0 },
+                feePercent = BigDecimal(feeBps).movePointLeft(2),
+            )
+        }
     }
 
     /**
@@ -145,58 +151,51 @@ object RunebondMapper {
      * of requests at all: neither is "no requests", which would let the user pay for one that is
      * already waiting. An empty list is.
      */
-    fun requests(address: String, response: RunebondApi.WhitelistRequestsResponse): List<WhitelistRequest>? {
-        if (response.address != address) return null
-        val requests = response.requests ?: return null
+    fun requests(address: String, response: RunebondApi.WhitelistRequestsResponse): List<WhitelistRequest>? =
+        response.requests
+            ?.takeIf { response.address == address }
+            ?.mapNotNull { it?.let { request -> request(address, request) } }
 
-        return requests.mapNotNull { it?.let { request -> request(address, request) } }
-    }
-
-    private fun request(address: String, request: RunebondApi.Request): WhitelistRequest? {
-        if (request.providerAddress != address) return null
-        val nodeAddress = address(request.nodeAddress) ?: return null
-
-        return WhitelistRequest(
-            nodeAddress = nodeAddress,
-            intendedBond = amount(request.intendedBond) ?: BigDecimal.ZERO,
-            status = when (request.status) {
-                "pending" -> WhitelistRequest.Status.Pending
-                "approved" -> WhitelistRequest.Status.Approved
-                "bonded" -> WhitelistRequest.Status.Bonded
-                "rejected" -> WhitelistRequest.Status.Rejected
-                else -> WhitelistRequest.Status.Unknown
-            },
-            requestedAt = time(request.requestedAt),
-            expiresAt = time(request.expiresAt),
-            txId = request.txId?.takeIf { it.isNotBlank() },
-        )
-    }
+    private fun request(address: String, request: RunebondApi.Request): WhitelistRequest? =
+        address(request.nodeAddress)?.takeIf { request.providerAddress == address }?.let { nodeAddress ->
+            WhitelistRequest(
+                nodeAddress = nodeAddress,
+                intendedBond = amount(request.intendedBond) ?: BigDecimal.ZERO,
+                status = when (request.status) {
+                    "pending" -> WhitelistRequest.Status.Pending
+                    "approved" -> WhitelistRequest.Status.Approved
+                    "bonded" -> WhitelistRequest.Status.Bonded
+                    "rejected" -> WhitelistRequest.Status.Rejected
+                    else -> WhitelistRequest.Status.Unknown
+                },
+                requestedAt = time(request.requestedAt),
+                expiresAt = time(request.expiresAt),
+                txId = request.txId?.takeIf { it.isNotBlank() },
+            )
+        }
 
     fun rewards(
         address: String,
         total: RunebondApi.RewardsResponse,
         byNode: RunebondApi.RewardsByNodeResponse,
-    ): RunebondRewards? {
-        if (total.address != address || byNode.address != address) return null
-        val totalPaid = amount(total.totals?.totalPaid) ?: return null
-
-        return RunebondRewards(
-            total = totalPaid,
-            byNode = byNode.nodes.orEmpty().mapNotNull { node ->
-                val nodeAddress = address(node?.nodeAddress) ?: return@mapNotNull null
-                val paid = amount(node?.totalPaid) ?: return@mapNotNull null
-                nodeAddress to paid
-            }.toMap(),
-        )
-    }
+    ): RunebondRewards? =
+        amount(total.totals?.totalPaid)?.takeIf { total.address == address && byNode.address == address }?.let { paid ->
+            RunebondRewards(
+                total = paid,
+                byNode = byNode.nodes.orEmpty().mapNotNull { node ->
+                    address(node?.nodeAddress)?.let { nodeAddress ->
+                        amount(node?.totalPaid)?.let { nodeAddress to it }
+                    }
+                }.toMap(),
+            )
+        }
 
     // base units, as a non-negative whole number
-    private fun amount(value: String?): BigDecimal? {
-        val units = value?.toBigIntegerOrNull() ?: return null
-        if (units < BigInteger.ZERO) return null
-
-        return units.toBigDecimal().movePointLeft(RUNE_DECIMALS)
-    }
+    private fun amount(value: String?): BigDecimal? = value
+        ?.toBigIntegerOrNull()
+        ?.takeIf { it.signum() >= 0 }
+        ?.toBigDecimal()
+        ?.movePointLeft(RUNE_DECIMALS)
 
     private fun address(value: String?): String? =
         value?.takeIf { it.startsWith(ADDRESS_PREFIX) && it.all { char -> char.isLetterOrDigit() } }
@@ -214,19 +213,20 @@ object RunebondMapper {
     // so a listing cannot point the app at an address of the operator's choosing.
     private fun runebondUrl(value: String?): String? {
         val uri = try {
-            URI(value ?: return null)
-        } catch (error: Exception) {
-            return null
+            value?.let(::URI)
+        } catch (_: URISyntaxException) {
+            null
         }
-        val host = uri.host?.lowercase() ?: return null
-        if (uri.scheme != "https" || uri.userInfo != null) return null
+        val host = uri?.host?.lowercase()
+        val trusted = uri?.scheme == "https" && uri.userInfo == null &&
+            host != null && (host == HOST || host.endsWith(".$HOST"))
 
-        return value.takeIf { host == HOST || host.endsWith(".$HOST") }
+        return value.takeIf { trusted }
     }
 
     private fun time(value: String?): Long? = try {
         value?.let { Instant.parse(it).toEpochMilli() }
-    } catch (error: Exception) {
+    } catch (_: DateTimeParseException) {
         null
     }
 }
@@ -235,6 +235,10 @@ object RunebondMapper {
 object RunebondMemo {
 
     private const val WHITELIST_REQUEST = "TB:WHT"
+
+    // TB : WHT : <node> : <provider> : <amount> [: <affiliate>]
+    private const val NODE = 2
+    private const val AMOUNT = 4
 
     /** [amount] is the bond the provider intends to make, in base units. */
     fun whitelistRequest(nodeAddress: String, providerAddress: String, amount: BigInteger): String {
@@ -248,11 +252,10 @@ object RunebondMemo {
 
     /** The node and the intended bond, in base units, of a whitelist request memo. */
     fun parse(memo: String?): Pair<String, BigInteger>? {
-        val parts = memo?.split(":") ?: return null
-        if (parts.size < 5 || "${parts[0]}:${parts[1]}" != WHITELIST_REQUEST) return null
-        val nodeAddress = parts[2].takeIf { it.isNotEmpty() } ?: return null
-        val amount = parts[4].toBigIntegerOrNull()?.takeIf { it.signum() > 0 } ?: return null
+        val parts = memo?.split(":")?.takeIf { it.size > AMOUNT && "${it[0]}:${it[1]}" == WHITELIST_REQUEST }
+        val nodeAddress = parts?.get(NODE)?.takeIf { it.isNotEmpty() }
+        val amount = parts?.get(AMOUNT)?.toBigIntegerOrNull()?.takeIf { it.signum() > 0 }
 
-        return nodeAddress to amount
+        return if (nodeAddress == null || amount == null) null else nodeAddress to amount
     }
 }
