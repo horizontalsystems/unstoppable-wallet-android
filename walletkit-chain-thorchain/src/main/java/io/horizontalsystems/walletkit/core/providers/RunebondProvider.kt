@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import retrofit2.HttpException
-import java.math.BigDecimal
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 
@@ -26,9 +25,6 @@ class RunebondProvider(
     private val nodes = Cached<List<RunebondNode>>(LISTING_TTL)
     private val requests = ConcurrentHashMap<String, Cached<List<WhitelistRequest>>>()
     private val rewards = ConcurrentHashMap<String, Cached<RunebondRewards>>()
-
-    // requests sent from this device that RUNEBond's indexer has not reported yet, by address
-    private val sentRequests = ConcurrentHashMap<String, List<WhitelistRequest>>()
 
     // the time before which RUNEBond asked not to be called again (HTTP 429)
     @Volatile
@@ -63,19 +59,21 @@ class RunebondProvider(
         RunebondMapper.nodes(api.listedNodes())
     }
 
-    /** Newest first, requests sent from this device and not yet reported by RUNEBond included. */
-    suspend fun whitelistRequests(address: String, refresh: Boolean = false): List<WhitelistRequest> {
+    /**
+     * Newest first. [sent] are the requests in the wallet's own history; those RUNEBond does not
+     * report yet are included as waiting, see [RunebondRequests.merge].
+     */
+    suspend fun whitelistRequests(
+        address: String,
+        sent: List<SentWhitelistRequest>,
+        refresh: Boolean = false,
+    ): List<WhitelistRequest> {
         val reported = requests.getOrPut(address) { Cached(ADDRESS_TTL) }.get(refresh) {
             RunebondMapper.requests(address, api.whitelistRequests(address, REQUESTS_LIMIT))
                 ?: throw RunebondError.InvalidResponse
         }
-        val reportedTxIds = reported.mapNotNull { it.txId?.uppercase() }.toSet()
-        val unreported = sentRequests[address].orEmpty().filter {
-            it.txId?.uppercase() !in reportedTxIds && now() - (it.requestedAt ?: 0) < SENT_REQUEST_KEPT
-        }
-        sentRequests[address] = unreported
 
-        return (unreported + reported).sortedByDescending { it.requestedAt ?: 0 }
+        return RunebondRequests.merge(reported, sent, now())
     }
 
     suspend fun rewards(address: String, refresh: Boolean = false): RunebondRewards =
@@ -88,23 +86,8 @@ class RunebondProvider(
             ) ?: throw RunebondError.InvalidResponse
         }
 
-    /**
-     * Records a whitelist request this device has just broadcast.
-     *
-     * RUNEBond learns of it from the chain a little later; until then this record is what shows
-     * the request as pending and stops a second one being sent to the same node.
-     */
-    fun addSentRequest(address: String, nodeAddress: String, intendedBond: BigDecimal, txId: String, expiryDays: Int) {
-        val requestedAt = now()
-        val request = WhitelistRequest(
-            nodeAddress = nodeAddress,
-            intendedBond = intendedBond,
-            status = WhitelistRequest.Status.Pending,
-            requestedAt = requestedAt,
-            expiresAt = requestedAt + TimeUnit.DAYS.toMillis(expiryDays.toLong()),
-            txId = txId,
-        )
-        sentRequests.merge(address, listOf(request)) { old, new -> old + new }
+    /** Tells the screens that show requests that one was just sent, so they read them again. */
+    fun notifyRequestSent() {
         _requestsChangedFlow.tryEmit(Unit)
     }
 
@@ -141,9 +124,6 @@ class RunebondProvider(
     companion object {
         private val LISTING_TTL = TimeUnit.MINUTES.toMillis(10)
         private val ADDRESS_TTL = TimeUnit.MINUTES.toMillis(1)
-
-        // a sent request RUNEBond never reports (the transaction failed) is forgotten after this
-        private val SENT_REQUEST_KEPT = TimeUnit.HOURS.toMillis(1)
 
         private const val REQUESTS_LIMIT = 200
         private const val HTTP_TOO_MANY_REQUESTS = 429

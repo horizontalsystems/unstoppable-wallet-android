@@ -174,8 +174,9 @@ class ThorchainWhitelistRequestViewModel(
             logger.info("click request")
 
             sendResult = try {
-                val txId = adapter.send(config.minAmount, config.address, memo)
-                runebond.addSentRequest(adapter.receiveAddress, nodeAddress, amount, txId, config.requestExpiryDays)
+                adapter.send(config.minAmount, config.address, memo)
+                // the wallet's history has the request from here on; the screens read it there
+                runebond.notifyRequestSent()
                 logger.info("success")
                 SendResult.Sent()
             } catch (error: Throwable) {
@@ -216,7 +217,7 @@ class ThorchainWhitelistRequestViewModel(
                 val listed = runebond.listedNodes(refresh).firstOrNull { it.nodeAddress == nodeAddress }
                     ?: throw ThorchainBondNodeViewModel.NodeNotListed()
                 val nodeInfo = adapter.nodeInfo(nodeAddress) ?: throw ThorchainBondNodeViewModel.NodeNotListed()
-                val requests = runebond.whitelistRequests(adapter.receiveAddress, refresh)
+                val requests = runebond.whitelistRequests(adapter.receiveAddress, adapter.sentWhitelistRequests(), refresh)
 
                 node = listed
                 config = runebond.config()

@@ -195,7 +195,7 @@ class ThorchainBondsViewModel(
 
         val address = adapter.receiveAddress
         if (canAct) {
-            failed = !attempt { requests = runebond.whitelistRequests(address, refresh) } || failed
+            failed = !attempt { requests = runebond.whitelistRequests(address, adapter.sentWhitelistRequests(), refresh) } || failed
         }
         failed = !attempt { rewards = runebond.rewards(address, refresh) } || failed
 

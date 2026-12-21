@@ -1,5 +1,8 @@
 package io.horizontalsystems.walletkit.core.adapters
 
+import io.horizontalsystems.walletkit.core.providers.RunebondConfig
+import io.horizontalsystems.walletkit.core.providers.RunebondMemo
+import io.horizontalsystems.walletkit.core.providers.SentWhitelistRequest
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.BalanceData
 import io.horizontalsystems.walletkit.core.IAdapter
@@ -198,6 +201,29 @@ class ThorchainAdapter(
         )
     }
 
+    /**
+     * The whitelist requests this wallet sent to RUNEBond, newest first, from its own history:
+     * transfers to RUNEBond's address whose memo is a request. A failed one is left out; one
+     * still on its way counts, it is the reason not to send another.
+     */
+    fun sentWhitelistRequests(): List<SentWhitelistRequest> {
+        if (!bondingSupported) return emptyList()
+
+        return thorchainKit.getTransactions(limit = SENT_REQUESTS_LOOKBACK).mapNotNull { transaction ->
+            if (transaction.isFailed) return@mapNotNull null
+            if (transaction.incoming.none { it.address == receiveAddress }) return@mapNotNull null
+            if (transaction.outgoing.none { it.address == RunebondConfig.ADDRESS }) return@mapNotNull null
+            val (nodeAddress, amount) = RunebondMemo.parse(transaction.memo) ?: return@mapNotNull null
+
+            SentWhitelistRequest(
+                nodeAddress = nodeAddress,
+                intendedBond = amount.toBigDecimal().movePointLeft(thorchainKit.decimals),
+                txId = transaction.hash,
+                sentAt = transaction.timestamp * 1000,
+            )
+        }
+    }
+
     private fun io.horizontalsystems.thorchainkit.models.Bond.toThorchainBond() = ThorchainBond(
         nodeAddress = nodeAddress,
         amount = amount.toBigDecimal().movePointLeft(thorchainKit.decimals),
@@ -213,6 +239,10 @@ class ThorchainAdapter(
         )
     }
 }
+
+// A request matters here for a day after it was sent, see RunebondRequests. This many of the
+// latest transactions covers that for any wallet a person uses by hand.
+private const val SENT_REQUESTS_LOOKBACK = 200
 
 // the wallet's bond on one node
 data class ThorchainBond(

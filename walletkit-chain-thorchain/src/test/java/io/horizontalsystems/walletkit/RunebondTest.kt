@@ -7,6 +7,8 @@ import io.horizontalsystems.walletkit.core.providers.RunebondError
 import io.horizontalsystems.walletkit.core.providers.RunebondMapper
 import io.horizontalsystems.walletkit.core.providers.RunebondMemo
 import io.horizontalsystems.walletkit.core.providers.RunebondProvider
+import io.horizontalsystems.walletkit.core.providers.RunebondRequests
+import io.horizontalsystems.walletkit.core.providers.SentWhitelistRequest
 import io.horizontalsystems.walletkit.core.providers.WhitelistRequest
 import io.horizontalsystems.walletkit.core.providers.WhitelistRequest.Status
 import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainBondRequests
@@ -454,45 +456,81 @@ class RunebondTest {
         val provider = RunebondProvider(FakeApi().apply { answerAbout = otherNode })
 
         try {
-            provider.whitelistRequests(user)
+            provider.whitelistRequests(user, sent = emptyList())
             fail("expected InvalidResponse")
         } catch (error: RunebondError.InvalidResponse) {
             // expected
         }
     }
 
+    // Requests the wallet sent, from its own history
+
+    private fun sent(nodeAddress: String, txId: String, sentAt: Long) =
+        SentWhitelistRequest(nodeAddress, BigDecimal("1000"), txId, sentAt)
+
     @Test
-    fun provider_showsASentRequest_untilRunebondReportsIt() = runBlocking {
-        var now = 1_000_000L
-        val api = FakeApi()
-        val provider = RunebondProvider(api) { now }
+    fun aSentRequest_showsAsWaiting_untilRunebondReportsIt() {
+        val day = TimeUnit.DAYS.toMillis(1)
+        val now = 100 * day
 
-        provider.addSentRequest(user, node, BigDecimal("1000"), txId = "abc123", expiryDays = 15)
+        val waiting = RunebondRequests.merge(emptyList(), listOf(sent(node, "abc123", now - 60_000)), now).single()
+        assertEquals(Status.Pending, waiting.status)
+        assertEquals(node, waiting.nodeAddress)
+        assertAmount("1000", waiting.intendedBond)
+        assertEquals(now - 60_000 + 15 * day, waiting.expiresAt)
+        assertTrue(ThorchainWhitelistRequestRules.isPending(listOf(waiting), node))
 
-        val sent = provider.whitelistRequests(user).single()
-        assertEquals(Status.Pending, sent.status)
-        assertEquals(node, sent.nodeAddress)
-        assertEquals(now + TimeUnit.DAYS.toMillis(15), sent.expiresAt)
-        // another address does not see it
-        assertTrue(provider.whitelistRequests(otherNode).isEmpty())
-
-        // RUNEBond reports the same transaction: its record replaces ours
-        api.requests = listOf(
-            RunebondApi.Request(1, node, user, "100000000000", "0", "approved", "2026-12-15T21:50:29.386Z", "ABC123", null)
+        // RUNEBond reports the same transaction, whatever the case of its id: its record stands
+        val reported = request(node, Status.Approved, now - 30_000, txId = "ABC123")
+        assertEquals(
+            listOf(reported),
+            RunebondRequests.merge(listOf(reported), listOf(sent(node, "abc123", now - 60_000)), now)
         )
-        assertEquals(listOf(Status.Approved), provider.whitelistRequests(user, refresh = true).map { it.status })
+    }
+
+    // one that never shows up at RUNEBond must not block the user until it would have expired
+    @Test
+    fun aSentRequestRunebondNeverReports_stopsCountingAfterADay() {
+        val now = TimeUnit.DAYS.toMillis(100)
+        val hour = TimeUnit.HOURS.toMillis(1)
+
+        assertEquals(1, RunebondRequests.merge(emptyList(), listOf(sent(node, "a", now - 23 * hour)), now).size)
+        assertTrue(RunebondRequests.merge(emptyList(), listOf(sent(node, "a", now - 25 * hour)), now).isEmpty())
+    }
+
+    // RUNEBond keeps one record per node with the latest request; an earlier request of the
+    // wallet's is in history too and must not come back as a second, waiting one
+    @Test
+    fun anEarlierRequestToTheSameNode_isNotShownAgain() {
+        val now = TimeUnit.DAYS.toMillis(100)
+        val hour = TimeUnit.HOURS.toMillis(1)
+        val reported = request(node, Status.Rejected, now - hour, txId = "second")
+
+        val merged = RunebondRequests.merge(
+            reported = listOf(reported),
+            sent = listOf(sent(node, "first", now - 5 * hour), sent(node, "second", now - hour), sent(otherNode, "third", now - 2 * hour)),
+            now = now,
+        )
+
+        // the other node's request is still unreported and waits; this node shows RUNEBond's record only
+        assertEquals(listOf(node to Status.Rejected, otherNode to Status.Pending), merged.map { it.nodeAddress to it.status })
     }
 
     @Test
-    fun provider_forgetsASentRequest_thatRunebondNeverReports() = runBlocking {
-        var now = 1_000_000L
-        val provider = RunebondProvider(FakeApi()) { now }
-        provider.addSentRequest(user, node, BigDecimal("1000"), txId = "abc123", expiryDays = 15)
+    fun provider_addsTheWalletsOwnRequests_toWhatRunebondReports() = runBlocking {
+        var now = TimeUnit.DAYS.toMillis(100)
+        val api = FakeApi()
+        val provider = RunebondProvider(api) { now }
+        val history = listOf(sent(node, "abc123", now - 60_000))
 
-        now += TimeUnit.MINUTES.toMillis(59)
-        assertEquals(1, provider.whitelistRequests(user).size)
-        now += TimeUnit.MINUTES.toMillis(2)
-        assertTrue(provider.whitelistRequests(user).isEmpty())
+        assertEquals(listOf(Status.Pending), provider.whitelistRequests(user, history).map { it.status })
+        // it is this wallet's history: nothing is kept in the provider for another address to see
+        assertTrue(provider.whitelistRequests(otherNode, sent = emptyList()).isEmpty())
+
+        api.requests = listOf(
+            RunebondApi.Request(1, node, user, "100000000000", "0", "approved", "2026-12-15T21:50:29.386Z", "ABC123", null)
+        )
+        assertEquals(listOf(Status.Approved), provider.whitelistRequests(user, history, refresh = true).map { it.status })
     }
 
     @Test
@@ -511,7 +549,7 @@ class RunebondTest {
         provider.listedNodes(refresh = true)
         assertEquals(2, api.nodesCalls)
         try {
-            provider.whitelistRequests(user)
+            provider.whitelistRequests(user, sent = emptyList())
             fail("expected RateLimited")
         } catch (error: RunebondError.RateLimited) {
             assertEquals(0, api.requestsCalls)

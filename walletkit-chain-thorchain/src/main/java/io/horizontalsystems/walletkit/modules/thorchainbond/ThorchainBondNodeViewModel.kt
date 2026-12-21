@@ -94,7 +94,7 @@ class ThorchainBondNodeViewModel(
                 val loadedNode = adapter.nodeInfo(nodeAddress) ?: throw NodeNotListed()
                 val loadedRequest = if (canAct) {
                     ThorchainWhitelistRequestRules.latest(
-                        runebond.whitelistRequests(adapter.receiveAddress, refresh),
+                        runebond.whitelistRequests(adapter.receiveAddress, adapter.sentWhitelistRequests(), refresh),
                         nodeAddress
                     )
                 } else {

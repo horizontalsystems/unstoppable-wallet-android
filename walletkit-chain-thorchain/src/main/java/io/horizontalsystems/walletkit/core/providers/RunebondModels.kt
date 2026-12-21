@@ -75,6 +75,15 @@ data class WhitelistRequest(
     }
 }
 
+/** A whitelist request found in the wallet's own transaction history. */
+data class SentWhitelistRequest(
+    val nodeAddress: String,
+    val intendedBond: BigDecimal,
+    val txId: String,
+    // epoch milliseconds
+    val sentAt: Long,
+)
+
 /** What the wallet's bonds have earned, after the operators' fees. */
 data class RunebondRewards(
     val total: BigDecimal,
@@ -209,10 +218,15 @@ object RunebondMemo {
     }
 
     /** The node a whitelist request memo names, or null for any other memo. */
-    fun whitelistRequestNode(memo: String?): String? {
+    fun whitelistRequestNode(memo: String?): String? = parse(memo)?.first
+
+    /** The node and the intended bond, in base units, of a whitelist request memo. */
+    fun parse(memo: String?): Pair<String, BigInteger>? {
         val parts = memo?.split(":") ?: return null
         if (parts.size < 5 || "${parts[0]}:${parts[1]}" != WHITELIST_REQUEST) return null
+        val nodeAddress = parts[2].takeIf { it.isNotEmpty() } ?: return null
+        val amount = parts[4].toBigIntegerOrNull()?.takeIf { it.signum() > 0 } ?: return null
 
-        return parts[2].takeIf { it.isNotEmpty() }
+        return nodeAddress to amount
     }
 }
