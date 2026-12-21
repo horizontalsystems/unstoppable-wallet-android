@@ -44,6 +44,13 @@ class ThorchainBondService(
     fun start(coroutineScope: CoroutineScope) {
         this.coroutineScope = coroutineScope
         loadNode()
+
+        // What can be bonded, and whether the fee is covered, follow the wallet's balance.
+        // RUNE arriving while the form is open must lift a balance error without the user
+        // having to retype the amount.
+        coroutineScope.launch {
+            adapter.balanceUpdatedFlow.collect { emitState() }
+        }
     }
 
     fun setNodeAddress(nodeAddress: String) {

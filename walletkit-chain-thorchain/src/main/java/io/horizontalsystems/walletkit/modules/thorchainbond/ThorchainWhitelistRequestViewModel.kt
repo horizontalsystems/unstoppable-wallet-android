@@ -75,6 +75,10 @@ class ThorchainWhitelistRequestViewModel(
                 emitState()
             }
         }
+        // whether the request's cost is covered follows the wallet's balance
+        viewModelScope.launch {
+            adapter.balanceUpdatedFlow.collect { emitState() }
+        }
 
         load(refresh = false)
     }
