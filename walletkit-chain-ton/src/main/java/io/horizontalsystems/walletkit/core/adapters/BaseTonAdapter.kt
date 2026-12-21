@@ -1,13 +1,13 @@
 package io.horizontalsystems.walletkit.core.adapters
 
 import com.tonapps.wallet.data.core.entity.SendRequestEntity
+import io.horizontalsystems.tonkit.models.Network
 import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.IBalanceAdapter
 import io.horizontalsystems.walletkit.core.IReceiveAdapter
 import io.horizontalsystems.walletkit.core.ISendTonAdapter
 import io.horizontalsystems.walletkit.core.managers.TonKitWrapper
 import io.horizontalsystems.walletkit.core.managers.statusInfo
-import io.horizontalsystems.tonkit.models.Network
 import java.math.BigDecimal
 
 abstract class BaseTonAdapter(

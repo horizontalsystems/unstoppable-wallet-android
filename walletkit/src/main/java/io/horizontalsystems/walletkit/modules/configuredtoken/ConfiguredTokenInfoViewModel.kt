@@ -2,22 +2,22 @@ package io.horizontalsystems.walletkit.modules.configuredtoken
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.core.alternativeImageUrl
 import io.horizontalsystems.walletkit.core.assetUrl
 import io.horizontalsystems.walletkit.core.displayCode
-import io.horizontalsystems.walletkit.core.nep141TokenUrl
-import io.horizontalsystems.walletkit.core.xrpAssetUrl
 import io.horizontalsystems.walletkit.core.eip20TokenUrl
 import io.horizontalsystems.walletkit.core.iconPlaceholder
 import io.horizontalsystems.walletkit.core.imageUrl
 import io.horizontalsystems.walletkit.core.jettonUrl
 import io.horizontalsystems.walletkit.core.managers.RestoreSettingsManager
+import io.horizontalsystems.walletkit.core.nep141TokenUrl
+import io.horizontalsystems.walletkit.core.xrpAssetUrl
 import io.horizontalsystems.walletkit.modules.market.ImageSource
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenType
 
 class ConfiguredTokenInfoViewModel(
     private val token: Token,

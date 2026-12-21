@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.core.stats
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.bitcoinCashCoinType
 import io.horizontalsystems.walletkit.core.derivation
 import io.horizontalsystems.walletkit.entities.BtcRestoreMode
-import io.horizontalsystems.marketkit.models.Token
 import kotlinx.serialization.Serializable
 
 @Serializable

@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.modules.address
 
-import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.tonkit.core.TonKit
+import io.horizontalsystems.walletkit.entities.Address
 
 class AddressHandlerTon : IAddressHandler {
     override val blockchainType = BlockchainType.Ton

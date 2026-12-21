@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.modules.multiswap
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.modules.multiswap.action.ISwapProviderAction
 import io.horizontalsystems.walletkit.modules.multiswap.providers.SwapVenue
-import io.horizontalsystems.marketkit.models.Token
 import java.math.BigDecimal
 
 data class SwapQuote(

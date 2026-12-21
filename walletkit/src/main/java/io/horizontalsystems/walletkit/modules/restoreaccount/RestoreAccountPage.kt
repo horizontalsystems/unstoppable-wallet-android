@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.restoreaccount
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.AccountPickerResult
@@ -16,7 +17,6 @@ import io.horizontalsystems.walletkit.modules.nav3.observeResult
 import io.horizontalsystems.walletkit.modules.restoreaccount.restoreblockchains.ManageWalletsScreen
 import io.horizontalsystems.walletkit.modules.restoreaccount.restoremnemonic.RestorePhrase
 import io.horizontalsystems.walletkit.modules.restoreconfig.RestoreBirthdayHeightScreen
-import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.serialization.Serializable
 import java.util.UUID
 

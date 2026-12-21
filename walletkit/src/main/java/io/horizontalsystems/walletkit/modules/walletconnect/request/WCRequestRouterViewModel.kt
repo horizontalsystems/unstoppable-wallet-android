@@ -2,11 +2,11 @@ package io.horizontalsystems.walletkit.modules.walletconnect.request
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.modules.walletconnect.WCDelegate
 import io.horizontalsystems.walletkit.modules.walletconnect.solanaMainnetReferences
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 class WCRequestRouterViewModel : ViewModelUiState<WCRequestRouterUiState>() {
     private val sessionRequest = WCDelegate.sessionRequestEvent

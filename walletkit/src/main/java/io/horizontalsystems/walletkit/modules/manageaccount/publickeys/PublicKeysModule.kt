@@ -2,9 +2,8 @@ package io.horizontalsystems.walletkit.modules.manageaccount.publickeys
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.core.chain.ChainKeyRow
+import io.horizontalsystems.walletkit.entities.Account
 
 object PublicKeysModule {
 

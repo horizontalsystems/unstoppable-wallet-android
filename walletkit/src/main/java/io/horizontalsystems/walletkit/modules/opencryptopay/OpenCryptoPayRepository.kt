@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.modules.opencryptopay
 
 import com.google.gson.annotations.SerializedName
-import io.horizontalsystems.walletkit.core.managers.APIClient
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.core.managers.APIClient
 import retrofit2.http.GET
 import retrofit2.http.Query
 import retrofit2.http.Url

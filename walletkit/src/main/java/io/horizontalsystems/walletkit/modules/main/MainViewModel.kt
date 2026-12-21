@@ -3,16 +3,16 @@ package io.horizontalsystems.walletkit.modules.main
 import android.net.Uri
 import android.util.Log
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.IPinComponent
 import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.core.IBackupManager
 import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.walletkit.core.INetworkManager
 import io.horizontalsystems.walletkit.core.IRateAppManager
 import io.horizontalsystems.walletkit.core.ViewModelUiState
+import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.managers.ActionCompletedDelegate
 import io.horizontalsystems.walletkit.core.managers.ActiveAccountState
 import io.horizontalsystems.walletkit.core.managers.DonationShowManager
@@ -34,7 +34,6 @@ import io.horizontalsystems.walletkit.modules.settings.appearance.AppearanceDefa
 import io.horizontalsystems.walletkit.modules.walletconnect.WCManager
 import io.horizontalsystems.walletkit.modules.walletconnect.WCSessionManager
 import io.horizontalsystems.walletkit.modules.walletconnect.list.WCListPage
-import io.horizontalsystems.marketkit.models.TokenType
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterIsInstance

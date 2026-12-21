@@ -18,6 +18,7 @@ import io.horizontalsystems.walletkit.core.ISendMoneroAdapter
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
+import io.horizontalsystems.walletkit.modules.send.monero.utxoexpert.MoneroUtxoExpertModeScreen
 import io.horizontalsystems.walletkit.modules.send.v2.SendSettingsCard
 import io.horizontalsystems.walletkit.modules.send.v2.SendSettingsRow
 import io.horizontalsystems.walletkit.modules.send.v2.SendV2Page
@@ -27,7 +28,6 @@ import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.serialization.Serializable
-import io.horizontalsystems.walletkit.modules.send.monero.utxoexpert.MoneroUtxoExpertModeScreen
 
 /**
  * Settings behind the unified send screen's icon for Monero: coin control only. The wallet

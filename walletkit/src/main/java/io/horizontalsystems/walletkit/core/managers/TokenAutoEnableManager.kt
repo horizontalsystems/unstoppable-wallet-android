@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.core.managers
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.storage.TokenAutoEnabledBlockchainDao
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.TokenAutoEnabledBlockchain
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 class TokenAutoEnableManager(
     private val tokenAutoEnabledBlockchainDao: TokenAutoEnabledBlockchainDao,

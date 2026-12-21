@@ -2,6 +2,8 @@ package io.horizontalsystems.walletkit.modules.coin.majorholders
 
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.Blockchain
+import io.horizontalsystems.marketkit.models.TokenHolders
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.brandColor
@@ -12,8 +14,6 @@ import io.horizontalsystems.walletkit.modules.coin.MajorHolderItem
 import io.horizontalsystems.walletkit.modules.coin.majorholders.CoinMajorHoldersModule.UiState
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.components.StackBarSlice
-import io.horizontalsystems.marketkit.models.Blockchain
-import io.horizontalsystems.marketkit.models.TokenHolders
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

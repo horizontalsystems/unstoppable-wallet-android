@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.core.providers
 
-import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
-import io.horizontalsystems.walletkit.core.protocolType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
+import io.horizontalsystems.walletkit.core.protocolType
 
 class FeeTokenProvider(
     private val marketKit: MarketKitWrapper

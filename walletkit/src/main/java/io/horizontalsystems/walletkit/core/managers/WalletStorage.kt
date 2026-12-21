@@ -1,14 +1,14 @@
 package io.horizontalsystems.walletkit.core.managers
 
+import io.horizontalsystems.marketkit.models.Coin
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.walletkit.core.IEnabledWalletStorage
 import io.horizontalsystems.walletkit.core.IWalletStorage
 import io.horizontalsystems.walletkit.core.customCoinUid
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.EnabledWallet
 import io.horizontalsystems.walletkit.entities.Wallet
-import io.horizontalsystems.marketkit.models.Coin
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenQuery
 
 class WalletStorage(
     private val marketKit: MarketKitWrapper,

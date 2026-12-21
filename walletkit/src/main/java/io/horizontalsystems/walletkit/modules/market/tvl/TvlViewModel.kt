@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.market.tvl
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.HsTimePeriod
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.core.stats.StatEvent
@@ -15,7 +16,6 @@ import io.horizontalsystems.walletkit.modules.market.MarketModule
 import io.horizontalsystems.walletkit.modules.market.tvl.TvlModule.SelectorDialogState
 import io.horizontalsystems.walletkit.modules.market.tvl.TvlModule.TvlDiffType
 import io.horizontalsystems.walletkit.ui.compose.Select
-import io.horizontalsystems.marketkit.models.HsTimePeriod
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

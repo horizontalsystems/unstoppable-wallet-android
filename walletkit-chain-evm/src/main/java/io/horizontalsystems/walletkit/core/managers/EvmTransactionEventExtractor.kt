@@ -1,8 +1,5 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.entities.TransactionValue
-import io.horizontalsystems.walletkit.entities.transactionrecords.evm.TransferEvent
 import io.horizontalsystems.erc20kit.decorations.OutgoingEip20Decoration
 import io.horizontalsystems.erc20kit.events.TokenInfo
 import io.horizontalsystems.erc20kit.events.TransferEventInstance
@@ -15,6 +12,9 @@ import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.entities.TransactionValue
+import io.horizontalsystems.walletkit.entities.transactionrecords.evm.TransferEvent
 import java.math.BigDecimal
 import java.math.BigInteger
 

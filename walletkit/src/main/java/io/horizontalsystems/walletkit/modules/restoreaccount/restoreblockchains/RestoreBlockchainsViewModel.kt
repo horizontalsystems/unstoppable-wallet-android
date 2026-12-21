@@ -8,12 +8,12 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.Clearable
 import io.horizontalsystems.walletkit.core.description
 import io.horizontalsystems.walletkit.core.imageUrl
 import io.horizontalsystems.walletkit.modules.market.ImageSource
-import io.horizontalsystems.marketkit.models.Blockchain
 import kotlinx.coroutines.launch
 
 class RestoreBlockchainsViewModel(

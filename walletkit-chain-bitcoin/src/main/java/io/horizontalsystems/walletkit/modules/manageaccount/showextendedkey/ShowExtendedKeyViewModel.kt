@@ -6,6 +6,12 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import io.horizontalsystems.bitcoincash.MainNetBitcoinCash
 import io.horizontalsystems.bitcoinkit.MainNet
+import io.horizontalsystems.dashkit.MainNetDash
+import io.horizontalsystems.hdwalletkit.ExtendedKeyCoinType
+import io.horizontalsystems.hdwalletkit.HDExtendedKeyVersion
+import io.horizontalsystems.hdwalletkit.HDKeychain
+import io.horizontalsystems.hdwalletkit.HDWallet
+import io.horizontalsystems.litecoinkit.MainNetLitecoin
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.stats.StatEntity
 import io.horizontalsystems.walletkit.core.stats.StatEvent
@@ -13,12 +19,6 @@ import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.core.stats.stat
 import io.horizontalsystems.walletkit.modules.manageaccount.showextendedkey.ShowExtendedKeyModule.DisplayKeyType
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.dashkit.MainNetDash
-import io.horizontalsystems.hdwalletkit.ExtendedKeyCoinType
-import io.horizontalsystems.hdwalletkit.HDExtendedKeyVersion
-import io.horizontalsystems.hdwalletkit.HDKeychain
-import io.horizontalsystems.hdwalletkit.HDWallet
-import io.horizontalsystems.litecoinkit.MainNetLitecoin
 
 class ShowExtendedKeyViewModel(
     private val keyChain: HDKeychain,

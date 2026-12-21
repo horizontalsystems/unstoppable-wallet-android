@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.modules.send.bitcoin.advanced
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.managers.BtcBlockchainManager
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.entities.TransactionDataSortMode
-import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.modules.send.bitcoin.advanced.SendBtcAdvancedSettingsModule.SortModeViewItem
 import io.horizontalsystems.walletkit.modules.send.bitcoin.rbfSupported
 

@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.modules.walletconnect.handler
 
+import io.horizontalsystems.dapp.core.HSDAppRequest
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.modules.walletconnect.request.AbstractWCAction
-import io.horizontalsystems.dapp.core.HSDAppRequest
 
 interface IWCHandler {
     val chainNamespace: String

@@ -1,14 +1,14 @@
 package io.horizontalsystems.walletkit.modules.walletconnect
 
 import android.util.Log
-import io.horizontalsystems.walletkit.BuildConfig
-import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.dapp.core.DAppManager
 import io.horizontalsystems.dapp.core.DAppServiceCallback
 import io.horizontalsystems.dapp.core.HSDAppEvent
 import io.horizontalsystems.dapp.core.HSDAppProposal
 import io.horizontalsystems.dapp.core.HSDAppRequest
 import io.horizontalsystems.dapp.core.HSDAppSession
+import io.horizontalsystems.walletkit.BuildConfig
+import io.horizontalsystems.walletkit.core.App
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

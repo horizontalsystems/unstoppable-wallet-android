@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.entities
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.badge
 import io.horizontalsystems.walletkit.core.meta
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
-import io.horizontalsystems.marketkit.models.Token
 import kotlinx.serialization.Serializable
 import java.util.Objects
 

@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.core.ICoinManager
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
+import io.horizontalsystems.walletkit.core.ICoinManager
 
 class CoinManager(
     private val marketKit: MarketKitWrapper,

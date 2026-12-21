@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.core.adapters
 
-import io.horizontalsystems.xrpkit.XrpKit
 import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.IBalanceAdapter
 import io.horizontalsystems.walletkit.core.IReceiveAdapter
 import io.horizontalsystems.walletkit.core.ISendXrpAdapter
 import io.horizontalsystems.walletkit.core.managers.XrpKitWrapper
+import io.horizontalsystems.xrpkit.XrpKit
 import java.math.BigDecimal
 
 /** Shared kit access for the XRP and issued-token adapters of one account. */

@@ -3,9 +3,9 @@ package io.horizontalsystems.walletkit.core.storage
 import androidx.room.TypeConverter
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BalanceData
-import io.horizontalsystems.marketkit.models.BlockchainType
 import java.math.BigDecimal
 import java.util.Date
 

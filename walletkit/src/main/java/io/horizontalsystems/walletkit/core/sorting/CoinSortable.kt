@@ -1,12 +1,12 @@
 package io.horizontalsystems.walletkit.core.sorting
 
+import io.horizontalsystems.marketkit.models.FullCoin
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.badge
 import io.horizontalsystems.walletkit.core.diff
 import io.horizontalsystems.walletkit.core.isNative
 import io.horizontalsystems.walletkit.core.order
 import io.horizontalsystems.walletkit.modules.balance.BalanceModule
-import io.horizontalsystems.marketkit.models.FullCoin
-import io.horizontalsystems.marketkit.models.Token
 import java.math.BigDecimal
 import java.util.Locale
 

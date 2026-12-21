@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.entities.transactionrecords
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.entities.LastBlockInfo
 import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 import io.horizontalsystems.walletkit.modules.transactions.TransactionStatus
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 abstract class TransactionRecord(
     val uid: String,

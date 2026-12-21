@@ -2,6 +2,10 @@ package io.horizontalsystems.walletkit.modules.coin
 
 import androidx.annotation.DrawableRes
 import io.horizontalsystems.chartview.ChartData
+import io.horizontalsystems.marketkit.models.HsTimePeriod
+import io.horizontalsystems.marketkit.models.LinkType
+import io.horizontalsystems.marketkit.models.MarketInfoOverview
+import io.horizontalsystems.marketkit.models.TokenHolders
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.IAppNumberFormatter
 import io.horizontalsystems.walletkit.core.providers.Translator
@@ -12,10 +16,6 @@ import io.horizontalsystems.walletkit.modules.coin.overview.CoinOverviewItem
 import io.horizontalsystems.walletkit.modules.coin.overview.CoinOverviewViewItem
 import io.horizontalsystems.walletkit.modules.roi.RoiManager
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.marketkit.models.HsTimePeriod
-import io.horizontalsystems.marketkit.models.LinkType
-import io.horizontalsystems.marketkit.models.MarketInfoOverview
-import io.horizontalsystems.marketkit.models.TokenHolders
 import java.math.BigDecimal
 import java.net.URI
 

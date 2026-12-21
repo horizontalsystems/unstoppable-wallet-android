@@ -1,19 +1,19 @@
 package io.horizontalsystems.walletkit.modules.evmfee.legacy
 
+import io.horizontalsystems.ethereumkit.core.LegacyGasPriceProvider
+import io.horizontalsystems.ethereumkit.models.GasPrice
 import io.horizontalsystems.walletkit.entities.DataState
 import io.horizontalsystems.walletkit.modules.evmfee.Bound
 import io.horizontalsystems.walletkit.modules.evmfee.FeeSettingsWarning
 import io.horizontalsystems.walletkit.modules.evmfee.GasPriceInfo
 import io.horizontalsystems.walletkit.modules.evmfee.IEvmGasPriceService
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.FeePriority
-import io.horizontalsystems.ethereumkit.core.LegacyGasPriceProvider
-import io.horizontalsystems.ethereumkit.models.GasPrice
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
-import kotlinx.coroutines.cancel
 
 class LegacyGasPriceService(
     private val gasPriceProvider: LegacyGasPriceProvider,

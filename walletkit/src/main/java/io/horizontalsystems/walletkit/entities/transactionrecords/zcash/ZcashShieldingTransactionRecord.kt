@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.entities.transactionrecords.zcash
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin.BitcoinTransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.TransactionLockInfo
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
-import io.horizontalsystems.marketkit.models.Token
 import java.math.BigDecimal
 
 class ZcashShieldingTransactionRecord(

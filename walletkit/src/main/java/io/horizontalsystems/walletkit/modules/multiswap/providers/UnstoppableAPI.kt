@@ -5,10 +5,10 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonParser
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.core.isEvm
 import io.horizontalsystems.walletkit.modules.multiswap.SwapCommitFailure
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionSettings
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SwapNetworkFee
-import io.horizontalsystems.walletkit.core.isEvm
 import retrofit2.HttpException
 import retrofit2.http.Body
 import retrofit2.http.GET

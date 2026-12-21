@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.horizontalsystems.marketkit.models.CoinCategory
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
@@ -39,7 +40,6 @@ import io.horizontalsystems.walletkit.ui.compose.components.HeaderSorting
 import io.horizontalsystems.walletkit.ui.compose.components.ListErrorView
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
-import io.horizontalsystems.marketkit.models.CoinCategory
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuGroup
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable

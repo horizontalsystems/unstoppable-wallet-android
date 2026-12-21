@@ -2,8 +2,8 @@ package io.horizontalsystems.walletkit.modules.evmnetwork
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.marketkit.models.Blockchain
+import io.horizontalsystems.walletkit.core.App
 
 object EvmNetworkModule {
 

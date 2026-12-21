@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.modules.walletconnect
 
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.modules.walletconnect.request.WCChainData
 import io.horizontalsystems.ethereumkit.models.Chain
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.modules.walletconnect.request.WCChainData
 
 object WCUtils {
     fun getChainData(string: String?): WCChainData? {

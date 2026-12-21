@@ -4,16 +4,16 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import io.horizontalsystems.bitcoincore.storage.UnspentOutputInfo
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ISendBitcoinAdapter
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.toHexString
 import io.horizontalsystems.walletkit.helpers.DateHelper
 import io.horizontalsystems.walletkit.modules.xrate.XRateService
-import io.horizontalsystems.marketkit.models.Token
+import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.util.Date
-import kotlinx.coroutines.launch
 
 class UtxoExpertModeViewModel(
     private val adapter: ISendBitcoinAdapter,

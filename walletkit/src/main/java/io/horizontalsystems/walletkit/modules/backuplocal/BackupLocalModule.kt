@@ -1,14 +1,14 @@
 package io.horizontalsystems.walletkit.modules.backuplocal
 
 import com.google.gson.annotations.SerializedName
-import io.horizontalsystems.walletkit.core.managers.EncryptDecryptManager
-import io.horizontalsystems.walletkit.core.managers.RestoreSettingType
-import io.horizontalsystems.walletkit.toHexString
-import io.horizontalsystems.walletkit.core.toPrivateKeyBytes
-import io.horizontalsystems.walletkit.core.chain.ChainRegistry
-import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.hdwalletkit.Base58
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.core.chain.ChainRegistry
+import io.horizontalsystems.walletkit.core.managers.EncryptDecryptManager
+import io.horizontalsystems.walletkit.core.managers.RestoreSettingType
+import io.horizontalsystems.walletkit.core.toPrivateKeyBytes
+import io.horizontalsystems.walletkit.entities.AccountType
+import io.horizontalsystems.walletkit.toHexString
 import kotlinx.coroutines.runBlocking
 import java.math.BigInteger
 

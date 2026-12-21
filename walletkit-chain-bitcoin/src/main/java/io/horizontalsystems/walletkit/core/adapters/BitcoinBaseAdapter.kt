@@ -18,6 +18,9 @@ import io.horizontalsystems.bitcoincore.storage.FullTransaction
 import io.horizontalsystems.bitcoincore.storage.UnspentOutput
 import io.horizontalsystems.bitcoincore.storage.UnspentOutputInfo
 import io.horizontalsystems.bitcoincore.storage.UtxoFilters
+import io.horizontalsystems.hodler.HodlerOutputData
+import io.horizontalsystems.hodler.HodlerPlugin
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.BackgroundManagerState
@@ -37,9 +40,6 @@ import io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin.Bitcoi
 import io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin.BitcoinTransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
 import io.horizontalsystems.walletkit.modules.transactions.TransactionLockInfo
-import io.horizontalsystems.hodler.HodlerOutputData
-import io.horizontalsystems.hodler.HodlerPlugin
-import io.horizontalsystems.marketkit.models.Token
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel

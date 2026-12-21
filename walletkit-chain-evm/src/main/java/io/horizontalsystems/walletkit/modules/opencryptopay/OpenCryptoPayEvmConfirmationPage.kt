@@ -12,6 +12,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.entities.Wallet
@@ -23,6 +24,7 @@ import io.horizontalsystems.walletkit.modules.multiswap.ui.DataFieldFee
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.sendevmtransaction.SectionView
+import io.horizontalsystems.walletkit.serializers.HSScreenKClassSerializer
 import io.horizontalsystems.walletkit.ui.compose.components.CellUniversalLawrenceSection
 import io.horizontalsystems.walletkit.ui.compose.components.RowUniversal
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
@@ -31,10 +33,8 @@ import io.horizontalsystems.walletkit.ui.compose.components.subhead1_jacob
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_lucian
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
-import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
-import io.horizontalsystems.walletkit.serializers.HSScreenKClassSerializer
 import kotlin.reflect.KClass
 
 @Serializable

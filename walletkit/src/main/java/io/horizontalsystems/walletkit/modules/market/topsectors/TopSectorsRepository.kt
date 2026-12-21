@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.modules.market.topsectors
 
-import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
-import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.marketkit.models.CoinCategory
 import io.horizontalsystems.marketkit.models.FullCoin
+import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
+import io.horizontalsystems.walletkit.entities.Currency
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -53,6 +52,7 @@ import io.horizontalsystems.walletkit.modules.coin.overview.CoinOverviewModule
 import io.horizontalsystems.walletkit.modules.coin.overview.CoinOverviewViewModel
 import io.horizontalsystems.walletkit.modules.coin.overview.HudMessageType
 import io.horizontalsystems.walletkit.modules.coin.ui.CoinScreenTitle
+import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.AccountPickerResult
 import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.RestoreSettingsViewModel
 import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.managewallets.ManageWalletsModule
@@ -60,7 +60,6 @@ import io.horizontalsystems.walletkit.modules.managewallets.ManageWalletsViewMod
 import io.horizontalsystems.walletkit.modules.markdown.MarkdownPage
 import io.horizontalsystems.walletkit.modules.multiswap.SwapPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
-import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.AccountPickerResult
 import io.horizontalsystems.walletkit.modules.nav3.observeResult
 import io.horizontalsystems.walletkit.modules.restoreconfig.BirthdayHeightConfigPage
 import io.horizontalsystems.walletkit.ui.compose.HSSwipeRefresh

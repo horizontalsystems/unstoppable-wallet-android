@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.core.address
 
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
 import io.horizontalsystems.walletkit.core.managers.SpamManager
 import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.Token
 
 interface AddressChecker {
     suspend fun isClear(address: Address, token: Token): Boolean

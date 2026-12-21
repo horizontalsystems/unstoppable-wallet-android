@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.core.adapters
 
 import io.horizontalsystems.nearkit.NearKit
-import io.horizontalsystems.nearkit.models.NearAmount
 import io.horizontalsystems.nearkit.crypto.AccountId
-import io.horizontalsystems.nearkit.transaction.FeeCalculator
+import io.horizontalsystems.nearkit.models.NearAmount
 import io.horizontalsystems.nearkit.transaction.Action
+import io.horizontalsystems.nearkit.transaction.FeeCalculator
 import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.IBalanceAdapter
 import io.horizontalsystems.walletkit.core.IReceiveAdapter

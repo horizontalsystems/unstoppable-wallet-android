@@ -1,6 +1,14 @@
 package io.horizontalsystems.walletkit.modules.walletconnect.session
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.dapp.core.DAppManager
+import io.horizontalsystems.dapp.core.HSDAppEvent
+import io.horizontalsystems.dapp.core.HSDAppProposal
+import io.horizontalsystems.dapp.core.HSDAppRequest
+import io.horizontalsystems.dapp.core.HSDAppSession
+import io.horizontalsystems.dapp.core.HSDAppVerification
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.subscriptions.core.ScamProtection
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.SingleLiveEvent
 import io.horizontalsystems.walletkit.core.App
@@ -20,19 +28,11 @@ import io.horizontalsystems.walletkit.modules.walletconnect.WCSessionManager.Req
 import io.horizontalsystems.walletkit.modules.walletconnect.WCSessionManager.RequestDataError.NoSuitableEvmKit
 import io.horizontalsystems.walletkit.modules.walletconnect.WCSessionManager.RequestDataError.RequestNotFoundError
 import io.horizontalsystems.walletkit.modules.walletconnect.WCSessionManager.RequestDataError.UnsupportedChainId
-import io.horizontalsystems.walletkit.modules.walletconnect.solanaMainnetReferences
 import io.horizontalsystems.walletkit.modules.walletconnect.session.WCSessionServiceState.Invalid
 import io.horizontalsystems.walletkit.modules.walletconnect.session.WCSessionServiceState.Killed
 import io.horizontalsystems.walletkit.modules.walletconnect.session.WCSessionServiceState.Ready
 import io.horizontalsystems.walletkit.modules.walletconnect.session.WCSessionServiceState.WaitingForApproveSession
-import io.horizontalsystems.dapp.core.DAppManager
-import io.horizontalsystems.dapp.core.HSDAppEvent
-import io.horizontalsystems.dapp.core.HSDAppProposal
-import io.horizontalsystems.dapp.core.HSDAppRequest
-import io.horizontalsystems.dapp.core.HSDAppSession
-import io.horizontalsystems.dapp.core.HSDAppVerification
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.subscriptions.core.ScamProtection
+import io.horizontalsystems.walletkit.modules.walletconnect.solanaMainnetReferences
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

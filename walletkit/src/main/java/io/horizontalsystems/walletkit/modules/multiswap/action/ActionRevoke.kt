@@ -2,11 +2,11 @@ package io.horizontalsystems.walletkit.modules.multiswap.action
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.entities.CoinValue
 import io.horizontalsystems.walletkit.modules.eip20revoke.Eip20RevokeConfirmPage
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
-import io.horizontalsystems.marketkit.models.Token
 import java.math.BigDecimal
 
 class ActionRevoke(

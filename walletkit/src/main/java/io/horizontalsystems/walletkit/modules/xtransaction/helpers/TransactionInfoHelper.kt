@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.modules.xtransaction.helpers
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.walletkit.modules.contacts.model.Contact
-import io.horizontalsystems.marketkit.models.BlockchainType
 import java.math.BigDecimal
 
 class TransactionInfoHelper {

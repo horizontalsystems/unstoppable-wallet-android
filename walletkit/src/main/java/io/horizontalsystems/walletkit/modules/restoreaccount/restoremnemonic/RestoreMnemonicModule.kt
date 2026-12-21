@@ -2,9 +2,9 @@ package io.horizontalsystems.walletkit.modules.restoreaccount.restoremnemonic
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.hdwalletkit.Language
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.AccountType
-import io.horizontalsystems.hdwalletkit.Language
 
 object RestoreMnemonicModule {
 

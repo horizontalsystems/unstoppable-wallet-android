@@ -1,11 +1,5 @@
 package io.horizontalsystems.walletkit.core.adapters
 
-import io.horizontalsystems.walletkit.core.adapters.TonEventInfo
-
-import io.horizontalsystems.walletkit.core.ICoinManager
-import io.horizontalsystems.walletkit.entities.TransactionValue
-import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
-import io.horizontalsystems.walletkit.modules.transactions.TransactionStatus
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
@@ -15,6 +9,10 @@ import io.horizontalsystems.tonkit.models.AccountAddress
 import io.horizontalsystems.tonkit.models.Action
 import io.horizontalsystems.tonkit.models.Event
 import io.horizontalsystems.tonkit.models.Jetton
+import io.horizontalsystems.walletkit.core.ICoinManager
+import io.horizontalsystems.walletkit.entities.TransactionValue
+import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
+import io.horizontalsystems.walletkit.modules.transactions.TransactionStatus
 import java.math.BigDecimal
 import java.math.BigInteger
 

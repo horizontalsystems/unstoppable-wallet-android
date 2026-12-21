@@ -1,5 +1,9 @@
 package io.horizontalsystems.walletkit.core.adapters
 
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.solanakit.SolanaKit
+import io.horizontalsystems.solanakit.models.FullTransaction
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
@@ -14,10 +18,6 @@ import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaI
 import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaSwapTransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.solanakit.SolanaKit
-import io.horizontalsystems.solanakit.models.FullTransaction
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map

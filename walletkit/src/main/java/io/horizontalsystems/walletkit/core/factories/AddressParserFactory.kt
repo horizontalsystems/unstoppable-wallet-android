@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.core.factories
 
-import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
 
 val BlockchainType.uriScheme: String?
     get() {

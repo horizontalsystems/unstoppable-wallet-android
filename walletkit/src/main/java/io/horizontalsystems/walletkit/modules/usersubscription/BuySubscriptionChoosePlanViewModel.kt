@@ -2,13 +2,13 @@ package io.horizontalsystems.walletkit.modules.usersubscription
 
 import android.app.Activity
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.subscriptions.core.BasePlan
+import io.horizontalsystems.subscriptions.core.HSPurchase
+import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.core.stats.stat
-import io.horizontalsystems.subscriptions.core.BasePlan
-import io.horizontalsystems.subscriptions.core.HSPurchase
-import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
 import kotlinx.coroutines.launch
 import java.time.Period
 

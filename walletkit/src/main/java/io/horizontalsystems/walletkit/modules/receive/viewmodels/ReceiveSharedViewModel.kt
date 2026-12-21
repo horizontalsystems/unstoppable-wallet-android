@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.modules.receive.viewmodels
 
 import androidx.lifecycle.ViewModel
+import io.horizontalsystems.marketkit.models.FullCoin
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.Account
-import io.horizontalsystems.marketkit.models.FullCoin
 
 class ReceiveSharedViewModel : ViewModel() {
 

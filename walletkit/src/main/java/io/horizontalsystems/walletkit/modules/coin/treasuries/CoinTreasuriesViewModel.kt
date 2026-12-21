@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.coin.treasuries
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.CoinTreasury
 import io.horizontalsystems.walletkit.core.IAppNumberFormatter
 import io.horizontalsystems.walletkit.core.logoUrl
 import io.horizontalsystems.walletkit.entities.DataState
@@ -12,7 +13,6 @@ import io.horizontalsystems.walletkit.modules.coin.treasuries.CoinTreasuriesModu
 import io.horizontalsystems.walletkit.modules.coin.treasuries.CoinTreasuriesModule.SelectorDialogState
 import io.horizontalsystems.walletkit.modules.coin.treasuries.CoinTreasuriesModule.TreasuryTypeFilter
 import io.horizontalsystems.walletkit.ui.compose.Select
-import io.horizontalsystems.marketkit.models.CoinTreasury
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch

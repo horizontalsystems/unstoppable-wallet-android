@@ -49,8 +49,8 @@ import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.hs
 import io.horizontalsystems.walletkit.uiv3.components.controls.HSStepSlider
 import io.horizontalsystems.walletkit.uiv3.components.info.TextBlock
-import java.math.BigDecimal
 import kotlinx.serialization.Serializable
+import java.math.BigDecimal
 
 /**
  * The Split tab's step between the swap screen and the confirmation: where each output goes

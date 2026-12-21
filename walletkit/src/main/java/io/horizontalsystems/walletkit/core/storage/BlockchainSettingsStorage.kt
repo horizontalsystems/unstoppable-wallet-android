@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.core.storage
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.entities.BlockchainSettingRecord
 import io.horizontalsystems.walletkit.entities.BtcRestoreMode
 import io.horizontalsystems.walletkit.entities.TransactionDataSortMode
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 class BlockchainSettingsStorage(appDatabase: AppDatabase) {
 

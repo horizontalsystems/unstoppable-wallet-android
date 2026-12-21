@@ -1,18 +1,18 @@
 package io.horizontalsystems.walletkit.modules.multiswap
 
+import io.horizontalsystems.marketkit.models.CoinPrice
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.core.Clearable
 import io.horizontalsystems.walletkit.core.ServiceState
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.entities.Currency
-import io.horizontalsystems.marketkit.models.CoinPrice
-import io.horizontalsystems.marketkit.models.Token
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import java.math.RoundingMode
-import io.horizontalsystems.walletkit.core.Clearable
-import kotlinx.coroutines.cancel
 
 class FiatService(private val marketKit: MarketKitWrapper) : ServiceState<FiatService.State>(), Clearable {
     private var currency: Currency? = null

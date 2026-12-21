@@ -2,10 +2,12 @@ package io.horizontalsystems.walletkit.core
 
 import com.google.gson.Gson
 import com.google.gson.JsonObject
+import io.horizontalsystems.marketkit.models.HsTimePeriod
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.walletkit.core.managers.ActiveAccountState
 import io.horizontalsystems.walletkit.core.managers.MiniAppRegisterService.RegisterAppResponse
 import io.horizontalsystems.walletkit.core.managers.ServiceWCWhitelist
-import io.horizontalsystems.walletkit.core.providers.FeeRates
 import io.horizontalsystems.walletkit.core.utils.AddressUriResult
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountOrigin
@@ -17,10 +19,8 @@ import io.horizontalsystems.walletkit.entities.LaunchPage
 import io.horizontalsystems.walletkit.entities.RestoreSettingRecord
 import io.horizontalsystems.walletkit.entities.SimulateFailSwapMode
 import io.horizontalsystems.walletkit.entities.SyncMode
-import io.horizontalsystems.walletkit.entities.TransactionDataSortMode
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
-import io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin.BitcoinTransactionRecord
 import io.horizontalsystems.walletkit.modules.amount.AmountInputType
 import io.horizontalsystems.walletkit.modules.balance.BalanceViewType
 import io.horizontalsystems.walletkit.modules.main.MainModule
@@ -35,10 +35,6 @@ import io.horizontalsystems.walletkit.modules.settings.privacy.tor.TorStatus
 import io.horizontalsystems.walletkit.modules.settings.security.autolock.AutoLockInterval
 import io.horizontalsystems.walletkit.modules.theme.ThemeType
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.HsTimePeriod
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenQuery
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow

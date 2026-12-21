@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.core.adapters
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
 import io.horizontalsystems.walletkit.entities.LastBlockInfo
@@ -8,7 +9,6 @@ import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRec
 import io.horizontalsystems.walletkit.entities.transactionrecords.zano.ZanoIncomingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.zano.ZanoOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
-import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.zanokit.TransactionInfo
 import io.horizontalsystems.zanokit.TransactionType
 import io.horizontalsystems.zanokit.ZanoKit

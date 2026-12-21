@@ -1,12 +1,12 @@
 package io.horizontalsystems.walletkit.modules.transactions
 
 import androidx.lifecycle.viewmodel.CreationExtras
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
 import io.horizontalsystems.walletkit.modules.contacts.ContactsRepository
 import io.horizontalsystems.walletkit.modules.contacts.model.Contact
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 class SelectContactViewModel(
     private val contactsRepository: ContactsRepository,

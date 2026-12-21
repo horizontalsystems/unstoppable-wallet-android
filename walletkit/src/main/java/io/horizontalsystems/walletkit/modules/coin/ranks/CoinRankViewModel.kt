@@ -1,6 +1,9 @@
 package io.horizontalsystems.walletkit.modules.coin.ranks
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.Coin
+import io.horizontalsystems.marketkit.models.RankMultiValue
+import io.horizontalsystems.marketkit.models.RankValue
 import io.horizontalsystems.walletkit.core.IAppNumberFormatter
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.imageUrl
@@ -14,9 +17,6 @@ import io.horizontalsystems.walletkit.modules.coin.ranks.CoinRankModule.UiState
 import io.horizontalsystems.walletkit.modules.market.MarketModule
 import io.horizontalsystems.walletkit.modules.market.TimeDuration
 import io.horizontalsystems.walletkit.ui.compose.Select
-import io.horizontalsystems.marketkit.models.Coin
-import io.horizontalsystems.marketkit.models.RankMultiValue
-import io.horizontalsystems.marketkit.models.RankValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

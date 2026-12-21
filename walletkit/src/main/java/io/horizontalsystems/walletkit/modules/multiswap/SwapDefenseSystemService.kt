@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.modules.multiswap
 
+import io.horizontalsystems.subscriptions.core.SwapProtection
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.ServiceState
 import io.horizontalsystems.walletkit.core.managers.PaidActionSettingsManager
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.subscriptions.core.SwapProtection
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

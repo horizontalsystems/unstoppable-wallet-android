@@ -1,5 +1,11 @@
 package io.horizontalsystems.walletkit.core.managers
 
+import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.stellarkit.Network
+import io.horizontalsystems.stellarkit.StellarKit
+import io.horizontalsystems.stellarkit.StellarWallet
+import io.horizontalsystems.stellarkit.SyncState
+import io.horizontalsystems.stellarkit.room.StellarAsset
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
@@ -7,12 +13,6 @@ import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
-import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.stellarkit.Network
-import io.horizontalsystems.stellarkit.StellarKit
-import io.horizontalsystems.stellarkit.StellarWallet
-import io.horizontalsystems.stellarkit.SyncState
-import io.horizontalsystems.stellarkit.room.StellarAsset
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

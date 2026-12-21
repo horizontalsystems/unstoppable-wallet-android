@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.core
 
 import io.horizontalsystems.solanakit.models.FullTransaction
-import io.horizontalsystems.solanakit.models.Address as SolanaAddress
 import java.math.BigDecimal
+import io.horizontalsystems.solanakit.models.Address as SolanaAddress
 
 interface ISendSolanaAdapter {
     val availableBalance: BigDecimal

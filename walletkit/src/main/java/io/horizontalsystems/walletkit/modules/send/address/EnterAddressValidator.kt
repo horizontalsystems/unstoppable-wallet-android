@@ -1,20 +1,6 @@
 package io.horizontalsystems.walletkit.modules.send.address
 
-import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.IAdapterManager
-import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.walletkit.core.address.EvmAddressValidator
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenType
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
-import java.io.File
 
 interface EnterAddressValidator {
     @Throws

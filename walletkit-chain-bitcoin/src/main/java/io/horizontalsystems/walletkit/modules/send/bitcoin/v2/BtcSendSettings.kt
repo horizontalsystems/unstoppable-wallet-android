@@ -5,8 +5,8 @@ import io.horizontalsystems.bitcoincore.storage.UnspentOutputInfo
 import io.horizontalsystems.hodler.HodlerData
 import io.horizontalsystems.hodler.HodlerPlugin
 import io.horizontalsystems.hodler.LockTimeInterval
-import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 
 /**
  * Per-send choices from the Bitcoin settings page: the outputs to spend (null for automatic

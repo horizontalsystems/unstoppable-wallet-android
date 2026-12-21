@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.settings.main
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
 import io.horizontalsystems.walletkit.IPinComponent
 import io.horizontalsystems.walletkit.ISystemInfoManager
 import io.horizontalsystems.walletkit.core.IAccountManager
@@ -10,7 +11,6 @@ import io.horizontalsystems.walletkit.core.collectSafely
 import io.horizontalsystems.walletkit.core.providers.IAppConfigProvider
 import io.horizontalsystems.walletkit.modules.walletconnect.WCManager
 import io.horizontalsystems.walletkit.modules.walletconnect.WCSessionManager
-import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
 import kotlinx.coroutines.launch
 
 class MainSettingsViewModel(

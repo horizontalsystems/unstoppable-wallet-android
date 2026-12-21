@@ -4,6 +4,9 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.Etf
+import io.horizontalsystems.marketkit.models.EtfPoint
+import io.horizontalsystems.marketkit.models.HsTimePeriod
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.stats.StatPeriod
@@ -13,9 +16,6 @@ import io.horizontalsystems.walletkit.modules.market.MarketDataValue
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.WithTranslatableTitle
 import io.horizontalsystems.walletkit.uiv3.components.tabs.TabItem
-import io.horizontalsystems.marketkit.models.Etf
-import io.horizontalsystems.marketkit.models.EtfPoint
-import io.horizontalsystems.marketkit.models.HsTimePeriod
 
 object EtfModule {
 

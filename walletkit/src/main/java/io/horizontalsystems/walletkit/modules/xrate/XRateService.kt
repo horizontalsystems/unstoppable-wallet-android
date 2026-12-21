@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.modules.xrate
 
 import androidx.lifecycle.ViewModel
+import io.horizontalsystems.marketkit.models.CoinPrice
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.walletkit.entities.CurrencyValue
-import io.horizontalsystems.marketkit.models.CoinPrice
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

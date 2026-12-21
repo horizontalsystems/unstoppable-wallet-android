@@ -3,20 +3,20 @@ package io.horizontalsystems.walletkit.ui.compose.components.cell
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.imageUrl
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
-import io.horizontalsystems.marketkit.models.Blockchain
 
 @Composable
 fun CellBlockchainChecked(

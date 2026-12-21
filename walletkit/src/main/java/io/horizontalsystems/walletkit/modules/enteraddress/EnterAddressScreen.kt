@@ -28,6 +28,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.components.InputState
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.adapters.NoTrustlineError
 import io.horizontalsystems.walletkit.core.address.AddressCheckResult
@@ -44,7 +45,6 @@ import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
-import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.designkit.R as DesignR
 
 @Composable

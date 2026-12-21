@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.core.adapters
 
-import io.horizontalsystems.xrpkit.XrpKit
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.BalanceData
 import io.horizontalsystems.walletkit.core.IActivatableTokenAdapter
@@ -8,6 +7,7 @@ import io.horizontalsystems.walletkit.core.TokenActivationError
 import io.horizontalsystems.walletkit.core.collectSafely
 import io.horizontalsystems.walletkit.core.managers.XrpKitWrapper
 import io.horizontalsystems.walletkit.core.managers.toAdapterState
+import io.horizontalsystems.xrpkit.XrpKit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel

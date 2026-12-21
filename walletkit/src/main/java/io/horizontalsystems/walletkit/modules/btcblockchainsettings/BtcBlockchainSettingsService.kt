@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.modules.btcblockchainsettings
 
+import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.walletkit.core.managers.BtcBlockchainManager
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.core.stats.stat
 import io.horizontalsystems.walletkit.entities.BtcRestoreMode
-import io.horizontalsystems.marketkit.models.Blockchain
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow

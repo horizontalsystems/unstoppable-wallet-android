@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.core.providers
 
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.IFeeRateProvider
 import io.horizontalsystems.feeratekit.FeeRateKit
 import io.horizontalsystems.feeratekit.model.FeeProviderConfig
 import io.horizontalsystems.feeratekit.providers.BitcoinFeeProvider
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.IFeeRateProvider
 import java.math.BigInteger
 import java.net.URI
 import kotlin.math.max

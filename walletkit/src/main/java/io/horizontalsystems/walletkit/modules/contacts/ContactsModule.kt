@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.modules.contacts
 
-import io.horizontalsystems.marketkit.models.BlockchainType
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.providers.Translator

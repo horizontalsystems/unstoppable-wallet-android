@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.entities.transactionrecords.solana
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
-import io.horizontalsystems.marketkit.models.Token
 
 // A DEX swap detected via the transaction's recognized program ids (SolanaKit `KnownPrograms`,
 // e.g. Jupiter) — the Solana counterpart of the EVM `SwapTransactionRecord`. `valueIn` (paid) /

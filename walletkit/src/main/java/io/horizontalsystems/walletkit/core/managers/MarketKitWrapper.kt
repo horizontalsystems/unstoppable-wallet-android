@@ -1,9 +1,6 @@
 package io.horizontalsystems.walletkit.core.managers
 
 import android.content.Context
-import io.horizontalsystems.walletkit.core.InvalidAuthTokenException
-import io.horizontalsystems.walletkit.core.NoAuthTokenException
-import io.horizontalsystems.walletkit.core.customCoinPrefix
 import io.horizontalsystems.marketkit.MarketKit
 import io.horizontalsystems.marketkit.SyncInfo
 import io.horizontalsystems.marketkit.models.BlockchainType
@@ -16,6 +13,9 @@ import io.horizontalsystems.marketkit.models.Stock
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.Vault
 import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
+import io.horizontalsystems.walletkit.core.InvalidAuthTokenException
+import io.horizontalsystems.walletkit.core.NoAuthTokenException
+import io.horizontalsystems.walletkit.core.customCoinPrefix
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow

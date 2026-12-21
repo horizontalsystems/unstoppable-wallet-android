@@ -2,12 +2,12 @@ package io.horizontalsystems.walletkit.modules.blockchainsettings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.stats.StatEvent
-import io.horizontalsystems.walletkit.modules.nav3.HSPage
-import io.horizontalsystems.walletkit.core.order
-import io.horizontalsystems.walletkit.entities.EvmSyncSource
 import io.horizontalsystems.marketkit.models.Blockchain
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.order
+import io.horizontalsystems.walletkit.core.stats.StatEvent
+import io.horizontalsystems.walletkit.entities.EvmSyncSource
+import io.horizontalsystems.walletkit.modules.nav3.HSPage
 
 object BlockchainSettingsModule {
 

@@ -2,6 +2,9 @@ package io.horizontalsystems.walletkit.modules.walletconnect.solana
 
 import android.util.Base64
 import com.google.gson.GsonBuilder
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.TokenQuery
+import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.providers.Translator
@@ -14,9 +17,6 @@ import io.horizontalsystems.walletkit.modules.sendevmtransaction.ViewItem
 import io.horizontalsystems.walletkit.modules.walletconnect.request.AbstractWCAction
 import io.horizontalsystems.walletkit.modules.walletconnect.request.WCActionState
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.TokenQuery
-import io.horizontalsystems.marketkit.models.TokenType
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch

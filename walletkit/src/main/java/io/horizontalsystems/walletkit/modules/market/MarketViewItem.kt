@@ -1,12 +1,12 @@
 package io.horizontalsystems.walletkit.modules.market
 
 import androidx.compose.runtime.Immutable
+import io.horizontalsystems.marketkit.models.Analytics.TechnicalAdvice.Advice
+import io.horizontalsystems.marketkit.models.FullCoin
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.alternativeImageUrl
 import io.horizontalsystems.walletkit.core.iconPlaceholder
 import io.horizontalsystems.walletkit.core.imageUrl
-import io.horizontalsystems.marketkit.models.Analytics.TechnicalAdvice.Advice
-import io.horizontalsystems.marketkit.models.FullCoin
 
 @Immutable
 data class MarketViewItem(

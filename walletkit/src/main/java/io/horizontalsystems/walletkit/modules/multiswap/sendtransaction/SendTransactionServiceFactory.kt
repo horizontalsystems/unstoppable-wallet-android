@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.modules.multiswap.sendtransaction
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.UnsupportedException
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
-import io.horizontalsystems.marketkit.models.Token
 
 object SendTransactionServiceFactory {
     /**

@@ -1,5 +1,12 @@
 package io.horizontalsystems.walletkit.core.adapters
 
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenQuery
+import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.solanakit.models.FullTransaction
+import io.horizontalsystems.solanakit.models.Transaction
+import io.horizontalsystems.solanakit.transactions.KnownPrograms
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ICoinManager
 import io.horizontalsystems.walletkit.core.managers.SolanaKitWrapper
@@ -9,17 +16,10 @@ import io.horizontalsystems.walletkit.entities.transactionrecords.evm.TransferEv
 import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaIncomingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaSwapTransactionRecord
+import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaTransactionInfo
 import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaUnknownTransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenQuery
-import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.solanakit.models.FullTransaction
-import io.horizontalsystems.solanakit.models.Transaction
-import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaTransactionInfo
-import io.horizontalsystems.solanakit.transactions.KnownPrograms
 import java.math.BigDecimal
 
 class SolanaTransactionConverter(

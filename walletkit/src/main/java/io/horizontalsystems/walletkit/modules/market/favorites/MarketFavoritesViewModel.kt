@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.market.favorites
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
@@ -10,7 +11,6 @@ import io.horizontalsystems.walletkit.entities.DataState
 import io.horizontalsystems.walletkit.entities.ViewState
 import io.horizontalsystems.walletkit.modules.market.MarketViewItem
 import io.horizontalsystems.walletkit.modules.market.TimeDuration
-import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

@@ -1,14 +1,14 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.entities.TransactionValue
-import io.horizontalsystems.walletkit.entities.transactionrecords.evm.TransferEvent
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.stellarkit.room.Operation
 import io.horizontalsystems.stellarkit.room.StellarAsset
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.entities.TransactionValue
+import io.horizontalsystems.walletkit.entities.transactionrecords.evm.TransferEvent
 
 /**
  * Extracts transfer events from Stellar operations for spam detection.

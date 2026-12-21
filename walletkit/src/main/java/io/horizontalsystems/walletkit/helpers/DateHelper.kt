@@ -5,7 +5,9 @@ import android.text.format.DateFormat
 import io.horizontalsystems.walletkit.CoreApp
 import io.horizontalsystems.walletkit.R
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 object DateHelper {
 

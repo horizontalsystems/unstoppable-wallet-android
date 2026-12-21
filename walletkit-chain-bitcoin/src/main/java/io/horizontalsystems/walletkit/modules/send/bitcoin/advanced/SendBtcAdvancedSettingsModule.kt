@@ -2,9 +2,9 @@ package io.horizontalsystems.walletkit.modules.send.bitcoin.advanced
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.TransactionDataSortMode
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 object SendBtcAdvancedSettingsModule {
 

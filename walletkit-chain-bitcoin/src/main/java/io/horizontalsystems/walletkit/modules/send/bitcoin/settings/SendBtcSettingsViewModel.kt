@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.send.bitcoin.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.HSCaution
 import io.horizontalsystems.walletkit.core.ViewModelUiState
@@ -10,7 +11,6 @@ import io.horizontalsystems.walletkit.core.adapters.BitcoinFeeInfo
 import io.horizontalsystems.walletkit.entities.CurrencyValue
 import io.horizontalsystems.walletkit.modules.send.bitcoin.SendBitcoinFeeRateService
 import io.horizontalsystems.walletkit.modules.send.bitcoin.SendBitcoinFeeService
-import io.horizontalsystems.marketkit.models.Token
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 

@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.modules.roi
 
-import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.marketkit.models.HsTimePeriod
+import io.horizontalsystems.walletkit.core.ILocalStorage
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 

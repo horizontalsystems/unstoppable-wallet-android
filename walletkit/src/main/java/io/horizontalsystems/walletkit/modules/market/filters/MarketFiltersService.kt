@@ -1,15 +1,15 @@
 package io.horizontalsystems.walletkit.modules.market.filters
 
-import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
-import io.horizontalsystems.walletkit.entities.Currency
-import io.horizontalsystems.walletkit.modules.market.MarketItem
-import io.horizontalsystems.walletkit.modules.market.priceChangeValue
 import io.horizontalsystems.marketkit.models.Analytics.TechnicalAdvice.Advice
 import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.MarketInfo
 import io.horizontalsystems.marketkit.models.Stock
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
+import io.horizontalsystems.walletkit.entities.Currency
+import io.horizontalsystems.walletkit.modules.market.MarketItem
+import io.horizontalsystems.walletkit.modules.market.priceChangeValue
 import java.math.BigDecimal
 
 

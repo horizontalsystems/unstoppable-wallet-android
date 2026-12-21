@@ -1,9 +1,5 @@
 package io.horizontalsystems.walletkit.modules.addtoken
 
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.customCoinUid
-import io.horizontalsystems.walletkit.core.managers.tronRpcSource
-import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule.IAddTokenBlockchainService
 import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Coin
@@ -13,6 +9,10 @@ import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.tronkit.models.Address
 import io.horizontalsystems.tronkit.network.Network
 import io.horizontalsystems.tronkit.rpc.Trc20Provider
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.customCoinUid
+import io.horizontalsystems.walletkit.core.managers.tronRpcSource
+import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule.IAddTokenBlockchainService
 
 class AddTronTokenBlockchainService(
     private val blockchain: Blockchain,

@@ -1,11 +1,5 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.core.AppLogger
-import io.horizontalsystems.walletkit.core.IAccountManager
-import io.horizontalsystems.walletkit.core.blockedEip20Addresses
-import io.horizontalsystems.walletkit.entities.Account
-import io.horizontalsystems.walletkit.entities.AccountOrigin
-import io.horizontalsystems.walletkit.entities.EnabledWallet
 import io.horizontalsystems.erc20kit.core.DataProvider
 import io.horizontalsystems.erc20kit.events.TransferEventInstance
 import io.horizontalsystems.ethereumkit.core.EthereumKit
@@ -21,6 +15,12 @@ import io.horizontalsystems.oneinchkit.decorations.OneInchSwapDecoration
 import io.horizontalsystems.oneinchkit.decorations.OneInchUnknownDecoration
 import io.horizontalsystems.oneinchkit.decorations.OneInchUnoswapDecoration
 import io.horizontalsystems.uniswapkit.decorations.SwapDecoration
+import io.horizontalsystems.walletkit.core.AppLogger
+import io.horizontalsystems.walletkit.core.IAccountManager
+import io.horizontalsystems.walletkit.core.blockedEip20Addresses
+import io.horizontalsystems.walletkit.entities.Account
+import io.horizontalsystems.walletkit.entities.AccountOrigin
+import io.horizontalsystems.walletkit.entities.EnabledWallet
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.subscriptions.core.IPaidAction
 import io.horizontalsystems.subscriptions.core.ScamProtection
 import io.horizontalsystems.subscriptions.core.SecureSend
-import io.horizontalsystems.walletkit.core.address.AddressCheckType
 import io.horizontalsystems.subscriptions.core.SwapProtection
+import io.horizontalsystems.walletkit.core.ILocalStorage
+import io.horizontalsystems.walletkit.core.address.AddressCheckType
 import kotlinx.coroutines.flow.StateFlow
 
 class PaidActionSettingsManager(

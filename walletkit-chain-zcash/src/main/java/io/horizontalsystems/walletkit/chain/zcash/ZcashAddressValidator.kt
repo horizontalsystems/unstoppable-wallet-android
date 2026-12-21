@@ -2,22 +2,22 @@ package io.horizontalsystems.walletkit.chain.zcash
 
 import cash.z.ecc.android.sdk.internal.jni.RustBackend
 import cash.z.ecc.android.sdk.model.ZcashNetwork
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.IAdapterManager
+import io.horizontalsystems.walletkit.core.adapters.zcash.ISendZcashAdapter
+import io.horizontalsystems.walletkit.core.adapters.zcash.ZcashAdapter.ZcashError
+import io.horizontalsystems.walletkit.core.providers.Translator
+import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.modules.send.address.AddressValidationError
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
-import io.horizontalsystems.walletkit.core.App
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
-import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.IAdapterManager
-import io.horizontalsystems.walletkit.core.adapters.zcash.ISendZcashAdapter
-import io.horizontalsystems.walletkit.core.adapters.zcash.ZcashAdapter.ZcashError
-import io.horizontalsystems.walletkit.core.providers.Translator
-import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.marketkit.models.Token
 
 class ZcashAddressValidator(
     private val token: Token,

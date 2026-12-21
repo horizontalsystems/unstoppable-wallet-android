@@ -1,12 +1,17 @@
 package io.horizontalsystems.walletkit.core.adapters
 
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.stellarkit.TagQuery
+import io.horizontalsystems.stellarkit.room.StellarAsset
+import io.horizontalsystems.stellarkit.room.Tag
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
+import io.horizontalsystems.walletkit.core.factories.StellarTransactionConverter
 import io.horizontalsystems.walletkit.core.managers.ISpamOutgoingContextSource
 import io.horizontalsystems.walletkit.core.managers.PoisoningScorer
-import io.horizontalsystems.walletkit.core.managers.StellarTransactionEventExtractor
-import io.horizontalsystems.walletkit.core.factories.StellarTransactionConverter
 import io.horizontalsystems.walletkit.core.managers.StellarKitWrapper
+import io.horizontalsystems.walletkit.core.managers.StellarTransactionEventExtractor
 import io.horizontalsystems.walletkit.core.managers.toAdapterState
 import io.horizontalsystems.walletkit.entities.LastBlockInfo
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
@@ -16,11 +21,6 @@ import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType.Incoming
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType.Outgoing
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType.Swap
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.stellarkit.TagQuery
-import io.horizontalsystems.stellarkit.room.StellarAsset
-import io.horizontalsystems.stellarkit.room.Tag
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map

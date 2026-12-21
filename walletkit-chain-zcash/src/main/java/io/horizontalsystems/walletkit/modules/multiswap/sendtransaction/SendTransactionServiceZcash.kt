@@ -2,17 +2,17 @@ package io.horizontalsystems.walletkit.modules.multiswap.sendtransaction
 
 import cash.z.ecc.android.sdk.ext.convertZatoshiToZec
 import cash.z.ecc.android.sdk.ext.convertZecToZatoshi
-import cash.z.ecc.android.sdk.model.Zatoshi
 import cash.z.ecc.android.sdk.model.Proposal
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.coinCodeWithNetwork
-import io.horizontalsystems.walletkit.core.InsufficientBalance
-import io.horizontalsystems.walletkit.core.adapters.zcash.ZcashAdapter
-import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
-import io.horizontalsystems.walletkit.entities.CoinValue
+import cash.z.ecc.android.sdk.model.Zatoshi
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.InsufficientBalance
+import io.horizontalsystems.walletkit.core.adapters.zcash.ZcashAdapter
+import io.horizontalsystems.walletkit.core.coinCodeWithNetwork
+import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
+import io.horizontalsystems.walletkit.entities.CoinValue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import java.math.BigDecimal

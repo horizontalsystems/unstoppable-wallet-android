@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.core.adapters
 
-import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.evm.TransferEvent

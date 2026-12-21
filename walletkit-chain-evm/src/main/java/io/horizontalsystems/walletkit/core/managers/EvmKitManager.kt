@@ -1,12 +1,6 @@
 package io.horizontalsystems.walletkit.core.managers
 
 import android.util.Log
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.BackgroundManager
-import io.horizontalsystems.walletkit.core.BackgroundManagerState
-import io.horizontalsystems.walletkit.core.UnsupportedAccountException
-import io.horizontalsystems.walletkit.entities.Account
-import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.erc20kit.core.Erc20Kit
 import io.horizontalsystems.ethereumkit.core.EthereumKit
 import io.horizontalsystems.ethereumkit.core.TransactionBuilder
@@ -25,6 +19,12 @@ import io.horizontalsystems.oneinchkit.OneInchKit
 import io.horizontalsystems.uniswapkit.TokenFactory.UnsupportedChainError
 import io.horizontalsystems.uniswapkit.UniswapKit
 import io.horizontalsystems.uniswapkit.UniswapV3Kit
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.BackgroundManager
+import io.horizontalsystems.walletkit.core.BackgroundManagerState
+import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.entities.Account
+import io.horizontalsystems.walletkit.entities.AccountType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

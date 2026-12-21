@@ -10,11 +10,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import io.horizontalsystems.bitcoincore.models.SignedRawTransaction
 import io.horizontalsystems.bitcoincore.core.IPluginData
+import io.horizontalsystems.bitcoincore.models.SignedRawTransaction
 import io.horizontalsystems.bitcoincore.storage.UnspentOutputInfo
 import io.horizontalsystems.bitcoincore.storage.UtxoFilters
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.hodler.HodlerData
+import io.horizontalsystems.hodler.HodlerPlugin
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.HSCaution
@@ -28,26 +31,23 @@ import io.horizontalsystems.walletkit.modules.amount.AmountValidator
 import io.horizontalsystems.walletkit.modules.evmfee.EvmSettingsInput
 import io.horizontalsystems.walletkit.modules.fee.HSFee
 import io.horizontalsystems.walletkit.modules.multiswap.ui.DataField
-import io.horizontalsystems.walletkit.modules.send.bitcoin.rbfSupported
-import io.horizontalsystems.hodler.HodlerPlugin
-import io.horizontalsystems.hodler.HodlerData
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.send.SendModule
 import io.horizontalsystems.walletkit.modules.send.bitcoin.SendBitcoinAddressService
 import io.horizontalsystems.walletkit.modules.send.bitcoin.SendBitcoinAmountService
 import io.horizontalsystems.walletkit.modules.send.bitcoin.SendBitcoinFeeRateService
 import io.horizontalsystems.walletkit.modules.send.bitcoin.SendBitcoinFeeService
+import io.horizontalsystems.walletkit.modules.send.bitcoin.advanced.FeeRateCaution
+import io.horizontalsystems.walletkit.modules.send.bitcoin.rbfSupported
 import io.horizontalsystems.walletkit.modules.send.bitcoin.settings.SendBtcSettingsViewModel
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
-import io.horizontalsystems.marketkit.models.Token
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
-import io.horizontalsystems.walletkit.modules.send.bitcoin.advanced.FeeRateCaution
 
 class SendTransactionServiceBtc(
     private val token: Token,

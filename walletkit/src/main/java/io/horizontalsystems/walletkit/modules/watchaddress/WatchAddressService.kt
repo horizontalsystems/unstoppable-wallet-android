@@ -1,5 +1,9 @@
 package io.horizontalsystems.walletkit.modules.watchaddress
 
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenQuery
+import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.core.IAccountFactory
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
@@ -11,10 +15,6 @@ import io.horizontalsystems.walletkit.core.order
 import io.horizontalsystems.walletkit.core.supports
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.tokenTypeDerivation
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenQuery
-import io.horizontalsystems.marketkit.models.TokenType
 
 class WatchAddressService(
     private val accountManager: IAccountManager,

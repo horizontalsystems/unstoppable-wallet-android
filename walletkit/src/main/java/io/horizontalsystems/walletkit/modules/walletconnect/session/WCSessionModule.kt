@@ -2,11 +2,11 @@ package io.horizontalsystems.walletkit.modules.walletconnect.session
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.dapp.core.HSDAppRequest
 import io.horizontalsystems.dapp.core.HSDAppVerification
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.App
 import kotlinx.serialization.Serializable
 
 object WCSessionModule {

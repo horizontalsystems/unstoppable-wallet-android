@@ -1,14 +1,14 @@
 package io.horizontalsystems.walletkit.core.utils
 
 import android.net.Uri
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.core.IAddressParser
 import io.horizontalsystems.walletkit.core.blockchainTypeFromChainId
 import io.horizontalsystems.walletkit.core.factories.removeScheme
 import io.horizontalsystems.walletkit.core.factories.uriScheme
 import io.horizontalsystems.walletkit.core.supported
 import io.horizontalsystems.walletkit.entities.AddressUri
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.TokenType
 import java.net.URI
 
 

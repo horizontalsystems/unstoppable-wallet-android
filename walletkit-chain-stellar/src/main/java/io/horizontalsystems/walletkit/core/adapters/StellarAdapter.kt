@@ -1,16 +1,16 @@
 package io.horizontalsystems.walletkit.core.adapters
 
-import io.horizontalsystems.walletkit.core.AdapterState
+import io.horizontalsystems.stellarkit.StellarKit
+import io.horizontalsystems.stellarkit.room.StellarAsset
 import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.AdapterState
+import io.horizontalsystems.walletkit.core.BalanceData
 import io.horizontalsystems.walletkit.core.ReserveInfo
 import io.horizontalsystems.walletkit.core.ReserveItem
-import io.horizontalsystems.walletkit.core.providers.Translator
-import io.horizontalsystems.walletkit.core.BalanceData
 import io.horizontalsystems.walletkit.core.collectSafely
 import io.horizontalsystems.walletkit.core.managers.StellarKitWrapper
 import io.horizontalsystems.walletkit.core.managers.toAdapterState
-import io.horizontalsystems.stellarkit.StellarKit
-import io.horizontalsystems.stellarkit.room.StellarAsset
+import io.horizontalsystems.walletkit.core.providers.Translator
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel

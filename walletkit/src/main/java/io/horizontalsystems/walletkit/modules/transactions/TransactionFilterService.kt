@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.modules.transactions
 
+import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.core.managers.SpamManager
 import io.horizontalsystems.walletkit.core.managers.TransactionAdapterManager
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.contacts.model.Contact
-import io.horizontalsystems.marketkit.models.Blockchain
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow

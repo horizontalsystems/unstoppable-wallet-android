@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.balance.token
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.IAdapterManager
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
@@ -9,12 +10,9 @@ import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.managers.RestoreSettingsManager
 import io.horizontalsystems.walletkit.core.managers.WalletManager
 import io.horizontalsystems.walletkit.entities.Account
-import io.horizontalsystems.marketkit.models.BlockchainType
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.util.Date
 

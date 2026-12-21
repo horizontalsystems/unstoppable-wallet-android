@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.core.managers
 
 import android.util.Base64
-import io.horizontalsystems.walletkit.modules.backuplocal.BackupLocalModule
 import io.horizontalsystems.walletkit.core.hexStringToByteArray
+import io.horizontalsystems.walletkit.modules.backuplocal.BackupLocalModule
 import org.bouncycastle.crypto.digests.KeccakDigest
 import org.bouncycastle.crypto.generators.SCrypt
 import java.security.MessageDigest

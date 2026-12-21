@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.market.topcoins
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.MarketInfo
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.managers.CurrencyManager
@@ -16,7 +17,6 @@ import io.horizontalsystems.walletkit.modules.market.TimeDuration
 import io.horizontalsystems.walletkit.modules.market.TopMarket
 import io.horizontalsystems.walletkit.modules.market.favorites.period
 import io.horizontalsystems.walletkit.modules.market.sort
-import io.horizontalsystems.marketkit.models.MarketInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlin.enums.EnumEntries

@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.modules.send
 
-import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.walletkit.modules.contacts.model.Contact
 import io.horizontalsystems.hodler.LockTimeInterval
 import io.horizontalsystems.marketkit.models.Coin
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.entities.Address
+import io.horizontalsystems.walletkit.modules.contacts.model.Contact
 import java.math.BigDecimal
 
 data class SendConfirmationData(

@@ -2,8 +2,6 @@ package io.horizontalsystems.walletkit.core.adapters
 
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.xrpkit.models.Amount
-import io.horizontalsystems.xrpkit.models.Transaction
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
 import io.horizontalsystems.walletkit.core.factories.XrpTransactionConverter
@@ -12,6 +10,8 @@ import io.horizontalsystems.walletkit.core.managers.toAdapterState
 import io.horizontalsystems.walletkit.entities.LastBlockInfo
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
+import io.horizontalsystems.xrpkit.models.Amount
+import io.horizontalsystems.xrpkit.models.Transaction
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map

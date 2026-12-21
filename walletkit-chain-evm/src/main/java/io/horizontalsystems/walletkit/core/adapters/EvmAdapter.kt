@@ -1,16 +1,15 @@
 package io.horizontalsystems.walletkit.core.adapters
 
-import io.horizontalsystems.walletkit.core.AdapterState
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.managers.EvmKitManagerRegistry
-import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
-import io.horizontalsystems.walletkit.core.BalanceData
-import io.horizontalsystems.walletkit.core.ICoinManager
-import io.horizontalsystems.walletkit.core.managers.EvmKitWrapper
 import io.horizontalsystems.ethereumkit.core.EthereumKit
 import io.horizontalsystems.ethereumkit.models.Address
-import io.horizontalsystems.ethereumkit.models.Chain
 import io.horizontalsystems.ethereumkit.models.TransactionData
+import io.horizontalsystems.walletkit.core.AdapterState
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.BalanceData
+import io.horizontalsystems.walletkit.core.ICoinManager
+import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
+import io.horizontalsystems.walletkit.core.managers.EvmKitManagerRegistry
+import io.horizontalsystems.walletkit.core.managers.EvmKitWrapper
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.math.BigDecimal

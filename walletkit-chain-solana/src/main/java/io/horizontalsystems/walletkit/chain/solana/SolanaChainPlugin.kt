@@ -1,17 +1,20 @@
 package io.horizontalsystems.walletkit.chain.solana
 
+import io.horizontalsystems.marketkit.models.Blockchain
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenQuery
+import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.ISendSolanaAdapter
-import io.horizontalsystems.walletkit.core.chain.SendChainSettings
-import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
-import java.math.BigDecimal
 import io.horizontalsystems.walletkit.core.IAdapter
+import io.horizontalsystems.walletkit.core.ISendSolanaAdapter
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
 import io.horizontalsystems.walletkit.core.adapters.SolanaAdapter
 import io.horizontalsystems.walletkit.core.adapters.SolanaTransactionConverter
 import io.horizontalsystems.walletkit.core.adapters.SolanaTransactionsAdapter
 import io.horizontalsystems.walletkit.core.adapters.SplAdapter
 import io.horizontalsystems.walletkit.core.chain.ChainPlugin
+import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.managers.SolanaKitManager
 import io.horizontalsystems.walletkit.core.managers.SolanaRpcSourceManager
@@ -20,11 +23,12 @@ import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.modules.address.IAddressHandler
 import io.horizontalsystems.walletkit.modules.addtoken.AddSolanaTokenBlockchainService
 import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule
-import io.horizontalsystems.walletkit.modules.address.IAddressHandler
 import io.horizontalsystems.walletkit.modules.blockchainsettings.BlockchainSettingsModule
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.AbstractSendTransactionService
+import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceSolana
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
@@ -32,12 +36,8 @@ import io.horizontalsystems.walletkit.modules.solananetwork.SolanaNetworkPage
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 import io.horizontalsystems.walletkit.modules.walletconnect.handler.IWCHandler
 import io.horizontalsystems.walletkit.modules.walletconnect.solana.WCHandlerSolana
-import io.horizontalsystems.marketkit.models.Blockchain
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenQuery
-import io.horizontalsystems.marketkit.models.TokenType
 import kotlinx.coroutines.flow.Flow
+import java.math.BigDecimal
 
 class SolanaChainPlugin(
     private val alchemyApiKey: () -> String,

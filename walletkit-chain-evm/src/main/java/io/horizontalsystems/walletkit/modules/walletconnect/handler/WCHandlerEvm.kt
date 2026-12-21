@@ -1,15 +1,15 @@
 package io.horizontalsystems.walletkit.modules.walletconnect.handler
 
-import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
-import io.horizontalsystems.walletkit.core.managers.EvmKitManagerRegistry
-import io.horizontalsystems.walletkit.core.UnsupportedAccountException
-import io.horizontalsystems.walletkit.entities.Account
-import io.horizontalsystems.walletkit.entities.AccountType
-import io.horizontalsystems.walletkit.modules.walletconnect.request.AbstractWCAction
 import io.horizontalsystems.dapp.core.HSDAppRequest
 import io.horizontalsystems.ethereumkit.core.signer.Signer
 import io.horizontalsystems.ethereumkit.models.Address
 import io.horizontalsystems.ethereumkit.models.Chain
+import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
+import io.horizontalsystems.walletkit.core.managers.EvmKitManagerRegistry
+import io.horizontalsystems.walletkit.entities.Account
+import io.horizontalsystems.walletkit.entities.AccountType
+import io.horizontalsystems.walletkit.modules.walletconnect.request.AbstractWCAction
 
 class WCHandlerEvm : IWCHandler {
     private val supportedEvmChains = EvmBlockchainManager.blockchainTypes.map { EvmKitManagerRegistry.getChain(it) }

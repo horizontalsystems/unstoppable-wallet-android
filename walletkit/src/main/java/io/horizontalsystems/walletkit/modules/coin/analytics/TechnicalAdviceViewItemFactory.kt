@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.modules.coin.analytics
 
+import io.horizontalsystems.marketkit.models.Analytics.TechnicalAdvice
+import io.horizontalsystems.marketkit.models.Analytics.TechnicalAdvice.Advice
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.IAppNumberFormatter
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.helpers.DateHelper
-import io.horizontalsystems.marketkit.models.Analytics.TechnicalAdvice
-import io.horizontalsystems.marketkit.models.Analytics.TechnicalAdvice.Advice
 import java.math.BigDecimal
 import java.util.Date
 

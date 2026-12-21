@@ -1,12 +1,12 @@
 package io.horizontalsystems.walletkit.modules.multiswap.history
 
-import io.horizontalsystems.walletkit.modules.multiswap.providers.PANCAKE_V3_PROVIDER_ID
-import io.horizontalsystems.walletkit.modules.multiswap.providers.UNISWAP_V3_PROVIDER_ID
-import io.horizontalsystems.walletkit.modules.multiswap.providers.ONEINCH_PROVIDER_ID
-import io.horizontalsystems.walletkit.modules.multiswap.providers.MAYA_PROVIDER_ID
-import io.horizontalsystems.walletkit.modules.multiswap.providers.THORCHAIN_PROVIDER_ID
 import io.horizontalsystems.walletkit.entities.SwapRecord
+import io.horizontalsystems.walletkit.modules.multiswap.providers.MAYA_PROVIDER_ID
+import io.horizontalsystems.walletkit.modules.multiswap.providers.ONEINCH_PROVIDER_ID
+import io.horizontalsystems.walletkit.modules.multiswap.providers.PANCAKE_V3_PROVIDER_ID
 import io.horizontalsystems.walletkit.modules.multiswap.providers.SwapProviderIds
+import io.horizontalsystems.walletkit.modules.multiswap.providers.THORCHAIN_PROVIDER_ID
+import io.horizontalsystems.walletkit.modules.multiswap.providers.UNISWAP_V3_PROVIDER_ID
 import io.horizontalsystems.walletkit.modules.multiswap.providers.UnstoppableAPI
 
 object SwapTrackRequestBuilder {

@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.settings.security.passcode
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.subscriptions.core.IPaidAction
 import io.horizontalsystems.walletkit.IPinComponent
 import io.horizontalsystems.walletkit.ISystemInfoManager
 import io.horizontalsystems.walletkit.core.ILocalStorage
@@ -9,7 +10,6 @@ import io.horizontalsystems.walletkit.core.managers.BalanceHiddenManager
 import io.horizontalsystems.walletkit.core.managers.PaidActionSettingsManager
 import io.horizontalsystems.walletkit.core.managers.SpamManager
 import io.horizontalsystems.walletkit.modules.settings.security.autolock.AutoLockInterval
-import io.horizontalsystems.subscriptions.core.IPaidAction
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 

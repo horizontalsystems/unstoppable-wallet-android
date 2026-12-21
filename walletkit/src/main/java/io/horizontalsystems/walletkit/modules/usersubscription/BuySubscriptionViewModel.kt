@@ -1,13 +1,13 @@
 package io.horizontalsystems.walletkit.modules.usersubscription
 
 import androidx.lifecycle.viewModelScope
-import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.subscriptions.core.AdvancedSearch
 import io.horizontalsystems.subscriptions.core.IPaidAction
 import io.horizontalsystems.subscriptions.core.PrioritySupport
 import io.horizontalsystems.subscriptions.core.Subscription
 import io.horizontalsystems.subscriptions.core.TradeSignals
 import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
+import io.horizontalsystems.walletkit.core.ViewModelUiState
 import kotlinx.coroutines.launch
 
 class BuySubscriptionViewModel : ViewModelUiState<BuySubscriptionUiState>() {

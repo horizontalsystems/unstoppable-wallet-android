@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.market.sector
 
+import io.horizontalsystems.marketkit.models.MarketInfo
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.walletkit.modules.market.MarketItem
@@ -7,7 +8,6 @@ import io.horizontalsystems.walletkit.modules.market.SortingField
 import io.horizontalsystems.walletkit.modules.market.TimeDuration
 import io.horizontalsystems.walletkit.modules.market.favorites.period
 import io.horizontalsystems.walletkit.modules.market.sort
-import io.horizontalsystems.marketkit.models.MarketInfo
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlin.math.min

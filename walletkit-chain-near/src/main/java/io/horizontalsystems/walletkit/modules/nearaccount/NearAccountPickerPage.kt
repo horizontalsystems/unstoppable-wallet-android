@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.modules.nearaccount
 
-import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,6 +34,7 @@ import io.horizontalsystems.walletkit.uiv3.components.AlertCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellGroup
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellLeftSelectors
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo

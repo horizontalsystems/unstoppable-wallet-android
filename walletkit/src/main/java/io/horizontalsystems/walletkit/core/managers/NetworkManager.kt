@@ -2,8 +2,8 @@ package io.horizontalsystems.walletkit.core.managers
 
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonObject
-import com.google.gson.annotations.SerializedName
 import com.google.gson.Strictness
+import com.google.gson.annotations.SerializedName
 import io.horizontalsystems.walletkit.core.INetworkManager
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient

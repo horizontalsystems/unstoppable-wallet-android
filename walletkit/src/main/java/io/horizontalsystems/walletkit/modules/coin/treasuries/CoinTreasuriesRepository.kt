@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.modules.coin.treasuries
 
-import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
-import io.horizontalsystems.walletkit.modules.coin.treasuries.CoinTreasuriesModule.TreasuryTypeFilter
 import io.horizontalsystems.marketkit.models.CoinTreasury
 import io.horizontalsystems.marketkit.models.CoinTreasury.TreasuryType
+import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
+import io.horizontalsystems.walletkit.modules.coin.treasuries.CoinTreasuriesModule.TreasuryTypeFilter
 
 class CoinTreasuriesRepository(
     private val marketKit: MarketKitWrapper

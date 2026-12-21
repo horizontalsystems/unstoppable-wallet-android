@@ -5,12 +5,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.walletkit.modules.nav3.LocalResultEventBus
-import io.horizontalsystems.walletkit.modules.send.SendResult
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
-import io.horizontalsystems.walletkit.modules.send.rememberConfirmationData
+import io.horizontalsystems.walletkit.modules.nav3.LocalResultEventBus
 import io.horizontalsystems.walletkit.modules.send.SendConfirmationScreen
+import io.horizontalsystems.walletkit.modules.send.SendResult
+import io.horizontalsystems.walletkit.modules.send.rememberConfirmationData
 import kotlin.reflect.KClass
 
 @Composable

@@ -5,10 +5,10 @@ import android.content.Context
 import io.horizontalsystems.subscriptions.core.BasePlan
 import io.horizontalsystems.subscriptions.core.HSPurchase
 import io.horizontalsystems.subscriptions.core.IPaidAction
+import io.horizontalsystems.subscriptions.core.PrioritySupport
 import io.horizontalsystems.subscriptions.core.Subscription
 import io.horizontalsystems.subscriptions.core.SubscriptionService
 import io.horizontalsystems.subscriptions.core.UserSubscription
-import io.horizontalsystems.subscriptions.core.PrioritySupport
 import kotlinx.coroutines.flow.MutableStateFlow
 
 class SubscriptionServiceFDroid(context: Context) : SubscriptionService {

@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.coin.coinmarkets
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.FullCoin
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.ViewState
@@ -10,7 +11,6 @@ import io.horizontalsystems.walletkit.modules.coin.MarketTickerViewItem
 import io.horizontalsystems.walletkit.ui.compose.Select
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.WithTranslatableTitle
-import io.horizontalsystems.marketkit.models.FullCoin
 
 object CoinMarketsModule {
     class Factory(private val fullCoin: FullCoin) : ViewModelProvider.Factory {

@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.market.filtersresult
 
+import io.horizontalsystems.marketkit.models.Analytics
 import io.horizontalsystems.walletkit.core.collectSafely
 import io.horizontalsystems.walletkit.core.managers.MarketFavoritesManager
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
@@ -10,7 +11,6 @@ import io.horizontalsystems.walletkit.modules.market.SortingField
 import io.horizontalsystems.walletkit.modules.market.favorites.MarketItemWrapper
 import io.horizontalsystems.walletkit.modules.market.filters.IMarketListFetcher
 import io.horizontalsystems.walletkit.modules.market.sort
-import io.horizontalsystems.marketkit.models.Analytics
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

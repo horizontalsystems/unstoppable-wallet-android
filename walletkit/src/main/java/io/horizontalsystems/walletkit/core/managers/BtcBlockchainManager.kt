@@ -1,10 +1,9 @@
 package io.horizontalsystems.walletkit.core.managers
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.storage.BlockchainSettingsStorage
-import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.BtcRestoreMode
 import io.horizontalsystems.walletkit.entities.TransactionDataSortMode
-import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 

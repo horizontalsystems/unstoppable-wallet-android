@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.modules.multiswap
 
-import io.horizontalsystems.walletkit.entities.CoinValue
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.entities.CoinValue
 import java.math.BigDecimal
 import java.math.RoundingMode
 

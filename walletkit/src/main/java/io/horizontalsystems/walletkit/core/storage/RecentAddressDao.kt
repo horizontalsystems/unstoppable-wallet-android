@@ -5,8 +5,8 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
-import io.horizontalsystems.walletkit.entities.RecentAddress
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.entities.RecentAddress
 
 @Dao
 interface RecentAddressDao {

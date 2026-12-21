@@ -7,10 +7,10 @@ import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.core.ICoinManager
+import io.horizontalsystems.walletkit.core.blockedEip20Addresses
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.core.managers.WalletManager
-import io.horizontalsystems.walletkit.core.blockedEip20Addresses
 import io.horizontalsystems.walletkit.core.nativeTokenContractAddress
 import io.horizontalsystems.walletkit.core.order
 import io.horizontalsystems.walletkit.core.stats.StatEvent

@@ -1,19 +1,5 @@
 package io.horizontalsystems.walletkit.core.adapters
 
-import io.horizontalsystems.walletkit.core.AdapterState
-import io.horizontalsystems.walletkit.core.managers.ISpamOutgoingContextSource
-import io.horizontalsystems.walletkit.core.nativeTokenContractAddress
-import io.horizontalsystems.walletkit.core.managers.PoisoningScorer
-import io.horizontalsystems.walletkit.core.managers.EvmTransactionEventExtractor
-import io.horizontalsystems.walletkit.core.ICoinManager
-import io.horizontalsystems.walletkit.core.ITransactionsAdapter
-import io.horizontalsystems.walletkit.core.managers.EvmKitWrapper
-import io.horizontalsystems.walletkit.core.managers.EvmLabelManager
-import io.horizontalsystems.walletkit.core.managers.EvmTransactionConverterResolver
-import io.horizontalsystems.walletkit.entities.LastBlockInfo
-import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
-import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
-import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 import io.horizontalsystems.ethereumkit.core.EthereumKit
 import io.horizontalsystems.ethereumkit.core.hexStringToByteArray
 import io.horizontalsystems.ethereumkit.core.hexStringToByteArrayOrNull
@@ -22,6 +8,20 @@ import io.horizontalsystems.ethereumkit.models.TransactionTag
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.core.AdapterState
+import io.horizontalsystems.walletkit.core.ICoinManager
+import io.horizontalsystems.walletkit.core.ITransactionsAdapter
+import io.horizontalsystems.walletkit.core.managers.EvmKitWrapper
+import io.horizontalsystems.walletkit.core.managers.EvmLabelManager
+import io.horizontalsystems.walletkit.core.managers.EvmTransactionConverterResolver
+import io.horizontalsystems.walletkit.core.managers.EvmTransactionEventExtractor
+import io.horizontalsystems.walletkit.core.managers.ISpamOutgoingContextSource
+import io.horizontalsystems.walletkit.core.managers.PoisoningScorer
+import io.horizontalsystems.walletkit.core.nativeTokenContractAddress
+import io.horizontalsystems.walletkit.entities.LastBlockInfo
+import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
+import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
+import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

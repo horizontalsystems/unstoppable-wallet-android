@@ -1,5 +1,9 @@
 package io.horizontalsystems.walletkit.modules.evmfee.eip1559
 
+import io.horizontalsystems.ethereumkit.core.eip1559.Eip1559GasPriceProvider
+import io.horizontalsystems.ethereumkit.core.eip1559.FeeHistory
+import io.horizontalsystems.ethereumkit.models.DefaultBlockParameter
+import io.horizontalsystems.ethereumkit.models.GasPrice
 import io.horizontalsystems.walletkit.core.Warning
 import io.horizontalsystems.walletkit.entities.DataState
 import io.horizontalsystems.walletkit.modules.evmfee.Bound
@@ -8,18 +12,14 @@ import io.horizontalsystems.walletkit.modules.evmfee.FeeSettingsWarning
 import io.horizontalsystems.walletkit.modules.evmfee.GasPriceInfo
 import io.horizontalsystems.walletkit.modules.evmfee.IEvmGasPriceService
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.FeePriority
-import io.horizontalsystems.ethereumkit.core.eip1559.Eip1559GasPriceProvider
-import io.horizontalsystems.ethereumkit.core.eip1559.FeeHistory
-import io.horizontalsystems.ethereumkit.models.DefaultBlockParameter
-import io.horizontalsystems.ethereumkit.models.GasPrice
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import java.math.BigDecimal
 import kotlin.math.max
 import kotlin.math.min
-import kotlinx.coroutines.cancel
 
 class Eip1559GasPriceService(
     private val gasProvider: Eip1559GasPriceProvider,

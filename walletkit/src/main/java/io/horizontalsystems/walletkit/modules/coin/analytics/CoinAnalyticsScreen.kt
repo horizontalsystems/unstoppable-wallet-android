@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.horizontalsystems.marketkit.models.FullCoin
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.entities.ViewState
@@ -48,7 +49,6 @@ import io.horizontalsystems.walletkit.ui.compose.components.subhead1_jacob
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_lucian
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_remus
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
-import io.horizontalsystems.marketkit.models.FullCoin
 
 @Composable
 fun CoinAnalyticsScreen(

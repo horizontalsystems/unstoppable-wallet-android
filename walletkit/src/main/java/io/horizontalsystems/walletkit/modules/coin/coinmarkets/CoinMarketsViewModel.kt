@@ -1,6 +1,8 @@
 package io.horizontalsystems.walletkit.modules.coin.coinmarkets
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.FullCoin
+import io.horizontalsystems.marketkit.models.MarketTicker
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
@@ -10,8 +12,6 @@ import io.horizontalsystems.walletkit.entities.ViewState
 import io.horizontalsystems.walletkit.modules.coin.MarketTickerViewItem
 import io.horizontalsystems.walletkit.ui.compose.Select
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.marketkit.models.FullCoin
-import io.horizontalsystems.marketkit.models.MarketTicker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 

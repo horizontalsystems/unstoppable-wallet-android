@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.modules.multiswap
 
-import io.horizontalsystems.walletkit.core.isEvm
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.core.isEvm
 
 /**
  * THORChain / Maya swap memo: `=:ASSET:DESTINATION[/REFUND]:LIMIT/INTERVAL/QUANTITY:AFFILIATE:FEE`

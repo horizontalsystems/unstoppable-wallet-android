@@ -6,9 +6,9 @@ import io.horizontalsystems.marketkit.models.Coin
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.xrpkit.XrpKit
 import io.horizontalsystems.walletkit.core.customCoinUid
 import io.horizontalsystems.walletkit.core.factories.XrpTransactionConverter
+import io.horizontalsystems.xrpkit.XrpKit
 
 /**
  * Adds an XRPL issued currency by reference. Accepted forms: `CODE.issuer`, `CODE-issuer`,

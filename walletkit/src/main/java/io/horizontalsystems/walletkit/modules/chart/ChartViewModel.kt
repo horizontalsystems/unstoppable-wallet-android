@@ -2,6 +2,7 @@ package io.horizontalsystems.walletkit.modules.chart
 
 import androidx.lifecycle.viewModelScope
 import io.horizontalsystems.chartview.ChartData
+import io.horizontalsystems.marketkit.models.HsTimePeriod
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
@@ -14,7 +15,6 @@ import io.horizontalsystems.walletkit.modules.coin.ChartInfoData
 import io.horizontalsystems.walletkit.modules.coin.overview.ui.SelectedItem
 import io.horizontalsystems.walletkit.modules.market.Value
 import io.horizontalsystems.walletkit.uiv3.components.tabs.TabItem
-import io.horizontalsystems.marketkit.models.HsTimePeriod
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay

@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.entities.Account
-import io.horizontalsystems.walletkit.entities.AccountOrigin
-import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
+import io.horizontalsystems.walletkit.entities.Account
+import io.horizontalsystems.walletkit.entities.AccountOrigin
+import io.horizontalsystems.walletkit.entities.Wallet
 
 class WalletActivator(
     private val walletManager: WalletManager,

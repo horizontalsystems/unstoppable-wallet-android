@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.modules.market.topplatforms
 
+import io.horizontalsystems.marketkit.models.TopPlatform
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.modules.market.SortingField
 import io.horizontalsystems.walletkit.modules.market.TimeDuration
 import io.horizontalsystems.walletkit.modules.market.sortedByDescendingNullLast
 import io.horizontalsystems.walletkit.modules.market.sortedByNullLast
-import io.horizontalsystems.marketkit.models.TopPlatform
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

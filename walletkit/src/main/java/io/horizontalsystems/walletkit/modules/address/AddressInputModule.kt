@@ -2,10 +2,10 @@ package io.horizontalsystems.walletkit.modules.address
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.utils.AddressUriParser
 import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.marketkit.models.TokenQuery
 
 object AddressInputModule {
 

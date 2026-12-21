@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.FullCoin
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.CurrencyValue
@@ -11,7 +12,6 @@ import io.horizontalsystems.walletkit.modules.chart.ChartCurrencyValueFormatterS
 import io.horizontalsystems.walletkit.ui.compose.Select
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.WithTranslatableTitle
-import io.horizontalsystems.marketkit.models.FullCoin
 import java.math.BigDecimal
 
 object TvlModule {

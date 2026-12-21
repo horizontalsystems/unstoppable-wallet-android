@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.uiv3
 
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics

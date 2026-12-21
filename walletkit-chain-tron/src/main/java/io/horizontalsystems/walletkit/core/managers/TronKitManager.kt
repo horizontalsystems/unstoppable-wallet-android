@@ -1,11 +1,5 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.BackgroundManager
-import io.horizontalsystems.walletkit.core.BackgroundManagerState
-import io.horizontalsystems.walletkit.core.UnsupportedAccountException
-import io.horizontalsystems.walletkit.entities.Account
-import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.tronkit.TronKit
 import io.horizontalsystems.tronkit.models.Address
@@ -13,6 +7,12 @@ import io.horizontalsystems.tronkit.models.RpcSource
 import io.horizontalsystems.tronkit.models.TransactionSource
 import io.horizontalsystems.tronkit.network.Network
 import io.horizontalsystems.tronkit.transaction.Signer
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.BackgroundManager
+import io.horizontalsystems.walletkit.core.BackgroundManagerState
+import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.entities.Account
+import io.horizontalsystems.walletkit.entities.AccountType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

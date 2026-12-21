@@ -3,6 +3,10 @@ package io.horizontalsystems.walletkit.core.adapters
 import io.horizontalsystems.bitcoincore.BitcoinCore
 import io.horizontalsystems.bitcoincore.models.BalanceInfo
 import io.horizontalsystems.bitcoincore.models.BlockInfo
+import io.horizontalsystems.dashkit.DashKit
+import io.horizontalsystems.dashkit.DashKit.NetworkType
+import io.horizontalsystems.dashkit.models.DashTransactionInfo
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.ISendBitcoinAdapter
@@ -11,10 +15,6 @@ import io.horizontalsystems.walletkit.core.UsedAddress
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
-import io.horizontalsystems.dashkit.DashKit
-import io.horizontalsystems.dashkit.DashKit.NetworkType
-import io.horizontalsystems.dashkit.models.DashTransactionInfo
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 class DashAdapter(
         override val kit: DashKit,

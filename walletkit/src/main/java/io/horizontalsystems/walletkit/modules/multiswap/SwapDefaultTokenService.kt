@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.modules.multiswap
 
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.ServiceState
 import io.horizontalsystems.walletkit.core.defaultTokenQuery
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.core.managers.WalletManager
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.Token
 
 class SwapDefaultTokenService(
     private val marketKit: MarketKitWrapper,

@@ -30,6 +30,7 @@ import io.horizontalsystems.walletkit.core.stats.stat
 import io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin.BitcoinOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.helpers.HudHelper
 import io.horizontalsystems.walletkit.modules.confirm.ErrorSheet
+import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.modules.evmfee.EvmSettingsInput
 import io.horizontalsystems.walletkit.modules.fee.HSFee
 import io.horizontalsystems.walletkit.modules.hodler.HSHodler
@@ -37,6 +38,7 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.send.ConfirmAmountCell
 import io.horizontalsystems.walletkit.modules.send.SendResult
+import io.horizontalsystems.walletkit.modules.send.bitcoin.advanced.FeeRateCaution
 import io.horizontalsystems.walletkit.modules.transactionInfo.TransactionInfoPage
 import io.horizontalsystems.walletkit.modules.transactionInfo.TransactionInfoViewModel
 import io.horizontalsystems.walletkit.modules.transactionInfo.options.SpeedUpCancelType
@@ -47,11 +49,9 @@ import io.horizontalsystems.walletkit.ui.compose.components.TransactionInfoAddre
 import io.horizontalsystems.walletkit.ui.compose.components.TransactionInfoContactCell
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.components.BottomBarShadeSpace
-import io.horizontalsystems.walletkit.modules.evmfee.ButtonsGroupWithShade
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
-import io.horizontalsystems.walletkit.modules.send.bitcoin.advanced.FeeRateCaution
 
 @Serializable
 data class ResendBitcoinPage(val input: Input) : HSPage() {

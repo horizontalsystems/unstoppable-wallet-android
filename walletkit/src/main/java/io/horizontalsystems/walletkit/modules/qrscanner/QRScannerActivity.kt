@@ -76,13 +76,13 @@ import io.horizontalsystems.walletkit.core.BaseActivity
 import io.horizontalsystems.walletkit.core.utils.ModuleField
 import io.horizontalsystems.walletkit.helpers.HudHelper
 import io.horizontalsystems.walletkit.ui.compose.components.AppBar
-import io.horizontalsystems.walletkit.uiv3.components.bottombars.bottomEdgeSpace
 import io.horizontalsystems.walletkit.ui.compose.components.ButtonPrimaryDefaults
 import io.horizontalsystems.walletkit.ui.compose.components.HsIconButton
 import io.horizontalsystems.walletkit.ui.compose.components.body_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.ui.compose.components.title3_leah
 import io.horizontalsystems.walletkit.ui.helpers.TextHelper
+import io.horizontalsystems.walletkit.uiv3.components.bottombars.bottomEdgeSpace
 import io.horizontalsystems.walletkit.uiv3.exposeTestTags
 import kotlinx.coroutines.launch
 

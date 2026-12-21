@@ -2,6 +2,11 @@ package io.horizontalsystems.walletkit.modules.evmfee
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.ethereumkit.models.Address
+import io.horizontalsystems.ethereumkit.models.GasPrice
+import io.horizontalsystems.ethereumkit.models.TransactionData
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.core.Clearable
 import io.horizontalsystems.walletkit.core.ServiceState
 import io.horizontalsystems.walletkit.core.Warning
 import io.horizontalsystems.walletkit.core.ethereum.EvmCoinService
@@ -13,15 +18,10 @@ import io.horizontalsystems.walletkit.modules.evmfee.eip1559.Eip1559GasPriceServ
 import io.horizontalsystems.walletkit.modules.evmfee.legacy.LegacyFeeSettingsViewModel
 import io.horizontalsystems.walletkit.modules.evmfee.legacy.LegacyGasPriceService
 import io.horizontalsystems.walletkit.modules.fee.FeeItem
-import io.horizontalsystems.ethereumkit.models.Address
-import io.horizontalsystems.ethereumkit.models.GasPrice
-import io.horizontalsystems.ethereumkit.models.TransactionData
-import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.coroutines.flow.Flow
 import java.math.BigDecimal
 import java.math.BigInteger
 import java.math.RoundingMode
-import io.horizontalsystems.walletkit.core.Clearable
 
 object EvmFeeModule {
     private const val surchargePercent = 10

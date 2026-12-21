@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.multiswap.sendtransaction
 
 import androidx.compose.runtime.Composable
+import io.horizontalsystems.marketkit.models.Coin
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ServiceState
 import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
@@ -9,7 +10,6 @@ import io.horizontalsystems.walletkit.entities.CurrencyValue
 import io.horizontalsystems.walletkit.modules.multiswap.ui.DataField
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.send.SendModule
-import io.horizontalsystems.marketkit.models.Coin
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first

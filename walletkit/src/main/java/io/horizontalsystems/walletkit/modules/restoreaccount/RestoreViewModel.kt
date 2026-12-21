@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.restoreaccount
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.nativeTokenQueries
@@ -18,7 +19,6 @@ import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.AccountPickerResult
 import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.BirthdayHeightConfig
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 class RestoreViewModel(): ViewModelUiState<RestoreViewModel.UiState>() {
     private val marketKit = App.marketKit

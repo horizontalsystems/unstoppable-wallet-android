@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.modules.coin.reports
 
+import io.horizontalsystems.marketkit.models.CoinReport
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.entities.DataState
-import io.horizontalsystems.marketkit.models.CoinReport
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel

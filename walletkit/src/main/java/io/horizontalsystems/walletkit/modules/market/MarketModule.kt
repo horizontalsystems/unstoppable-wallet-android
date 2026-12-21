@@ -8,6 +8,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import coil.compose.rememberAsyncImagePainter
+import io.horizontalsystems.marketkit.models.FullCoin
+import io.horizontalsystems.marketkit.models.MarketGlobal
+import io.horizontalsystems.marketkit.models.MarketInfo
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.Currency
@@ -16,9 +19,6 @@ import io.horizontalsystems.walletkit.modules.market.filters.TimePeriod
 import io.horizontalsystems.walletkit.modules.settings.appearance.PriceChangeInterval
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.WithTranslatableTitle
-import io.horizontalsystems.marketkit.models.FullCoin
-import io.horizontalsystems.marketkit.models.MarketGlobal
-import io.horizontalsystems.marketkit.models.MarketInfo
 import java.math.BigDecimal
 
 object MarketModule {

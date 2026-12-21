@@ -1,12 +1,12 @@
 package io.horizontalsystems.walletkit.core.ethereum
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.Clearable
 import io.horizontalsystems.walletkit.core.managers.CurrencyManager
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.entities.CoinValue
 import io.horizontalsystems.walletkit.entities.CurrencyValue
 import io.horizontalsystems.walletkit.modules.send.SendModule
-import io.horizontalsystems.marketkit.models.Token
 import java.math.BigDecimal
 import java.math.BigInteger
 

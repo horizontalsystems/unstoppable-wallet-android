@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.core.storage
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.entities.ScannedTransaction
 import io.horizontalsystems.walletkit.entities.SpamScanState
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 class ScannedTransactionStorage(
     private val dao: ScannedTransactionDao

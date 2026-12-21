@@ -2,6 +2,7 @@ package io.horizontalsystems.walletkit.modules.xtransaction.sections
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.core.stats.StatSection
@@ -10,7 +11,6 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.xtransaction.cells.AmountColor
 import io.horizontalsystems.walletkit.modules.xtransaction.cells.AmountSign
 import io.horizontalsystems.walletkit.modules.xtransaction.helpers.TransactionInfoHelper
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 @Composable
 fun SendCoinSection(

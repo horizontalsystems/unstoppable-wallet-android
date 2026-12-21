@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.core.storage
 
-import io.horizontalsystems.walletkit.entities.EvmSyncSourceRecord
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.entities.EvmSyncSourceRecord
 
 class EvmSyncSourceStorage(appDatabase: AppDatabase) {
 

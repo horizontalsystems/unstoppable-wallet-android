@@ -1,15 +1,5 @@
 package io.horizontalsystems.walletkit.modules.sendevmtransaction
 
-import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.badge
-import io.horizontalsystems.walletkit.core.ethereum.EvmCoinServiceFactory
-import io.horizontalsystems.walletkit.core.managers.EvmLabelManager
-import io.horizontalsystems.walletkit.core.providers.Translator
-import io.horizontalsystems.walletkit.entities.isMaxValue
-import io.horizontalsystems.walletkit.modules.contacts.ContactsRepository
-import io.horizontalsystems.walletkit.modules.contacts.model.Contact
-import io.horizontalsystems.walletkit.modules.send.SendModule
-import io.horizontalsystems.walletkit.toHexString
 import io.horizontalsystems.erc20kit.decorations.ApproveEip20Decoration
 import io.horizontalsystems.erc20kit.decorations.OutgoingEip20Decoration
 import io.horizontalsystems.ethereumkit.decorations.OutgoingDecoration
@@ -22,6 +12,16 @@ import io.horizontalsystems.oneinchkit.decorations.OneInchDecoration
 import io.horizontalsystems.oneinchkit.decorations.OneInchSwapDecoration
 import io.horizontalsystems.oneinchkit.decorations.OneInchUnoswapDecoration
 import io.horizontalsystems.uniswapkit.decorations.SwapDecoration
+import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.badge
+import io.horizontalsystems.walletkit.core.ethereum.EvmCoinServiceFactory
+import io.horizontalsystems.walletkit.core.managers.EvmLabelManager
+import io.horizontalsystems.walletkit.core.providers.Translator
+import io.horizontalsystems.walletkit.entities.isMaxValue
+import io.horizontalsystems.walletkit.modules.contacts.ContactsRepository
+import io.horizontalsystems.walletkit.modules.contacts.model.Contact
+import io.horizontalsystems.walletkit.modules.send.SendModule
+import io.horizontalsystems.walletkit.toHexString
 import java.math.BigInteger
 
 class SendEvmTransactionViewItemFactory(

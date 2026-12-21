@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.chain.solana
 
 import io.horizontalsystems.bitcoincore.crypto.Base58
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.address.EvmAddressValidator
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.modules.address.IAddressHandler
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 class AddressHandlerSolana : IAddressHandler {
     override fun isSupported(value: String): Boolean {

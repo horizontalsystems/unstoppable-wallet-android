@@ -1,10 +1,12 @@
 package io.horizontalsystems.walletkit.modules.balance
 
 import androidx.compose.runtime.Immutable
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.AdapterState
-import io.horizontalsystems.walletkit.core.BalanceData
 import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.BalanceData
 import io.horizontalsystems.walletkit.core.Caution
 import io.horizontalsystems.walletkit.core.diff
 import io.horizontalsystems.walletkit.core.providers.Translator
@@ -13,8 +15,6 @@ import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.helpers.DateHelper
 import io.horizontalsystems.walletkit.modules.balance.BalanceModule.warningText
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.Token
 import java.math.BigDecimal
 
 @Immutable

@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.core.managers
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.core.storage.RecentAddressDao
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.RecentAddress
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 /** The addresses the active wallet last sent to, kept per blockchain. */
 class RecentAddressManager(

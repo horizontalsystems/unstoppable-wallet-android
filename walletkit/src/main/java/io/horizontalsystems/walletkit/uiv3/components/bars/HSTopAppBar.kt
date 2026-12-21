@@ -26,13 +26,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import io.horizontalsystems.designkit.components.HSLoader
-import io.horizontalsystems.designkit.components.HSMenuItem
-import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import io.horizontalsystems.designkit.components.HSLoader
+import io.horizontalsystems.designkit.components.HSMenuItem
+import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.R.string.Button_Back
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString

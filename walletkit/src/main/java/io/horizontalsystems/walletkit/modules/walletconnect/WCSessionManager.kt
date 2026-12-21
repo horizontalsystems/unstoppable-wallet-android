@@ -1,13 +1,13 @@
 package io.horizontalsystems.walletkit.modules.walletconnect
 
+import io.horizontalsystems.dapp.core.DAppManager
+import io.horizontalsystems.dapp.core.HSDAppRequest
+import io.horizontalsystems.dapp.core.HSDAppSession
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.core.collectSafely
 import io.horizontalsystems.walletkit.core.managers.ActiveAccountState
 import io.horizontalsystems.walletkit.modules.walletconnect.storage.WCSessionStorage
 import io.horizontalsystems.walletkit.modules.walletconnect.storage.WalletConnectV2Session
-import io.horizontalsystems.dapp.core.DAppManager
-import io.horizontalsystems.dapp.core.HSDAppRequest
-import io.horizontalsystems.dapp.core.HSDAppSession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

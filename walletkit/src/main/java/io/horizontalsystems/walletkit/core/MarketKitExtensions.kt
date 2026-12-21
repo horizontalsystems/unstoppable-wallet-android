@@ -1,13 +1,6 @@
 package io.horizontalsystems.walletkit.core
 
 import androidx.compose.ui.graphics.Color
-import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.managers.RestoreSettingType
-import io.horizontalsystems.walletkit.core.providers.Translator
-import io.horizontalsystems.walletkit.entities.AccountType
-import io.horizontalsystems.walletkit.entities.BitcoinCashCoinType
-import io.horizontalsystems.walletkit.entities.FeePriceScale
-import io.horizontalsystems.walletkit.modules.settings.appearance.PriceChangeInterval
 import io.horizontalsystems.hdwalletkit.ExtendedKeyCoinType
 import io.horizontalsystems.hdwalletkit.HDWallet
 import io.horizontalsystems.marketkit.models.Blockchain
@@ -20,7 +13,14 @@ import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.marketkit.models.TopPlatform
+import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
+import io.horizontalsystems.walletkit.core.managers.RestoreSettingType
+import io.horizontalsystems.walletkit.core.providers.Translator
+import io.horizontalsystems.walletkit.entities.AccountType
+import io.horizontalsystems.walletkit.entities.BitcoinCashCoinType
+import io.horizontalsystems.walletkit.entities.FeePriceScale
+import io.horizontalsystems.walletkit.modules.settings.appearance.PriceChangeInterval
 import java.math.BigDecimal
 
 val Token.protocolType: String?

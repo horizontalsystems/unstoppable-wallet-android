@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.modules.coin
 
+import io.horizontalsystems.marketkit.models.FullCoin
 import io.horizontalsystems.walletkit.core.Clearable
 import io.horizontalsystems.walletkit.core.managers.MarketFavoritesManager
-import io.horizontalsystems.marketkit.models.FullCoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 

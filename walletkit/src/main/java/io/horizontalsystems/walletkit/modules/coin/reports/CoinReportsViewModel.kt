@@ -3,11 +3,11 @@ package io.horizontalsystems.walletkit.modules.coin.reports
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.CoinReport
 import io.horizontalsystems.walletkit.entities.DataState
 import io.horizontalsystems.walletkit.entities.ViewState
 import io.horizontalsystems.walletkit.helpers.DateHelper
 import io.horizontalsystems.walletkit.modules.coin.reports.CoinReportsModule.ReportViewItem
-import io.horizontalsystems.marketkit.models.CoinReport
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch

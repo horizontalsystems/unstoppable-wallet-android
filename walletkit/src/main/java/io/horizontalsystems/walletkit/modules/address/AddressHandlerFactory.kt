@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.modules.address
 
-import io.horizontalsystems.walletkit.core.chain.ChainRegistry
-import io.horizontalsystems.walletkit.core.supported
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.core.chain.ChainRegistry
+import io.horizontalsystems.walletkit.core.supported
 
 class AddressHandlerFactory(
     private val udnApiKey: String,

@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.modules.balance
 
+import io.horizontalsystems.marketkit.models.CoinPrice
 import io.horizontalsystems.walletkit.core.managers.CurrencyManager
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
-import io.horizontalsystems.marketkit.models.CoinPrice
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

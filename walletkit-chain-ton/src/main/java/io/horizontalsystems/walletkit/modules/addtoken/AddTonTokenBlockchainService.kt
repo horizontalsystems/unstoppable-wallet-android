@@ -1,7 +1,5 @@
 package io.horizontalsystems.walletkit.modules.addtoken
 
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.customCoinUid
 import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Coin
@@ -11,6 +9,8 @@ import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.tonkit.Address
 import io.horizontalsystems.tonkit.core.TonKit
 import io.horizontalsystems.tonkit.models.Network
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.customCoinUid
 
 class AddTonTokenBlockchainService(private val blockchain: Blockchain) : AddTokenModule.IAddTokenBlockchainService {
     override fun isValid(reference: String) = try {

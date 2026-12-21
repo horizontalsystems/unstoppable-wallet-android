@@ -41,9 +41,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
+import io.horizontalsystems.designkit.components.HSCellButton
 import io.horizontalsystems.designkit.components.HSErrorMessage
 import io.horizontalsystems.designkit.components.HSErrorMessageButton
-import io.horizontalsystems.designkit.components.HSCellButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.alternativeImageUrl

@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.market.favorites
 
+import io.horizontalsystems.marketkit.models.Analytics
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.managers.CurrencyManager
@@ -11,7 +12,6 @@ import io.horizontalsystems.walletkit.modules.market.SortingField
 import io.horizontalsystems.walletkit.modules.market.TimeDuration
 import io.horizontalsystems.walletkit.modules.market.filters.TimePeriod
 import io.horizontalsystems.walletkit.modules.market.sort
-import io.horizontalsystems.marketkit.models.Analytics
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.market.sector
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.CoinCategory
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.managers.CurrencyManager
 import io.horizontalsystems.walletkit.core.managers.LanguageManager
@@ -15,7 +16,6 @@ import io.horizontalsystems.walletkit.modules.market.MarketViewItem
 import io.horizontalsystems.walletkit.modules.market.SortingField
 import io.horizontalsystems.walletkit.modules.market.TimeDuration
 import io.horizontalsystems.walletkit.modules.market.TopMarket
-import io.horizontalsystems.marketkit.models.CoinCategory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

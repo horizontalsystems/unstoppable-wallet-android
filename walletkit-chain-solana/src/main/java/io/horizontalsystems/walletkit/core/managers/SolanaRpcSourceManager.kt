@@ -1,12 +1,12 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
-import io.horizontalsystems.walletkit.core.storage.BlockchainSettingsStorage
 import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.solanakit.models.RpcSource
+import io.horizontalsystems.walletkit.core.storage.BlockchainSettingsStorage
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 
 class SolanaRpcSourceManager(
         private val blockchainSettingsStorage: BlockchainSettingsStorage,

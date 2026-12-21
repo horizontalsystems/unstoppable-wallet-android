@@ -1,7 +1,5 @@
 package io.horizontalsystems.walletkit.modules.addtoken
 
-import io.horizontalsystems.walletkit.core.customCoinUid
-import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule.IAddTokenBlockchainService
 import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.marketkit.models.Coin
 import io.horizontalsystems.marketkit.models.Token
@@ -10,6 +8,8 @@ import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.solanakit.core.TokenProvider
 import io.horizontalsystems.solanakit.models.Address
 import io.horizontalsystems.solanakit.transactions.JupiterApiService
+import io.horizontalsystems.walletkit.core.customCoinUid
+import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule.IAddTokenBlockchainService
 
 class AddSolanaTokenBlockchainService(
     private val blockchain: Blockchain,

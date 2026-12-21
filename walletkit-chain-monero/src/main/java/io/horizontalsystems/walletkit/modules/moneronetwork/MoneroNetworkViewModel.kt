@@ -7,10 +7,10 @@ import io.horizontalsystems.walletkit.core.managers.MoneroNodeManager.MoneroNode
 import io.horizontalsystems.walletkit.core.managers.MoneroNodeManager.NodePingResult
 import io.horizontalsystems.walletkit.uiv3.components.PingState
 import io.horizontalsystems.walletkit.uiv3.components.PingStates
-import io.horizontalsystems.monerokit.NodePingResult as KitNodePingResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import io.horizontalsystems.monerokit.NodePingResult as KitNodePingResult
 
 class MoneroNetworkViewModel(
     private val moneroNodeManager: MoneroNodeManager

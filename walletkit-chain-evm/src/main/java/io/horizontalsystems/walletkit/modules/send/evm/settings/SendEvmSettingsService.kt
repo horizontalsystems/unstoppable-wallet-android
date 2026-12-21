@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.modules.send.evm.settings
 
+import io.horizontalsystems.ethereumkit.models.TransactionData
 import io.horizontalsystems.walletkit.core.Warning
 import io.horizontalsystems.walletkit.entities.DataState
 import io.horizontalsystems.walletkit.modules.evmfee.GasData
 import io.horizontalsystems.walletkit.modules.evmfee.IEvmFeeService
-import io.horizontalsystems.ethereumkit.models.TransactionData
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow

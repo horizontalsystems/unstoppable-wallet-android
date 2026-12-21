@@ -3,6 +3,8 @@ package io.horizontalsystems.walletkit.modules.market.toppairs
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.Coin
+import io.horizontalsystems.marketkit.models.TopPair
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.managers.CurrencyManager
@@ -13,8 +15,6 @@ import io.horizontalsystems.walletkit.core.stats.StatSection
 import io.horizontalsystems.walletkit.core.stats.StatSortType
 import io.horizontalsystems.walletkit.core.stats.stat
 import io.horizontalsystems.walletkit.entities.ViewState
-import io.horizontalsystems.marketkit.models.Coin
-import io.horizontalsystems.marketkit.models.TopPair
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay

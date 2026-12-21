@@ -1,21 +1,21 @@
 package io.horizontalsystems.walletkit.modules.restoreaccount.restoremnemonic
 
+import io.horizontalsystems.hdwalletkit.Language
+import io.horizontalsystems.hdwalletkit.Mnemonic
+import io.horizontalsystems.hdwalletkit.WordList
 import io.horizontalsystems.walletkit.CoreApp
 import io.horizontalsystems.walletkit.IThirdKeyboard
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.IAccountFactory
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.core.ViewModelUiState
+import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.managers.WordsManager
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.normalizeNFKD
 import io.horizontalsystems.walletkit.modules.restoreaccount.restoremnemonic.RestoreMnemonicModule.UiState
 import io.horizontalsystems.walletkit.modules.restoreaccount.restoremnemonic.RestoreMnemonicModule.WordItem
-import io.horizontalsystems.hdwalletkit.Language
-import io.horizontalsystems.walletkit.core.chain.ChainRegistry
-import io.horizontalsystems.hdwalletkit.Mnemonic
-import io.horizontalsystems.hdwalletkit.WordList
 
 class RestoreMnemonicViewModel(
     private val accountFactory: IAccountFactory,

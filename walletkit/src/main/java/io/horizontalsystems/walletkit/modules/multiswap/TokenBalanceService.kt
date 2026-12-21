@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.multiswap
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.IAdapterManager
 import io.horizontalsystems.walletkit.core.IBalanceAdapter
@@ -9,7 +10,6 @@ import io.horizontalsystems.walletkit.core.chain.SpendPurpose
 import io.horizontalsystems.walletkit.core.chain.spendBalance
 import io.horizontalsystems.walletkit.core.collectSafely
 import io.horizontalsystems.walletkit.modules.multiswap.action.ISwapProviderAction
-import io.horizontalsystems.marketkit.models.Token
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope

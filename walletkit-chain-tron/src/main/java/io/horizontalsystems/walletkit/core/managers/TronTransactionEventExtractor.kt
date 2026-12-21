@@ -1,7 +1,5 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.entities.TransactionValue
-import io.horizontalsystems.walletkit.entities.transactionrecords.evm.TransferEvent
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.tronkit.decoration.NativeTransactionDecoration
 import io.horizontalsystems.tronkit.decoration.UnknownTransactionDecoration
@@ -10,6 +8,8 @@ import io.horizontalsystems.tronkit.decoration.trc20.Trc20TransferEvent
 import io.horizontalsystems.tronkit.models.Address
 import io.horizontalsystems.tronkit.models.FullTransaction
 import io.horizontalsystems.tronkit.models.TransferContract
+import io.horizontalsystems.walletkit.entities.TransactionValue
+import io.horizontalsystems.walletkit.entities.transactionrecords.evm.TransferEvent
 
 /**
  * Extracts transfer events from Tron transactions for spam detection.

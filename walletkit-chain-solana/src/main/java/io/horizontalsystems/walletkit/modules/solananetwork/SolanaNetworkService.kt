@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.modules.solananetwork
 
+import io.horizontalsystems.solanakit.models.RpcSource
 import io.horizontalsystems.walletkit.core.Clearable
 import io.horizontalsystems.walletkit.core.ServiceState
 import io.horizontalsystems.walletkit.core.managers.SolanaRpcSourceManager
-import io.horizontalsystems.solanakit.models.RpcSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel

@@ -2,10 +2,6 @@ package io.horizontalsystems.walletkit.core.managers
 
 import android.util.Log
 import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.xrpkit.XrpKit
-import io.horizontalsystems.xrpkit.XrpWallet
-import io.horizontalsystems.xrpkit.models.TrustLine
-import io.horizontalsystems.xrpkit.network.Network
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
@@ -13,6 +9,10 @@ import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
+import io.horizontalsystems.xrpkit.XrpKit
+import io.horizontalsystems.xrpkit.XrpWallet
+import io.horizontalsystems.xrpkit.models.TrustLine
+import io.horizontalsystems.xrpkit.network.Network
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,8 +21,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch

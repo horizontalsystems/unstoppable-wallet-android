@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.balance
 
+import io.horizontalsystems.marketkit.models.CoinPrice
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.Clearable
 import io.horizontalsystems.walletkit.core.IAccountManager
@@ -8,7 +9,6 @@ import io.horizontalsystems.walletkit.core.isNative
 import io.horizontalsystems.walletkit.core.managers.ConnectivityManager
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.Wallet
-import io.horizontalsystems.marketkit.models.CoinPrice
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

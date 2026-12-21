@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.core.IWordsManager
 import io.horizontalsystems.hdwalletkit.Language
 import io.horizontalsystems.hdwalletkit.Mnemonic
+import io.horizontalsystems.walletkit.core.IWordsManager
 
 class WordsManager(
     private val mnemonic: Mnemonic

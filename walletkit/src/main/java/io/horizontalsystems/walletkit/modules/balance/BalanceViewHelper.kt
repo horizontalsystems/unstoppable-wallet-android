@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.modules.balance
 
+import io.horizontalsystems.marketkit.models.CoinPrice
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.Currency
-import io.horizontalsystems.marketkit.models.CoinPrice
 import java.math.BigDecimal
 
 object BalanceViewHelper {

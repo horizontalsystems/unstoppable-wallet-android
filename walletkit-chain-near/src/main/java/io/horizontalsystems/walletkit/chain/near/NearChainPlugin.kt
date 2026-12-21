@@ -21,13 +21,9 @@ import io.horizontalsystems.walletkit.core.factories.NearTransactionConverter
 import io.horizontalsystems.walletkit.core.managers.NearAccountManager
 import io.horizontalsystems.walletkit.core.managers.NearKitManager
 import io.horizontalsystems.walletkit.core.managers.NearRpcSourceManager
+import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
-import io.horizontalsystems.walletkit.modules.blockchainsettings.BlockchainSettingsModule
-import io.horizontalsystems.walletkit.modules.nearaccount.NearAccountPickerPage
-import io.horizontalsystems.walletkit.modules.nearnetwork.NearNetworkPage
-import kotlinx.coroutines.flow.Flow
-import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.Wallet
@@ -36,16 +32,20 @@ import io.horizontalsystems.walletkit.modules.address.AddressHandlerNearName
 import io.horizontalsystems.walletkit.modules.address.IAddressHandler
 import io.horizontalsystems.walletkit.modules.addtoken.AddNearTokenBlockchainService
 import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule
+import io.horizontalsystems.walletkit.modules.blockchainsettings.BlockchainSettingsModule
 import io.horizontalsystems.walletkit.modules.memo.MemoVisibility
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.AbstractSendTransactionService
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceNear
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
+import io.horizontalsystems.walletkit.modules.nearaccount.NearAccountPickerPage
+import io.horizontalsystems.walletkit.modules.nearnetwork.NearNetworkPage
 import io.horizontalsystems.walletkit.modules.receive.ReceiveScreen
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
 import io.horizontalsystems.walletkit.modules.send.address.NearAddressValidator
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
+import kotlinx.coroutines.flow.Flow
 import java.math.BigDecimal
 import kotlin.reflect.KClass
 

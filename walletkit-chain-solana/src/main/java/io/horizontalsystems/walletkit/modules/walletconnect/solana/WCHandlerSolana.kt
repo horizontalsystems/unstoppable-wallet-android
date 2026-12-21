@@ -1,5 +1,7 @@
 package io.horizontalsystems.walletkit.modules.walletconnect.solana
 
+import io.horizontalsystems.dapp.core.HSDAppRequest
+import io.horizontalsystems.solanakit.Signer
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.managers.SolanaKitManager
 import io.horizontalsystems.walletkit.entities.Account
@@ -8,8 +10,6 @@ import io.horizontalsystems.walletkit.modules.walletconnect.handler.IWCHandler
 import io.horizontalsystems.walletkit.modules.walletconnect.handler.MethodData
 import io.horizontalsystems.walletkit.modules.walletconnect.handler.UnsupportedMethodException
 import io.horizontalsystems.walletkit.modules.walletconnect.request.AbstractWCAction
-import io.horizontalsystems.dapp.core.HSDAppRequest
-import io.horizontalsystems.solanakit.Signer
 
 class WCHandlerSolana(private val solanaKitManager: SolanaKitManager) : IWCHandler {
     override val chainNamespace = WCSolanaHelper.chainNamespace

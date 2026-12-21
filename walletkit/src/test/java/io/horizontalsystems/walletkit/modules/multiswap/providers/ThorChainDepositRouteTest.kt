@@ -1,13 +1,13 @@
 package io.horizontalsystems.walletkit.modules.multiswap.providers
 
-import io.horizontalsystems.walletkit.modules.multiswap.providers.ThorChainDepositRoute.SettlementTransfer
-import io.horizontalsystems.walletkit.modules.multiswap.providers.UnstoppableAPI.Response.Delivery
-import io.horizontalsystems.walletkit.modules.multiswap.providers.UnstoppableAPI.Response.Execution
 import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Coin
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.modules.multiswap.providers.ThorChainDepositRoute.SettlementTransfer
+import io.horizontalsystems.walletkit.modules.multiswap.providers.UnstoppableAPI.Response.Delivery
+import io.horizontalsystems.walletkit.modules.multiswap.providers.UnstoppableAPI.Response.Execution
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test

@@ -2,8 +2,8 @@ package io.horizontalsystems.walletkit.modules.address
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import io.horizontalsystems.walletkit.core.utils.AddressUriParser
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.core.utils.AddressUriParser
 import java.math.BigDecimal
 
 object AddressParserModule {

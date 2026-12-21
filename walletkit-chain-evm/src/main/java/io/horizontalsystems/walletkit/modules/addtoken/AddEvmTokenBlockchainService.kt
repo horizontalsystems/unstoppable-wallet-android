@@ -1,9 +1,5 @@
 package io.horizontalsystems.walletkit.modules.addtoken
 
-import io.horizontalsystems.walletkit.core.managers.rpcSource
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.customCoinUid
-import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule.IAddTokenBlockchainService
 import io.horizontalsystems.erc20kit.core.Eip20Provider
 import io.horizontalsystems.ethereumkit.core.AddressValidator
 import io.horizontalsystems.ethereumkit.models.Address
@@ -13,6 +9,10 @@ import io.horizontalsystems.marketkit.models.Coin
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.customCoinUid
+import io.horizontalsystems.walletkit.core.managers.rpcSource
+import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule.IAddTokenBlockchainService
 
 class AddEvmTokenBlockchainService(
     private val blockchain: Blockchain,

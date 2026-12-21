@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.core.managers
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.adapters.TonTransactionRecord
 import io.horizontalsystems.walletkit.core.providers.Translator
@@ -11,7 +12,6 @@ import io.horizontalsystems.walletkit.modules.transactionInfo.TransactionInfoVie
 import io.horizontalsystems.walletkit.modules.transactionInfo.TransactionViewItemFactoryHelper
 import io.horizontalsystems.walletkit.modules.transactions.TransactionStatus
 import io.horizontalsystems.walletkit.modules.transactions.TransactionViewItem
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 object TonHelper {
     fun getViewItemsForAction(

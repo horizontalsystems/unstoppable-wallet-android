@@ -4,9 +4,6 @@ import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.xrpkit.XrpKit
-import io.horizontalsystems.xrpkit.models.Amount
-import io.horizontalsystems.xrpkit.models.Transaction
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ICoinManager
 import io.horizontalsystems.walletkit.core.adapters.XrpTransactionInfo
@@ -16,6 +13,9 @@ import io.horizontalsystems.walletkit.core.hexStringToByteArrayOrNull
 import io.horizontalsystems.walletkit.core.tokenIconPlaceholder
 import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
+import io.horizontalsystems.xrpkit.XrpKit
+import io.horizontalsystems.xrpkit.models.Amount
+import io.horizontalsystems.xrpkit.models.Transaction
 import java.math.BigDecimal
 
 class XrpTransactionConverter(

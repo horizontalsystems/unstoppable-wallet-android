@@ -2,6 +2,9 @@ package io.horizontalsystems.walletkit.modules.coin.overview
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.FullCoin
+import io.horizontalsystems.marketkit.models.MarketInfoOverview
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.modules.chart.ChartCurrencyValueFormatterSignificant
 import io.horizontalsystems.walletkit.modules.chart.ChartModule
@@ -10,9 +13,6 @@ import io.horizontalsystems.walletkit.modules.coin.CoinDataItem
 import io.horizontalsystems.walletkit.modules.coin.CoinLink
 import io.horizontalsystems.walletkit.modules.coin.CoinViewFactory
 import io.horizontalsystems.walletkit.modules.coin.RoiViewItem
-import io.horizontalsystems.marketkit.models.FullCoin
-import io.horizontalsystems.marketkit.models.MarketInfoOverview
-import io.horizontalsystems.marketkit.models.Token
 
 object CoinOverviewModule {
 

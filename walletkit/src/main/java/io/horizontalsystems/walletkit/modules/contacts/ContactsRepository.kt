@@ -2,6 +2,7 @@ package io.horizontalsystems.walletkit.modules.contacts
 
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.AppLogger
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
@@ -9,7 +10,6 @@ import io.horizontalsystems.walletkit.modules.contacts.ContactsModule.ContactVal
 import io.horizontalsystems.walletkit.modules.contacts.model.Contact
 import io.horizontalsystems.walletkit.modules.contacts.model.ContactAddress
 import io.horizontalsystems.walletkit.modules.contacts.model.ContactNameAddress
-import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow

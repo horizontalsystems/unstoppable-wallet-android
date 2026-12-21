@@ -4,7 +4,6 @@ import io.horizontalsystems.walletkit.modules.walletconnect.stellar.WCStellarTxS
 import io.horizontalsystems.walletkit.modules.walletconnect.stellar.WCStellarTxSummary.Op
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.stellar.sdk.Account
 import org.stellar.sdk.Asset

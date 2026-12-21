@@ -1,12 +1,12 @@
 package io.horizontalsystems.walletkit.core.ethereum
 
-import io.horizontalsystems.walletkit.core.ICoinManager
-import io.horizontalsystems.walletkit.core.managers.CurrencyManager
-import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.ethereumkit.models.Address
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.core.ICoinManager
+import io.horizontalsystems.walletkit.core.managers.CurrencyManager
+import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 
 class EvmCoinServiceFactory(
     private val baseToken: Token,

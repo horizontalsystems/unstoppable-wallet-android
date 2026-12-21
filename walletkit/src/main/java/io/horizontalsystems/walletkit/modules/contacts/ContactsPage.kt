@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.modules.contacts
 
-import io.horizontalsystems.marketkit.models.BlockchainType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.modules.contacts.model.Contact
 import io.horizontalsystems.walletkit.modules.contacts.model.ContactAddress

@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.modules.send.address
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ISendThorchainAdapter
 import io.horizontalsystems.walletkit.core.managers.thorchainNetwork
 import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.marketkit.models.Token
 
 class ThorchainAddressValidator(private val token: Token) : EnterAddressValidator {
     private val sendAdapter by lazy { App.adapterManager.getAdapterForToken<ISendThorchainAdapter>(token) }

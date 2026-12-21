@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.core.IAccountManager
-import io.horizontalsystems.walletkit.entities.EnabledWallet
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.solanakit.models.FullTokenAccount
+import io.horizontalsystems.walletkit.core.IAccountManager
+import io.horizontalsystems.walletkit.entities.EnabledWallet
 import java.math.BigDecimal
 
 class SolanaWalletManager(

@@ -1,20 +1,20 @@
 package io.horizontalsystems.walletkit.core.factories
 
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.ICoinManager
-import io.horizontalsystems.walletkit.core.adapters.StellarOperationInfo
-import io.horizontalsystems.walletkit.core.adapters.StellarTransactionRecord
-import io.horizontalsystems.walletkit.core.adapters.StellarTransactionRecord.Type
-import io.horizontalsystems.walletkit.core.tokenIconPlaceholder
-import io.horizontalsystems.walletkit.entities.TransactionValue
-import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
-import io.horizontalsystems.walletkit.core.hexStringToByteArrayOrNull
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.stellarkit.room.Operation
 import io.horizontalsystems.stellarkit.room.StellarAsset
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.ICoinManager
+import io.horizontalsystems.walletkit.core.adapters.StellarOperationInfo
+import io.horizontalsystems.walletkit.core.adapters.StellarTransactionRecord
+import io.horizontalsystems.walletkit.core.adapters.StellarTransactionRecord.Type
+import io.horizontalsystems.walletkit.core.hexStringToByteArrayOrNull
+import io.horizontalsystems.walletkit.core.tokenIconPlaceholder
+import io.horizontalsystems.walletkit.entities.TransactionValue
+import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 
 class StellarTransactionConverter(
     private val source: TransactionSource,

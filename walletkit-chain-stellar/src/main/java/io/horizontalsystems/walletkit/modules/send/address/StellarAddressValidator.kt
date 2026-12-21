@@ -1,18 +1,17 @@
 package io.horizontalsystems.walletkit.modules.send.address
 
-import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.stellarkit.StellarKit
+import io.horizontalsystems.stellarkit.room.StellarAsset
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ISendStellarAdapter
 import io.horizontalsystems.walletkit.core.adapters.NoTrustlineError
 import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.stellarkit.Network as StellarNetwork
-import io.horizontalsystems.stellarkit.StellarKit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import io.horizontalsystems.stellarkit.room.StellarAsset
+import io.horizontalsystems.stellarkit.Network as StellarNetwork
 
 class StellarAddressValidator(private val token: Token) : EnterAddressValidator {
     private val sendAdapter by lazy { App.adapterManager.getAdapterForToken<ISendStellarAdapter>(token) }

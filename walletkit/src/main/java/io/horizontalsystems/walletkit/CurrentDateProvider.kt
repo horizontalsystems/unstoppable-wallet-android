@@ -1,6 +1,6 @@
 package io.horizontalsystems.walletkit
 
-import java.util.*
+import java.util.Date
 
 class CurrentDateProvider : ICurrentDateProvider {
 

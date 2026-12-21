@@ -6,18 +6,18 @@ import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
-import java.math.BigDecimal
-import io.horizontalsystems.walletkit.modules.send.SendErrorMinimumSendAmount
 import io.horizontalsystems.walletkit.core.ISendXrpAdapter
 import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.entities.CoinValue
 import io.horizontalsystems.walletkit.modules.multiswap.ui.DataFieldDestinationTag
+import io.horizontalsystems.walletkit.modules.send.SendErrorMinimumSendAmount
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
+import java.math.BigDecimal
 
 /**
  * Sends the deposit leg of a swap (or an OpenCryptoPay payment) on the XRP Ledger.

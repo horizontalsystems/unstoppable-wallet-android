@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.modules.multiswap
 
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.defaultTokenQuery
 import io.horizontalsystems.walletkit.core.isNative
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.Token
 
 /**
  * Builds the context-aware "Popular Tokens" list shown in the Swap token selector.

@@ -2,9 +2,9 @@ package io.horizontalsystems.walletkit.modules.balance.token
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.Account
-import io.horizontalsystems.marketkit.models.BlockchainType
 import java.time.LocalDate
 
 object EnterBirthdayHeightModule {

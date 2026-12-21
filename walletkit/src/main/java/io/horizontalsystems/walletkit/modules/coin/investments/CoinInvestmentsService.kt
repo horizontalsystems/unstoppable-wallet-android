@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.modules.coin.investments
 
+import io.horizontalsystems.marketkit.models.CoinInvestment
 import io.horizontalsystems.walletkit.core.managers.CurrencyManager
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.walletkit.entities.DataState
-import io.horizontalsystems.marketkit.models.CoinInvestment
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel

@@ -12,6 +12,10 @@ import coil.ImageLoaderFactory
 import coil.decode.GifDecoder
 import coil.decode.ImageDecoderDecoder
 import coil.decode.SvgDecoder
+import io.horizontalsystems.dapp.core.DAppInitParams
+import io.horizontalsystems.dapp.core.DAppManager
+import io.horizontalsystems.hdwalletkit.Mnemonic
+import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
 import io.horizontalsystems.walletkit.BuildConfig
 import io.horizontalsystems.walletkit.CoreApp
 import io.horizontalsystems.walletkit.ICoreApp
@@ -51,7 +55,7 @@ import io.horizontalsystems.walletkit.core.managers.RecentAddressManager
 import io.horizontalsystems.walletkit.core.managers.ReleaseNotesManager
 import io.horizontalsystems.walletkit.core.managers.RestoreSettingsManager
 import io.horizontalsystems.walletkit.core.managers.SpamManager
-import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.core.managers.StalledSyncWatcher
 import io.horizontalsystems.walletkit.core.managers.SystemInfoManager
 import io.horizontalsystems.walletkit.core.managers.TokenAutoEnableManager
 import io.horizontalsystems.walletkit.core.managers.TorManager
@@ -63,7 +67,6 @@ import io.horizontalsystems.walletkit.core.managers.WalletStorage
 import io.horizontalsystems.walletkit.core.managers.WordsManager
 import io.horizontalsystems.walletkit.core.managers.ZanoNodeManager
 import io.horizontalsystems.walletkit.core.managers.ZcashLightWalletEndpointManager
-import io.horizontalsystems.walletkit.core.managers.StalledSyncWatcher
 import io.horizontalsystems.walletkit.core.providers.EvmLabelProvider
 import io.horizontalsystems.walletkit.core.providers.FeeTokenProvider
 import io.horizontalsystems.walletkit.core.providers.IAppConfigProvider
@@ -89,48 +92,44 @@ import io.horizontalsystems.walletkit.modules.multiswap.history.SwapSyncService
 import io.horizontalsystems.walletkit.modules.multiswap.providers.MultiSwapProviderRegistry
 import io.horizontalsystems.walletkit.modules.multiswap.providers.SwapProviderInfoManager
 import io.horizontalsystems.walletkit.modules.multiswap.providers.USwapAssetCatalog
-import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendManager
 import io.horizontalsystems.walletkit.modules.opencryptopay.OcpProofSubmissionWorker
 import io.horizontalsystems.walletkit.modules.pin.PinComponent
 import io.horizontalsystems.walletkit.modules.pin.core.LockGate
 import io.horizontalsystems.walletkit.modules.pin.core.PinDbStorage
+import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendManager
 import io.horizontalsystems.walletkit.modules.roi.RoiManager
 import io.horizontalsystems.walletkit.modules.settings.appearance.AppIconService
 import io.horizontalsystems.walletkit.modules.settings.appearance.LaunchScreenService
+import io.horizontalsystems.walletkit.modules.settings.privacy.tor.TorStatus
 import io.horizontalsystems.walletkit.modules.theme.ThemeService
+import io.horizontalsystems.walletkit.modules.walletconnect.IWCWalletRequestHandler
 import io.horizontalsystems.walletkit.modules.walletconnect.WCDelegate
 import io.horizontalsystems.walletkit.modules.walletconnect.WCManager
 import io.horizontalsystems.walletkit.modules.walletconnect.WCSessionManager
-import io.horizontalsystems.walletkit.modules.walletconnect.IWCWalletRequestHandler
 import io.horizontalsystems.walletkit.modules.walletconnect.storage.WCSessionStorage
 import io.horizontalsystems.walletkit.security.EncryptionManager
 import io.horizontalsystems.walletkit.security.KeyStoreManager
+import io.horizontalsystems.walletkit.ui.helpers.TextHelper
 import io.horizontalsystems.walletkit.widgets.MarketWidgetManager
 import io.horizontalsystems.walletkit.widgets.MarketWidgetRepository
 import io.horizontalsystems.walletkit.widgets.MarketWidgetWorker
-import io.horizontalsystems.dapp.core.DAppInitParams
-import io.horizontalsystems.dapp.core.DAppManager
-import io.horizontalsystems.hdwalletkit.Mnemonic
-import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
 import io.reactivex.plugins.RxJavaPlugins
-import io.horizontalsystems.walletkit.ui.helpers.TextHelper
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.async
-import kotlinx.coroutines.CancellationException
 import timber.log.Timber
 import java.security.MessageDigest
 import java.util.logging.Level
 import java.util.logging.Logger
 import androidx.work.Configuration as WorkConfiguration
-import io.horizontalsystems.walletkit.modules.settings.privacy.tor.TorStatus
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.filter
 
 abstract class App : CoreApp(), WorkConfiguration.Provider, ImageLoaderFactory {
 

@@ -1,7 +1,5 @@
 package io.horizontalsystems.walletkit.modules.send.bitcoin.utxoexpert
 
-import io.horizontalsystems.marketkit.models.Token
-
 object UtxoExpertModeModule {
 
     data class UiState(

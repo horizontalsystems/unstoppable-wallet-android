@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.core.adapters
 
+import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.BalanceData
 import io.horizontalsystems.walletkit.core.IAdapter
@@ -12,7 +13,6 @@ import io.horizontalsystems.walletkit.core.managers.ZanoKitManager
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.Wallet
-import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.zanokit.BalanceInfo
 import io.horizontalsystems.zanokit.SendAmount
 import io.horizontalsystems.zanokit.SendResult

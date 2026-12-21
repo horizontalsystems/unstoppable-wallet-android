@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.core.managers
 
 import io.horizontalsystems.bitcoincore.BitcoinCore.SyncMode
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.BtcRestoreMode
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 private val blockchairSyncEnabledBlockchains =
     listOf(BlockchainType.Bitcoin, BlockchainType.BitcoinCash, BlockchainType.Litecoin)

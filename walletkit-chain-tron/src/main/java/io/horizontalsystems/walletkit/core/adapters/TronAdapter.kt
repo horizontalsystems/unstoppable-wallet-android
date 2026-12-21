@@ -1,13 +1,13 @@
 package io.horizontalsystems.walletkit.core.adapters
 
-import io.horizontalsystems.walletkit.core.AdapterState
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.BalanceData
-import io.horizontalsystems.walletkit.core.managers.TronKitWrapper
 import io.horizontalsystems.tronkit.TronKit
 import io.horizontalsystems.tronkit.models.Address
 import io.horizontalsystems.tronkit.network.Network
 import io.horizontalsystems.tronkit.transaction.Fee
+import io.horizontalsystems.walletkit.core.AdapterState
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.BalanceData
+import io.horizontalsystems.walletkit.core.managers.TronKitWrapper
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

@@ -2,11 +2,11 @@ package io.horizontalsystems.walletkit.modules.receive.viewmodels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.bitcoinCashCoinType
 import io.horizontalsystems.walletkit.core.managers.WalletManager
 import io.horizontalsystems.walletkit.modules.receive.ui.AddressFormatItem
-import io.horizontalsystems.marketkit.models.TokenType
 
 class BchAddressTypeSelectViewModel(coinUid: String, walletManager: WalletManager) : ViewModel() {
     val items = walletManager.activeWallets

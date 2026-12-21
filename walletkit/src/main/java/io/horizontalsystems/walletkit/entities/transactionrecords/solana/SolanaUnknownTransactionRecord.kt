@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.entities.transactionrecords.solana
 
-import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 
 class SolanaUnknownTransactionRecord(
         transaction: SolanaTransactionInfo,

@@ -4,6 +4,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewModelScope
 import io.horizontalsystems.chartview.ChartData
 import io.horizontalsystems.chartview.ChartViewType
+import io.horizontalsystems.marketkit.models.Analytics
+import io.horizontalsystems.marketkit.models.BlockchainIssues
+import io.horizontalsystems.marketkit.models.ChartPoint
+import io.horizontalsystems.marketkit.models.Coin
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.IAppNumberFormatter
 import io.horizontalsystems.walletkit.core.ViewModelUiState
@@ -37,10 +41,6 @@ import io.horizontalsystems.walletkit.modules.metricchart.ProChartModule
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString.ResString
 import io.horizontalsystems.walletkit.ui.compose.components.StackBarSlice
-import io.horizontalsystems.marketkit.models.Analytics
-import io.horizontalsystems.marketkit.models.BlockchainIssues
-import io.horizontalsystems.marketkit.models.ChartPoint
-import io.horizontalsystems.marketkit.models.Coin
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

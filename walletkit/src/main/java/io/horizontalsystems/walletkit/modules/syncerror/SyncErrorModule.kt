@@ -2,10 +2,10 @@ package io.horizontalsystems.walletkit.modules.syncerror
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
-import io.horizontalsystems.marketkit.models.Blockchain
 
 object SyncErrorModule {
 

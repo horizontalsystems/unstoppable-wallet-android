@@ -3,6 +3,8 @@ package io.horizontalsystems.walletkit.modules.roi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.Coin
+import io.horizontalsystems.marketkit.models.HsTimePeriod
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
@@ -13,8 +15,6 @@ import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.modules.chart.stringResId
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.WithTranslatableTitle
-import io.horizontalsystems.marketkit.models.Coin
-import io.horizontalsystems.marketkit.models.HsTimePeriod
 import kotlinx.coroutines.launch
 import java.util.UUID
 

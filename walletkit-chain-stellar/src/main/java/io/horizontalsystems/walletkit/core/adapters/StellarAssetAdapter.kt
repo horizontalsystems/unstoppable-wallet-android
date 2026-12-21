@@ -1,14 +1,14 @@
 package io.horizontalsystems.walletkit.core.adapters
 
+import io.horizontalsystems.stellarkit.EnablingAssetError
+import io.horizontalsystems.stellarkit.StellarKit
+import io.horizontalsystems.stellarkit.room.StellarAsset
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.BalanceData
 import io.horizontalsystems.walletkit.core.IActivatableTokenAdapter
 import io.horizontalsystems.walletkit.core.TokenActivationError
-import io.horizontalsystems.stellarkit.EnablingAssetError
 import io.horizontalsystems.walletkit.core.managers.StellarKitWrapper
 import io.horizontalsystems.walletkit.core.managers.toAdapterState
-import io.horizontalsystems.stellarkit.StellarKit
-import io.horizontalsystems.stellarkit.room.StellarAsset
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel

@@ -1,6 +1,14 @@
 package io.horizontalsystems.walletkit.core.adapters
 
 import android.content.Context
+import io.horizontalsystems.monerokit.Balance
+import io.horizontalsystems.monerokit.DaemonNode
+import io.horizontalsystems.monerokit.MoneroKit
+import io.horizontalsystems.monerokit.Seed
+import io.horizontalsystems.monerokit.SendResult
+import io.horizontalsystems.monerokit.SyncState
+import io.horizontalsystems.monerokit.data.MoneroAccount
+import io.horizontalsystems.monerokit.data.Subaddress
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.App
@@ -24,21 +32,12 @@ import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.settings.privacy.tor.TorStatus
-import io.horizontalsystems.monerokit.Balance
-import io.horizontalsystems.monerokit.DaemonNode
-import io.horizontalsystems.monerokit.MoneroKit
-import io.horizontalsystems.monerokit.Seed
-import io.horizontalsystems.monerokit.SendResult
-import io.horizontalsystems.monerokit.SyncState
-import io.horizontalsystems.monerokit.data.MoneroAccount
-import io.horizontalsystems.monerokit.data.Subaddress
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -47,6 +46,7 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter

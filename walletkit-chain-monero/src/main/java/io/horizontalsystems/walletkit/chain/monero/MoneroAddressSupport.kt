@@ -1,12 +1,12 @@
 package io.horizontalsystems.walletkit.chain.monero
 
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.monerokit.MoneroKit
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.entities.MoneroWatchAddress
 import io.horizontalsystems.walletkit.modules.address.IAddressHandler
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
 import io.horizontalsystems.walletkit.modules.watchaddress.MoneroUriParser
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.monerokit.MoneroKit
 
 class AddressHandlerMonero : IAddressHandler {
     override val blockchainType = BlockchainType.Monero

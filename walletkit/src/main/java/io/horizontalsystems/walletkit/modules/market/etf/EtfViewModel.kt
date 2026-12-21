@@ -1,6 +1,9 @@
 package io.horizontalsystems.walletkit.modules.market.etf
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.Etf
+import io.horizontalsystems.marketkit.models.EtfPoint
+import io.horizontalsystems.marketkit.models.HsTimePeriod
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
@@ -15,9 +18,6 @@ import io.horizontalsystems.walletkit.modules.market.Value
 import io.horizontalsystems.walletkit.modules.market.etf.EtfModule.EtfViewItem
 import io.horizontalsystems.walletkit.modules.market.etf.EtfModule.RankedEtf
 import io.horizontalsystems.walletkit.uiv3.components.tabs.TabItem
-import io.horizontalsystems.marketkit.models.Etf
-import io.horizontalsystems.marketkit.models.EtfPoint
-import io.horizontalsystems.marketkit.models.HsTimePeriod
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.core.adapters
 
-import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
 import io.horizontalsystems.monerokit.model.TransactionInfo
+import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.StateFlow

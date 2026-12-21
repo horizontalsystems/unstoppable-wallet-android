@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.entities.transactionrecords.solana
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
-import io.horizontalsystems.marketkit.models.Token
 import java.math.BigDecimal
 
 /** Kit-free essentials of a Solana transaction, extracted by the chain module's converter. */

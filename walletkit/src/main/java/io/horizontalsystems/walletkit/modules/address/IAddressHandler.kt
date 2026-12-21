@@ -1,14 +1,11 @@
 package io.horizontalsystems.walletkit.modules.address
 
 import com.unstoppabledomains.resolution.Resolution
-import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.walletkit.entities.BitcoinAddress
-import io.horizontalsystems.walletkit.entities.MoneroWatchAddress
-import io.horizontalsystems.walletkit.modules.watchaddress.MoneroUriParser
-import io.horizontalsystems.walletkit.core.address.EvmAddressValidator
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.core.address.EvmAddressValidator
+import io.horizontalsystems.walletkit.entities.Address
 import org.web3j.ens.EnsResolver
 
 interface IAddressHandler {

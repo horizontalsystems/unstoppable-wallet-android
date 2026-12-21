@@ -1,12 +1,12 @@
 package io.horizontalsystems.walletkit.chain.zano
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.modules.address.IAddressHandler
 import io.horizontalsystems.walletkit.modules.send.address.AddressValidationError
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
-import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.zanokit.ZanoKit
 
 class AddressHandlerZano : IAddressHandler {

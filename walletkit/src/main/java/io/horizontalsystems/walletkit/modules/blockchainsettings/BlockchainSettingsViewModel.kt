@@ -7,7 +7,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.horizontalsystems.walletkit.core.imageUrl
 import io.horizontalsystems.walletkit.core.order
-import io.horizontalsystems.walletkit.core.providers.Translator
 import kotlinx.coroutines.launch
 
 class BlockchainSettingsViewModel(

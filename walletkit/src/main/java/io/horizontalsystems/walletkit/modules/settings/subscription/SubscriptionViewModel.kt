@@ -2,9 +2,9 @@ package io.horizontalsystems.walletkit.modules.settings.subscription
 
 import android.content.Context
 import androidx.lifecycle.viewModelScope
-import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.subscriptions.core.UserSubscription
 import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
+import io.horizontalsystems.walletkit.core.ViewModelUiState
 import kotlinx.coroutines.launch
 
 class SubscriptionViewModel : ViewModelUiState<ManageSubscriptionUiState>() {

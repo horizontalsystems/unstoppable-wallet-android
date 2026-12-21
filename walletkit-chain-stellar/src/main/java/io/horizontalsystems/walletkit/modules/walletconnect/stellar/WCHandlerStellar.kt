@@ -1,5 +1,7 @@
 package io.horizontalsystems.walletkit.modules.walletconnect.stellar
 
+import io.horizontalsystems.dapp.core.HSDAppRequest
+import io.horizontalsystems.stellarkit.StellarKit
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.managers.StellarKitManager
 import io.horizontalsystems.walletkit.entities.Account
@@ -7,8 +9,6 @@ import io.horizontalsystems.walletkit.modules.walletconnect.handler.IWCHandler
 import io.horizontalsystems.walletkit.modules.walletconnect.handler.MethodData
 import io.horizontalsystems.walletkit.modules.walletconnect.handler.UnsupportedMethodException
 import io.horizontalsystems.walletkit.modules.walletconnect.request.AbstractWCAction
-import io.horizontalsystems.dapp.core.HSDAppRequest
-import io.horizontalsystems.stellarkit.StellarKit
 
 class WCHandlerStellar(private val stellarKitManager: StellarKitManager) : IWCHandler {
     override val chainNamespace = "stellar"

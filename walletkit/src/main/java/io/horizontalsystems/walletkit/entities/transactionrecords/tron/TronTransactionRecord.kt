@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.entities.transactionrecords.tron
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 import io.horizontalsystems.walletkit.modules.transactions.TransactionStatus
-import io.horizontalsystems.marketkit.models.Token
 
 /** Kit-free projection of tron-kit's Transaction — the fields records and UI consume. */
 data class TronTransactionInfo(

@@ -1,14 +1,14 @@
 package io.horizontalsystems.walletkit.modules.market.search
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.Coin
+import io.horizontalsystems.marketkit.models.FullCoin
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.managers.MarketFavoritesManager
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.core.stats.stat
 import io.horizontalsystems.walletkit.modules.market.search.MarketSearchViewModel.UiState
-import io.horizontalsystems.marketkit.models.Coin
-import io.horizontalsystems.marketkit.models.FullCoin
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 

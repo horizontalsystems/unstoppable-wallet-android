@@ -1,18 +1,18 @@
 package io.horizontalsystems.walletkit.modules.multiswap.sendtransaction
 
 import com.tonapps.wallet.data.core.entity.SendRequestEntity
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.ISendTonAdapter
-import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
-import io.horizontalsystems.walletkit.core.providers.Translator
-import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.entities.CoinValue
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.tonkit.FriendlyAddress
 import io.horizontalsystems.tonkit.core.TonKit
+import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.ISendTonAdapter
+import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
+import io.horizontalsystems.walletkit.core.providers.Translator
+import io.horizontalsystems.walletkit.entities.CoinValue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay

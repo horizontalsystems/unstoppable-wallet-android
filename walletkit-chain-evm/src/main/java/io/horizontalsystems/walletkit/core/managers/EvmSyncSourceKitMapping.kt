@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.core.providers.IAppConfigProvider
-import io.horizontalsystems.walletkit.entities.EvmSyncSource
 import io.horizontalsystems.ethereumkit.models.RpcSource
 import io.horizontalsystems.ethereumkit.models.TransactionSource
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.core.providers.IAppConfigProvider
+import io.horizontalsystems.walletkit.entities.EvmSyncSource
 
 // Maps the kit-free sync-source entity to ethereum-kit types at the kit boundary.
 val EvmSyncSource.rpcSource: RpcSource

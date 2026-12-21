@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.xtransaction.sections.ton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.core.stats.StatSection
@@ -16,7 +17,6 @@ import io.horizontalsystems.walletkit.modules.xtransaction.cells.AmountSign
 import io.horizontalsystems.walletkit.modules.xtransaction.cells.HeaderCell
 import io.horizontalsystems.walletkit.modules.xtransaction.helpers.TransactionInfoHelper
 import io.horizontalsystems.walletkit.ui.compose.components.cell.SectionUniversalLawrence
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 @Composable
 fun ContractCallSection(

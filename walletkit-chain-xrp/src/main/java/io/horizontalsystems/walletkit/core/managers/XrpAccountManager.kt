@@ -3,13 +3,13 @@ package io.horizontalsystems.walletkit.core.managers
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.xrpkit.XrpKit
-import io.horizontalsystems.xrpkit.models.TrustLine
 import io.horizontalsystems.walletkit.core.AppLogger
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.EnabledWallet
+import io.horizontalsystems.xrpkit.XrpKit
+import io.horizontalsystems.xrpkit.models.TrustLine
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

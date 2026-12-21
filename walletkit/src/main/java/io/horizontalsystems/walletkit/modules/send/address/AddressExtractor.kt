@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.modules.send.address
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.title
 import io.horizontalsystems.walletkit.core.utils.AddressUriParser
 import io.horizontalsystems.walletkit.core.utils.AddressUriResult
 import io.horizontalsystems.walletkit.core.utils.ToncoinUriParser
 import io.horizontalsystems.walletkit.modules.address.AddressValidationException
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 class AddressExtractor(
     private val blockchainType: BlockchainType,

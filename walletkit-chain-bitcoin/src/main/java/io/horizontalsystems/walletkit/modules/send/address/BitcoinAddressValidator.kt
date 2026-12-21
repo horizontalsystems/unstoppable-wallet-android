@@ -1,8 +1,5 @@
 package io.horizontalsystems.walletkit.modules.send.address
 
-import io.horizontalsystems.walletkit.core.IAdapterManager
-import io.horizontalsystems.walletkit.core.ISendBitcoinAdapter
-import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.bitcoincash.MainNetBitcoinCash
 import io.horizontalsystems.bitcoincore.utils.AddressConverterChain
 import io.horizontalsystems.bitcoincore.utils.Base58AddressConverter
@@ -14,6 +11,9 @@ import io.horizontalsystems.ecash.MainNetECash
 import io.horizontalsystems.litecoinkit.MainNetLitecoin
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.core.IAdapterManager
+import io.horizontalsystems.walletkit.core.ISendBitcoinAdapter
+import io.horizontalsystems.walletkit.entities.Address
 
 class BitcoinAddressValidator(
     private val token: Token,

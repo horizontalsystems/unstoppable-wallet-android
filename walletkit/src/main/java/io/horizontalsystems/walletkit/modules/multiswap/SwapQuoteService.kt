@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.multiswap
 
 import android.util.Log
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.Clearable
 import io.horizontalsystems.walletkit.modules.multiswap.pathfinder.SwapPath
@@ -10,7 +11,6 @@ import io.horizontalsystems.walletkit.modules.multiswap.providers.ISplitSwapProv
 import io.horizontalsystems.walletkit.modules.multiswap.providers.MultiSwapProviderRegistry
 import io.horizontalsystems.walletkit.modules.multiswap.providers.SwapProviderInfoManager
 import io.horizontalsystems.walletkit.modules.multiswap.providers.USwapAssetCatalog
-import io.horizontalsystems.marketkit.models.Token
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

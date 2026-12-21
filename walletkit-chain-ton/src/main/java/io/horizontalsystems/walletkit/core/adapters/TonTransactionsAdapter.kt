@@ -1,5 +1,10 @@
 package io.horizontalsystems.walletkit.core.adapters
 
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.tonkit.Address
+import io.horizontalsystems.tonkit.models.Tag
+import io.horizontalsystems.tonkit.models.TagQuery
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
 import io.horizontalsystems.walletkit.core.managers.TonKitWrapper
@@ -12,11 +17,6 @@ import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType.Incoming
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType.Outgoing
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType.Swap
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.tonkit.Address
-import io.horizontalsystems.tonkit.models.Tag
-import io.horizontalsystems.tonkit.models.TagQuery
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map

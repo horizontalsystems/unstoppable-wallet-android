@@ -2,11 +2,11 @@ package io.horizontalsystems.walletkit.core.managers
 
 import android.net.Uri
 import androidx.core.net.toUri
+import io.horizontalsystems.marketkit.models.Blockchain
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.storage.BlockchainSettingsStorage
 import io.horizontalsystems.walletkit.core.storage.MoneroNodeStorage
 import io.horizontalsystems.walletkit.entities.MoneroNodeRecord
-import io.horizontalsystems.marketkit.models.Blockchain
-import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow

@@ -1,7 +1,6 @@
 package io.horizontalsystems.walletkit.modules.sendevmtransaction
 
 import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.walletkit.core.badge
 import io.horizontalsystems.walletkit.modules.send.SendModule
 
 data class SectionViewItem(

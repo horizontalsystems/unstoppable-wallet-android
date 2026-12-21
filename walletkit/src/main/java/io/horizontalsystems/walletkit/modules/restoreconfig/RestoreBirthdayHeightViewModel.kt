@@ -3,12 +3,12 @@ package io.horizontalsystems.walletkit.modules.restoreconfig
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.managers.BirthdayHeightHelper
 import io.horizontalsystems.walletkit.core.managers.RestoreSettingType
 import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.BirthdayHeightConfig
-import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.Date

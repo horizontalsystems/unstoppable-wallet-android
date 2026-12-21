@@ -1,18 +1,15 @@
 package io.horizontalsystems.walletkit.uiv3.components
 
-import io.horizontalsystems.designkit.components.HSLoader
-import java.io.IOException
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.designkit.components.HSLoader
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.ui.compose.components.caption_grey
 import io.horizontalsystems.walletkit.ui.compose.components.caption_jacob
 import io.horizontalsystems.walletkit.ui.compose.components.caption_lucian
 import io.horizontalsystems.walletkit.ui.compose.components.caption_remus
+import java.io.IOException
 
 /**
  * Reachability of a single node/server, as measured by a chain's node ping.

@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.market.platform
 
+import io.horizontalsystems.marketkit.models.MarketInfo
 import io.horizontalsystems.walletkit.core.managers.CurrencyManager
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.entities.Currency
@@ -9,7 +10,6 @@ import io.horizontalsystems.walletkit.modules.market.SortingField
 import io.horizontalsystems.walletkit.modules.market.TimeDuration
 import io.horizontalsystems.walletkit.modules.market.sort
 import io.horizontalsystems.walletkit.modules.market.topplatforms.Platform
-import io.horizontalsystems.marketkit.models.MarketInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.math.BigDecimal

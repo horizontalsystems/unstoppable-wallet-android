@@ -2,9 +2,9 @@ package io.horizontalsystems.walletkit.modules.walletconnect.pairing
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.dapp.core.HSDAppPairing
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.modules.walletconnect.WCDelegate
-import io.horizontalsystems.dapp.core.HSDAppPairing
 
 class WCPairingsViewModel : ViewModelUiState<WCPairingsUiState>() {
 

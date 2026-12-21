@@ -5,6 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import io.horizontalsystems.walletkit.core.storage.migrations.Migration87To88
 import io.horizontalsystems.walletkit.core.storage.migrations.Migration_31_32
 import io.horizontalsystems.walletkit.core.storage.migrations.Migration_32_33
 import io.horizontalsystems.walletkit.core.storage.migrations.Migration_33_34
@@ -61,7 +62,6 @@ import io.horizontalsystems.walletkit.core.storage.migrations.Migration_83_84
 import io.horizontalsystems.walletkit.core.storage.migrations.Migration_84_85
 import io.horizontalsystems.walletkit.core.storage.migrations.Migration_85_86
 import io.horizontalsystems.walletkit.core.storage.migrations.Migration_86_87
-import io.horizontalsystems.walletkit.core.storage.migrations.Migration87To88
 import io.horizontalsystems.walletkit.entities.ActiveAccount
 import io.horizontalsystems.walletkit.entities.BlockchainSettingRecord
 import io.horizontalsystems.walletkit.entities.EnabledWallet

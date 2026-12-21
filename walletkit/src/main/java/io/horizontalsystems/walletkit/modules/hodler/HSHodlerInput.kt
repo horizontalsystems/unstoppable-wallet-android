@@ -3,7 +3,6 @@ package io.horizontalsystems.walletkit.modules.hodler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSDropdownButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.hodler.LockTimeInterval
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.stringResId
 import io.horizontalsystems.walletkit.ui.compose.components.RowUniversal
@@ -30,7 +30,6 @@ import io.horizontalsystems.walletkit.ui.compose.components.subhead1_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuGroup
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuItemX
-import io.horizontalsystems.hodler.LockTimeInterval
 
 @Composable
 fun HSHodlerInput(

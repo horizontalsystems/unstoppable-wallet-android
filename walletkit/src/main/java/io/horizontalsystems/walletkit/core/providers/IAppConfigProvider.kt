@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.core.providers
 
-import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.entities.Currency
 import java.math.BigDecimal
 
 /**

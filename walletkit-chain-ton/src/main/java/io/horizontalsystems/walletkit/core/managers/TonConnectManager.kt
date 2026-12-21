@@ -1,12 +1,12 @@
 package io.horizontalsystems.walletkit.core.managers
 
 import android.content.Context
-import io.horizontalsystems.walletkit.core.App
 import com.tonapps.wallet.data.tonconnect.entities.DAppRequestEntity
 import io.horizontalsystems.tonkit.core.TonKit
 import io.horizontalsystems.tonkit.models.Network
 import io.horizontalsystems.tonkit.models.SignTransaction
 import io.horizontalsystems.tonkit.tonconnect.TonConnectKit
+import io.horizontalsystems.walletkit.core.App
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

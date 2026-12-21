@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.modules.address
 
-import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.thorchainkit.models.Address as ThorchainAddress
 import io.horizontalsystems.thorchainkit.network.Network as ThorchainNetwork
 

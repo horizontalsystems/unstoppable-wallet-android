@@ -1,10 +1,5 @@
 package io.horizontalsystems.walletkit.core
 
-import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.sorting.FullCoinSortContext
-import io.horizontalsystems.walletkit.core.sorting.SortCriterion
-import io.horizontalsystems.walletkit.core.sorting.sortedByCriteria
-import io.horizontalsystems.walletkit.modules.market.topplatforms.Platform
 import io.horizontalsystems.hdwalletkit.Language
 import io.horizontalsystems.hodler.LockTimeInterval
 import io.horizontalsystems.marketkit.models.BlockchainType
@@ -12,12 +7,17 @@ import io.horizontalsystems.marketkit.models.CoinCategory
 import io.horizontalsystems.marketkit.models.CoinInvestment
 import io.horizontalsystems.marketkit.models.CoinTreasury
 import io.horizontalsystems.marketkit.models.FullCoin
+import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.sorting.FullCoinSortContext
+import io.horizontalsystems.walletkit.core.sorting.SortCriterion
+import io.horizontalsystems.walletkit.core.sorting.sortedByCriteria
+import io.horizontalsystems.walletkit.modules.market.topplatforms.Platform
 import kotlinx.coroutines.CancellationException
-import java.math.BigInteger
 import kotlinx.coroutines.delay
-import java.util.Optional
 import kotlinx.coroutines.flow.Flow
 import timber.log.Timber
+import java.math.BigInteger
+import java.util.Optional
 
 val <T> Optional<T>.orNull: T?
     get() = when {

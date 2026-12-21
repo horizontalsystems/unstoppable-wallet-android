@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.entities
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.factories.uriScheme
 import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
 import io.horizontalsystems.walletkit.core.supported
 import io.horizontalsystems.walletkit.serializers.BigDecimalSerializer
-import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.serialization.Serializable
 import java.math.BigDecimal
 

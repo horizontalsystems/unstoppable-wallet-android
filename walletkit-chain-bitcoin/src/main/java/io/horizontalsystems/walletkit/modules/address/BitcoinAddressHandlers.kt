@@ -1,7 +1,5 @@
 package io.horizontalsystems.walletkit.modules.address
 
-import io.horizontalsystems.walletkit.entities.Address
-import io.horizontalsystems.walletkit.entities.BitcoinAddress
 import io.horizontalsystems.bitcoincore.core.purpose
 import io.horizontalsystems.bitcoincore.network.Network
 import io.horizontalsystems.bitcoincore.transactions.scripts.ScriptType
@@ -11,6 +9,8 @@ import io.horizontalsystems.bitcoincore.utils.SegwitAddressConverter
 import io.horizontalsystems.hdwalletkit.HDWallet
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.entities.Address
+import io.horizontalsystems.walletkit.entities.BitcoinAddress
 
 internal val ScriptType.derivation: TokenType.Derivation
     get() = when (this.purpose!!) {

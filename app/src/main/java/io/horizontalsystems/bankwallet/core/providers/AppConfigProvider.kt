@@ -2,11 +2,11 @@ package io.horizontalsystems.bankwallet.core.providers
 
 import io.horizontalsystems.bankwallet.BuildConfig
 import io.horizontalsystems.bankwallet.R
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.walletkit.core.order
 import io.horizontalsystems.walletkit.core.providers.IAppConfigProvider
 import io.horizontalsystems.walletkit.entities.Currency
-import io.horizontalsystems.marketkit.models.BlockchainType
 import java.math.BigDecimal
 
 class AppConfigProvider(localStorage: ILocalStorage) : IAppConfigProvider {

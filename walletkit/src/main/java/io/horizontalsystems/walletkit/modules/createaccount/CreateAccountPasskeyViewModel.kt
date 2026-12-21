@@ -3,6 +3,8 @@ package io.horizontalsystems.walletkit.modules.createaccount
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.hdwalletkit.Language
+import io.horizontalsystems.hdwalletkit.Mnemonic
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.IAccountFactory
 import io.horizontalsystems.walletkit.core.IAccountManager
@@ -12,8 +14,6 @@ import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.normalizeNFKD
-import io.horizontalsystems.hdwalletkit.Language
-import io.horizontalsystems.hdwalletkit.Mnemonic
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 

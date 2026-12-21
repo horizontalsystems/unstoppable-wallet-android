@@ -2,10 +2,9 @@ package io.horizontalsystems.walletkit.modules.xrpnetwork
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import io.horizontalsystems.walletkit.chain.xrp.XrpChainPlugin
-import io.horizontalsystems.walletkit.core.App
-import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.chain.xrp.XrpChainPlugin
+import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 
 object XrpNetworkModule {
 

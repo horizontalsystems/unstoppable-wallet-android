@@ -1,7 +1,7 @@
 package io.horizontalsystems.walletkit.modules.multiswap.history
 
-import io.horizontalsystems.walletkit.core.managers.APIClient
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.core.managers.APIClient
 import retrofit2.http.GET
 import retrofit2.http.Query
 import java.math.BigDecimal

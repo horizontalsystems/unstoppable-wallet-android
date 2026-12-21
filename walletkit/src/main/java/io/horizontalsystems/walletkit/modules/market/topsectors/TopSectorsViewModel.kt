@@ -3,6 +3,8 @@ package io.horizontalsystems.walletkit.modules.market.topsectors
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.CoinCategory
+import io.horizontalsystems.marketkit.models.FullCoin
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.IAppNumberFormatter
 import io.horizontalsystems.walletkit.core.ViewModelUiState
@@ -18,8 +20,6 @@ import io.horizontalsystems.walletkit.modules.market.TimeDuration
 import io.horizontalsystems.walletkit.modules.market.Value
 import io.horizontalsystems.walletkit.modules.market.sortedByDescendingNullLast
 import io.horizontalsystems.walletkit.modules.market.sortedByNullLast
-import io.horizontalsystems.marketkit.models.CoinCategory
-import io.horizontalsystems.marketkit.models.FullCoin
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay

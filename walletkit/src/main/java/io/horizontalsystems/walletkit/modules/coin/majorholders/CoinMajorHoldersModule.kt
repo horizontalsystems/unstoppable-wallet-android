@@ -2,13 +2,13 @@ package io.horizontalsystems.walletkit.modules.coin.majorholders
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.ViewState
 import io.horizontalsystems.walletkit.modules.coin.CoinViewFactory
 import io.horizontalsystems.walletkit.modules.coin.MajorHolderItem
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.components.StackBarSlice
-import io.horizontalsystems.marketkit.models.Blockchain
 
 object CoinMajorHoldersModule {
     class Factory(private val coinUid: String, private val blockchain: Blockchain) : ViewModelProvider.Factory {

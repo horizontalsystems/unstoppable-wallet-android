@@ -1,6 +1,8 @@
 package io.horizontalsystems.walletkit.modules.managewallets
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.Clearable
 import io.horizontalsystems.walletkit.core.ViewModelUiState
@@ -15,8 +17,6 @@ import io.horizontalsystems.walletkit.core.title
 import io.horizontalsystems.walletkit.modules.market.ImageSource
 import io.horizontalsystems.walletkit.modules.restoreaccount.restoreblockchains.CoinViewItem
 import io.horizontalsystems.walletkit.modules.tokenselect.SelectChainTab
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.Token
 import kotlinx.coroutines.launch
 
 class ManageWalletsViewModel(

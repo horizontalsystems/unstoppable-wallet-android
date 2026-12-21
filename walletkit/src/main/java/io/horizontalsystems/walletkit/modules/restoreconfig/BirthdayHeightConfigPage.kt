@@ -1,12 +1,12 @@
 package io.horizontalsystems.walletkit.modules.restoreconfig
 
 import androidx.compose.runtime.Composable
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.modules.enablecoin.restoresettings.BirthdayHeightConfig
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.nav3.LocalResultEventBus
 import io.horizontalsystems.walletkit.modules.nav3.ResultEventBus
-import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.serialization.Serializable
 
 @Serializable

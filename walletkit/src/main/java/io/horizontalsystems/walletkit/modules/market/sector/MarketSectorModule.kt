@@ -2,12 +2,12 @@ package io.horizontalsystems.walletkit.modules.market.sector
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.CoinCategory
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.modules.chart.ChartCurrencyValueFormatterShortened
 import io.horizontalsystems.walletkit.modules.chart.ChartModule
 import io.horizontalsystems.walletkit.modules.chart.ChartViewModel
 import io.horizontalsystems.walletkit.modules.market.TopMarket
-import io.horizontalsystems.marketkit.models.CoinCategory
 
 object MarketSectorModule {
 

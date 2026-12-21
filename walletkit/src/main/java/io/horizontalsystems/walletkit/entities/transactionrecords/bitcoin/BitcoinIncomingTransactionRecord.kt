@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.modules.transactions.TransactionLockInfo
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
-import io.horizontalsystems.marketkit.models.Token
 import java.math.BigDecimal
 
 class BitcoinIncomingTransactionRecord(

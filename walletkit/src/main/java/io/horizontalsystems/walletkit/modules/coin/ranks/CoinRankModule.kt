@@ -2,14 +2,14 @@ package io.horizontalsystems.walletkit.modules.coin.ranks
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.RankMultiValue
+import io.horizontalsystems.marketkit.models.RankValue
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.entities.ViewState
 import io.horizontalsystems.walletkit.modules.coin.analytics.CoinAnalyticsModule
 import io.horizontalsystems.walletkit.modules.market.MarketModule
 import io.horizontalsystems.walletkit.modules.market.TimeDuration
 import io.horizontalsystems.walletkit.ui.compose.Select
-import io.horizontalsystems.marketkit.models.RankMultiValue
-import io.horizontalsystems.marketkit.models.RankValue
 
 object CoinRankModule {
     class Factory(private val rankType: CoinAnalyticsModule.RankType) : ViewModelProvider.Factory {

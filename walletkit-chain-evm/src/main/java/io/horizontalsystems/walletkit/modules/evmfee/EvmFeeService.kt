@@ -1,11 +1,11 @@
 package io.horizontalsystems.walletkit.modules.evmfee
 
-import io.horizontalsystems.walletkit.core.EvmError
-import io.horizontalsystems.walletkit.core.convertedError
-import io.horizontalsystems.walletkit.entities.DataState
 import io.horizontalsystems.ethereumkit.core.EthereumKit
 import io.horizontalsystems.ethereumkit.models.GasPrice
 import io.horizontalsystems.ethereumkit.models.TransactionData
+import io.horizontalsystems.walletkit.core.EvmError
+import io.horizontalsystems.walletkit.core.convertedError
+import io.horizontalsystems.walletkit.entities.DataState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

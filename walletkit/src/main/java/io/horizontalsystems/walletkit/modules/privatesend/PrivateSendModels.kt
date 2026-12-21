@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.modules.privatesend
 
 import io.horizontalsystems.bitcoincore.storage.UnspentOutputInfo
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.entities.TransactionDataSortMode
 import io.horizontalsystems.walletkit.modules.multiswap.providers.USwapProvider
 import io.horizontalsystems.walletkit.modules.multiswap.providers.UnstoppableAPI
-import io.horizontalsystems.marketkit.models.Token
 import java.math.BigDecimal
 
 /**

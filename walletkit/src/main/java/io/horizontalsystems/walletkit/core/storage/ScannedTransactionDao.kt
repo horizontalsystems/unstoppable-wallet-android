@@ -4,9 +4,9 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.entities.ScannedTransaction
 import io.horizontalsystems.walletkit.entities.SpamScanState
-import io.horizontalsystems.marketkit.models.BlockchainType
 
 @Dao
 interface ScannedTransactionDao {

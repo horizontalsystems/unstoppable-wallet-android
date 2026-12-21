@@ -33,6 +33,8 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import io.horizontalsystems.dapp.core.DAppManager
+import io.horizontalsystems.dapp.core.HSDAppEvent
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.providers.Translator
@@ -42,16 +44,14 @@ import io.horizontalsystems.walletkit.modules.keystore.KeyStoreActivity
 import io.horizontalsystems.walletkit.modules.main.MainActivityViewModel
 import io.horizontalsystems.walletkit.modules.main.MainActivityViewModel.Factory
 import io.horizontalsystems.walletkit.modules.main.MainModule
-import io.horizontalsystems.walletkit.modules.main.MarketDeepLinks
 import io.horizontalsystems.walletkit.modules.main.MainScreenValidationError
+import io.horizontalsystems.walletkit.modules.main.MarketDeepLinks
 import io.horizontalsystems.walletkit.modules.pin.ui.PinUnlock
 import io.horizontalsystems.walletkit.modules.walletconnect.WCAccountTypeNotSupportedSheet
 import io.horizontalsystems.walletkit.modules.walletconnect.WCErrorNoAccountSheet
 import io.horizontalsystems.walletkit.modules.walletconnect.WCManager
 import io.horizontalsystems.walletkit.modules.walletconnect.request.WCRequestSheet
 import io.horizontalsystems.walletkit.modules.walletconnect.session.WCSessionSheet
-import io.horizontalsystems.dapp.core.DAppManager
-import io.horizontalsystems.dapp.core.HSDAppEvent
 
 @Composable
 fun Nav3(entryPage: HSPage) {

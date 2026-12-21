@@ -1,5 +1,10 @@
 package io.horizontalsystems.walletkit.core.adapters
 
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.tronkit.TronKit.SyncState
+import io.horizontalsystems.tronkit.models.Address
+import io.horizontalsystems.tronkit.models.TriggerSmartContract
+import io.horizontalsystems.tronkit.transaction.Fee
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.BalanceData
 import io.horizontalsystems.walletkit.core.ICoinManager
@@ -7,11 +12,6 @@ import io.horizontalsystems.walletkit.core.managers.EvmLabelManager
 import io.horizontalsystems.walletkit.core.managers.TronKitWrapper
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.entities.transactionrecords.tron.TronTransactionRecord
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.tronkit.TronKit.SyncState
-import io.horizontalsystems.tronkit.models.Address
-import io.horizontalsystems.tronkit.models.TriggerSmartContract
-import io.horizontalsystems.tronkit.transaction.Fee
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map

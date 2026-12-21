@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.core.factories
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
-import io.horizontalsystems.marketkit.models.Token
 
 object AddressValidatorFactory {
 

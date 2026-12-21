@@ -2,6 +2,7 @@ package io.horizontalsystems.walletkit.modules.market
 
 import android.util.Log
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.marketkit.models.MarketGlobal
 import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.walletkit.core.IMarketStorage
 import io.horizontalsystems.walletkit.core.ViewModelUiState
@@ -9,7 +10,6 @@ import io.horizontalsystems.walletkit.core.managers.CurrencyManager
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.entities.LaunchPage
 import io.horizontalsystems.walletkit.modules.market.MarketModule.Tab
-import io.horizontalsystems.marketkit.models.MarketGlobal
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 

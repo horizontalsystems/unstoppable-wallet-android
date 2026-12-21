@@ -1,9 +1,9 @@
 package io.horizontalsystems.walletkit.modules.manageaccount.showmonerokey
 
+import io.horizontalsystems.monerokit.MoneroKit
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.adapters.toMoneroSeed
 import io.horizontalsystems.walletkit.entities.Account
-import io.horizontalsystems.monerokit.MoneroKit
 import kotlinx.serialization.Serializable
 
 object ShowMoneroKeyModule {

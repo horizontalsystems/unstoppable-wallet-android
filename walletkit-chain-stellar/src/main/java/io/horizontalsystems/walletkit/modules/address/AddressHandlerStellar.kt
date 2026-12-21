@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.modules.address
 
-import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.stellarkit.StellarKit
+import io.horizontalsystems.walletkit.entities.Address
 
 class AddressHandlerStellar : IAddressHandler {
     override val blockchainType = BlockchainType.Stellar

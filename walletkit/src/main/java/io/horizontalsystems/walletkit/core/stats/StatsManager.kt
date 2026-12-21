@@ -1,6 +1,8 @@
 package io.horizontalsystems.walletkit.core.stats
 
 import com.google.gson.Gson
+import io.horizontalsystems.hdwalletkit.HDExtendedKey
+import io.horizontalsystems.marketkit.models.HsTimePeriod
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.BackgroundManagerState
@@ -30,15 +32,13 @@ import io.horizontalsystems.walletkit.modules.settings.appearance.PriceChangeInt
 import io.horizontalsystems.walletkit.modules.theme.ThemeType
 import io.horizontalsystems.walletkit.modules.transactionInfo.options.SpeedUpCancelType
 import io.horizontalsystems.walletkit.modules.transactions.ActivityTab
-import io.horizontalsystems.hdwalletkit.HDExtendedKey
-import io.horizontalsystems.marketkit.models.HsTimePeriod
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import java.time.Instant
 import java.util.concurrent.Executors
 

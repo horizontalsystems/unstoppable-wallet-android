@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.entities
 
-import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.marketkit.models.Coin
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.core.App
 import java.math.BigDecimal
 import java.math.BigInteger
 

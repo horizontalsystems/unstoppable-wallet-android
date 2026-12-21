@@ -1,15 +1,15 @@
 package io.horizontalsystems.walletkit.core.managers
 
 import com.google.gson.annotations.SerializedName
-import io.horizontalsystems.walletkit.R
-import io.horizontalsystems.walletkit.core.IRestoreSettingsStorage
-import io.horizontalsystems.walletkit.core.providers.Translator
-import io.horizontalsystems.walletkit.entities.Account
-import io.horizontalsystems.walletkit.entities.RestoreSettingRecord
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.IRestoreSettingsStorage
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
+import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.core.restoreSettingTypes
+import io.horizontalsystems.walletkit.entities.Account
+import io.horizontalsystems.walletkit.entities.RestoreSettingRecord
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow

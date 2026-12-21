@@ -4,6 +4,7 @@ import io.horizontalsystems.chartview.ChartViewType
 import io.horizontalsystems.chartview.models.ChartPoint
 import io.horizontalsystems.chartview.models.ChartVolume
 import io.horizontalsystems.chartview.models.ChartVolumeType
+import io.horizontalsystems.marketkit.models.HsTimePeriod
 import io.horizontalsystems.walletkit.core.managers.CurrencyManager
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.core.stats.StatEvent
@@ -13,7 +14,6 @@ import io.horizontalsystems.walletkit.core.stats.statPeriod
 import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.walletkit.modules.chart.AbstractChartService
 import io.horizontalsystems.walletkit.modules.chart.ChartPointsWrapper
-import io.horizontalsystems.marketkit.models.HsTimePeriod
 import java.math.BigDecimal
 
 class VaultChartService(

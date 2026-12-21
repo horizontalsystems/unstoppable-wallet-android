@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.ethereumkit.models.GasPrice
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ethereum.EvmCoinService
@@ -19,7 +20,6 @@ import io.horizontalsystems.walletkit.modules.evmfee.GasPriceInfo
 import io.horizontalsystems.walletkit.modules.evmfee.IEvmFeeService
 import io.horizontalsystems.walletkit.modules.evmfee.Transaction
 import io.horizontalsystems.walletkit.modules.fee.FeeItem
-import io.horizontalsystems.ethereumkit.models.GasPrice
 import kotlinx.coroutines.launch
 
 class Eip1559FeeSettingsViewModel(

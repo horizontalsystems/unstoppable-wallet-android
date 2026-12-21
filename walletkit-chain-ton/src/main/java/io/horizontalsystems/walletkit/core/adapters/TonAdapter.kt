@@ -1,18 +1,12 @@
 package io.horizontalsystems.walletkit.core.adapters
 
+import io.horizontalsystems.tonkit.FriendlyAddress
+import io.horizontalsystems.tonkit.core.TonKit.SendAmount
+import io.horizontalsystems.tonkit.models.Account
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.BalanceData
 import io.horizontalsystems.walletkit.core.managers.TonKitWrapper
 import io.horizontalsystems.walletkit.core.managers.toAdapterState
-import io.horizontalsystems.walletkit.entities.TransactionValue
-import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
-import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
-import io.horizontalsystems.walletkit.modules.transactions.TransactionStatus
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.tonkit.FriendlyAddress
-import io.horizontalsystems.tonkit.core.TonKit.SendAmount
-import io.horizontalsystems.tonkit.models.Account
-import io.horizontalsystems.tonkit.models.Event
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -21,7 +15,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
-import kotlin.math.absoluteValue
 
 class TonAdapter(tonKitWrapper: TonKitWrapper) : BaseTonAdapter(tonKitWrapper, 9) {
 

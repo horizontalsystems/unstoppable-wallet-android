@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.crosspay
 
 import com.google.gson.Gson
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.modules.multiswap.providers.IMultiSwapProvider
 import io.horizontalsystems.walletkit.modules.multiswap.providers.MultiSwapProviderRegistry
 import io.horizontalsystems.walletkit.modules.multiswap.providers.SwapProviderIds
@@ -9,8 +10,6 @@ import io.horizontalsystems.walletkit.modules.multiswap.providers.USwapAssetMapp
 import io.horizontalsystems.walletkit.modules.multiswap.providers.USwapProvider
 import io.horizontalsystems.walletkit.modules.multiswap.providers.UnstoppableAPI
 import io.horizontalsystems.walletkit.modules.privatesend.PrivateSendManager
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.marketkit.models.Token
 import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
 import java.math.BigDecimal

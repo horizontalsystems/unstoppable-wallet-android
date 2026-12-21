@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.chain.zcash
 
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.entities.Address
 import io.horizontalsystems.walletkit.modules.address.IAddressHandler
-import io.horizontalsystems.marketkit.models.BlockchainType
 import timber.log.Timber
 
 class AddressHandlerZcash : IAddressHandler {

@@ -1,10 +1,10 @@
 package io.horizontalsystems.walletkit.modules.market.posts
 
+import io.horizontalsystems.marketkit.models.Post
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.entities.DataState
-import io.horizontalsystems.marketkit.models.Post
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

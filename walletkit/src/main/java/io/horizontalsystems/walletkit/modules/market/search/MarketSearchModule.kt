@@ -2,9 +2,9 @@ package io.horizontalsystems.walletkit.modules.market.search
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.marketkit.models.CoinCategory
 import io.horizontalsystems.marketkit.models.FullCoin
+import io.horizontalsystems.walletkit.core.App
 import java.math.BigDecimal
 import javax.annotation.concurrent.Immutable
 

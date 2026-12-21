@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.market.metricspage
 
 import io.horizontalsystems.chartview.ChartViewType
+import io.horizontalsystems.marketkit.models.HsTimePeriod
 import io.horizontalsystems.walletkit.core.managers.CurrencyManager
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.stat
@@ -11,7 +12,6 @@ import io.horizontalsystems.walletkit.modules.chart.AbstractChartService
 import io.horizontalsystems.walletkit.modules.chart.ChartPointsWrapper
 import io.horizontalsystems.walletkit.modules.market.tvl.GlobalMarketRepository
 import io.horizontalsystems.walletkit.modules.metricchart.MetricsType
-import io.horizontalsystems.marketkit.models.HsTimePeriod
 
 class MetricsPageChartService(
     override val currencyManager: CurrencyManager,

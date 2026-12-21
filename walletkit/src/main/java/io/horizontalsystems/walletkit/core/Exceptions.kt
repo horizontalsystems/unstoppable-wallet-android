@@ -2,10 +2,10 @@ package io.horizontalsystems.walletkit.core
 
 import androidx.compose.runtime.Composable
 import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.address.EvmAddressValidator
 import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.walletkit.core.address.EvmAddressValidator
 
 interface ICaution {
     fun toCautionViewItem(): CautionViewItem

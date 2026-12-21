@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.core.managers
 
-import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.subscriptions.core.TradeSignals
 import io.horizontalsystems.subscriptions.core.UserSubscriptionManager
+import io.horizontalsystems.walletkit.core.ILocalStorage
 
 class SignalsControlManager(
     private val localStorage: ILocalStorage,

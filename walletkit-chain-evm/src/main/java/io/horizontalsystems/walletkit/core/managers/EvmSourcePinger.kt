@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.core.managers
 
 import com.google.gson.JsonParser
-import io.horizontalsystems.walletkit.entities.EvmSyncSource
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.entities.EvmSyncSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

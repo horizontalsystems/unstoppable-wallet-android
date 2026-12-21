@@ -2,10 +2,9 @@ package io.horizontalsystems.walletkit.modules.solananetwork
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.chain.solana.SolanaChainPlugin
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.walletkit.core.App
 
 object SolanaNetworkModule {
 

@@ -1,13 +1,13 @@
 package io.horizontalsystems.walletkit.modules.receive.viewmodels
 
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.core.ServiceState
 import io.horizontalsystems.walletkit.core.chainId
 import io.horizontalsystems.walletkit.core.factories.uriScheme
 import io.horizontalsystems.walletkit.core.isEvm
 import io.horizontalsystems.walletkit.core.utils.AddressUriParser
 import io.horizontalsystems.walletkit.entities.AddressUri
-import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenType
 import java.math.BigDecimal
 
 class AddressUriService(val token: Token) : ServiceState<AddressUriService.State>() {

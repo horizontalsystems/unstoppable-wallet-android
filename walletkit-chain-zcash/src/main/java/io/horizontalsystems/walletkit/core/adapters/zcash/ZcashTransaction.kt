@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.core.adapters.zcash
 
-import io.horizontalsystems.walletkit.entities.transactionrecords.zcash.ShieldDirection
 import cash.z.ecc.android.sdk.model.AccountUuid
 import cash.z.ecc.android.sdk.model.FirstClassByteArray
 import cash.z.ecc.android.sdk.model.TransactionOutput
@@ -9,6 +8,7 @@ import cash.z.ecc.android.sdk.model.TransactionPool
 import cash.z.ecc.android.sdk.model.TransactionRecipient
 import cash.z.ecc.android.sdk.model.TransactionState
 import cash.z.ecc.android.sdk.model.Zatoshi
+import io.horizontalsystems.walletkit.entities.transactionrecords.zcash.ShieldDirection
 import java.util.Date
 
 class ZcashTransaction : Comparable<ZcashTransaction> {

@@ -4,8 +4,8 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import io.horizontalsystems.walletkit.core.managers.PoisoningScorer
 import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.walletkit.core.managers.PoisoningScorer
 
 @Entity(
     indices = [Index(value = ["address", "spamScore"])]

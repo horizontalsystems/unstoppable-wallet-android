@@ -1,8 +1,11 @@
 package io.horizontalsystems.walletkit.modules.watchaddress
 
 import androidx.lifecycle.viewModelScope
+import io.horizontalsystems.hdwalletkit.HDExtendedKey
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.ViewModelUiState
+import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
@@ -15,9 +18,6 @@ import io.horizontalsystems.walletkit.entities.DataState
 import io.horizontalsystems.walletkit.entities.MoneroWatchAddress
 import io.horizontalsystems.walletkit.entities.tokenType
 import io.horizontalsystems.walletkit.modules.address.AddressParserChain
-import io.horizontalsystems.hdwalletkit.HDExtendedKey
-import io.horizontalsystems.marketkit.models.BlockchainType
-import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

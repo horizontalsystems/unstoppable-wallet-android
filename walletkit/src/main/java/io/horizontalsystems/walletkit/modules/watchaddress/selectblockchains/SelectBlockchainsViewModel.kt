@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.modules.watchaddress.selectblockchains
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.alternativeImageUrl
@@ -14,7 +15,6 @@ import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.modules.market.ImageSource
 import io.horizontalsystems.walletkit.modules.restoreaccount.restoreblockchains.CoinViewItem
 import io.horizontalsystems.walletkit.modules.watchaddress.WatchAddressService
-import io.horizontalsystems.marketkit.models.Token
 
 class SelectBlockchainsViewModel(
     private val accountType: AccountType,

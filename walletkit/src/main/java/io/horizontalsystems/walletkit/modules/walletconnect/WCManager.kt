@@ -2,6 +2,9 @@ package io.horizontalsystems.walletkit.modules.walletconnect
 
 import android.net.Uri
 import android.util.Log
+import io.horizontalsystems.dapp.core.DAppManager
+import io.horizontalsystems.dapp.core.HSDAppNamespaceSession
+import io.horizontalsystems.dapp.core.HSDAppRequest
 import io.horizontalsystems.walletkit.IPinComponent
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.entities.Account
@@ -9,9 +12,6 @@ import io.horizontalsystems.walletkit.modules.walletconnect.handler.IWCHandler
 import io.horizontalsystems.walletkit.modules.walletconnect.handler.MethodData
 import io.horizontalsystems.walletkit.modules.walletconnect.request.AbstractWCAction
 import io.horizontalsystems.walletkit.modules.walletconnect.session.ValidationError
-import io.horizontalsystems.dapp.core.DAppManager
-import io.horizontalsystems.dapp.core.HSDAppNamespaceSession
-import io.horizontalsystems.dapp.core.HSDAppRequest
 
 class WCManager(
     private val accountManager: IAccountManager,

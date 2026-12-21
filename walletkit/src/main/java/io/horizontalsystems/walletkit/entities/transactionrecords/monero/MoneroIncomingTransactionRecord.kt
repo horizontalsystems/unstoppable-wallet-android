@@ -1,8 +1,8 @@
 package io.horizontalsystems.walletkit.entities.transactionrecords.monero
 
+import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
-import io.horizontalsystems.marketkit.models.Token
 import java.math.BigDecimal
 
 class MoneroIncomingTransactionRecord(

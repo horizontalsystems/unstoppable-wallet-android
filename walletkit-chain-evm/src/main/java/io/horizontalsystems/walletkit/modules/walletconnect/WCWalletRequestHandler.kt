@@ -3,10 +3,10 @@ package io.horizontalsystems.walletkit.modules.walletconnect
 import android.util.Log
 import com.google.gson.Gson
 import com.google.gson.JsonParser
-import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
 import io.horizontalsystems.dapp.core.DAppManager
 import io.horizontalsystems.dapp.core.HSDAppRequest
 import io.horizontalsystems.ethereumkit.core.hexStringToIntOrNull
+import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
 
 class WCWalletRequestHandler(
     private val evmBlockchainManager: EvmBlockchainManager

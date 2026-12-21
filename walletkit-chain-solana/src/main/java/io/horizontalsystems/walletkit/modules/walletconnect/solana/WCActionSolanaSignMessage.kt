@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.walletconnect.solana
 
 import com.google.gson.GsonBuilder
+import io.horizontalsystems.solanakit.Signer
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.providers.Translator
@@ -10,7 +11,6 @@ import io.horizontalsystems.walletkit.modules.sendevmtransaction.ViewItem
 import io.horizontalsystems.walletkit.modules.walletconnect.request.AbstractWCAction
 import io.horizontalsystems.walletkit.modules.walletconnect.request.WCActionState
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.solanakit.Signer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

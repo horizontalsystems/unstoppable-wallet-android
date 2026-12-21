@@ -2,7 +2,6 @@ package io.horizontalsystems.walletkit.modules.transactions
 
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -70,8 +69,8 @@ import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.TransactionIcon
 import io.horizontalsystems.walletkit.uiv3.components.TransactionIconState
-import io.horizontalsystems.walletkit.uiv3.components.pulsingTextColor
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellPrimary
+import io.horizontalsystems.walletkit.uiv3.components.pulsingTextColor
 import kotlinx.coroutines.delay
 
 private const val SlideDurationMillis = 300L

@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import coil.compose.rememberAsyncImagePainter
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
+import io.horizontalsystems.marketkit.models.Analytics.TechnicalAdvice.Advice
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.modules.market.MarketDataValue
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellLeftImage
@@ -20,7 +21,6 @@ import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.HSString
 import io.horizontalsystems.walletkit.uiv3.components.cell.ImageType
 import io.horizontalsystems.walletkit.uiv3.components.cell.hs
-import io.horizontalsystems.marketkit.models.Analytics.TechnicalAdvice.Advice
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
