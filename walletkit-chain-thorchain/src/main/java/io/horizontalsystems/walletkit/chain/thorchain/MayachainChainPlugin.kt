@@ -29,6 +29,7 @@ import io.horizontalsystems.walletkit.core.chain.SendMemoSupport
 import io.horizontalsystems.walletkit.modules.memo.MemoVisibility
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.thorchainkit.ThorchainKit
 import io.horizontalsystems.thorchainkit.network.Network
 import kotlinx.coroutines.flow.Flow
 
@@ -83,9 +84,10 @@ class MayachainChainPlugin : ChainPlugin {
             else -> null
         }
 
-    // Mayachain keeps no per-account store of its own — balances and history come from the API on
-    // demand — so there is nothing to delete when an account is removed.
-    override fun clearAccountData(accountId: String) = Unit
+    // the kit's database for the account: balances and history with its memos (checklist ACC-3)
+    override fun clearAccountData(accountId: String) {
+        ThorchainKit.clear(App.instance, Network.MayaMainnet, accountId)
+    }
 
     override fun createTransactionsAdapter(source: TransactionSource): ITransactionsAdapter? {
         val baseToken = App.coinManager.getToken(TokenQuery(BlockchainType.Mayachain, TokenType.Native)) ?: return null

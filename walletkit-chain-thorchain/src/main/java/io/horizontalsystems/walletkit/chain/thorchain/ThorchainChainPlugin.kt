@@ -38,6 +38,7 @@ import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.thorchainkit.models.Asset as ThorAsset
 import io.horizontalsystems.thorchainkit.models.ThorchainAssetResolver
+import io.horizontalsystems.thorchainkit.ThorchainKit
 import io.horizontalsystems.thorchainkit.network.Network
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -94,9 +95,10 @@ class ThorchainChainPlugin : ChainPlugin {
             else -> null
         }
 
-    // Balances and history come from the API on demand. The one thing kept per account is the
-    // set of nodes the user hid on the Bonding page (checklist ACC-3).
+    // What is kept per account: the kit's database (balances, bonds, history with its memos)
+    // and the set of nodes the user hid on the Bonding page (checklist ACC-3).
     override fun clearAccountData(accountId: String) {
+        ThorchainKit.clear(App.instance, Network.Mainnet, accountId)
         App.localStorage.setThorchainHiddenNodes(accountId, emptySet())
     }
 
