@@ -1986,7 +1986,6 @@
     <string name="Thorchain_Bond_BondMore">Añadir al bond</string>
     <string name="Thorchain_Bond_Node">Nodo</string>
     <string name="Thorchain_Bond_EnterNode">Introducir dirección del nodo</string>
-    <string name="Thorchain_Bond_NodeInfo">%1$s · comisión del operador %2$s%%</string>
     <string name="Thorchain_Bond_Error_NotANode">Esta dirección no es un nodo de THORChain.</string>
     <string name="Thorchain_Bond_Error_NodeUnavailable">No se pudo cargar el nodo. Comprueba tu conexión e inténtalo de nuevo.</string>
     <string name="Thorchain_Bond_Error_NotWhitelisted">El operador del nodo no ha añadido tu dirección como proveedor de bond. Pídele que la añada antes de hacer bond.</string>
@@ -2021,7 +2020,12 @@
     <string name="Thorchain_Bond_Nodes_Description">Nodos cuyos operadores aceptan proveedores de bond, según la lista de RUNEBond. Pide a un operador que añada tu dirección a su whitelist y haz bond cuando te apruebe.</string>
     <string name="Thorchain_Bond_Nodes_Item">Comisión %1$s%% · mín. %2$s</string>
     <string name="Thorchain_Bond_Nodes_Error">No se pudo cargar la lista de nodos.</string>
-    <string name="Thorchain_Bond_Node_Status">Estado</string>
+    <string name="Thorchain_Bond_Node_Status">Estado del nodo</string>
+    <string name="Thorchain_Bond_Status_Active">Activo</string>
+    <string name="Thorchain_Bond_Status_NotActive">Inactivo</string>
+    <string name="Thorchain_Bond_Status_Activating">Activándose</string>
+    <string name="Thorchain_Bond_Status_Disabled">Desactivado</string>
+    <string name="Thorchain_Bond_Status_Unknown">Desconocido</string>
     <string name="Thorchain_Bond_Node_OperatorFee">Comisión del operador</string>
     <string name="Thorchain_Bond_Node_MinBond">Bond mínimo</string>
     <string name="Thorchain_Bond_Node_TotalBond">Bond total</string>

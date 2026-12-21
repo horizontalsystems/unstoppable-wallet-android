@@ -1997,7 +1997,6 @@
     <string name="Thorchain_Bond_BondMore">Ajouter au bond</string>
     <string name="Thorchain_Bond_Node">Nœud</string>
     <string name="Thorchain_Bond_EnterNode">Saisir l\'adresse du nœud</string>
-    <string name="Thorchain_Bond_NodeInfo">%1$s · frais d\'opérateur %2$s%%</string>
     <string name="Thorchain_Bond_Error_NotANode">Cette adresse n\'est pas un nœud THORChain.</string>
     <string name="Thorchain_Bond_Error_NodeUnavailable">Impossible de charger le nœud. Vérifiez votre connexion et réessayez.</string>
     <string name="Thorchain_Bond_Error_NotWhitelisted">L\'opérateur du nœud n\'a pas ajouté votre adresse comme fournisseur de bond. Demandez-lui de l\'ajouter avant de déposer un bond.</string>
@@ -2032,7 +2031,12 @@
     <string name="Thorchain_Bond_Nodes_Description">Nœuds dont les opérateurs acceptent des fournisseurs de bond, tels que listés sur RUNEBond. Demandez à un opérateur d\'ajouter votre adresse à sa whitelist, puis déposez un bond une fois approuvé.</string>
     <string name="Thorchain_Bond_Nodes_Item">Frais %1$s%% · min. %2$s</string>
     <string name="Thorchain_Bond_Nodes_Error">Impossible de charger la liste des nœuds.</string>
-    <string name="Thorchain_Bond_Node_Status">Statut</string>
+    <string name="Thorchain_Bond_Node_Status">Statut du nœud</string>
+    <string name="Thorchain_Bond_Status_Active">Actif</string>
+    <string name="Thorchain_Bond_Status_NotActive">Inactif</string>
+    <string name="Thorchain_Bond_Status_Activating">En activation</string>
+    <string name="Thorchain_Bond_Status_Disabled">Désactivé</string>
+    <string name="Thorchain_Bond_Status_Unknown">Inconnu</string>
     <string name="Thorchain_Bond_Node_OperatorFee">Frais d\'opérateur</string>
     <string name="Thorchain_Bond_Node_MinBond">Bond minimum</string>
     <string name="Thorchain_Bond_Node_TotalBond">Bond total</string>

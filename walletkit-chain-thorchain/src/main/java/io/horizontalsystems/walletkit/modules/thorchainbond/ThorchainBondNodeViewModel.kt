@@ -7,6 +7,7 @@ import io.horizontalsystems.walletkit.core.adapters.ThorchainAdapter
 import io.horizontalsystems.walletkit.core.adapters.ThorchainNode
 import io.horizontalsystems.walletkit.core.providers.RunebondNode
 import io.horizontalsystems.walletkit.core.providers.RunebondProvider
+import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.core.providers.WhitelistRequest
 import io.horizontalsystems.walletkit.entities.ViewState
 import io.horizontalsystems.walletkit.entities.Wallet
@@ -57,7 +58,7 @@ class ThorchainBondNodeViewModel(
             minBond = listing?.minBond?.let(::formatted),
             targetTotalBond = listing?.targetTotalBond?.let(::formatted),
             totalBond = node?.totalBond?.let(::formatted),
-            status = node?.status?.name,
+            status = node?.status?.let { Translator.getString(it.title) },
             action = action(node),
             intendedBond = request?.takeIf { it.status == WhitelistRequest.Status.Approved }?.intendedBond,
         )

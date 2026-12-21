@@ -1985,7 +1985,6 @@
     <string name="Thorchain_Bond_BondMore">باند بیشتر</string>
     <string name="Thorchain_Bond_Node">نود</string>
     <string name="Thorchain_Bond_EnterNode">آدرس نود را وارد کنید</string>
-    <string name="Thorchain_Bond_NodeInfo">%1$s · کارمزد اپراتور %2$s%%</string>
     <string name="Thorchain_Bond_Error_NotANode">این آدرس یک نود THORChain نیست.</string>
     <string name="Thorchain_Bond_Error_NodeUnavailable">بارگیری نود ممکن نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="Thorchain_Bond_Error_NotWhitelisted">اپراتور نود آدرس شما را به‌عنوان تأمین‌کنندهٔ باند اضافه نکرده است. پیش از باند کردن از اپراتور بخواهید آن را اضافه کند.</string>
@@ -2020,7 +2019,12 @@
     <string name="Thorchain_Bond_Nodes_Description">نودهایی که اپراتورهایشان تأمین‌کنندهٔ باند می‌پذیرند، طبق فهرست RUNEBond. از اپراتور بخواهید آدرس شما را به وایت‌لیست اضافه کند و پس از تأیید باند کنید.</string>
     <string name="Thorchain_Bond_Nodes_Item">کارمزد %1$s%% · حداقل %2$s</string>
     <string name="Thorchain_Bond_Nodes_Error">فهرست نودها بارگیری نشد.</string>
-    <string name="Thorchain_Bond_Node_Status">وضعیت</string>
+    <string name="Thorchain_Bond_Node_Status">وضعیت نود</string>
+    <string name="Thorchain_Bond_Status_Active">فعال</string>
+    <string name="Thorchain_Bond_Status_NotActive">غیرفعال</string>
+    <string name="Thorchain_Bond_Status_Activating">در حال فعال‌شدن</string>
+    <string name="Thorchain_Bond_Status_Disabled">غیرفعال‌شده</string>
+    <string name="Thorchain_Bond_Status_Unknown">نامشخص</string>
     <string name="Thorchain_Bond_Node_OperatorFee">کارمزد اپراتور</string>
     <string name="Thorchain_Bond_Node_MinBond">حداقل باند</string>
     <string name="Thorchain_Bond_Node_TotalBond">مجموع باند</string>

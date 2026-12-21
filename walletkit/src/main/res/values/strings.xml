@@ -2351,7 +2351,6 @@
     <string name="Thorchain_Bond_BondMore">Bond More</string>
     <string name="Thorchain_Bond_Node">Node</string>
     <string name="Thorchain_Bond_EnterNode">Enter Node Address</string>
-    <string name="Thorchain_Bond_NodeInfo">%1$s · operator fee %2$s%%</string>
     <string name="Thorchain_Bond_Error_NotANode">This address is not a THORChain node.</string>
     <string name="Thorchain_Bond_Error_NodeUnavailable">Could not load the node. Check your connection and try again.</string>
     <string name="Thorchain_Bond_Error_NotWhitelisted">The node operator has not added your address as a bond provider. Ask the operator to add it before bonding.</string>
@@ -2386,7 +2385,12 @@
     <string name="Thorchain_Bond_Nodes_Description">Nodes whose operators accept bond providers, as listed on RUNEBond. Ask an operator to whitelist your address, then bond once you are approved.</string>
     <string name="Thorchain_Bond_Nodes_Item">Fee %1$s%% · min. %2$s</string>
     <string name="Thorchain_Bond_Nodes_Error">Could not load the node list.</string>
-    <string name="Thorchain_Bond_Node_Status">Status</string>
+    <string name="Thorchain_Bond_Node_Status">Node Status</string>
+    <string name="Thorchain_Bond_Status_Active">Active</string>
+    <string name="Thorchain_Bond_Status_NotActive">Not active</string>
+    <string name="Thorchain_Bond_Status_Activating">Activating</string>
+    <string name="Thorchain_Bond_Status_Disabled">Disabled</string>
+    <string name="Thorchain_Bond_Status_Unknown">Unknown</string>
     <string name="Thorchain_Bond_Node_OperatorFee">Operator Fee</string>
     <string name="Thorchain_Bond_Node_MinBond">Minimum Bond</string>
     <string name="Thorchain_Bond_Node_TotalBond">Total Bond</string>

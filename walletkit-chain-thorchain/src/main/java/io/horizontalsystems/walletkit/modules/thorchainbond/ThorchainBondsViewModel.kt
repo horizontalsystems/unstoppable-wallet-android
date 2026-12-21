@@ -119,7 +119,7 @@ class ThorchainBondsViewModel(
                     ThorchainBondViewItem(
                         nodeAddress = it.nodeAddress,
                         title = title(it.nodeAddress),
-                        status = it.status.name,
+                        status = Translator.getString(it.status.title),
                         amount = formatted(it.amount),
                         earned = rewards?.byNode?.get(it.nodeAddress)?.takeIf { earned -> earned.signum() > 0 }?.let(::formatted),
                         nextReward = pendingRewards?.get(it.nodeAddress)?.takeIf { reward -> reward.signum() > 0 }?.let(::formatted),

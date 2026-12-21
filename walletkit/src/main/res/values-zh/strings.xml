@@ -1996,7 +1996,6 @@
     <string name="Thorchain_Bond_BondMore">追加绑定</string>
     <string name="Thorchain_Bond_Node">节点</string>
     <string name="Thorchain_Bond_EnterNode">输入节点地址</string>
-    <string name="Thorchain_Bond_NodeInfo">%1$s · 运营者费用 %2$s%%</string>
     <string name="Thorchain_Bond_Error_NotANode">该地址不是 THORChain 节点。</string>
     <string name="Thorchain_Bond_Error_NodeUnavailable">无法加载节点。请检查网络连接后重试。</string>
     <string name="Thorchain_Bond_Error_NotWhitelisted">节点运营者尚未将您的地址添加为绑定提供者。请在绑定前让运营者添加。</string>
@@ -2031,7 +2030,12 @@
     <string name="Thorchain_Bond_Nodes_Description">RUNEBond 上列出的、运营者接受绑定提供者的节点。请让运营者将您的地址加入白名单，获批后再绑定。</string>
     <string name="Thorchain_Bond_Nodes_Item">费用 %1$s%% · 最低 %2$s</string>
     <string name="Thorchain_Bond_Nodes_Error">无法加载节点列表。</string>
-    <string name="Thorchain_Bond_Node_Status">状态</string>
+    <string name="Thorchain_Bond_Node_Status">节点状态</string>
+    <string name="Thorchain_Bond_Status_Active">活跃</string>
+    <string name="Thorchain_Bond_Status_NotActive">未活跃</string>
+    <string name="Thorchain_Bond_Status_Activating">即将活跃</string>
+    <string name="Thorchain_Bond_Status_Disabled">已停用</string>
+    <string name="Thorchain_Bond_Status_Unknown">未知</string>
     <string name="Thorchain_Bond_Node_OperatorFee">运营者费用</string>
     <string name="Thorchain_Bond_Node_MinBond">最低绑定</string>
     <string name="Thorchain_Bond_Node_TotalBond">总绑定</string>

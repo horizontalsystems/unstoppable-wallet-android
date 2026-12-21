@@ -1992,7 +1992,6 @@
     <string name="Thorchain_Bond_BondMore">추가 본딩</string>
     <string name="Thorchain_Bond_Node">노드</string>
     <string name="Thorchain_Bond_EnterNode">노드 주소 입력</string>
-    <string name="Thorchain_Bond_NodeInfo">%1$s · 운영자 수수료 %2$s%%</string>
     <string name="Thorchain_Bond_Error_NotANode">이 주소는 THORChain 노드가 아닙니다.</string>
     <string name="Thorchain_Bond_Error_NodeUnavailable">노드 정보를 불러오지 못했습니다. 연결을 확인한 후 다시 시도하세요.</string>
     <string name="Thorchain_Bond_Error_NotWhitelisted">노드 운영자가 내 주소를 본드 제공자로 추가하지 않았습니다. 본딩하기 전에 운영자에게 추가를 요청하세요.</string>
@@ -2027,7 +2026,12 @@
     <string name="Thorchain_Bond_Nodes_Description">RUNEBond에 등록된, 운영자가 본드 제공자를 받는 노드입니다. 운영자에게 내 주소를 화이트리스트에 추가해 달라고 요청하고 승인되면 본딩하세요.</string>
     <string name="Thorchain_Bond_Nodes_Item">수수료 %1$s%% · 최소 %2$s</string>
     <string name="Thorchain_Bond_Nodes_Error">노드 목록을 불러올 수 없습니다.</string>
-    <string name="Thorchain_Bond_Node_Status">상태</string>
+    <string name="Thorchain_Bond_Node_Status">노드 상태</string>
+    <string name="Thorchain_Bond_Status_Active">활성</string>
+    <string name="Thorchain_Bond_Status_NotActive">비활성</string>
+    <string name="Thorchain_Bond_Status_Activating">활성화 중</string>
+    <string name="Thorchain_Bond_Status_Disabled">비활성화됨</string>
+    <string name="Thorchain_Bond_Status_Unknown">알 수 없음</string>
     <string name="Thorchain_Bond_Node_OperatorFee">운영자 수수료</string>
     <string name="Thorchain_Bond_Node_MinBond">최소 본드</string>
     <string name="Thorchain_Bond_Node_TotalBond">총 본드</string>

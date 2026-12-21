@@ -17,7 +17,6 @@ import io.horizontalsystems.designkit.components.HSButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.adapters.ThorchainNode
-import io.horizontalsystems.walletkit.core.shorten
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
@@ -160,27 +159,25 @@ private fun NodeRow(
     node: ThorchainNode?,
     onClick: (() -> Unit)?,
 ) {
-    val nodeInfo = node?.let {
-        stringResource(
-            R.string.Thorchain_Bond_NodeInfo,
-            it.status.name,
-            it.operatorFeePercent.stripTrailingZeros().toPlainString()
-        )
-    }
-
     BoxBordered(bottom = true) {
         CellPrimary(
             middle = {
+                // In full: this is where the RUNE goes, and a shortened address cannot be
+                // checked against the one the operator gave.
                 CellMiddleInfo(
                     eyebrow = stringResource(R.string.Thorchain_Bond_Node).hs,
-                    title = (nodeAddress?.shorten() ?: stringResource(R.string.Thorchain_Bond_EnterNode)).hs,
-                    subtitle = nodeInfo?.hs,
+                    title = (nodeAddress ?: stringResource(R.string.Thorchain_Bond_EnterNode)).hs,
                 )
             },
             right = onClick?.let { { CellRightNavigation() } },
             backgroundColor = ComposeAppTheme.colors.lawrence,
             onClick = onClick,
         )
+    }
+    // the same rows, under the same names, as the node's own page
+    node?.let {
+        InfoRow(R.string.Thorchain_Bond_Node_Status, stringResource(it.status.title))
+        InfoRow(R.string.Thorchain_Bond_Node_OperatorFee, "${it.operatorFeePercent.stripTrailingZeros().toPlainString()}%")
     }
 }
 

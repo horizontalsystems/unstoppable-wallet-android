@@ -199,8 +199,9 @@ data class ThorchainBondNodePage(
     }
 }
 
+/** A label and its value; nothing when the value is not known. Shared with the bond form. */
 @Composable
-private fun InfoRow(title: Int, value: String?, top: Boolean = false) {
+internal fun InfoRow(title: Int, value: String?, top: Boolean = false) {
     if (value == null) return
 
     BoxBordered(top = top, bottom = true) {

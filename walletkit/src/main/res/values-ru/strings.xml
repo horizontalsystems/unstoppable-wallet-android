@@ -1992,7 +1992,6 @@
     <string name="Thorchain_Bond_BondMore">Добавить в бонд</string>
     <string name="Thorchain_Bond_Node">Нода</string>
     <string name="Thorchain_Bond_EnterNode">Введите адрес ноды</string>
-    <string name="Thorchain_Bond_NodeInfo">%1$s · комиссия оператора %2$s%%</string>
     <string name="Thorchain_Bond_Error_NotANode">Этот адрес не является нодой THORChain.</string>
     <string name="Thorchain_Bond_Error_NodeUnavailable">Не удалось загрузить данные ноды. Проверьте соединение и попробуйте снова.</string>
     <string name="Thorchain_Bond_Error_NotWhitelisted">Оператор ноды не добавил ваш адрес как бонд-провайдера. Попросите оператора добавить его перед внесением бонда.</string>
@@ -2027,7 +2026,12 @@
     <string name="Thorchain_Bond_Nodes_Description">Ноды, операторы которых принимают бонд-провайдеров, по списку RUNEBond. Попросите оператора добавить ваш адрес в вайтлист и внесите бонд после одобрения.</string>
     <string name="Thorchain_Bond_Nodes_Item">Комиссия %1$s%% · мин. %2$s</string>
     <string name="Thorchain_Bond_Nodes_Error">Не удалось загрузить список нод.</string>
-    <string name="Thorchain_Bond_Node_Status">Статус</string>
+    <string name="Thorchain_Bond_Node_Status">Статус ноды</string>
+    <string name="Thorchain_Bond_Status_Active">Активна</string>
+    <string name="Thorchain_Bond_Status_NotActive">Не активна</string>
+    <string name="Thorchain_Bond_Status_Activating">Активируется</string>
+    <string name="Thorchain_Bond_Status_Disabled">Отключена</string>
+    <string name="Thorchain_Bond_Status_Unknown">Неизвестно</string>
     <string name="Thorchain_Bond_Node_OperatorFee">Комиссия оператора</string>
     <string name="Thorchain_Bond_Node_MinBond">Минимальный бонд</string>
     <string name="Thorchain_Bond_Node_TotalBond">Общий бонд</string>

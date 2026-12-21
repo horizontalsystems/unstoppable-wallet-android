@@ -1998,7 +1998,6 @@
     <string name="Thorchain_Bond_BondMore">Daha Fazla Bond Et</string>
     <string name="Thorchain_Bond_Node">Düğüm</string>
     <string name="Thorchain_Bond_EnterNode">Düğüm Adresini Girin</string>
-    <string name="Thorchain_Bond_NodeInfo">%1$s · operatör ücreti %2$s%%</string>
     <string name="Thorchain_Bond_Error_NotANode">Bu adres bir THORChain düğümü değil.</string>
     <string name="Thorchain_Bond_Error_NodeUnavailable">Düğüm yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="Thorchain_Bond_Error_NotWhitelisted">Düğüm operatörü adresinizi bond sağlayıcısı olarak eklememiş. Bond etmeden önce operatörden eklemesini isteyin.</string>
@@ -2033,7 +2032,12 @@
     <string name="Thorchain_Bond_Nodes_Description">RUNEBond\'da listelenen, operatörleri bond sağlayıcısı kabul eden düğümler. Bir operatörden adresinizi beyaz listeye eklemesini isteyin, onaylandıktan sonra bond edin.</string>
     <string name="Thorchain_Bond_Nodes_Item">Ücret %1$s%% · min. %2$s</string>
     <string name="Thorchain_Bond_Nodes_Error">Düğüm listesi yüklenemedi.</string>
-    <string name="Thorchain_Bond_Node_Status">Durum</string>
+    <string name="Thorchain_Bond_Node_Status">Düğüm Durumu</string>
+    <string name="Thorchain_Bond_Status_Active">Aktif</string>
+    <string name="Thorchain_Bond_Status_NotActive">Aktif değil</string>
+    <string name="Thorchain_Bond_Status_Activating">Aktifleşiyor</string>
+    <string name="Thorchain_Bond_Status_Disabled">Devre dışı</string>
+    <string name="Thorchain_Bond_Status_Unknown">Bilinmiyor</string>
     <string name="Thorchain_Bond_Node_OperatorFee">Operatör Ücreti</string>
     <string name="Thorchain_Bond_Node_MinBond">Minimum Bond</string>
     <string name="Thorchain_Bond_Node_TotalBond">Toplam Bond</string>
