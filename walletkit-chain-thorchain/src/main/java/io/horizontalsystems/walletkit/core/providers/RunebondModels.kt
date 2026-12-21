@@ -11,9 +11,22 @@ data class RunebondConfig(
     val requestExpiryDays: Int,
 ) {
     companion object {
-        // RUNEBond publishes both as fixed and safe to hardcode; used while its config is unreachable
+        /**
+         * Where every whitelist request is sent. RUNEBond publishes the address as fixed, so it
+         * is part of the app and never read from an answer: whoever could change an answer could
+         * otherwise name where the user's RUNE goes.
+         */
+        const val ADDRESS = "thor1xazgmh7sv0p393t9ntj6q9p52ahycc8jjlaap9"
+
+        /**
+         * The most a request may cost. The amount does come from RUNEBond, which may raise its
+         * anti-spam minimum; this bounds what a wrong answer can take from the wallet.
+         */
+        val MAX_REQUEST_AMOUNT: BigDecimal = BigDecimal.ONE
+
+        // what RUNEBond publishes; used while its config is unreachable
         val Default = RunebondConfig(
-            address = "thor1xazgmh7sv0p393t9ntj6q9p52ahycc8jjlaap9",
+            address = ADDRESS,
             minAmount = BigDecimal("0.1"),
             requestExpiryDays = 15,
         )
@@ -75,12 +88,19 @@ object RunebondMapper {
     private const val ADDRESS_PREFIX = "thor1"
     private const val MAX_BASIS_POINTS = 10_000
 
+    /**
+     * Null when the answer cannot be trusted with a payment: it names another address than the
+     * one RUNEBond is known by, or asks for more than a request may cost. The answer's address
+     * is only compared; the one used is always [RunebondConfig.ADDRESS].
+     */
     fun config(response: RunebondApi.ConfigResponse): RunebondConfig? {
-        val address = address(response.listingAddress) ?: return null
-        val minAmount = amount(response.listingMinAmount)?.takeIf { it.signum() > 0 } ?: return null
+        if (response.listingAddress != RunebondConfig.ADDRESS) return null
+        val minAmount = amount(response.listingMinAmount)
+            ?.takeIf { it.signum() > 0 && it <= RunebondConfig.MAX_REQUEST_AMOUNT }
+            ?: return null
 
         return RunebondConfig(
-            address = address,
+            address = RunebondConfig.ADDRESS,
             minAmount = minAmount,
             requestExpiryDays = response.whitelistRequestExpiryDays?.takeIf { it > 0 }
                 ?: RunebondConfig.Default.requestExpiryDays,

@@ -64,11 +64,33 @@ class RunebondTest {
         assertAmount("0.1", RunebondConfig.Default.minAmount)
     }
 
+    private fun configJson(address: String?, amount: String) =
+        """{"listingAddress":${address?.let { "\"$it\"" }},"listingMinAmount":"$amount","whitelistRequestExpiryDays":15}"""
+
     @Test
     fun config_withoutAnAddressOrAmount_isNotUsed() {
-        assertNull(RunebondMapper.config(parse("""{"listingMinAmount":"10000000"}""")))
-        assertNull(RunebondMapper.config(parse("""{"listingAddress":"thor1xazgmh7sv0p393t9ntj6q9p52ahycc8jjlaap9","listingMinAmount":"0"}""")))
-        assertNull(RunebondMapper.config(parse("""{"listingAddress":"https://evil.example","listingMinAmount":"10000000"}""")))
+        assertNull(RunebondMapper.config(parse(configJson(null, "10000000"))))
+        assertNull(RunebondMapper.config(parse(configJson(RunebondConfig.ADDRESS, "0"))))
+        assertNull(RunebondMapper.config(parse(configJson("https://evil.example", "10000000"))))
+    }
+
+    // The request's RUNE goes to the address in the config. Whoever can change the answer must
+    // not be able to choose it: only RUNEBond's known address is accepted.
+    @Test
+    fun config_namingAnotherAddress_isNotTrusted() {
+        // a valid THORChain address, just not RUNEBond's
+        assertNull(RunebondMapper.config(parse(configJson(user, "10000000"))))
+        assertNull(RunebondMapper.config(parse(configJson(RunebondConfig.ADDRESS.uppercase(), "10000000"))))
+        assertNull(RunebondMapper.config(parse(configJson(RunebondConfig.ADDRESS + "x", "10000000"))))
+    }
+
+    // RUNEBond may raise its anti-spam minimum; an answer cannot make a request cost any amount
+    @Test
+    fun config_amountIsBounded() {
+        assertAmount("0.5", RunebondMapper.config(parse(configJson(RunebondConfig.ADDRESS, "50000000")))!!.minAmount)
+        assertAmount("1", RunebondMapper.config(parse(configJson(RunebondConfig.ADDRESS, "100000000")))!!.minAmount)
+        assertNull(RunebondMapper.config(parse(configJson(RunebondConfig.ADDRESS, "100000001"))))
+        assertNull(RunebondMapper.config(parse(configJson(RunebondConfig.ADDRESS, "5000000000"))))
     }
 
     @Test
@@ -333,8 +355,9 @@ class RunebondTest {
         var requestsCalls = 0
         var requests: List<RunebondApi.Request> = emptyList()
         var failure: Throwable? = null
+        var config: (() -> RunebondApi.ConfigResponse)? = null
 
-        override suspend fun config(): RunebondApi.ConfigResponse = throw IOException("offline")
+        override suspend fun config(): RunebondApi.ConfigResponse = config?.invoke() ?: throw IOException("offline")
 
         override suspend fun listedNodes(): RunebondApi.ListedNodesResponse {
             nodesCalls++
@@ -390,6 +413,35 @@ class RunebondTest {
     @Test
     fun provider_usesTheFixedConfig_whenRunebondDoesNotAnswer() = runBlocking {
         assertEquals(RunebondConfig.Default, RunebondProvider(FakeApi()).config())
+    }
+
+    @Test
+    fun provider_takesTheCostFromRunebond_butNeverTheAddress() = runBlocking {
+        val api = FakeApi().apply { config = { RunebondApi.ConfigResponse(RunebondConfig.ADDRESS, "20000000", 10) } }
+
+        val config = RunebondProvider(api).config()
+
+        assertEquals(RunebondConfig.ADDRESS, config.address)
+        assertAmount("0.2", config.minAmount)
+        assertEquals(10, config.requestExpiryDays)
+    }
+
+    // falling back to the published values here would send the user's RUNE on an answer that
+    // says RUNEBond is somewhere else: either it moved, or the answer is not RUNEBond's
+    @Test
+    fun provider_refusesAConfigItCannotTrust() = runBlocking {
+        for (answer in listOf(
+            RunebondApi.ConfigResponse(user, "10000000", 15),
+            RunebondApi.ConfigResponse(RunebondConfig.ADDRESS, "5000000000", 15),
+        )) {
+            val provider = RunebondProvider(FakeApi().apply { config = { answer } })
+            try {
+                provider.config()
+                fail("expected UntrustedConfig for $answer")
+            } catch (error: RunebondError.UntrustedConfig) {
+                // expected
+            }
+        }
     }
 
     @Test

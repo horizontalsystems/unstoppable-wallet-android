@@ -22,7 +22,7 @@ class RunebondProvider(
     private val api: RunebondApi,
     private val now: () -> Long = System::currentTimeMillis,
 ) {
-    private val config = Cached<RunebondConfig>(LISTING_TTL)
+    private val config = Cached<RunebondApi.ConfigResponse>(LISTING_TTL)
     private val nodes = Cached<List<RunebondNode>>(LISTING_TTL)
     private val requests = ConcurrentHashMap<String, Cached<List<WhitelistRequest>>>()
     private val rewards = ConcurrentHashMap<String, Cached<RunebondRewards>>()
@@ -39,15 +39,24 @@ class RunebondProvider(
     /** Emits when a request was sent from this device, so screens showing requests can reload. */
     val requestsChangedFlow: Flow<Unit> = _requestsChangedFlow
 
-    /** Never fails: the fixed values stand in while RUNEBond does not answer. */
-    suspend fun config(): RunebondConfig = try {
-        config.get(false) {
-            RunebondMapper.config(api.config()) ?: throw RunebondError.InvalidResponse
+    /**
+     * What a whitelist request costs and how long it lasts. The published values stand in while
+     * RUNEBond cannot be reached.
+     *
+     * @throws RunebondError.UntrustedConfig when RUNEBond answers with an address other than its
+     * known one, or an amount above what a request may cost. Nothing is sent on such an answer:
+     * either RUNEBond has moved and the known address is stale, or the answer is not RUNEBond's.
+     */
+    suspend fun config(): RunebondConfig {
+        val response = try {
+            config.get(false) { api.config() }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Throwable) {
+            return RunebondConfig.Default
         }
-    } catch (error: CancellationException) {
-        throw error
-    } catch (error: Throwable) {
-        RunebondConfig.Default
+
+        return RunebondMapper.config(response) ?: throw RunebondError.UntrustedConfig
     }
 
     suspend fun listedNodes(refresh: Boolean = false): List<RunebondNode> = nodes.get(refresh) {
@@ -144,5 +153,6 @@ class RunebondProvider(
 
 sealed class RunebondError : Exception() {
     object InvalidResponse : RunebondError()
+    object UntrustedConfig : RunebondError()
     object RateLimited : RunebondError()
 }
