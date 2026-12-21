@@ -92,6 +92,7 @@ class ThorchainWhitelistRequestViewModel(
                 cost = cost,
                 whitelisted = whitelisted,
                 pending = pending,
+                decimals = wallet.decimal,
             )
         } else {
             null
@@ -196,9 +197,12 @@ class ThorchainWhitelistRequestViewModel(
     }
 
     private fun memo(): String? {
-        // in base units; an amount below one unit is no amount
-        val amount = fiatState.amount?.movePointRight(wallet.decimal)?.toBigInteger()?.takeIf { it.signum() > 0 }
-            ?: return null
+        // in base units, exactly: the rules refuse an amount that would have to be cut
+        val amount = try {
+            fiatState.amount?.let { ThorchainBondAmounts.baseUnits(it, wallet.decimal) }?.takeIf { it.signum() > 0 }
+        } catch (error: ArithmeticException) {
+            null
+        } ?: return null
 
         return RunebondMemo.whitelistRequest(
             nodeAddress = nodeAddress,

@@ -22,10 +22,13 @@ object ThorchainWhitelistRequestRules {
         cost: BigDecimal,
         whitelisted: Boolean,
         pending: Boolean,
+        decimals: Int,
     ): WhitelistRequestError? = when {
         whitelisted -> WhitelistRequestError.AlreadyWhitelisted
         pending -> WhitelistRequestError.RequestPending
         spendable < cost -> WhitelistRequestError.InsufficientBalance
+        // the memo carries the amount in base units; the operator must read what the user typed
+        ThorchainBondAmounts.isTooPrecise(amount, decimals) -> WhitelistRequestError.TooPrecise
         amount != null && amount.signum() > 0 && amount < minBond -> WhitelistRequestError.BelowMinimum
         else -> null
     }
@@ -50,4 +53,5 @@ enum class WhitelistRequestError {
     RequestPending,
     InsufficientBalance,
     BelowMinimum,
+    TooPrecise,
 }

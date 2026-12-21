@@ -311,6 +311,7 @@ class RunebondTest {
         cost = BigDecimal("0.12"),
         whitelisted = whitelisted,
         pending = pending,
+        decimals = 8,
     )
 
     @Test
@@ -321,6 +322,15 @@ class RunebondTest {
         assertNull(error(null))
         assertNull(error("0"))
         assertEquals(WhitelistRequestError.BelowMinimum, error("999.99999999"))
+    }
+
+    // the memo carries the intended bond in base units: what the operator reads must be what
+    // the user typed, not that with digits cut off
+    @Test
+    fun request_isRefused_whenItsAmountCannotBeWrittenInBaseUnits() {
+        assertEquals(WhitelistRequestError.TooPrecise, error("1000.000000001"))
+        assertNull(error("1000.00000001"))
+        assertNull(error("1000.000000000000"))
     }
 
     @Test

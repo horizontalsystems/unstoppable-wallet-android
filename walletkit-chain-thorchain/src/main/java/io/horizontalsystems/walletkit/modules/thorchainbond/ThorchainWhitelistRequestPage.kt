@@ -167,7 +167,7 @@ private fun ThorchainWhitelistRequestScreen(
                         )
                     }
                 }
-                requestErrorText(uiState.error)?.let {
+                requestErrorText(uiState.error, token.decimals)?.let {
                     AlertCard(
                         modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
                         format = AlertFormat.Inline,
@@ -194,10 +194,11 @@ private fun ThorchainWhitelistRequestScreen(
 
 // The balance and the minimum are told by the button; these need a sentence.
 @Composable
-private fun requestErrorText(error: WhitelistRequestError?): String? = when (error) {
+private fun requestErrorText(error: WhitelistRequestError?, decimals: Int): String? = when (error) {
     WhitelistRequestError.AlreadyWhitelisted -> stringResource(R.string.Thorchain_Bond_Request_Error_AlreadyWhitelisted)
     WhitelistRequestError.RequestPending -> stringResource(R.string.Thorchain_Bond_Request_Error_Pending)
     WhitelistRequestError.InsufficientBalance -> stringResource(R.string.Thorchain_Bond_Request_Error_Balance)
+    WhitelistRequestError.TooPrecise -> stringResource(R.string.Thorchain_Bond_Error_Precision, decimals)
     WhitelistRequestError.BelowMinimum,
     null -> null
 }
