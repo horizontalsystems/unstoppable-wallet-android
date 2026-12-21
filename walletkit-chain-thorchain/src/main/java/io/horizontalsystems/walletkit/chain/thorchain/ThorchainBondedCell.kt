@@ -12,6 +12,8 @@ import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.adapters.ThorchainAdapter
 import io.horizontalsystems.walletkit.entities.Wallet
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.launch
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainBondsPage
 import io.horizontalsystems.walletkit.uiv3.TestTags
@@ -33,9 +35,14 @@ internal fun ThorchainBondedCell(
     // The page can be drawn before the wallet's adapter exists. Looked up once, a missing
     // adapter would hide this row, the only way into bonding, until the page is reopened.
     val adapter = produceState(App.adapterManager.getAdapterForWallet<ThorchainAdapter>(wallet), wallet) {
-        App.adapterManager.adaptersReadyFlow.collect {
-            value = App.adapterManager.getAdapterForWallet<ThorchainAdapter>(wallet)
+        // The flow replays nothing. Subscribed first and looked up again after, an adapter made
+        // ready between the first look and the subscription is not missed.
+        launch(start = CoroutineStart.UNDISPATCHED) {
+            App.adapterManager.adaptersReadyFlow.collect {
+                value = App.adapterManager.getAdapterForWallet<ThorchainAdapter>(wallet)
+            }
         }
+        value = App.adapterManager.getAdapterForWallet<ThorchainAdapter>(wallet)
     }.value ?: return
     if (!adapter.bondingSupported) return
 
