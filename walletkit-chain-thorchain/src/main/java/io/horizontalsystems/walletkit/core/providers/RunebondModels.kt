@@ -239,9 +239,14 @@ object RunebondMapper {
         return value.takeIf { trusted }
     }
 
+    // Null for a time that cannot be read: not a timestamp at all, or one so far off that it
+    // does not fit in milliseconds (Instant takes years up to 999999999). Either leaves that
+    // one time unknown; neither may fail the list it is in.
     private fun time(value: String?): Long? = try {
         value?.let { Instant.parse(it).toEpochMilli() }
     } catch (_: DateTimeParseException) {
+        null
+    } catch (_: ArithmeticException) {
         null
     }
 }

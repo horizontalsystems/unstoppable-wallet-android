@@ -257,6 +257,24 @@ class RunebondTest {
         assertNull(requests[1].expiresAt)
     }
 
+    // One time RUNEBond gives that cannot be held leaves that time unknown. It must not take
+    // the wallet's other requests down with it.
+    @Test
+    fun requests_withATimeTooFarOffToHold_keepTheRequest_andTheRestOfTheList() {
+        val response = gson.fromJson(
+            """{"address":"$user","requests":[
+                ${requestJson("pending", expiresAt = "+999999999-12-31T23:59:59Z")},
+                ${requestJson("approved", nodeAddress = otherNode)}
+            ]}""",
+            RunebondApi.WhitelistRequestsResponse::class.java
+        )
+
+        val requests = RunebondMapper.requests(user, response)!!
+
+        assertEquals(2, requests.size)
+        assertNull(requests.first { it.status == Status.Pending }.expiresAt)
+    }
+
     @Test
     fun requests_ofAnotherAddress_areNotTaken() {
         val other = "thor1mr4ewx6dnsd07n39cg2grujxl54l4zty2g7ywa"
