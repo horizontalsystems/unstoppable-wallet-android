@@ -163,6 +163,13 @@ class ThorchainAdapter(
     val bondsFlow: Flow<List<ThorchainBond>>
         get() = thorchainKit.bondsFlow.map { bonds -> bonds.map { it.toThorchainBond(thorchainKit.decimals) } }
 
+    // false while the nodes that list the wallet have never been read, see ThorchainBondAmounts.total
+    val bondsKnownFlow: Flow<Boolean>
+        get() = thorchainKit.bondsKnownFlow
+
+    val bondsKnown: Boolean
+        get() = thorchainKit.bondsKnownFlow.value
+
     val bondedBalance: BigDecimal
         get() = if (bondingSupported) thorchainKit.totalBonded.toBigDecimal().movePointLeft(thorchainKit.decimals) else BigDecimal.ZERO
 

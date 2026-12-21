@@ -38,6 +38,7 @@ class ThorchainBondsViewModel(
     private val canAct = !wallet.account.isWatchAccount
 
     private var bonds = adapter.bonds
+    private var bondsKnown = adapter.bondsKnown
     private var balanceHidden = balanceHiddenManager.balanceHidden
 
     // nodes with no bond that the user took off the page; kept per account
@@ -69,6 +70,12 @@ class ThorchainBondsViewModel(
             adapter.bondsFlow.collect {
                 bonds = it
                 setHiddenNodes(ThorchainHiddenNodes.withoutBonded(hiddenNodes, it))
+                emitState()
+            }
+        }
+        viewModelScope.launch {
+            adapter.bondsKnownFlow.collect {
+                bondsKnown = it
                 emitState()
             }
         }
@@ -135,7 +142,7 @@ class ThorchainBondsViewModel(
         }
 
         return ThorchainBondsUiState(
-            total = formatted(totalBonded),
+            total = ThorchainBondAmounts.total(bonds, bondsKnown)?.let(::formatted) ?: UNKNOWN,
             earned = rewards?.total?.let(::formatted) ?: UNKNOWN,
             nextReward = nextReward?.let(::formatted) ?: UNKNOWN,
             // over everything bonded: RUNE on a node that is not active earns nothing and counts
@@ -168,6 +175,7 @@ class ThorchainBondsViewModel(
                 )
             },
             runebondUnavailable = runebondFailed,
+            bondsKnown = bondsKnown || bonds.isNotEmpty(),
             canAct = canAct,
         )
     }
@@ -292,6 +300,8 @@ data class ThorchainBondsUiState(
     val nextReward: String,
     val netApr: String,
     val bonds: List<ThorchainBondViewItem>,
+    // false while the wallet's nodes have never been read: "no bonds" is then not known
+    val bondsKnown: Boolean,
     // nodes the user hid; they can be brought back together
     val hiddenCount: Int,
     val requests: List<ThorchainBondRequestViewItem>,

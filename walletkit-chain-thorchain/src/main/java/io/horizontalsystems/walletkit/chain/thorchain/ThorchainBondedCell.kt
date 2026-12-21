@@ -12,6 +12,7 @@ import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.adapters.ThorchainAdapter
 import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainBondAmounts
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
@@ -22,7 +23,6 @@ import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellPrimary
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightNavigation
 import io.horizontalsystems.walletkit.uiv3.components.cell.hs
-import java.math.BigDecimal
 
 /**
  * RUNE bonded to nodes, on the RUNE token page. Shown at zero too: it is the way into bonding.
@@ -47,13 +47,15 @@ internal fun ThorchainBondedCell(
     if (!adapter.bondingSupported) return
 
     val bonds by adapter.bondsFlow.collectAsState(initial = adapter.bonds)
+    val bondsKnown by adapter.bondsKnownFlow.collectAsState(initial = adapter.bondsKnown)
     val balanceHidden by App.balanceHiddenManager.balanceHiddenFlow.collectAsState()
 
-    val bonded = bonds.fold(BigDecimal.ZERO) { total, bond -> total + bond.amount }
-    val amount = if (balanceHidden) {
-        "*****"
-    } else {
-        App.numberFormatter.formatCoinFull(bonded, wallet.coin.code, wallet.decimal)
+    // no figure while the wallet's nodes have never been read: zero would say nothing is bonded
+    val bonded = ThorchainBondAmounts.total(bonds, bondsKnown)
+    val amount = when {
+        balanceHidden -> "*****"
+        bonded == null -> "---"
+        else -> App.numberFormatter.formatCoinFull(bonded, wallet.coin.code, wallet.decimal)
     }
 
     BoxBordered(bottom = true) {

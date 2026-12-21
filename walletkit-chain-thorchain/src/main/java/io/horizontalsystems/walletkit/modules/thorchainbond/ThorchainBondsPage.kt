@@ -211,7 +211,8 @@ private fun LazyListScope.nodes(
     onHide: (String) -> Unit,
     onClick: (ThorchainBondViewItem) -> Unit,
 ) {
-    if (uiState.bonds.isEmpty()) {
+    // not while the nodes have never been read: the page would say there is no bond when it does not know
+    if (uiState.bonds.isEmpty() && uiState.bondsKnown) {
         item {
             TextBlock(text = stringResource(R.string.Thorchain_Bond_Empty))
         }

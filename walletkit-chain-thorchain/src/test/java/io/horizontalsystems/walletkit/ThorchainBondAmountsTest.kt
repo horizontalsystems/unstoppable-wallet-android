@@ -1,8 +1,11 @@
 package io.horizontalsystems.walletkit
 
+import io.horizontalsystems.thorchainkit.models.NodeStatus
+import io.horizontalsystems.walletkit.core.adapters.ThorchainBond
 import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainBondAmounts
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.math.BigDecimal
@@ -49,5 +52,17 @@ class ThorchainBondAmountsTest {
     @Test(expected = ArithmeticException::class)
     fun digitsBelowABaseUnit_areNeverCutOff() {
         ThorchainBondAmounts.baseUnits(BigDecimal("1.000000009"), decimals)
+    }
+
+    // checklist NET-1: nodes that were never read are not "nothing bonded"
+    @Test
+    fun total_isUnknown_untilTheWalletsNodesHaveBeenRead() {
+        fun bond(amount: String) = ThorchainBond("thor1node", BigDecimal(amount), NodeStatus.Active)
+
+        assertNull(ThorchainBondAmounts.total(emptyList(), known = false))
+        assertEquals(0, BigDecimal.ZERO.compareTo(ThorchainBondAmounts.total(emptyList(), known = true)))
+        assertEquals(0, BigDecimal("3.5").compareTo(ThorchainBondAmounts.total(listOf(bond("1.5"), bond("2")), known = true)))
+        // a list with nodes in it was read at some time
+        assertEquals(0, BigDecimal("1.5").compareTo(ThorchainBondAmounts.total(listOf(bond("1.5")), known = false)))
     }
 }
