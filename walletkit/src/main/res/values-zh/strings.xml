@@ -2002,6 +2002,7 @@
     <string name="Thorchain_Bond_Error_NodeReady">该节点即将变为活跃状态，目前不接受绑定。</string>
     <string name="Thorchain_Bond_Error_NodeActive">该节点处于活跃状态。只有在节点退出活跃集合后，才能取回绑定的 RUNE。</string>
     <string name="Thorchain_Bond_Error_Fee">RUNE 不足以支付网络费用。</string>
+    <string name="Thorchain_Bond_Error_Precision">金额最多可包含 %d 位小数。</string>
     <string name="Thorchain_Bond_ConfirmBond">确认绑定</string>
     <string name="Thorchain_Bond_ConfirmUnbond">确认解绑</string>
     <string name="Thorchain_Bond_MaybeSent">交易可能已发送。重试前请先查看交易记录。</string>

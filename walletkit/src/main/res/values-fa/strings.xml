@@ -1991,6 +1991,7 @@
     <string name="Thorchain_Bond_Error_NodeReady">این نود در آستانهٔ فعال شدن است و در حال حاضر باند نمی‌پذیرد.</string>
     <string name="Thorchain_Bond_Error_NodeActive">این نود فعال است. RUNE باند‌شده فقط پس از خروج نود از مجموعهٔ فعال قابل بازپس‌گیری است.</string>
     <string name="Thorchain_Bond_Error_Fee">RUNE کافی برای پرداخت کارمزد شبکه وجود ندارد.</string>
+    <string name="Thorchain_Bond_Error_Precision">مقدار می‌تواند حداکثر %d رقم اعشار داشته باشد.</string>
     <string name="Thorchain_Bond_ConfirmBond">تأیید باند</string>
     <string name="Thorchain_Bond_ConfirmUnbond">تأیید آنباند</string>
     <string name="Thorchain_Bond_MaybeSent">ممکن است تراکنش ارسال شده باشد. پیش از تلاش دوباره، تاریخچهٔ تراکنش‌ها را بررسی کنید.</string>

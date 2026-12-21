@@ -2006,6 +2006,7 @@
     <string name="Thorchain_Bond_Error_NodeReady">Este node está prestes a ficar ativo e não aceita bonds no momento.</string>
     <string name="Thorchain_Bond_Error_NodeActive">Este node está ativo. Os RUNE em bond só podem ser retirados depois que o node sair do conjunto ativo.</string>
     <string name="Thorchain_Bond_Error_Fee">RUNE insuficiente para pagar a taxa de rede.</string>
+    <string name="Thorchain_Bond_Error_Precision">O valor pode ter no máximo %d casas decimais.</string>
     <string name="Thorchain_Bond_ConfirmBond">Confirmar bond</string>
     <string name="Thorchain_Bond_ConfirmUnbond">Confirmar unbond</string>
     <string name="Thorchain_Bond_MaybeSent">A transação pode ter sido enviada. Verifique o histórico de transações antes de tentar novamente.</string>

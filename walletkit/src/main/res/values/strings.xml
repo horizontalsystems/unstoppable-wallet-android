@@ -2357,6 +2357,7 @@
     <string name="Thorchain_Bond_Error_NodeReady">This node is about to become active and does not accept bonds right now.</string>
     <string name="Thorchain_Bond_Error_NodeActive">This node is active. Bonded RUNE can be returned only after the node leaves the active set.</string>
     <string name="Thorchain_Bond_Error_Fee">Not enough RUNE to pay the network fee.</string>
+    <string name="Thorchain_Bond_Error_Precision">The amount can have at most %d decimal places.</string>
     <string name="Thorchain_Bond_ConfirmBond">Confirm Bond</string>
     <string name="Thorchain_Bond_ConfirmUnbond">Confirm Unbond</string>
     <string name="Thorchain_Bond_MaybeSent">The transaction may have been sent. Check the transaction history before trying again.</string>

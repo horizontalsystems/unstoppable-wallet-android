@@ -2004,6 +2004,7 @@
     <string name="Thorchain_Bond_Error_NodeReady">Bu düğüm aktif olmak üzere ve şu anda bond kabul etmiyor.</string>
     <string name="Thorchain_Bond_Error_NodeActive">Bu düğüm aktif. Bond edilen RUNE ancak düğüm aktif kümeden çıktıktan sonra geri alınabilir.</string>
     <string name="Thorchain_Bond_Error_Fee">Ağ ücretini ödemek için yeterli RUNE yok.</string>
+    <string name="Thorchain_Bond_Error_Precision">Tutar en fazla %d ondalık basamak içerebilir.</string>
     <string name="Thorchain_Bond_ConfirmBond">Bond\'u Onayla</string>
     <string name="Thorchain_Bond_ConfirmUnbond">Unbond\'u Onayla</string>
     <string name="Thorchain_Bond_MaybeSent">İşlem gönderilmiş olabilir. Tekrar denemeden önce işlem geçmişini kontrol edin.</string>

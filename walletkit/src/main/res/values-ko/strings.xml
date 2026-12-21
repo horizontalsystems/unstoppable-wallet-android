@@ -1998,6 +1998,7 @@
     <string name="Thorchain_Bond_Error_NodeReady">이 노드는 곧 활성화될 예정이어서 지금은 본드를 받지 않습니다.</string>
     <string name="Thorchain_Bond_Error_NodeActive">이 노드는 활성 상태입니다. 본딩된 RUNE은 노드가 활성 세트에서 나온 후에만 돌려받을 수 있습니다.</string>
     <string name="Thorchain_Bond_Error_Fee">네트워크 수수료를 낼 RUNE이 부족합니다.</string>
+    <string name="Thorchain_Bond_Error_Precision">금액은 소수점 이하 최대 %d자리까지 입력할 수 있습니다.</string>
     <string name="Thorchain_Bond_ConfirmBond">본딩 확인</string>
     <string name="Thorchain_Bond_ConfirmUnbond">언본딩 확인</string>
     <string name="Thorchain_Bond_MaybeSent">트랜잭션이 전송되었을 수 있습니다. 다시 시도하기 전에 거래 내역을 확인하세요.</string>

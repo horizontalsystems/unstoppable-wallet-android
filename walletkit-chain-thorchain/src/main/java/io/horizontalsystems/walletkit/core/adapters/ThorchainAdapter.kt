@@ -12,6 +12,7 @@ import io.horizontalsystems.walletkit.core.ISendThorchainAdapter
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
 import io.horizontalsystems.walletkit.core.managers.ThorchainKitWrapper
 import io.horizontalsystems.walletkit.core.managers.toAdapterState
+import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainBondAmounts
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.marketkit.models.TokenType
@@ -184,10 +185,12 @@ class ThorchainAdapter(
     // when node rewards were last paid out, in seconds since the epoch; null when not known
     suspend fun lastChurnTimestamp(): Long? = thorchainKit.fetchLastChurn()?.timestamp
 
+    // Both conversions are exact: an amount that is not a whole number of base units throws
+    // instead of being cut, see ThorchainBondAmounts.
     suspend fun bond(nodeAddress: String, amount: BigDecimal): String {
         return thorchainKit.bond(
             nodeAddress = Address.fromString(nodeAddress, thorchainKit.network),
-            amount = amount.movePointRight(thorchainKit.decimals).toBigInteger(),
+            amount = ThorchainBondAmounts.baseUnits(amount, thorchainKit.decimals),
             signer = signer
         )
     }
@@ -196,7 +199,7 @@ class ThorchainAdapter(
     suspend fun unbond(nodeAddress: String, amount: BigDecimal): String {
         return thorchainKit.unbond(
             nodeAddress = Address.fromString(nodeAddress, thorchainKit.network),
-            amount = amount.movePointRight(thorchainKit.decimals).toBigInteger(),
+            amount = ThorchainBondAmounts.baseUnits(amount, thorchainKit.decimals),
             signer = signer
         )
     }

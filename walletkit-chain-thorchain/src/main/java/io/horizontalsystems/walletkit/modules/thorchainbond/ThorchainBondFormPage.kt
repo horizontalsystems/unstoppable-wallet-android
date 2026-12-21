@@ -141,7 +141,7 @@ private fun ThorchainBondFormScreen(
                 node = uiState.node,
                 onClick = if (uiState.nodeEditable) openNodeAddress else null,
             )
-            bondErrorText(uiState.error)?.let {
+            bondErrorText(uiState.error, token.decimals)?.let {
                 AlertCard(
                     modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
                     format = AlertFormat.Inline,
@@ -183,13 +183,14 @@ private fun NodeRow(
 
 // Balance errors are told by the button and the amount field; these need a sentence.
 @Composable
-private fun bondErrorText(error: BondError?): String? = when (error) {
+private fun bondErrorText(error: BondError?, decimals: Int): String? = when (error) {
     BondError.NotANode -> stringResource(R.string.Thorchain_Bond_Error_NotANode)
     BondError.NodeUnavailable -> stringResource(R.string.Thorchain_Bond_Error_NodeUnavailable)
     BondError.NotWhitelisted -> stringResource(R.string.Thorchain_Bond_Error_NotWhitelisted)
     BondError.NodeReady -> stringResource(R.string.Thorchain_Bond_Error_NodeReady)
     BondError.NodeActive -> stringResource(R.string.Thorchain_Bond_Error_NodeActive)
     BondError.InsufficientFee -> stringResource(R.string.Thorchain_Bond_Error_Fee)
+    BondError.TooPrecise -> stringResource(R.string.Thorchain_Bond_Error_Precision, decimals)
     BondError.InsufficientBalance,
     null -> null
 }

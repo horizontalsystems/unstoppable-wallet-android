@@ -2003,6 +2003,7 @@
     <string name="Thorchain_Bond_Error_NodeReady">Ce nœud est sur le point de devenir actif et n\'accepte pas de bond pour le moment.</string>
     <string name="Thorchain_Bond_Error_NodeActive">Ce nœud est actif. Les RUNE en bond ne peuvent être retirés qu\'une fois le nœud sorti de l\'ensemble actif.</string>
     <string name="Thorchain_Bond_Error_Fee">Pas assez de RUNE pour payer les frais de réseau.</string>
+    <string name="Thorchain_Bond_Error_Precision">Le montant peut avoir au maximum %d décimales.</string>
     <string name="Thorchain_Bond_ConfirmBond">Confirmer le bond</string>
     <string name="Thorchain_Bond_ConfirmUnbond">Confirmer le retrait</string>
     <string name="Thorchain_Bond_MaybeSent">La transaction a peut-être été envoyée. Vérifiez l\'historique des transactions avant de réessayer.</string>

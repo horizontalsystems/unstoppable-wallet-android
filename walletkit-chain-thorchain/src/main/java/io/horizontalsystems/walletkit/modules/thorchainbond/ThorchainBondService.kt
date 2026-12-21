@@ -21,6 +21,7 @@ class ThorchainBondService(
     private val adapter: ThorchainAdapter,
     private val action: BondAction,
     nodeAddress: String?,
+    private val decimals: Int,
 ) : ServiceState<ThorchainBondService.State>() {
 
     private enum class NodeState { None, Loading, Loaded, NotANode, Failed }
@@ -115,6 +116,8 @@ class ThorchainBondService(
             node != null && action == BondAction.Bond && !node.canBond -> BondError.NotWhitelisted
             node != null && action == BondAction.Bond && !node.status.canBond -> BondError.NodeReady
             node != null && action == BondAction.Unbond && !node.status.canUnbond -> BondError.NodeActive
+            // cut to fit, an unbond of less than one base unit would ask for the whole bond
+            ThorchainBondAmounts.isTooPrecise(amount, decimals) -> BondError.TooPrecise
             // an unbond moves no coins, but still pays the fee from spendable RUNE
             adapter.availableBalance < adapter.fee -> BondError.InsufficientFee
             amount != null && availableBalance != null && amount > availableBalance -> BondError.InsufficientBalance
@@ -158,4 +161,5 @@ enum class BondError {
     NodeActive,
     InsufficientFee,
     InsufficientBalance,
+    TooPrecise,
 }

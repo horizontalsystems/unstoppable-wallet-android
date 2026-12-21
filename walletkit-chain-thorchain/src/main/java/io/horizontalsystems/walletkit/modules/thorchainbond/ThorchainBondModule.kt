@@ -50,7 +50,7 @@ object ThorchainBondModule {
                 action = input.action,
                 nodeEditable = input.nodeAddress == null,
                 initialAmount = input.amount,
-                service = ThorchainBondService(adapter(input.wallet), input.action, input.nodeAddress),
+                service = ThorchainBondService(adapter(input.wallet), input.action, input.nodeAddress, input.wallet.decimal),
                 fiatService = FiatService(App.marketKit),
                 xRateService = XRateService(App.marketKit, currency),
                 currency = currency,

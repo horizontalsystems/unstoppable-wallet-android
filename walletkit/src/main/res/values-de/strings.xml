@@ -1992,6 +1992,7 @@
     <string name="Thorchain_Bond_Error_NodeReady">Dieser Node wird gleich aktiv und nimmt derzeit keine Bonds an.</string>
     <string name="Thorchain_Bond_Error_NodeActive">Dieser Node ist aktiv. Gebondete RUNE können erst zurückgeholt werden, wenn der Node das aktive Set verlässt.</string>
     <string name="Thorchain_Bond_Error_Fee">Nicht genug RUNE für die Netzwerkgebühr.</string>
+    <string name="Thorchain_Bond_Error_Precision">Der Betrag darf höchstens %d Nachkommastellen haben.</string>
     <string name="Thorchain_Bond_ConfirmBond">Bond bestätigen</string>
     <string name="Thorchain_Bond_ConfirmUnbond">Unbond bestätigen</string>
     <string name="Thorchain_Bond_MaybeSent">Die Transaktion wurde möglicherweise gesendet. Prüfen Sie den Transaktionsverlauf, bevor Sie es erneut versuchen.</string>

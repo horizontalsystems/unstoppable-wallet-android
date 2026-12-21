@@ -1998,6 +1998,7 @@
     <string name="Thorchain_Bond_Error_NodeReady">Эта нода скоро станет активной и сейчас не принимает бонды.</string>
     <string name="Thorchain_Bond_Error_NodeActive">Эта нода активна. Вернуть RUNE из бонда можно только после того, как нода выйдет из активного набора.</string>
     <string name="Thorchain_Bond_Error_Fee">Недостаточно RUNE для оплаты сетевой комиссии.</string>
+    <string name="Thorchain_Bond_Error_Precision">В сумме может быть не более %d знаков после запятой.</string>
     <string name="Thorchain_Bond_ConfirmBond">Подтвердите бонд</string>
     <string name="Thorchain_Bond_ConfirmUnbond">Подтвердите вывод из бонда</string>
     <string name="Thorchain_Bond_MaybeSent">Возможно, транзакция была отправлена. Проверьте историю транзакций, прежде чем повторять попытку.</string>
