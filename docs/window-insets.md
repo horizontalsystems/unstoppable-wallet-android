@@ -19,7 +19,7 @@ named.
 | `HSScaffold` | `uiv3/components/HSScaffold.kt` | Every page: the top bar clears the status bar, the page ends above the three-button bar and above the keyboard, the bottom bar clears the gesture handle. |
 | `Modifier.bottomEdgeSpace()` | `uiv3/components/bottombars/BottomEdgeSpace.kt` | Space between a pinned or floating element and the screen edge. |
 | Material 3 `Scaffold` and the tab bar | `modules/main/MainPage.kt` | The main tabs' content is padded for the status bar and the tab bar. |
-| Material 3 `ModalBottomSheet` defaults | `BottomSheet`, `BottomSheetContent`, the nav3 sheet scene | A sheet's content is padded for the navigation bar; its colour reaches the screen edge. |
+| Material 3 `ModalBottomSheet` defaults | `BottomSheetContent`, the nav3 sheet scene | A sheet's content is padded for the navigation bar; its colour reaches the screen edge. |
 | `activity.currentFocus?.hideKeyboard(activity)` | `modules/nav3/Nav3.kt` | The keyboard closes whenever the top page or the lock state changes. |
 
 ### The scaffold

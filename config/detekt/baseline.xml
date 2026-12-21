@@ -78,25 +78,19 @@
     <ID>ComposableNaming:Text.kt:@Composable fun body_bran</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun body_grey</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun body_grey50</ID>
-    <ID>ComposableNaming:Text.kt:@Composable fun body_jacob</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun body_leah</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun body_lucian</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun body_orange</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun body_remus</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun captionSB_grey</ID>
-    <ID>ComposableNaming:Text.kt:@Composable fun captionSB_grey50</ID>
-    <ID>ComposableNaming:Text.kt:@Composable fun captionSB_jacob</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun captionSB_leah</ID>
-    <ID>ComposableNaming:Text.kt:@Composable fun captionSB_orange</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun caption_bran</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun caption_grey</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun caption_jacob</ID>
-    <ID>ComposableNaming:Text.kt:@Composable fun caption_leah</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun caption_lucian</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun caption_orange</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun caption_remus</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun headline1_bran</ID>
-    <ID>ComposableNaming:Text.kt:@Composable fun headline1_grey</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun headline1_leah</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun headline2_jacob</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun headline2_leah</ID>
@@ -115,7 +109,6 @@
     <ID>ComposableNaming:Text.kt:@Composable fun subhead2_lucian</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun subhead2_orange</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun subhead2_remus</ID>
-    <ID>ComposableNaming:Text.kt:@Composable fun subheadR_grey</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun subheadR_leah</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun subheadSB_andy</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun subheadSB_grey</ID>
@@ -124,9 +117,7 @@
     <ID>ComposableNaming:Text.kt:@Composable fun subheadSB_remus</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun subhead_grey</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun subhead_leah</ID>
-    <ID>ComposableNaming:Text.kt:@Composable fun title3_jacob</ID>
     <ID>ComposableNaming:Text.kt:@Composable fun title3_leah</ID>
-    <ID>ComposableNaming:Text.kt:@Composable fun title3_orange</ID>
     <ID>ComposableParamOrder:AlertCard.kt:@Composable fun AlertCard</ID>
     <ID>ComposableParamOrder:AppearancePage.kt:@Composable private fun DropdownCell</ID>
     <ID>ComposableParamOrder:Badge.kt:@Composable fun Badge</ID>
@@ -165,9 +156,6 @@
     <ID>ComposableParamOrder:FormsInputAddress.kt:@Composable fun FormsInputAddress</ID>
     <ID>ComposableParamOrder:GraphicLine.kt:@Composable fun GraphicLine</ID>
     <ID>ComposableParamOrder:HSAmountText.kt:@Composable fun HSAmountText</ID>
-    <ID>ComposableParamOrder:HSBadge.kt:@Composable fun HSBadge</ID>
-    <ID>ComposableParamOrder:HSBadge.kt:@Composable fun HSBadgeOutline</ID>
-    <ID>ComposableParamOrder:HSBadge.kt:@Composable private fun HSBadgeBase</ID>
     <ID>ComposableParamOrder:HSButton.kt:@Composable fun HSButton</ID>
     <ID>ComposableParamOrder:HSCellButton.kt:@Composable fun HSCellButton</ID>
     <ID>ComposableParamOrder:HSDropdownButton.kt:@Composable fun HSDropdownButton</ID>
@@ -197,7 +185,6 @@
     <ID>ComposableParamOrder:RestorePhraseScreen.kt:@Composable fun SuggestionsBar</ID>
     <ID>ComposableParamOrder:SectionHeader.kt:@Composable fun SectionHeader</ID>
     <ID>ComposableParamOrder:SectionHeader.kt:@Composable fun SectionHeaderColored</ID>
-    <ID>ComposableParamOrder:SemiCircleChart.kt:@Composable fun SemiCircleChart</ID>
     <ID>ComposableParamOrder:SendInputCell.kt:@Composable fun SendInputCell</ID>
     <ID>ComposableParamOrder:SharedTransactionViews.kt:@Composable fun AddressCell</ID>
     <ID>ComposableParamOrder:SwapPage.kt:@Composable fun AmountInput</ID>
@@ -458,7 +445,6 @@
     <ID>LongMethod:CoinAnalyticsViewModel.kt:CoinAnalyticsViewModel$private fun getViewItems: List&lt;BlockViewItem&gt;</ID>
     <ID>LongMethod:CoinListComponents.kt:@Composable fun CoinList</ID>
     <ID>LongMethod:CoinListComponents.kt:@Composable fun CoinListSlidable</ID>
-    <ID>LongMethod:CoinListComponents.kt:@OptIn(ExperimentalMaterialApi::class) @Composable fun CategoryCard</ID>
     <ID>LongMethod:CoinListOrderable.kt:@Composable fun CoinListOrderable</ID>
     <ID>LongMethod:CoinOverviewScreen.kt:@Composable fun CoinOverviewScreen</ID>
     <ID>LongMethod:CoinOverviewViewModel.kt:CoinOverviewViewModel$private fun getTokenVariants: TokenVariants?</ID>
@@ -745,7 +731,6 @@
     <ID>ModifierMissing:CellGroup.kt:@Composable fun CellGroup</ID>
     <ID>ModifierMissing:CellLeft.kt:@Composable fun CellLeftImage</ID>
     <ID>ModifierMissing:CellLeftCoinIcon.kt:@Composable fun CellLeftCoinIcon</ID>
-    <ID>ModifierMissing:CellLeftLoaderCoinSyncFailed.kt:@Composable fun CellLeftLoaderCoinSyncFailed</ID>
     <ID>ModifierMissing:CellLeftSelectors.kt:@Composable fun CellLeftSelectors</ID>
     <ID>ModifierMissing:CellMiddleInfo.kt:@Composable fun CellMiddleInfo</ID>
     <ID>ModifierMissing:CellMiddleInfoTextIcon.kt:@Composable fun CellMiddleInfoTextIcon</ID>
@@ -764,7 +749,6 @@
     <ID>ModifierMissing:CoinListComponents.kt:@Composable fun CoinList</ID>
     <ID>ModifierMissing:CoinListComponents.kt:@Composable fun CoinListSlidable</ID>
     <ID>ModifierMissing:CoinListComponents.kt:@Composable fun DescriptionCard</ID>
-    <ID>ModifierMissing:CoinListComponents.kt:@OptIn(ExperimentalMaterialApi::class) @Composable fun CategoryCard</ID>
     <ID>ModifierMissing:CoinListOrderable.kt:@Composable fun CoinListOrderable</ID>
     <ID>ModifierMissing:CoinMarketsScreen.kt:@Composable fun CoinMarketList</ID>
     <ID>ModifierMissing:CoinMarketsScreen.kt:@Composable fun CoinMarketsMenu</ID>
@@ -831,7 +815,6 @@
     <ID>ModifierMissing:Header.kt:@Composable fun PremiumHeader</ID>
     <ID>ModifierMissing:HeaderCell.kt:@Composable fun HeaderCell</ID>
     <ID>ModifierMissing:HsCheckbox.kt:@Composable fun HsCheckbox</ID>
-    <ID>ModifierMissing:HsIconButton.kt:@Composable fun HsBackButton</ID>
     <ID>ModifierMissing:HsTextButton.kt:@Composable fun HsTextButton</ID>
     <ID>ModifierMissing:IndicatorsPage.kt:@Composable fun IndicatorsScreen</ID>
     <ID>ModifierMissing:InfoBlocks.kt:@Composable fun BulletedText</ID>
@@ -936,7 +919,6 @@
     <ID>ModifierMissing:SharedTransactionViews.kt:@Composable fun TitleValue</ID>
     <ID>ModifierMissing:SharedTransactionViews.kt:@Composable fun TitleValueHex</ID>
     <ID>ModifierMissing:SharedTransactionViews.kt:@Composable fun Token</ID>
-    <ID>ModifierMissing:SliderIndicator.kt:@Composable fun SliderIndicator</ID>
     <ID>ModifierMissing:Spacer.kt:@Composable fun HSpacer</ID>
     <ID>ModifierMissing:Spacer.kt:@Composable fun RowScope.HFillSpacer</ID>
     <ID>ModifierMissing:Spacer.kt:@Composable fun VSpacer</ID>
@@ -1101,7 +1083,6 @@
     <ID>PreviewPublic:Badge.kt:@Preview @Composable fun BadgePreview</ID>
     <ID>PreviewPublic:Badge.kt:@Preview @Composable fun BadgeWithDiffPreview</ID>
     <ID>PreviewPublic:BiometricDisabledDialog.kt:@Preview @Composable fun Preview_BiometricDisabledDialog</ID>
-    <ID>PreviewPublic:BottomSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Preview @Composable fun Preview_BottomSheet</ID>
     <ID>PreviewPublic:BottomSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Preview @Composable fun Preview_BottomSheetContent</ID>
     <ID>PreviewPublic:BottomSheetHeaderV3.kt:@Preview @Composable fun Preview_BottomSheetHeaderV3</ID>
     <ID>PreviewPublic:BottomSheetTextBlock.kt:@Preview @Composable fun Preview_BottomSheetTextBlock</ID>
@@ -1109,7 +1090,6 @@
     <ID>PreviewPublic:Cell.kt:@Preview @Composable fun CellFooterPreview</ID>
     <ID>PreviewPublic:Cell.kt:@Preview @Composable fun Preview_CellPrimary</ID>
     <ID>PreviewPublic:CellLeft.kt:@Preview @Composable fun Preview_CellLeftImage</ID>
-    <ID>PreviewPublic:CellLeftLoaderCoinSyncFailed.kt:@Preview @Composable fun Preview_CellLeftLoaderCoinSyncFailed</ID>
     <ID>PreviewPublic:CellLeftSelectors.kt:@Preview @Composable fun Prev_CellLeftSelectors</ID>
     <ID>PreviewPublic:CellMiddleInfoTextIcon.kt:@Preview @Composable fun Prev_CellMiddleInfoTextIcon</ID>
     <ID>PreviewPublic:CellRightControlsButtonText.kt:@Preview @Composable fun Prev_CellRightControlsButtonText</ID>
@@ -1120,7 +1100,6 @@
     <ID>PreviewPublic:CellRightSelectors.kt:@Preview @Composable fun Prev_CellRightSelectors</ID>
     <ID>PreviewPublic:CoinListComponents.kt:@Preview @Composable fun PreviewListErrorView</ID>
     <ID>PreviewPublic:CoinListComponents.kt:@Preview @Composable fun PreviewScreenMessageWithAction</ID>
-    <ID>PreviewPublic:CoinListComponents.kt:@Preview(showBackground = true) @Composable fun CardPreview</ID>
     <ID>PreviewPublic:CoinOverviewScreen.kt:@Preview @Composable fun LoadingPreview</ID>
     <ID>PreviewPublic:CoinScreenTitle.kt:@Preview @Composable fun CoinScreenTitlePreviewLongTitle</ID>
     <ID>PreviewPublic:CoinScreenTitle.kt:@Preview @Composable fun CoinScreenTitlePreviewNoRank</ID>
@@ -1129,8 +1108,6 @@
     <ID>PreviewPublic:DonateAddressesPage.kt:@Preview @Composable fun DonateScreenPreview</ID>
     <ID>PreviewPublic:DonateBanner.kt:@Preview @Composable fun Preview_DonateBanner</ID>
     <ID>PreviewPublic:FeeRow.kt:@Preview @Composable fun FeeRowPreview</ID>
-    <ID>PreviewPublic:HSBadge.kt:@Preview @Composable fun HSBadge_Preview</ID>
-    <ID>PreviewPublic:HSSwitcher.kt:@Preview @Composable fun HSSwitcherPreview</ID>
     <ID>PreviewPublic:HSTopAppBar.kt:@Preview @Composable fun Preview_HSTopAppBar</ID>
     <ID>PreviewPublic:Header.kt:@Preview @Composable fun Preview_HeaderText</ID>
     <ID>PreviewPublic:InfoErrorMessageDefault.kt:@Preview @Composable fun InfoErrorMessageDefaultPreview</ID>
@@ -1146,7 +1123,6 @@
     <ID>PreviewPublic:QuoteInfoRow.kt:@Preview @Composable fun QuoteInfoRowPreview</ID>
     <ID>PreviewPublic:RadialGradientBackground.kt:@Preview @Composable fun RadialBackgroundPreview</ID>
     <ID>PreviewPublic:RootedDeviceScreen.kt:@Preview @Composable fun Preview_RootedDeviceScreen</ID>
-    <ID>PreviewPublic:SemiCircleChart.kt:@Preview @Composable fun SemiCircleChartPreview</ID>
     <ID>PreviewPublic:TransactionIcon.kt:@Preview @Composable fun Preview_TransactionIcon</ID>
     <ID>PrintStackTrace:BalanceAdapterRepository.kt:BalanceAdapterRepository$e</ID>
     <ID>PrintStackTrace:EncryptDecryptManager.kt:EncryptDecryptManager.Companion$e</ID>

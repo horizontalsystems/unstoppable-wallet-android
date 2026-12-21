@@ -8,12 +8,10 @@ import androidx.compose.animation.core.animateOffset
 import androidx.compose.animation.core.rememberTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -87,19 +85,7 @@ fun <T> CrossSlide(
     }
 }
 
-
 data class SlideInOutAnimationState<T>(
     val key: T,
     val content: @Composable () -> Unit
 )
-
-@Composable
-private fun CrossSlideExample() {
-    var currentPage by remember { mutableStateOf("A") }
-    CrossSlide(targetState = currentPage) { screen ->
-        when (screen) {
-            "A" -> Text("Page A")
-            "B" -> Text("Page B")
-        }
-    }
-}
