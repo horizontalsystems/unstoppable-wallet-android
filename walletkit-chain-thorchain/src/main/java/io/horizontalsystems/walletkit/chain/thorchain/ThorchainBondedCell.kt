@@ -3,7 +3,7 @@ package io.horizontalsystems.walletkit.chain.thorchain
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.res.stringResource
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
@@ -27,9 +27,13 @@ internal fun ThorchainBondedCell(
     wallet: Wallet,
     navigation: HSNavigation
 ) {
-    val adapter = remember(wallet) {
-        App.adapterManager.getAdapterForWallet<ThorchainAdapter>(wallet)
-    } ?: return
+    // The page can be drawn before the wallet's adapter exists. Looked up once, a missing
+    // adapter would hide this row, the only way into bonding, until the page is reopened.
+    val adapter = produceState(App.adapterManager.getAdapterForWallet<ThorchainAdapter>(wallet), wallet) {
+        App.adapterManager.adaptersReadyFlow.collect {
+            value = App.adapterManager.getAdapterForWallet<ThorchainAdapter>(wallet)
+        }
+    }.value ?: return
     if (!adapter.bondingSupported) return
 
     val bonds by adapter.bondsFlow.collectAsState(initial = adapter.bonds)
