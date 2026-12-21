@@ -238,6 +238,9 @@ class RunebondTest {
         assertEquals(listOf(Status.Approved), mixed.map { it.status })
         // an address with no requests is an empty list
         assertTrue(RunebondMapper.requests(user, parse("""{"address":"$user","requests":[]}"""))!!.isEmpty())
+        // an answer that does not say is not one
+        assertNull(RunebondMapper.requests(user, parse("""{"address":"$user"}""")))
+        assertNull(RunebondMapper.requests(user, parse("""{"address":"$user","requests":null}""")))
     }
 
     @Test

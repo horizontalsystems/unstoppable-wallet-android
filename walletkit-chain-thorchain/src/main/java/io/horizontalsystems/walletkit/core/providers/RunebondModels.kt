@@ -141,13 +141,15 @@ object RunebondMapper {
     }
 
     /**
-     * Requests of [address] only. Null when the answer is about another address: that is not
-     * "no requests", which would let the user pay for one that is already waiting.
+     * Requests of [address] only. Null when the answer is about another address, or has no list
+     * of requests at all: neither is "no requests", which would let the user pay for one that is
+     * already waiting. An empty list is.
      */
     fun requests(address: String, response: RunebondApi.WhitelistRequestsResponse): List<WhitelistRequest>? {
         if (response.address != address) return null
+        val requests = response.requests ?: return null
 
-        return response.requests.orEmpty().mapNotNull { it?.let { request -> request(address, request) } }
+        return requests.mapNotNull { it?.let { request -> request(address, request) } }
     }
 
     private fun request(address: String, request: RunebondApi.Request): WhitelistRequest? {
