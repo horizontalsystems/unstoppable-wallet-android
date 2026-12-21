@@ -312,13 +312,18 @@ class RunebondTest {
 
     @Test
     fun whitelistRequestNode_isReadFromItsMemoOnly() {
-        assertEquals(node, RunebondMemo.whitelistRequestNode("TB:WHT:$node:$user:50000000000"))
-        assertEquals(node, RunebondMemo.whitelistRequestNode("TB:WHT:$node::50000000000:affiliate"))
-        assertNull(RunebondMemo.whitelistRequestNode("BOND:$node"))
-        assertNull(RunebondMemo.whitelistRequestNode("TB:DELIST:$node"))
-        assertNull(RunebondMemo.whitelistRequestNode("TB:WHT:$node"))
-        assertNull(RunebondMemo.whitelistRequestNode("TB:WHT::$user:5"))
-        assertNull(RunebondMemo.whitelistRequestNode(null))
+        assertEquals(node, RunebondMemo.whitelistRequestNode("TB:WHT:$node:$user:50000000000", user))
+        assertEquals(node, RunebondMemo.whitelistRequestNode("TB:WHT:$node::50000000000:affiliate", user))
+        assertNull(RunebondMemo.whitelistRequestNode("BOND:$node", user))
+        assertNull(RunebondMemo.whitelistRequestNode("TB:DELIST:$node", user))
+        assertNull(RunebondMemo.whitelistRequestNode("TB:WHT:$node", user))
+        assertNull(RunebondMemo.whitelistRequestNode("TB:WHT::$user:5", user))
+        assertNull(RunebondMemo.whitelistRequestNode(null, user))
+        // a request made for another address is not this wallet's (checklist HIST-6)
+        assertNull(RunebondMemo.whitelistRequestNode("TB:WHT:$node:$node:50000000000", user))
+        assertEquals(node, RunebondMemo.whitelistRequestNode("TB:WHT:$node:${user.uppercase()}:50000000000", user))
+        // the node must be an address in full, not only look like one
+        assertNull(RunebondMemo.whitelistRequestNode("TB:WHT:thor1node:$user:50000000000", user))
     }
 
     // Rules

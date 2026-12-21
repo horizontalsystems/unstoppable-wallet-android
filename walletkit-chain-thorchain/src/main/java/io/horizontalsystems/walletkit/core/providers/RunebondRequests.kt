@@ -26,7 +26,7 @@ object RunebondRequests {
             .filter { !it.isFailed && it.incoming.any { transfer -> transfer.address == walletAddress } }
             .filter { it.outgoing.any { transfer -> transfer.address == RunebondConfig.ADDRESS } }
             .mapNotNull { transaction ->
-                RunebondMemo.parse(transaction.memo)?.let { (nodeAddress, amount) ->
+                RunebondMemo.parse(transaction.memo, walletAddress)?.let { (nodeAddress, amount) ->
                     SentWhitelistRequest(
                         nodeAddress = nodeAddress,
                         intendedBond = amount.toBigDecimal().movePointLeft(decimals),

@@ -102,6 +102,7 @@ object RunebondMapper {
     private const val RUNE_DECIMALS = 8
     private const val MAX_BASIS_POINTS = 10_000
     private const val MAX_NAME_LENGTH = 40
+    private const val MAX_DESCRIPTION_LENGTH = 600
     private const val HOST = "runebond.com"
 
     /**
@@ -202,7 +203,7 @@ object RunebondMapper {
     // A THORChain address in full: encoding, checksum, prefix and length (checklist ADDR-1),
     // returned in the one form the kit writes it in, so it compares equal to the wallet's own
     // and to what the chain reports (ADDR-2). Anything else is not an address.
-    private fun address(value: String?): String? = try {
+    fun address(value: String?): String? = try {
         value?.let { Address.fromString(it, Network.Mainnet).toString() }
     } catch (_: AddressValidationException) {
         null
@@ -246,6 +247,7 @@ object RunebondMemo {
 
     // TB : WHT : <node> : <provider> : <amount> [: <affiliate>]
     private const val NODE = 2
+    private const val PROVIDER = 3
     private const val AMOUNT = 4
 
     /** [amount] is the bond the provider intends to make, in base units. */
@@ -255,15 +257,21 @@ object RunebondMemo {
         return "$WHITELIST_REQUEST:$nodeAddress:$providerAddress:$amount"
     }
 
-    /** The node a whitelist request memo names, or null for any other memo. */
-    fun whitelistRequestNode(memo: String?): String? = parse(memo)?.first
+    /** The node a whitelist request of [walletAddress] names, or null for any other memo. */
+    fun whitelistRequestNode(memo: String?, walletAddress: String): String? = parse(memo, walletAddress)?.first
 
-    /** The node and the intended bond, in base units, of a whitelist request memo. */
-    fun parse(memo: String?): Pair<String, BigInteger>? {
+    /**
+     * The node and the intended bond, in base units, of a whitelist request made for
+     * [walletAddress]. The node must be a THORChain address in full. A memo that names another
+     * address as the provider asks for that address, not for this wallet, and is not parsed.
+     */
+    fun parse(memo: String?, walletAddress: String): Pair<String, BigInteger>? {
         val parts = memo?.split(":")?.takeIf { it.size > AMOUNT && "${it[0]}:${it[1]}" == WHITELIST_REQUEST }
-        val nodeAddress = parts?.get(NODE)?.takeIf { it.isNotEmpty() }
+        val nodeAddress = RunebondMapper.address(parts?.get(NODE))
+        val provider = parts?.get(PROVIDER).orEmpty()
+        val ownRequest = provider.isEmpty() || provider.equals(walletAddress, ignoreCase = true)
         val amount = parts?.get(AMOUNT)?.toBigIntegerOrNull()?.takeIf { it.signum() > 0 }
 
-        return if (nodeAddress == null || amount == null) null else nodeAddress to amount
+        return if (nodeAddress == null || amount == null || !ownRequest) null else nodeAddress to amount
     }
 }

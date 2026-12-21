@@ -64,7 +64,7 @@ class ThorchainTransactionConverter(
                 memo = transaction.memo,
                 source = source,
                 whitelistRequest = to == RunebondConfig.Default.address
-                    && RunebondMemo.whitelistRequestNode(transaction.memo) != null,
+                    && RunebondMemo.whitelistRequestNode(transaction.memo, userAddress) != null,
             )
         }
 
