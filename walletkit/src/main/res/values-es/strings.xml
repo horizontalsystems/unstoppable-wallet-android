@@ -86,7 +86,7 @@
     <string name="CreateWallet_N_WordsRecommended">%s palabras (recomendado)</string>
     <string name="CreateWallet_N_Words">%s palabras</string>
     <string name="CreateWallet_Error_EmptyPassphrase">La frase de contraseña no puede estar vacío</string>
-    <string name="CreateWallet_Error_PassphraseForbiddenSymbols">Por favor usa solo símbolos compatibles: &lt;![CDATA[A-Z a-z 0-9 \' \" ` &amp; / ? ! : ; . , ~ * $ = + - [ ](){} &lt;&gt; \ _ # @ | % ]]&gt;</string>
+    <string name="CreateWallet_Error_PassphraseForbiddenSymbols">Por favor usa solo símbolos compatibles: <![CDATA[A-Z a-z 0-9 \' " ` & / ? : ; . , ~ * $ = + - [ ](){} <> \ _ # @ | % ]]></string>
     <string name="CreateWallet_Error_InvalidConfirmation">La confirmación de la frase de contraseña no coincide</string>
     <string name="CreateWallet_PassphraseDescription">Las frases de contraseña (passphrase) proporcionan una capa adicional de seguridad para las carteras. Al restaurar una cartera protegida por una frase de contraseña, el usuario debe proporcionar tanto la frase de recuperación como la frase de contraseña.\n\nLas frases de contraseña también permiten crear múltiples carteras multimoneda independientes a partir de la misma frase mnemotécnica, simplemente utilizando diferentes frases de contraseña.</string>
     <!--Languages-->

@@ -86,7 +86,7 @@
     <string name="CreateWallet_N_WordsRecommended">%s Wörter (empfohlen)</string>
     <string name="CreateWallet_N_Words">%s Wörter</string>
     <string name="CreateWallet_Error_EmptyPassphrase">Passphrase darf nicht leer sein</string>
-    <string name="CreateWallet_Error_PassphraseForbiddenSymbols">Bitte verwenden Sie nur unterstützte Symbole: &lt;![CDATA[A-Z a-z 0-9 \' \" ` &amp; / ? ! : ; . , ~ * $ = + - [ ](){} &lt;&gt; \ _ # @ | % ]]&gt;</string>
+    <string name="CreateWallet_Error_PassphraseForbiddenSymbols">Bitte verwenden Sie nur unterstützte Symbole: <![CDATA[A-Z a-z 0-9 \' " ` & / ? , ~ * $ = + - [ ](){} <> \ _ # @ | % ]]></string>
     <string name="CreateWallet_Error_InvalidConfirmation">Passphrase-Bestätigung stimmt nicht überein</string>
     <string name="CreateWallet_PassphraseDescription">Passphrasen bieten eine zusätzliche Sicherheitsebene für Wallets. Beim Wiederherstellen einer Wallet, die durch eine Passphrase geschützt ist, muss der Benutzer sowohl die Wiederherstellungsphrase als auch die Passphrase angeben.\n\nMit Passphrasen können Benutzer außerdem mehrere unabhängige Multi-Coin-Wallets aus derselben Mnemonik erstellen, indem sie einfach verschiedene Passphrasen verwenden.</string>
     <!--Languages-->
