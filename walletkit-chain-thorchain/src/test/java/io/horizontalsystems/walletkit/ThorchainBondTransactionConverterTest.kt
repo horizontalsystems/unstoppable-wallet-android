@@ -294,4 +294,38 @@ class ThorchainBondTransactionConverterTest {
         assertFalse(toRunebond.whitelistRequest)
         assertFalse(withMemo.whitelistRequest)
     }
+
+    // Maya action at height 19195939. Its memo is UNBOND:<asset>:<liquidity units>:<node>, and
+    // Midgard reports the units as "MAYA.CACAO" leaving for the bond module. The wallet paid
+    // 0.1 CACAO and received no CACAO.
+    @Test
+    fun mayaUnbondOfLiquidityUnits_isNotARuneStyleBond() {
+        val mayaUser = "maya1gldel9ltf7tlmfrtuual8f05z20ds00k38zzj0"
+        val mayaBlockchain = Blockchain(BlockchainType.Mayachain, "Maya Protocol", null)
+        val cacao = Token(Coin("cacao", "Maya Protocol", "CACAO"), mayaBlockchain, TokenType.Native, 10)
+        val mayaConverter = ThorchainTransactionConverter(
+            coinManager = object : ICoinManager {
+                override fun getToken(query: TokenQuery): Token? = null
+            },
+            source = TransactionSource(mayaBlockchain, source.account, null),
+            userAddress = mayaUser,
+            baseToken = cacao,
+            blockchainType = BlockchainType.Mayachain,
+            network = Network.MayaMainnet,
+        )
+
+        val records = mayaConverter.convert(
+            transaction(
+                type = "unbond",
+                memo = "UNBOND:BTC.BTC:455300000000000:maya1hv34rnqhh9nv0cqpfglaq7j77d6a72jca573sz",
+                incoming = listOf(CoinTransfer(mayaUser, "MAYA.CACAO", BigInteger("1000000000"))),
+                outgoing = listOf(
+                    CoinTransfer("maya17gw75axcnr8747pkanye45pnrwk7p9c3chd5xu", "MAYA.CACAO", BigInteger("455300000000000"))
+                ),
+            )
+        )
+
+        val record = records.single() as ThorchainOutgoingTransactionRecord
+        assertEquals(0, BigDecimal("-0.1").compareTo(record.value.decimalValue))
+    }
 }

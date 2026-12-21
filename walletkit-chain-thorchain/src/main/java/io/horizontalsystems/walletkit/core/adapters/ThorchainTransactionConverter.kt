@@ -97,8 +97,12 @@ class ThorchainTransactionConverter(
     // a plain send and drop the second.
     // a failed action comes as type "failed"; the memo still says what it was. A memo is
     // free text on a plain transfer, though: only the action type makes it a bond.
+    //
+    // Only where nodes are bonded with the native coin. Maya's BOND and UNBOND memos carry an
+    // asset and liquidity units in the same places, and read as RUNE bonds they would show
+    // the units as an amount of CACAO.
     private fun isBondAction(transaction: Transaction, failed: Boolean): Boolean {
-        if (BondMemo.parse(transaction.memo) == null) return false
+        if (!network.supportsBonding || BondMemo.parse(transaction.memo) == null) return false
 
         return transaction.type == TYPE_BOND || transaction.type == TYPE_UNBOND || failed
     }
