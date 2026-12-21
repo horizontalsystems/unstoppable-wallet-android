@@ -29,4 +29,22 @@ class ThorchainBondYieldTest {
         assertNull(apr("1", "1000", -5))
         assertEquals(BigDecimal("876.0"), apr("1", "1000", 3_600))
     }
+
+    // A reward read an hour after the churn, then not refreshed for another hour: the rate is
+    // that of the hour it covers. Measured to "now" it would have halved, from 876.0 to 438.0.
+    @Test
+    fun aRewardThatCouldNotBeRefreshed_keepsItsRate() {
+        val churn = 1_000_000L
+        val readAt = churn + 3_600
+
+        val period = ThorchainBondYield.period(churn, readAt)!!
+        assertEquals(3_600L, period)
+        assertEquals(BigDecimal("876.0"), ThorchainBondYield.apr(BigDecimal("1"), BigDecimal("1000"), period))
+    }
+
+    @Test
+    fun period_isUnknown_untilBothTimesAre() {
+        assertNull(ThorchainBondYield.period(null, 1_003_600))
+        assertNull(ThorchainBondYield.period(1_000_000, null))
+    }
 }

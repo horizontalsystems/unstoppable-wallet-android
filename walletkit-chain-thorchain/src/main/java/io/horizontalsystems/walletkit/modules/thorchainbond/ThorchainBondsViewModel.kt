@@ -54,6 +54,11 @@ class ThorchainBondsViewModel(
     // last churn was. Null until loaded; kept as last loaded when a later load fails
     private var pendingRewards: Map<String, BigDecimal>? = null
     private var lastChurn: Long? = null
+
+    // When the rewards above were read, in seconds. A rate is a reward over the time it took
+    // to build up: measured to the moment it was read, not to now, or a reward that could not
+    // be refreshed would be spread over an ever longer time and the rate would sink by itself.
+    private var rewardsReadAt: Long? = null
     private val yieldMutex = Mutex()
 
     // runs only while the page is in front, see onShown()
@@ -119,7 +124,7 @@ class ThorchainBondsViewModel(
         val approved = requestItems.filter { it.status == WhitelistRequest.Status.Approved }.map { it.nodeAddress }.toSet()
 
         val pendingRewards = pendingRewards
-        val secondsSinceChurn = lastChurn?.let { System.currentTimeMillis() / 1000 - it }
+        val secondsSinceChurn = ThorchainBondYield.period(lastChurn, rewardsReadAt)
         val totalBonded = bonds.fold(BigDecimal.ZERO) { total, bond -> total + bond.amount }
         val nextReward = pendingRewards?.values?.fold(BigDecimal.ZERO, BigDecimal::add)
 
@@ -210,6 +215,7 @@ class ThorchainBondsViewModel(
             // only a period to stretch to a year makes a rate; no bonds, no need to ask
             if (bonded.isNotEmpty()) lastChurn = adapter.lastChurnTimestamp()
             pendingRewards = loaded
+            rewardsReadAt = System.currentTimeMillis() / 1000
         }
         emitState()
     }

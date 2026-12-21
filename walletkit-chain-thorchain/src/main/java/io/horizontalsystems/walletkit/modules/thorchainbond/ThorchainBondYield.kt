@@ -19,6 +19,19 @@ object ThorchainBondYield {
     // their ratio says nothing.
     private const val MIN_PERIOD = 60L * 60
 
+    /**
+     * The seconds a reward took to build up: from the last churn to the moment the reward was
+     * read. Null while either is unknown.
+     *
+     * Not to the present. A reward that could not be read again stays as it was, and measured
+     * against a period that keeps growing it would give a rate that falls on its own.
+     */
+    fun period(lastChurn: Long?, rewardsReadAt: Long?): Long? {
+        if (lastChurn == null || rewardsReadAt == null) return null
+
+        return rewardsReadAt - lastChurn
+    }
+
     /** In percent, one decimal; null when there is no bond or the period is too short to tell. */
     fun apr(reward: BigDecimal, bond: BigDecimal, secondsSinceChurn: Long): BigDecimal? {
         if (bond.signum() <= 0 || reward.signum() < 0 || secondsSinceChurn < MIN_PERIOD) return null
