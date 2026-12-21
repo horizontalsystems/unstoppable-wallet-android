@@ -36,6 +36,8 @@ import java.math.BigInteger
 import java.util.concurrent.TimeUnit
 
 // The JSON below is cut from answers of the live RUNEBond API on 2026-12-18.
+private const val NODE = "thor13670n6knuqzmhvkz09g7tcskj4afmwmepqrcxw"
+
 class RunebondTest {
 
     private val gson = Gson()
@@ -128,6 +130,23 @@ class RunebondTest {
         assertNull(runebond.logoUrl)
         assertNull(runebond.profileUrl)
         assertAmount("14.84", runebond.feePercent)
+    }
+
+    // checklist ADDR-1 and ADDR-2: an address is checked in full, and kept in one form
+    @Test
+    fun nodeAddress_isValidatedInFull_andKeptInItsCanonicalForm() {
+        fun address(value: String) = RunebondMapper.nodes(parse(nodeJson("N", null, null).replace(node, value)))
+            .singleOrNull()?.nodeAddress
+
+        assertEquals(node, address(node))
+        // bech32 allows an all-upper-case form of the same address
+        assertEquals(node, address(node.uppercase()))
+        // right prefix and characters, wrong checksum
+        assertNull(address(node.dropLast(1) + if (node.last() == 'q') "p" else "q"))
+        assertNull(address("thor1node"))
+        assertNull(address("thor1"))
+        // a valid address of another chain
+        assertNull(address("maya1" + node.removePrefix("thor1")))
     }
 
     @Test
@@ -425,7 +444,7 @@ class RunebondTest {
             nodesCalls++
             failure?.let { throw it }
             return RunebondApi.ListedNodesResponse(
-                listOf(RunebondApi.Node("thor1node", null, "Node", null, null, null, "100", null, 1000))
+                listOf(RunebondApi.Node(NODE, null, "Node", null, null, null, "100", null, 1000))
             )
         }
 

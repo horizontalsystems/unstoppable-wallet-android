@@ -1,5 +1,8 @@
 package io.horizontalsystems.walletkit.core.providers
 
+import io.horizontalsystems.thorchainkit.models.Address
+import io.horizontalsystems.thorchainkit.models.AddressValidationException
+import io.horizontalsystems.thorchainkit.network.Network
 import java.math.BigDecimal
 import java.math.BigInteger
 import java.net.URI
@@ -97,7 +100,6 @@ data class RunebondRewards(
 object RunebondMapper {
 
     private const val RUNE_DECIMALS = 8
-    private const val ADDRESS_PREFIX = "thor1"
     private const val MAX_BASIS_POINTS = 10_000
     private const val MAX_NAME_LENGTH = 40
     private const val HOST = "runebond.com"
@@ -197,8 +199,14 @@ object RunebondMapper {
         ?.toBigDecimal()
         ?.movePointLeft(RUNE_DECIMALS)
 
-    private fun address(value: String?): String? =
-        value?.takeIf { it.startsWith(ADDRESS_PREFIX) && it.all { char -> char.isLetterOrDigit() } }
+    // A THORChain address in full: encoding, checksum, prefix and length (checklist ADDR-1),
+    // returned in the one form the kit writes it in, so it compares equal to the wallet's own
+    // and to what the chain reports (ADDR-2). Anything else is not an address.
+    private fun address(value: String?): String? = try {
+        value?.let { Address.fromString(it, Network.Mainnet).toString() }
+    } catch (_: AddressValidationException) {
+        null
+    }
 
     // The operator writes the name. It titles a row the user taps to bond, so it is kept to
     // one short line that cannot push the rest of the row away or imitate another line.
