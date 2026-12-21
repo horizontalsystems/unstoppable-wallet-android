@@ -18,6 +18,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
@@ -74,6 +75,12 @@ private fun ThorchainBondsScreen(
     // the node whose Hide action is swiped open, as on the balance page: one at a time
     var revealed by remember { mutableStateOf<String?>(null) }
     ConcealOnScroll(listState) { revealed = null }
+
+    // refreshing tells RUNEBond the wallet's address: only while this page is in front
+    LifecycleResumeEffect(Unit) {
+        viewModel.onShown()
+        onPauseOrDispose { viewModel.onHidden() }
+    }
 
     fun open(action: BondAction, nodeAddress: String?, amount: BigDecimal? = null) {
         navigation.slideFromRight(

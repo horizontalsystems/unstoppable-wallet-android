@@ -16,6 +16,7 @@ import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.helpers.DateHelper
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -55,21 +56,15 @@ class ThorchainBondsViewModel(
     private var lastChurn: Long? = null
     private val yieldMutex = Mutex()
 
+    // runs only while the page is in front, see onShown()
+    private var refreshJob: Job? = null
+
     init {
         viewModelScope.launch {
             adapter.bondsFlow.collect {
                 bonds = it
                 setHiddenNodes(ThorchainHiddenNodes.withoutBonded(hiddenNodes, it))
                 emitState()
-            }
-        }
-        if (adapter.bondingSupported) {
-            // the award grows block by block, so it is read again while the page is open
-            viewModelScope.launch(Dispatchers.IO) {
-                while (isActive) {
-                    loadYield()
-                    delay(YIELD_REFRESH)
-                }
             }
         }
         viewModelScope.launch {
@@ -79,22 +74,44 @@ class ThorchainBondsViewModel(
             }
         }
 
-        if (adapter.bondingSupported) {
-            // An operator answers a request in its own time, so the page keeps asking while it
-            // is open; nothing is asked in the background.
-            viewModelScope.launch(Dispatchers.IO) {
-                while (isActive) {
-                    loadRunebond(refresh = true)
-                    delay(RUNEBOND_REFRESH)
-                }
-            }
-            viewModelScope.launch(Dispatchers.IO) {
-                runebond.requestsChangedFlow.collect { loadRunebond(refresh = false) }
-            }
-        }
-
         // the node's status decides whether a bond can be returned; show the current one
         adapter.refresh()
+    }
+
+    /**
+     * Reads RUNEBond and the pending rewards now, and again at intervals, until [onHidden].
+     *
+     * The view model outlives the screen: it stays while a page opened from this one is in
+     * front, and while the app is in the background. Asking RUNEBond tells it the wallet's
+     * address, so that is done only while the user is looking at the result. The page calls
+     * this when it comes to the front and [onHidden] when it leaves it.
+     */
+    fun onShown() {
+        if (!adapter.bondingSupported || refreshJob?.isActive == true) return
+
+        refreshJob = viewModelScope.launch(Dispatchers.IO) {
+            // the award grows block by block
+            launch {
+                while (isActive) {
+                    loadYield()
+                    delay(YIELD_REFRESH)
+                }
+            }
+            // An operator answers a request in its own time. The first read may be a minute
+            // old: coming back from sending a request should not ask again for what is known.
+            launch {
+                loadRunebond(refresh = false)
+                while (isActive) {
+                    delay(RUNEBOND_REFRESH)
+                    loadRunebond(refresh = true)
+                }
+            }
+        }
+    }
+
+    fun onHidden() {
+        refreshJob?.cancel()
+        refreshJob = null
     }
 
     override fun createState(): ThorchainBondsUiState {
