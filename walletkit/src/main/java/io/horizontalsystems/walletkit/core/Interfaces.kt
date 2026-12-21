@@ -106,6 +106,10 @@ interface ILocalStorage {
     var mainTab: MainModule.MainNavigation?
     fun moneroActiveAccount(accountId: String): Int
     fun setMoneroActiveAccount(accountId: String, accountIndex: Int)
+
+    /** THORChain nodes the user hid from the account's Bonding page; only a node holding none of its RUNE can be hidden. */
+    fun thorchainHiddenNodes(accountId: String): Set<String>
+    fun setThorchainHiddenNodes(accountId: String, nodeAddresses: Set<String>)
     var marketFavoritesSorting: WatchlistSorting?
     var marketFavoritesShowSignals: Boolean
     var marketFavoritesManualSortingOrder: List<String>

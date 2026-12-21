@@ -2015,6 +2015,7 @@
     <string name="Transactions_Status_BondFailed">Échec du bond</string>
     <string name="Transactions_Status_UnbondFailed">Échec du retrait du bond</string>
     <string name="Thorchain_Bond_FindNode">Trouver un nœud</string>
+    <string name="Thorchain_Bond_HiddenNodes">Nœuds masqués : %d</string>
     <string name="Thorchain_Bond_Earned">Total gagné</string>
     <string name="Thorchain_Bond_EarnedOnNode">Gagné sur ce nœud : %s</string>
     <string name="Thorchain_Bond_NextReward">Prochaine récompense</string>

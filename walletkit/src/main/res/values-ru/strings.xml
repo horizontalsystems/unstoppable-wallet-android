@@ -2010,6 +2010,7 @@
     <string name="Transactions_Status_BondFailed">Не удалось внести в бонд</string>
     <string name="Transactions_Status_UnbondFailed">Не удалось вывести из бонда</string>
     <string name="Thorchain_Bond_FindNode">Найти ноду</string>
+    <string name="Thorchain_Bond_HiddenNodes">Скрытые ноды: %d</string>
     <string name="Thorchain_Bond_Earned">Всего заработано</string>
     <string name="Thorchain_Bond_EarnedOnNode">Заработано на этой ноде: %s</string>
     <string name="Thorchain_Bond_NextReward">Следующая награда</string>

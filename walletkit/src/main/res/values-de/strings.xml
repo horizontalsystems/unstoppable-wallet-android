@@ -2004,6 +2004,7 @@
     <string name="Transactions_Status_BondFailed">Bonding fehlgeschlagen</string>
     <string name="Transactions_Status_UnbondFailed">Unbonding fehlgeschlagen</string>
     <string name="Thorchain_Bond_FindNode">Node finden</string>
+    <string name="Thorchain_Bond_HiddenNodes">Ausgeblendete Nodes: %d</string>
     <string name="Thorchain_Bond_Earned">Insgesamt verdient</string>
     <string name="Thorchain_Bond_EarnedOnNode">Auf diesem Node verdient: %s</string>
     <string name="Thorchain_Bond_NextReward">Nächste Belohnung</string>

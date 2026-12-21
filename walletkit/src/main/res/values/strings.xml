@@ -2369,6 +2369,7 @@
     <string name="Transactions_Status_BondFailed">Bonding failed</string>
     <string name="Transactions_Status_UnbondFailed">Unbonding failed</string>
     <string name="Thorchain_Bond_FindNode">Find a Node</string>
+    <string name="Thorchain_Bond_HiddenNodes">Hidden nodes: %d</string>
     <string name="Thorchain_Bond_Earned">Total Earned</string>
     <string name="Thorchain_Bond_EarnedOnNode">Earned on this node: %s</string>
     <string name="Thorchain_Bond_NextReward">Next Reward</string>

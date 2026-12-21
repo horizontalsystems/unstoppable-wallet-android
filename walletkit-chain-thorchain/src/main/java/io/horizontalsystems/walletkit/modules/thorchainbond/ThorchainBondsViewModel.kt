@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.thorchainbond
 import androidx.lifecycle.viewModelScope
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.ILocalStorage
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.adapters.ThorchainAdapter
 import io.horizontalsystems.walletkit.core.managers.BalanceHiddenManager
@@ -29,6 +30,7 @@ class ThorchainBondsViewModel(
     private val adapter: ThorchainAdapter,
     private val runebond: RunebondProvider,
     private val balanceHiddenManager: BalanceHiddenManager,
+    private val localStorage: ILocalStorage,
 ) : ViewModelUiState<ThorchainBondsUiState>() {
 
     // a watch account can see its bonds, but has no key to sign with
@@ -36,6 +38,9 @@ class ThorchainBondsViewModel(
 
     private var bonds = adapter.bonds
     private var balanceHidden = balanceHiddenManager.balanceHidden
+
+    // nodes with no bond that the user took off the page; kept per account
+    private var hiddenNodes = localStorage.thorchainHiddenNodes(wallet.account.id)
 
     // from RUNEBond; each stays as last loaded when a later load fails
     private var nodeNames: Map<String, String> = emptyMap()
@@ -54,6 +59,7 @@ class ThorchainBondsViewModel(
         viewModelScope.launch {
             adapter.bondsFlow.collect {
                 bonds = it
+                setHiddenNodes(ThorchainHiddenNodes.withoutBonded(hiddenNodes, it))
                 emitState()
             }
         }
@@ -115,6 +121,7 @@ class ThorchainBondsViewModel(
             bonds = bonds
                 // a node that approved a request holds no bond yet; the request row stands for it
                 .filterNot { it.amount.signum() == 0 && it.nodeAddress in approved }
+                .filterNot { ThorchainHiddenNodes.isHidden(it, hiddenNodes) }
                 .map {
                     ThorchainBondViewItem(
                         nodeAddress = it.nodeAddress,
@@ -127,6 +134,7 @@ class ThorchainBondsViewModel(
                         hasBond = it.amount.signum() > 0,
                     )
                 },
+            hiddenCount = bonds.count { ThorchainHiddenNodes.isHidden(it, hiddenNodes) },
             requests = requestItems.map {
                 ThorchainBondRequestViewItem(
                     nodeAddress = it.nodeAddress,
@@ -140,6 +148,26 @@ class ThorchainBondsViewModel(
             runebondUnavailable = runebondFailed,
             canAct = canAct,
         )
+    }
+
+    /** Takes a node that holds none of the wallet's RUNE off the page. */
+    fun onHide(nodeAddress: String) {
+        if (bonds.none { it.nodeAddress == nodeAddress && ThorchainHiddenNodes.canHide(it) }) return
+
+        setHiddenNodes(hiddenNodes + nodeAddress)
+        emitState()
+    }
+
+    fun onShowHidden() {
+        setHiddenNodes(emptySet())
+        emitState()
+    }
+
+    private fun setHiddenNodes(nodes: Set<String>) {
+        if (nodes == hiddenNodes) return
+
+        hiddenNodes = nodes
+        localStorage.setThorchainHiddenNodes(wallet.account.id, nodes)
     }
 
     private suspend fun loadRunebond(refresh: Boolean) = runebondMutex.withLock {
@@ -236,6 +264,8 @@ data class ThorchainBondsUiState(
     val nextReward: String,
     val netApr: String,
     val bonds: List<ThorchainBondViewItem>,
+    // nodes the user hid; they can be brought back together
+    val hiddenCount: Int,
     val requests: List<ThorchainBondRequestViewItem>,
     // RUNEBond did not answer: requests and earnings on the page may be missing or old
     val runebondUnavailable: Boolean,

@@ -1,8 +1,10 @@
 package io.horizontalsystems.walletkit.modules.thorchainbond
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -19,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.horizontalsystems.designkit.components.ButtonVariant
 import io.horizontalsystems.designkit.components.HSButton
+import io.horizontalsystems.designkit.components.HSCellButton
 import io.horizontalsystems.designkit.theme.ComposeAppTheme
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.providers.WhitelistRequest
@@ -27,7 +30,9 @@ import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.uiv3.components.BoxBordered
+import io.horizontalsystems.walletkit.uiv3.components.ConcealOnScroll
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
+import io.horizontalsystems.walletkit.uiv3.components.HSSwipeToReveal
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupVertical
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetHeaderV3
@@ -65,6 +70,10 @@ private fun ThorchainBondsScreen(
     val coroutineScope = rememberCoroutineScope()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var selected by remember { mutableStateOf<ThorchainBondViewItem?>(null) }
+    val listState = rememberLazyListState()
+    // the node whose Hide action is swiped open, as on the balance page: one at a time
+    var revealed by remember { mutableStateOf<String?>(null) }
+    ConcealOnScroll(listState) { revealed = null }
 
     fun open(action: BondAction, nodeAddress: String?, amount: BigDecimal? = null) {
         navigation.slideFromRight(
@@ -96,7 +105,7 @@ private fun ThorchainBondsScreen(
             }
         },
     ) {
-        LazyColumn(modifier = Modifier.fillMaxWidth()) {
+        LazyColumn(modifier = Modifier.fillMaxWidth(), state = listState) {
             item {
                 TextBlock(text = stringResource(R.string.Thorchain_Bond_Description))
             }
@@ -162,34 +171,76 @@ private fun ThorchainBondsScreen(
                 }
             } else {
                 items(uiState.bonds, key = { it.nodeAddress }) { bond ->
+                    // A node stays here for as long as it lists the wallet, which only its
+                    // operator can end. Swiping one that holds no bond lets the user put it away.
+                    HSSwipeToReveal(
+                        modifier = Modifier.background(ComposeAppTheme.colors.tyler),
+                        revealed = revealed == bond.nodeAddress,
+                        enabled = !bond.hasBond,
+                        onReveal = { revealed = bond.nodeAddress },
+                        onConceal = { if (revealed == bond.nodeAddress) revealed = null },
+                        actions = {
+                            HSCellButton(
+                                icon = painterResource(R.drawable.eye_off_24),
+                                contentDescription = stringResource(R.string.Button_Hide),
+                                onClick = {
+                                    revealed = null
+                                    viewModel.onHide(bond.nodeAddress)
+                                }
+                            )
+                        },
+                        content = {
+                            BoxBordered(bottom = true) {
+                                CellPrimary(
+                                    middle = {
+                                        CellMiddleInfo(
+                                            title = bond.title.hs,
+                                            subtitle = (
+                                                bond.netApr
+                                                    ?.let { stringResource(R.string.Thorchain_Bond_NodeApr, bond.status, it) }
+                                                    ?: bond.status
+                                                ).hs,
+                                        )
+                                    },
+                                    right = {
+                                        if (uiState.canAct) {
+                                            CellRightNavigation(subtitle = bond.amount.hs(color = ComposeAppTheme.colors.leah))
+                                        } else {
+                                            CellRightInfo(title = bond.amount.hs)
+                                        }
+                                    },
+                                    backgroundColor = ComposeAppTheme.colors.lawrence,
+                                    onClick = if (uiState.canAct) {
+                                        {
+                                            // with nothing bonded there is one thing to do, so no sheet to choose from
+                                            if (bond.hasBond) selected = bond else open(BondAction.Bond, bond.nodeAddress)
+                                        }
+                                    } else {
+                                        null
+                                    },
+                                )
+                            }
+                        }
+                    )
+                }
+            }
+
+            if (uiState.hiddenCount > 0) {
+                item {
                     BoxBordered(bottom = true) {
                         CellPrimary(
                             middle = {
                                 CellMiddleInfo(
-                                    title = bond.title.hs,
-                                    subtitle = (
-                                        bond.netApr
-                                            ?.let { stringResource(R.string.Thorchain_Bond_NodeApr, bond.status, it) }
-                                            ?: bond.status
-                                        ).hs,
+                                    subtitle = stringResource(R.string.Thorchain_Bond_HiddenNodes, uiState.hiddenCount).hs,
                                 )
                             },
                             right = {
-                                if (uiState.canAct) {
-                                    CellRightNavigation(subtitle = bond.amount.hs(color = ComposeAppTheme.colors.leah))
-                                } else {
-                                    CellRightInfo(title = bond.amount.hs)
-                                }
+                                CellRightInfo(
+                                    titleSubheadSb = stringResource(R.string.Button_Show).hs(color = ComposeAppTheme.colors.jacob),
+                                )
                             },
                             backgroundColor = ComposeAppTheme.colors.lawrence,
-                            onClick = if (uiState.canAct) {
-                                {
-                                    // with nothing bonded there is one thing to do, so no sheet to choose from
-                                    if (bond.hasBond) selected = bond else open(BondAction.Bond, bond.nodeAddress)
-                                }
-                            } else {
-                                null
-                            },
+                            onClick = viewModel::onShowHidden,
                         )
                     }
                 }

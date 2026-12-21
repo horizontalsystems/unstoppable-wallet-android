@@ -2016,6 +2016,7 @@
     <string name="Transactions_Status_BondFailed">Bond başarısız</string>
     <string name="Transactions_Status_UnbondFailed">Bond geri alma başarısız</string>
     <string name="Thorchain_Bond_FindNode">Düğüm Bul</string>
+    <string name="Thorchain_Bond_HiddenNodes">Gizlenen düğümler: %d</string>
     <string name="Thorchain_Bond_Earned">Toplam Kazanç</string>
     <string name="Thorchain_Bond_EarnedOnNode">Bu düğümde kazanılan: %s</string>
     <string name="Thorchain_Bond_NextReward">Sonraki Ödül</string>

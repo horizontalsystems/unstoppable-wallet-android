@@ -518,6 +518,14 @@ class LocalStorageManager(
         preferences.edit().putInt("monero_active_account_$accountId", accountIndex).apply()
     }
 
+    // a copy: the set SharedPreferences hands out must not be changed, nor kept past the next write
+    override fun thorchainHiddenNodes(accountId: String): Set<String> =
+        preferences.getStringSet("thorchain_hidden_nodes_$accountId", null)?.toSet() ?: emptySet()
+
+    override fun setThorchainHiddenNodes(accountId: String, nodeAddresses: Set<String>) {
+        preferences.edit().putStringSet("thorchain_hidden_nodes_$accountId", nodeAddresses.toSet()).apply()
+    }
+
     override var marketFavoritesSorting: WatchlistSorting?
         get() = preferences.getString(MARKET_FAVORITES_SORTING, null)?.let {
             WatchlistSorting.valueOf(it)

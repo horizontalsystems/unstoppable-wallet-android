@@ -2003,6 +2003,7 @@
     <string name="Transactions_Status_BondFailed">باند ناموفق بود</string>
     <string name="Transactions_Status_UnbondFailed">آنباند ناموفق بود</string>
     <string name="Thorchain_Bond_FindNode">یافتن نود</string>
+    <string name="Thorchain_Bond_HiddenNodes">نودهای پنهان: %d</string>
     <string name="Thorchain_Bond_Earned">مجموع درآمد</string>
     <string name="Thorchain_Bond_EarnedOnNode">درآمد از این نود: %s</string>
     <string name="Thorchain_Bond_NextReward">پاداش بعدی</string>

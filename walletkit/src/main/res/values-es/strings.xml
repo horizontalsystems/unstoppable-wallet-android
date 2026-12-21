@@ -2004,6 +2004,7 @@
     <string name="Transactions_Status_BondFailed">Error al hacer bond</string>
     <string name="Transactions_Status_UnbondFailed">Error al retirar el bond</string>
     <string name="Thorchain_Bond_FindNode">Buscar un nodo</string>
+    <string name="Thorchain_Bond_HiddenNodes">Nodos ocultos: %d</string>
     <string name="Thorchain_Bond_Earned">Total ganado</string>
     <string name="Thorchain_Bond_EarnedOnNode">Ganado en este nodo: %s</string>
     <string name="Thorchain_Bond_NextReward">Próxima recompensa</string>

@@ -2014,6 +2014,7 @@
     <string name="Transactions_Status_BondFailed">绑定失败</string>
     <string name="Transactions_Status_UnbondFailed">解绑失败</string>
     <string name="Thorchain_Bond_FindNode">查找节点</string>
+    <string name="Thorchain_Bond_HiddenNodes">已隐藏的节点：%d</string>
     <string name="Thorchain_Bond_Earned">累计收益</string>
     <string name="Thorchain_Bond_EarnedOnNode">在此节点的收益：%s</string>
     <string name="Thorchain_Bond_NextReward">下次奖励</string>
