@@ -313,6 +313,11 @@ private fun ThorchainBondsScreen(
                 image72 = painterResource(R.drawable.lock_24),
                 title = bond.title,
             )
+            // the row shows a name or a few characters; this is the node the buttons act on
+            TextBlock(
+                text = bond.nodeAddress,
+                textAlign = TextAlign.Center,
+            )
             TextBlock(
                 text = "${bond.status} · ${bond.amount}",
                 textAlign = TextAlign.Center,
