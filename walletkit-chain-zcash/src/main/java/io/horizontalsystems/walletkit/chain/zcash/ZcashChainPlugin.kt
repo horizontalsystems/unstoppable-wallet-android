@@ -1,6 +1,16 @@
 package io.horizontalsystems.walletkit.chain.zcash
 
 import android.content.Context
+import androidx.activity.compose.LocalActivity
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import io.horizontalsystems.designkit.components.ButtonVariant
+import io.horizontalsystems.walletkit.modules.balance.ui.BalanceActionButton
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.chain.SendChainSettings
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
@@ -23,6 +33,13 @@ import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.ChainKeyRow
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.modules.manageaccount.evmaddress.AddressPage
+import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
+import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinkDetector
+import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinkRedeemPage
+import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinkRedeemRequests
+import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinksCell
+import io.horizontalsystems.walletkit.modules.prepaidlinks.PrepaidLinksPage
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import kotlinx.coroutines.runBlocking
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.address.IAddressHandler
@@ -207,6 +224,48 @@ class ZcashChainPlugin(
             adapter?.stop()
             ZcashAdapter.clear(wallet.account.id)
         }
+    }
+
+    // Zcash is registered before TON, which shares the unstoppable.money scheme, so only prepaid
+    // links are claimed here.
+    override fun isDeepLinkSupported(link: String, fromScanner: Boolean): Boolean =
+        PrepaidLinkDetector.isPrepaidLink(link)
+
+    override suspend fun handleDeepLink(link: String, closeApp: Boolean) {
+        PrepaidLinkRedeemRequests.submit(PrepaidLinkDetector.normalize(link) ?: return)
+    }
+
+    @Composable
+    override fun MainScreenEffects(navigation: HSNavigation) {
+        val openRedeem by PrepaidLinkRedeemRequests.openRedeem.collectAsState()
+        val activity = LocalActivity.current
+        LaunchedEffect(openRedeem) {
+            if (openRedeem) {
+                PrepaidLinkRedeemRequests.onOpened()
+                // The link holds its key, so the intent that brought it doesn't keep a copy.
+                activity?.intent?.takeIf { intent -> intent.dataString?.let(PrepaidLinkDetector::isPrepaidLink) == true }?.data = null
+                navigation.slideFromRight(PrepaidLinkRedeemPage)
+            }
+        }
+    }
+
+    @Composable
+    override fun BalanceActionButtons(navigation: HSNavigation) {
+        val wallets by App.walletManager.activeWalletsUpdatedFlow.collectAsState(App.walletManager.activeWallets)
+        if (wallets.any { it.token.blockchainType == BlockchainType.Zcash }) {
+            BalanceActionButton(
+                variant = ButtonVariant.Secondary,
+                icon = R.drawable.link_24,
+                title = stringResource(R.string.PrepaidLinks_Title),
+                modifier = Modifier.testTag(TestTags.BALANCE_PREPAID_LINKS),
+                onClick = { navigation.slideFromRight(PrepaidLinksPage) },
+            )
+        }
+    }
+
+    @Composable
+    override fun TokenBalanceExtraCells(wallet: Wallet, navigation: HSNavigation) {
+        PrepaidLinksCell(navigation)
     }
 
     override fun addressHandlers(): List<IAddressHandler> = listOf(addressHandler)
