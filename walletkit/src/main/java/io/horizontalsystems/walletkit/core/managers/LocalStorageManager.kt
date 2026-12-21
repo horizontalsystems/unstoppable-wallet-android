@@ -523,7 +523,13 @@ class LocalStorageManager(
         preferences.getStringSet("thorchain_hidden_nodes_$accountId", null)?.toSet() ?: emptySet()
 
     override fun setThorchainHiddenNodes(accountId: String, nodeAddresses: Set<String>) {
-        preferences.edit().putStringSet("thorchain_hidden_nodes_$accountId", nodeAddresses.toSet()).apply()
+        val key = "thorchain_hidden_nodes_$accountId"
+        // nothing hidden leaves nothing behind, which is also how a deleted account is cleared
+        if (nodeAddresses.isEmpty()) {
+            preferences.edit().remove(key).apply()
+        } else {
+            preferences.edit().putStringSet(key, nodeAddresses.toSet()).apply()
+        }
     }
 
     override var marketFavoritesSorting: WatchlistSorting?
