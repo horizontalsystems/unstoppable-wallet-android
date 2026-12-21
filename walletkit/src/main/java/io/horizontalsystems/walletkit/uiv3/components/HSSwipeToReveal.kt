@@ -112,7 +112,9 @@ fun HSSwipeToReveal(
     Layout(
         content = {
             Box(propagateMinConstraints = true) { actions() }
-            Box {
+            // The card takes every touch that lands on it. Without this, content that is not
+            // itself clickable lets a tap through to the action concealed underneath it.
+            Box(modifier = Modifier.pointerInput(Unit) {}) {
                 content()
                 if (state.settledValue != SwipeRevealValue.Concealed) {
                     Box(
