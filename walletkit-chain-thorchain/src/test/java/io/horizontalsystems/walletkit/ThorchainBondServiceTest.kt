@@ -242,4 +242,36 @@ class ThorchainBondServiceTest {
             assertTrue(adapter.bonded.isEmpty())
         }
     }
+
+    // A churn added a reward between the form and the confirmation. The user asked for all
+    // of the 3 RUNE the form showed: everything is asked for, not 3 of the 3.1 now there.
+    @Test
+    fun theWholeBondTheFormShowed_isStillEverything_whenTheBondHasGrown() {
+        val adapter = FakeAdapter(availableBalance = BigDecimal("5"), node = node(bonded = "3"))
+
+        withService(adapter, BondAction.Unbond) { service ->
+            service.setAmount(BigDecimal("3"))
+
+            adapter.node = node(bonded = "3.1")
+            service.send()
+
+            assertEquals(1, adapter.unbonded.size)
+            assertEquals(0, BigDecimal.ZERO.compareTo(adapter.unbonded.single()))
+        }
+    }
+
+    // a part of the bond stays that exact part, whatever the bond has grown to
+    @Test
+    fun aPartOfTheBond_isSentAsTyped_whenTheBondHasGrown() {
+        val adapter = FakeAdapter(availableBalance = BigDecimal("5"), node = node(bonded = "3"))
+
+        withService(adapter, BondAction.Unbond) { service ->
+            service.setAmount(BigDecimal("1.5"))
+
+            adapter.node = node(bonded = "3.1")
+            service.send()
+
+            assertEquals(0, BigDecimal("1.5").compareTo(adapter.unbonded.single()))
+        }
+    }
 }

@@ -90,6 +90,12 @@ class ThorchainBondService(
         val nodeAddress = checkNotNull(nodeAddress)
         val amount = checkNotNull(amount)
 
+        // Whether the user asked for the whole bond is settled against the bond the form
+        // showed, before the node is read again. Rewards are added to the bond over time:
+        // measured against the fresh figure, "all of it" would turn into a part and leave the
+        // difference bonded, to be fetched by a second unbond with a second fee.
+        val wholeBond = action == BondAction.Unbond && availableBalance()?.let { amount >= it } == true
+
         val current = adapter.nodeInfo(nodeAddress)
         node = current
         nodeState = if (current == null) NodeState.NotANode else NodeState.Loaded
@@ -100,12 +106,8 @@ class ThorchainBondService(
         return when (action) {
             BondAction.Bond -> adapter.bond(nodeAddress, amount)
 
-            // Zero asks for the whole bond. The node adds rewards to the bond over time, so the
-            // amount known here can already be short of it; asking for "all" leaves no remainder.
-            BondAction.Unbond -> {
-                val bonded = availableBalance()
-                adapter.unbond(nodeAddress, if (bonded != null && amount >= bonded) BigDecimal.ZERO else amount)
-            }
+            // zero asks THORChain for the whole bond, whatever it has grown to
+            BondAction.Unbond -> adapter.unbond(nodeAddress, if (wholeBond) BigDecimal.ZERO else amount)
         }
     }
 
