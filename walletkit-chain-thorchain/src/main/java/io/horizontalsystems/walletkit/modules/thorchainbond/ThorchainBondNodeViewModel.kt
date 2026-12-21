@@ -35,6 +35,8 @@ class ThorchainBondNodeViewModel(
     private var node: ThorchainNode? = null
     private var request: WhitelistRequest? = null
     private var loadJob: Job? = null
+    private var shownBefore = false
+    private var reloadWhenLoaded = false
 
     init {
         load(refresh = false)
@@ -77,10 +79,19 @@ class ThorchainBondNodeViewModel(
      * while the page is not in front.
      */
     fun onShown() {
-        // the first load, or one already under way, covers it
-        if (loadJob?.isActive == true) return
+        // the page has only just opened: the load started with it is this one
+        if (!shownBefore) {
+            shownBefore = true
+            return
+        }
+        // A load under way may have read the node before the app went away. It is let
+        // finish, and the node is read once more after it.
+        if (loadJob?.isActive == true) {
+            reloadWhenLoaded = true
+            return
+        }
 
-        load(refresh = false)
+        load(refresh = false, freshRequests = true)
     }
 
     // The node decides whether the address may bond; a request matters only until it does.
@@ -91,7 +102,9 @@ class ThorchainBondNodeViewModel(
         else -> NodeAction.RequestWhitelist
     }
 
-    private fun load(refresh: Boolean) {
+    // [freshRequests]: the request's status is asked for again instead of taken from the answer
+    // kept for a minute; the list of nodes, which changes rarely, is not.
+    private fun load(refresh: Boolean, freshRequests: Boolean = refresh) {
         loadJob?.cancel()
         if (listing == null) {
             viewState = ViewState.Loading
@@ -107,7 +120,7 @@ class ThorchainBondNodeViewModel(
                 val loadedNode = adapter.nodeInfo(nodeAddress) ?: throw NodeNotListed()
                 val loadedRequest = if (canAct) {
                     ThorchainWhitelistRequestRules.latest(
-                        runebond.whitelistRequests(adapter.receiveAddress, adapter.sentWhitelistRequests(), refresh),
+                        runebond.whitelistRequests(adapter.receiveAddress, adapter.sentWhitelistRequests(), freshRequests),
                         nodeAddress
                     )
                 } else {
@@ -126,6 +139,11 @@ class ThorchainBondNodeViewModel(
                 if (listing == null) viewState = ViewState.Error(error)
             }
             emitState()
+
+            if (reloadWhenLoaded) {
+                reloadWhenLoaded = false
+                load(refresh = false, freshRequests = true)
+            }
         }
     }
 
