@@ -171,6 +171,26 @@ class RunebondTest {
         assertNull(name("\n \t"))
     }
 
+    // logos are loaded and the profile opened without asking: from RUNEBond's hosts only
+    @Test
+    fun nodeLinks_areTakenFromRunebondHostsOnly() {
+        fun links(logo: String?, profile: String?) =
+            RunebondMapper.nodes(parse(nodeJson("N", logo, profile))).single().let { it.logoUrl to it.profileUrl }
+
+        assertEquals(
+            "https://api.runebond.com/api/images/Qm/logo" to "https://$node.runebond.com",
+            links("https://api.runebond.com/api/images/Qm/logo", "https://$node.runebond.com")
+        )
+        assertEquals("https://runebond.com/a.png" to null, links("https://runebond.com/a.png", null))
+
+        assertEquals(null to null, links("https://tracker.example/pixel.png", "https://phish.example/login"))
+        assertEquals(null to null, links("http://api.runebond.com/logo", "http://runebond.com"))
+        // look-alikes of the host
+        assertEquals(null to null, links("https://runebond.com.evil.example/a", "https://evilrunebond.com/a"))
+        assertEquals(null to null, links("https://runebond.com@evil.example/a", "https://evil.example/runebond.com"))
+        assertEquals(null to null, links("not a url", "javascript:alert(1)"))
+    }
+
     private fun requestJson(status: String, nodeAddress: String = node, provider: String = user, expiresAt: String? = null) =
         """{"id":538,"nodeAddress":"$nodeAddress","providerAddress":"$provider","intendedBond":"280000000000",
         "realBond":"673299960134","status":"$status","requestedAt":"2026-12-15T21:50:29.386Z","height":29112187,

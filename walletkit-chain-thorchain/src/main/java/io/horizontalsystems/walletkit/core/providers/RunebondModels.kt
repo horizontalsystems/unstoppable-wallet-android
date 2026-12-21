@@ -2,6 +2,7 @@ package io.horizontalsystems.walletkit.core.providers
 
 import java.math.BigDecimal
 import java.math.BigInteger
+import java.net.URI
 import java.time.Instant
 
 /** Where whitelist requests are sent, and what one costs. */
@@ -97,6 +98,7 @@ object RunebondMapper {
     private const val ADDRESS_PREFIX = "thor1"
     private const val MAX_BASIS_POINTS = 10_000
     private const val MAX_NAME_LENGTH = 40
+    private const val HOST = "runebond.com"
 
     /**
      * Null when the answer cannot be trusted with a payment: it names another address than the
@@ -130,8 +132,8 @@ object RunebondMapper {
             operatorAddress = address(node.operatorAddress),
             name = name(node.name),
             description = node.description?.trim()?.takeIf { it.isNotEmpty() },
-            logoUrl = httpsUrl(node.logoUrl),
-            profileUrl = httpsUrl(node.profileUrl),
+            logoUrl = runebondUrl(node.logoUrl),
+            profileUrl = runebondUrl(node.profileUrl),
             minBond = minBond,
             targetTotalBond = amount(node.targetTotalBond)?.takeIf { it.signum() > 0 },
             feePercent = BigDecimal(feeBps).movePointLeft(2),
@@ -206,7 +208,19 @@ object RunebondMapper {
         ?.trim()
         ?.takeIf { it.isNotEmpty() }
 
-    private fun httpsUrl(value: String?): String? = value?.takeIf { it.startsWith("https://") }
+    // Logos are loaded, and the profile opened, without asking: only from RUNEBond's own hosts,
+    // so a listing cannot point the app at an address of the operator's choosing.
+    private fun runebondUrl(value: String?): String? {
+        val uri = try {
+            URI(value ?: return null)
+        } catch (error: Exception) {
+            return null
+        }
+        val host = uri.host?.lowercase() ?: return null
+        if (uri.scheme != "https" || uri.userInfo != null) return null
+
+        return value.takeIf { host == HOST || host.endsWith(".$HOST") }
+    }
 
     private fun time(value: String?): Long? = try {
         value?.let { Instant.parse(it).toEpochMilli() }
