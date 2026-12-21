@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -70,7 +71,10 @@ private fun ThorchainBondsScreen(
     val wallet = viewModel.wallet
     val coroutineScope = rememberCoroutineScope()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var selected by remember { mutableStateOf<ThorchainBondViewItem?>(null) }
+    // The node whose sheet is open, by address. What the sheet shows is read from the current
+    // state each time, not kept from the tap: amounts that are hidden while the sheet is up
+    // (balance auto-hide) must be hidden in it too.
+    var selected by remember { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
     // the node whose Hide action is swiped open, as on the balance page: one at a time
     var revealed by remember { mutableStateOf<String?>(null) }
@@ -220,7 +224,7 @@ private fun ThorchainBondsScreen(
                                     onClick = if (uiState.canAct) {
                                         {
                                             // with nothing bonded there is one thing to do, so no sheet to choose from
-                                            if (bond.hasBond) selected = bond else open(BondAction.Bond, bond.nodeAddress)
+                                            if (bond.hasBond) selected = bond.nodeAddress else open(BondAction.Bond, bond.nodeAddress)
                                         }
                                     } else {
                                         null
@@ -296,7 +300,13 @@ private fun ThorchainBondsScreen(
         }
     }
 
-    selected?.let { bond ->
+    val selectedBond = selected?.let { nodeAddress -> uiState.bonds.firstOrNull { it.nodeAddress == nodeAddress } }
+    // the node left the list while its sheet was open: nothing to show, and nothing to reopen later
+    LaunchedEffect(selected, selectedBond == null) {
+        if (selectedBond == null) selected = null
+    }
+
+    selectedBond?.let { bond ->
         fun close(then: () -> Unit = {}) {
             coroutineScope.launch {
                 sheetState.hide()
