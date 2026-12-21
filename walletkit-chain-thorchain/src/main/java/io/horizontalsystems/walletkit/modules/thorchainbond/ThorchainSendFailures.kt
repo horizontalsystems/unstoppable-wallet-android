@@ -48,6 +48,12 @@ class ThorchainSendFailures(private val decimals: Int) {
             expected = true,
         )
 
+        // not sent: the node added the wallet meanwhile, and the form now says so
+        error is RequestNotNeededException -> SendResult.Failed(
+            HSCaution(TranslatableString.ResString(R.string.Thorchain_Bond_Request_Error_AlreadyWhitelisted)),
+            expected = true,
+        )
+
         error is UnknownHostException ->
             SendResult.Failed(HSCaution(TranslatableString.ResString(R.string.Hud_Text_NoInternet)))
 

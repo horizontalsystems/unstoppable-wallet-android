@@ -177,6 +177,13 @@ class ThorchainWhitelistRequestViewModel(
             logger.info("click request")
 
             sendResult = try {
+                // The operator may have added the wallet since the form opened. The request
+                // is paid for and not refunded, and is then no longer needed: the node is
+                // read once more, and nothing is sent when it already lists the wallet.
+                if (adapter.nodeInfo(nodeAddress)?.canBond == true) {
+                    whitelisted = true
+                    throw RequestNotNeededException()
+                }
                 adapter.send(config.minAmount, config.address, memo)
                 // the wallet's history has the request from here on; the screens read it there
                 runebond.notifyRequestSent()

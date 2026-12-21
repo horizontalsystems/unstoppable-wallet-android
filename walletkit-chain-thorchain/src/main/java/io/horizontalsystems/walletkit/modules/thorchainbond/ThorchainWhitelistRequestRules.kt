@@ -63,6 +63,9 @@ object ThorchainWhitelistRequestRules {
         latest(requests, nodeAddress)?.status == WhitelistRequest.Status.Pending
 }
 
+/** The request was not sent: the node already lists the wallet as a bond provider. */
+class RequestNotNeededException : Exception()
+
 enum class WhitelistRequestError {
     AlreadyWhitelisted,
     RequestPending,
