@@ -2020,8 +2020,6 @@
     <string name="Thorchain_Bond_Earned">Toplam Kazanç</string>
     <string name="Thorchain_Bond_EarnedOnNode">Bu düğümde kazanılan: %s</string>
     <string name="Thorchain_Bond_NextReward">Sonraki Ödül</string>
-    <string name="Thorchain_Bond_NetApr">Net APR</string>
-    <string name="Thorchain_Bond_NodeApr">%1$s · APR %2$s</string>
     <string name="Thorchain_Bond_NextRewardOnNode">Sonraki ödül: %s</string>
     <string name="Thorchain_Bond_Requests">Beyaz Liste Talepleri</string>
     <string name="Thorchain_Bond_Request_Pending">Operatör bekleniyor</string>

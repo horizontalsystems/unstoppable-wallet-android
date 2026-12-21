@@ -385,7 +385,6 @@ object TestTags {
     const val THORCHAIN_BONDS_TOTAL = "thorchain_bonds_total"
     const val THORCHAIN_BONDS_EARNED = "thorchain_bonds_earned"
     const val THORCHAIN_BONDS_NEXT_REWARD = "thorchain_bonds_next_reward"
-    const val THORCHAIN_BONDS_NET_APR = "thorchain_bonds_net_apr"
     fun thorchainBondsNode(nodeAddress: String) = "thorchain_bonds_node_$nodeAddress"
     fun thorchainBondsNodeHide(nodeAddress: String) = "thorchain_bonds_node_hide_$nodeAddress"
     const val THORCHAIN_BONDS_SHOW_HIDDEN = "thorchain_bonds_show_hidden"

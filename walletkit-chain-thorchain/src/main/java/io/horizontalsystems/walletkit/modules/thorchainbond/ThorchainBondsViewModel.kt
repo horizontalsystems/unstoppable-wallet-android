@@ -51,16 +51,15 @@ class ThorchainBondsViewModel(
     private var runebondFailed = false
     private val runebondMutex = Mutex()
 
-    // from THORChain itself: what each node owes this wallet at the next churn, and when the
-    // last churn was. Null until loaded; kept as last loaded when a later load fails
+    // From THORChain itself: what each node would pay this wallet if the churn came now. Null
+    // until loaded; kept as last loaded when a later load fails.
+    //
+    // No yearly rate is shown from it. A node's award is its share of the whole reward pool,
+    // and the pool is not empty after a churn, so the award over the time since the churn is
+    // not a rate: an hour after a churn it reads in the thousands of percent and it falls
+    // from there. A rate would have to come from what completed periods paid.
     private var pendingRewards: Map<String, BigDecimal>? = null
-    private var lastChurn: Long? = null
-
-    // When the rewards above were read, in seconds. A rate is a reward over the time it took
-    // to build up: measured to the moment it was read, not to now, or a reward that could not
-    // be refreshed would be spread over an ever longer time and the rate would sink by itself.
-    private var rewardsReadAt: Long? = null
-    private val yieldMutex = Mutex()
+    private val pendingRewardsMutex = Mutex()
 
     // runs only while the page is in front, see onShown()
     private var refreshJob: Job? = null
@@ -105,8 +104,8 @@ class ThorchainBondsViewModel(
             // the award grows block by block
             launch {
                 while (isActive) {
-                    loadYield()
-                    delay(YIELD_REFRESH)
+                    loadPendingRewards()
+                    delay(PENDING_REWARDS_REFRESH)
                 }
             }
             // An operator answers a request in its own time. The first read may be a minute
@@ -131,22 +130,12 @@ class ThorchainBondsViewModel(
         val approved = requestItems.filter { it.status == WhitelistRequest.Status.Approved }.map { it.nodeAddress }.toSet()
 
         val pendingRewards = pendingRewards
-        val secondsSinceChurn = ThorchainBondYield.period(lastChurn, rewardsReadAt)
-        val totalBonded = bonds.fold(BigDecimal.ZERO) { total, bond -> total + bond.amount }
         val nextReward = pendingRewards?.values?.fold(BigDecimal.ZERO, BigDecimal::add)
-
-        fun apr(reward: BigDecimal?, bond: BigDecimal): String? {
-            if (reward == null || secondsSinceChurn == null) return null
-
-            return ThorchainBondYield.apr(reward, bond, secondsSinceChurn)?.let { "${it.toPlainString()}%" }
-        }
 
         return ThorchainBondsUiState(
             total = ThorchainBondAmounts.total(bonds, bondsKnown)?.let(::formatted) ?: UNKNOWN,
             earned = rewards?.total?.let(::formatted) ?: UNKNOWN,
             nextReward = nextReward?.let(::formatted) ?: UNKNOWN,
-            // over everything bonded: RUNE on a node that is not active earns nothing and counts
-            netApr = apr(nextReward, totalBonded) ?: UNKNOWN,
             bonds = bonds
                 // a node that approved a request holds no bond yet; the request row stands for it
                 .filterNot { it.amount.signum() == 0 && it.nodeAddress in approved }
@@ -159,7 +148,6 @@ class ThorchainBondsViewModel(
                         amount = formatted(it.amount),
                         earned = rewards?.byNode?.get(it.nodeAddress)?.takeIf { earned -> earned.signum() > 0 }?.let(::formatted),
                         nextReward = pendingRewards?.get(it.nodeAddress)?.takeIf { reward -> reward.signum() > 0 }?.let(::formatted),
-                        netApr = apr(pendingRewards?.get(it.nodeAddress), it.amount),
                         hasBond = it.amount.signum() > 0,
                     )
                 },
@@ -216,17 +204,14 @@ class ThorchainBondsViewModel(
         emitState()
     }
 
-    private suspend fun loadYield() = yieldMutex.withLock {
+    private suspend fun loadPendingRewards() = pendingRewardsMutex.withLock {
         attempt {
             val bonded = adapter.bonds.filter { it.amount.signum() > 0 }
             // Null is THORNode's answer that the address is no longer a node, and such a node
             // owes nothing: zero is its reward, not a stand-in for "unknown". A read that fails
             // throws, the attempt is dropped and the last values stay (checklist NET-4).
             val loaded = bonded.associate { it.nodeAddress to (adapter.nodeInfo(it.nodeAddress)?.pendingReward ?: BigDecimal.ZERO) }
-            // only a period to stretch to a year makes a rate; no bonds, no need to ask
-            if (bonded.isNotEmpty()) lastChurn = adapter.lastChurnTimestamp()
             pendingRewards = loaded
-            rewardsReadAt = System.currentTimeMillis() / 1000
         }
         emitState()
     }
@@ -241,7 +226,7 @@ class ThorchainBondsViewModel(
 
     companion object {
         private val RUNEBOND_REFRESH = TimeUnit.MINUTES.toMillis(3)
-        private val YIELD_REFRESH = TimeUnit.MINUTES.toMillis(1)
+        private val PENDING_REWARDS_REFRESH = TimeUnit.MINUTES.toMillis(1)
         private const val UNKNOWN = "---"
     }
 }
@@ -298,7 +283,6 @@ data class ThorchainBondsUiState(
     // what the nodes owe the wallet at the next churn, and the yearly rate that pace gives; a dash
     // while not known
     val nextReward: String,
-    val netApr: String,
     val bonds: List<ThorchainBondViewItem>,
     // false while the wallet's nodes have never been read: "no bonds" is then not known
     val bondsKnown: Boolean,
@@ -317,7 +301,6 @@ data class ThorchainBondViewItem(
     val amount: String,
     val earned: String?,
     val nextReward: String?,
-    val netApr: String?,
     // false for a node that whitelisted this address but holds none of its RUNE yet
     val hasBond: Boolean,
 )

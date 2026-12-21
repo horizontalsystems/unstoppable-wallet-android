@@ -189,9 +189,6 @@ class ThorchainAdapter(
         )
     }
 
-    // when node rewards were last paid out, in seconds since the epoch; null when not known
-    suspend fun lastChurnTimestamp(): Long? = thorchainKit.fetchLastChurn()?.timestamp
-
     // Both conversions are exact: an amount that is not a whole number of base units throws
     // instead of being cut, see ThorchainBondAmounts.
     override suspend fun bond(nodeAddress: String, amount: BigDecimal): String {

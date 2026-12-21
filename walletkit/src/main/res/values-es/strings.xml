@@ -2008,8 +2008,6 @@
     <string name="Thorchain_Bond_Earned">Total ganado</string>
     <string name="Thorchain_Bond_EarnedOnNode">Ganado en este nodo: %s</string>
     <string name="Thorchain_Bond_NextReward">Próxima recompensa</string>
-    <string name="Thorchain_Bond_NetApr">APR neto</string>
-    <string name="Thorchain_Bond_NodeApr">%1$s · APR %2$s</string>
     <string name="Thorchain_Bond_NextRewardOnNode">Próxima recompensa: %s</string>
     <string name="Thorchain_Bond_Requests">Solicitudes de whitelist</string>
     <string name="Thorchain_Bond_Request_Pending">Esperando al operador</string>

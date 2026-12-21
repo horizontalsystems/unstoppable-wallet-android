@@ -2014,8 +2014,6 @@
     <string name="Thorchain_Bond_Earned">총 수익</string>
     <string name="Thorchain_Bond_EarnedOnNode">이 노드에서 얻은 수익: %s</string>
     <string name="Thorchain_Bond_NextReward">다음 보상</string>
-    <string name="Thorchain_Bond_NetApr">순 APR</string>
-    <string name="Thorchain_Bond_NodeApr">%1$s · APR %2$s</string>
     <string name="Thorchain_Bond_NextRewardOnNode">다음 보상: %s</string>
     <string name="Thorchain_Bond_Requests">화이트리스트 요청</string>
     <string name="Thorchain_Bond_Request_Pending">운영자 응답 대기 중</string>

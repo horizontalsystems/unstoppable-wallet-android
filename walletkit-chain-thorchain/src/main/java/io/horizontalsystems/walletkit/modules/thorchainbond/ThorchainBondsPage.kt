@@ -187,7 +187,7 @@ private fun BondsButtons(canAct: Boolean, onFindNode: () -> Unit, onEnterNode: (
     }
 }
 
-// All four are always there, so nothing below them moves when RUNEBond answers or the first
+// All three are always there, so nothing below them moves when RUNEBond answers or the first
 // bond arrives.
 private fun LazyListScope.totals(uiState: ThorchainBondsUiState) {
     item {
@@ -198,9 +198,6 @@ private fun LazyListScope.totals(uiState: ThorchainBondsUiState) {
     }
     item {
         InfoRow(R.string.Thorchain_Bond_NextReward, uiState.nextReward, TestTags.THORCHAIN_BONDS_NEXT_REWARD)
-    }
-    item {
-        InfoRow(R.string.Thorchain_Bond_NetApr, uiState.netApr, TestTags.THORCHAIN_BONDS_NET_APR)
     }
 }
 
@@ -248,11 +245,7 @@ private fun NodeRow(bond: ThorchainBondViewItem, canAct: Boolean, onClick: () ->
             middle = {
                 CellMiddleInfo(
                     title = bond.title.hs,
-                    subtitle = (
-                        bond.netApr
-                            ?.let { stringResource(R.string.Thorchain_Bond_NodeApr, bond.status, it) }
-                            ?: bond.status
-                        ).hs,
+                    subtitle = bond.status.hs,
                 )
             },
             right = {
