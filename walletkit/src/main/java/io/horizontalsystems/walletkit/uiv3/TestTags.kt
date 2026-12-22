@@ -118,6 +118,7 @@ object TestTags {
     fun marketTab(name: String) = "market_tab_${name.lowercase()}"
     const val MARKET_SEARCH = "market_search"
     const val MARKET_SEARCH_FILTERS = "market_search_filters"
+    const val MARKET_SEARCH_FAVORITE = "market_search_favorite"
     fun etfTab(key: String) = "etf_tab_$key"
     fun faqTab(index: Int) = "faq_tab_$index"
     const val USED_ADDRESSES_TAB_RECEIVE = "used_addresses_tab_receive"
