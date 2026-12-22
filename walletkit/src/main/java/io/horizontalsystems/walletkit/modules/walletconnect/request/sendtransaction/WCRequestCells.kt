@@ -120,9 +120,11 @@ fun CopiableValueCell(
 fun FeeCell(
     primaryValue: String?,
     secondaryValue: String?,
-    onInfoClick: () -> Unit
+    onInfoClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     CellSecondary(
+        modifier = modifier,
         middle = {
             CellMiddleInfoTextIcon(
                 text = stringResource(R.string.Send_Fee).hs,
