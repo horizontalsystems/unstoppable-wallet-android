@@ -158,7 +158,8 @@ fun ContactsScreen(
                         enabled = true,
                         onClick = {
                             showMoreSelectorDialog = true
-                        }
+                        },
+                        testTag = TestTags.CONTACTS_SETTINGS
                     )
                 )
             }

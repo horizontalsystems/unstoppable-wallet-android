@@ -355,6 +355,7 @@ object TestTags {
     const val CONTACT_ADDRESS_BLOCKCHAIN = "contact_address_blockchain"
 
     const val CONTACTS_ADD = "contacts_add"
+    const val CONTACTS_SETTINGS = "contacts_settings"
 }
 
 // Read once; previews have no App, so they get false
