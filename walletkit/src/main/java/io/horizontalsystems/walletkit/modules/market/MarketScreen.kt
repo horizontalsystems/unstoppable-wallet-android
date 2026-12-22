@@ -80,6 +80,7 @@ fun MarketScreen(
                 title = TranslatableString.ResString(R.string.Balance_ReceiveHint_Search),
                 icon = R.drawable.search_24,
                 tint = ComposeAppTheme.colors.grey,
+                testTag = TestTags.MARKET_SEARCH,
                 onClick = {
                     navigation.slideFromBottom(MarketSearchPage)
                     stat(

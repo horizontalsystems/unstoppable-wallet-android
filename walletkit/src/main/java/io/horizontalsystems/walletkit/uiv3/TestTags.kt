@@ -116,6 +116,7 @@ object TestTags {
     fun tokenSelectTab(blockchainUid: String) = "token_select_tab_$blockchainUid"
 
     fun marketTab(name: String) = "market_tab_${name.lowercase()}"
+    const val MARKET_SEARCH = "market_search"
     fun etfTab(key: String) = "etf_tab_$key"
     fun faqTab(index: Int) = "faq_tab_$index"
     const val USED_ADDRESSES_TAB_RECEIVE = "used_addresses_tab_receive"
