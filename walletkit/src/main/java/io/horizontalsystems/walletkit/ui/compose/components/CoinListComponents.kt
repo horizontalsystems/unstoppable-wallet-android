@@ -156,6 +156,7 @@ fun CoinList(
     onRemoveFavorite: (String) -> Unit,
     onCoinClick: (String) -> Unit,
     userScrollEnabled: Boolean = true,
+    itemModifier: (MarketViewItem) -> Modifier = { Modifier },
     preItems: LazyListScope.() -> Unit
 ) {
     val coroutineScope = rememberCoroutineScope()
@@ -165,7 +166,7 @@ fun CoinList(
         itemsIndexed(items, key = { _, item -> item.coinUid }) { _, item ->
             BoxBordered(bottom = true) {
                 Row(
-                    modifier = Modifier
+                    modifier = itemModifier(item)
                         .fillMaxWidth()
                         .clickable { onCoinClick.invoke(item.fullCoin.coin.uid) },
                     verticalAlignment = Alignment.CenterVertically,
