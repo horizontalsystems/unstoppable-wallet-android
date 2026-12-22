@@ -46,7 +46,8 @@ import io.horizontalsystems.subscriptions.core.TradeSignals
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MarketFavoritesScreen(
-    navigation: HSNavigation
+    navigation: HSNavigation,
+    modifier: Modifier = Modifier
 ) {
     val viewModel = viewModel<MarketFavoritesViewModel>(factory = MarketFavoritesModule.Factory())
     val uiState = viewModel.uiState
@@ -57,6 +58,7 @@ fun MarketFavoritesScreen(
 
     HSSwipeRefresh(
         refreshing = uiState.isRefreshing,
+        modifier = modifier,
         topPadding = 44,
         onRefresh = {
             viewModel.refresh()
