@@ -267,13 +267,13 @@ private fun CoinCell(
         right = {
             CellRightControlsSwitcher(
                 checked = viewItem.enabled,
+                modifier = Modifier.testTag(
+                    TestTags.manageCoin(viewItem.item.coin.code, viewItem.item.blockchainType.uid)
+                ),
                 onInfoClick = if (viewItem.hasInfo) onInfoClick else null,
                 onCheckedChange = { onItemClick.invoke() }
             )
         },
         onClick = onItemClick,
-        modifier = Modifier.testTag(
-            TestTags.manageCoin(viewItem.item.coin.code, viewItem.item.blockchainType.uid)
-        )
     )
 }
