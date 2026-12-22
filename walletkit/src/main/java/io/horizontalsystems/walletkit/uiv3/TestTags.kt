@@ -373,6 +373,8 @@ object TestTags {
     const val NONCE_INPUT = "nonce_input"
     const val NONCE_MINUS = "nonce_minus"
     const val NONCE_PLUS = "nonce_plus"
+
+    const val PRIVACY_SHARE_UI_DATA = "privacy_share_ui_data"
 }
 
 // Read once; previews have no App, so they get false
