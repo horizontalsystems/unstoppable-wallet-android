@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -37,6 +38,7 @@ import io.horizontalsystems.walletkit.modules.walletconnect.list.WalletConnectLi
 import io.horizontalsystems.walletkit.modules.walletconnect.session.WCRequestViewItem
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellMiddleInfo
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellPrimary
 import io.horizontalsystems.walletkit.uiv3.components.cell.CellRightNavigation
@@ -128,7 +130,8 @@ fun DappCell(
                 HSIconButton(
                     variant = ButtonVariant.Secondary,
                     size = ButtonSize.Small,
-                    icon = painterResource(R.drawable.trash_24)
+                    icon = painterResource(R.drawable.trash_24),
+                    modifier = Modifier.testTag(TestTags.DAPP_CONNECTION_DISCONNECT)
                 ) {
                     onDeleteClick(session)
                 }

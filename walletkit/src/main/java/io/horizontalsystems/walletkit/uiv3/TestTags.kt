@@ -362,6 +362,8 @@ object TestTags {
     fun moneroAccountRename(index: Int) = "monero_account_rename_$index"
 
     const val WC_REQUEST_FEE_INFO = "wc_request_fee_info"
+
+    const val DAPP_CONNECTION_DISCONNECT = "dapp_connection_disconnect"
 }
 
 // Read once; previews have no App, so they get false
