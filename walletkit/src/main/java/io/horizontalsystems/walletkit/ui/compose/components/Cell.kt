@@ -482,17 +482,19 @@ fun SectionUniversalItem(
 
 @Composable
 fun SectionItemBorderedRowUniversalClear(
+    modifier: Modifier = Modifier,
+    rowModifier: Modifier = Modifier,
     borderTop: Boolean = false,
     borderBottom: Boolean = false,
     onClick: (() -> Unit)? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
-    Column {
+    Column(modifier = modifier) {
         if (borderTop) {
             HsDivider()
         }
         RowUniversal(
-            modifier = Modifier.padding(horizontal = 16.dp),
+            modifier = rowModifier.padding(horizontal = 16.dp),
             onClick = onClick,
             content = content
         )

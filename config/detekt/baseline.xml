@@ -725,7 +725,6 @@
     <ID>ModifierMissing:Cell.kt:@Composable fun CellSingleLine</ID>
     <ID>ModifierMissing:Cell.kt:@Composable fun CellSingleLineLawrenceSection</ID>
     <ID>ModifierMissing:Cell.kt:@Composable fun CellUniversalLawrenceSection</ID>
-    <ID>ModifierMissing:Cell.kt:@Composable fun SectionItemBorderedRowUniversalClear</ID>
     <ID>ModifierMissing:Cell.kt:@Composable fun SectionUniversalItem</ID>
     <ID>ModifierMissing:CellBlockchainChecked.kt:@Composable fun CellBlockchainChecked</ID>
     <ID>ModifierMissing:CellGroup.kt:@Composable fun CellGroup</ID>

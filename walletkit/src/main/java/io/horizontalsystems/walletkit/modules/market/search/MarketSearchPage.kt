@@ -200,6 +200,11 @@ fun MarketSearchScreen(
                                                         section = section.statSection
                                                     )
                                                 },
+                                                modifier = if (section == MarketSearchSection.Recent) {
+                                                    Modifier.testTag(TestTags.marketSearchRecent(coin.uid))
+                                                } else {
+                                                    Modifier
+                                                },
                                             )
                                         }
                                     }
@@ -250,9 +255,11 @@ private fun MarketCoin(
     favourited: Boolean,
     onFavoriteClick: (Boolean, String) -> Unit,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
 
     SectionItemBorderedRowUniversalClear(
+        rowModifier = modifier,
         borderTop = true,
         onClick = onClick
     ) {
