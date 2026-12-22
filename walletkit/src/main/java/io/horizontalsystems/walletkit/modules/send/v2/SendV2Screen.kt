@@ -110,6 +110,7 @@ fun SendV2Screen(
                 MenuItem(
                     title = TranslatableString.ResString(R.string.SendEvmSettings_Title),
                     icon = R.drawable.manage_24,
+                    testTag = TestTags.SEND_SETTINGS,
                     onClick = {
                         chainPlugin?.sendSettingsPage(wallet, formViewModel.uiState.address?.hex)
                             ?.let { navigation.slideFromRight(it) }

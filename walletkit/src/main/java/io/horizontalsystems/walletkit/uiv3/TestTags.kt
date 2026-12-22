@@ -134,6 +134,7 @@ object TestTags {
     // percent: 25, 50, 75 or 100 (the MAX button)
     fun sendPercent(percent: Int) = "send_percent_$percent"
     const val SEND_CLEAR = "send_clear"
+    const val SEND_SETTINGS = "send_settings"
     const val SEND_SETTINGS_UTXOS = "send_settings_utxos"
     const val SEND_SETTINGS_INPUTS_OUTPUTS = "send_settings_inputs_outputs"
     const val SEND_SETTINGS_TIME_LOCK = "send_settings_time_lock"
