@@ -356,6 +356,8 @@ object TestTags {
 
     const val CONTACTS_ADD = "contacts_add"
     const val CONTACTS_SETTINGS = "contacts_settings"
+
+    const val MONERO_ACCOUNTS_ADD = "monero_accounts_add"
 }
 
 // Read once; previews have no App, so they get false
