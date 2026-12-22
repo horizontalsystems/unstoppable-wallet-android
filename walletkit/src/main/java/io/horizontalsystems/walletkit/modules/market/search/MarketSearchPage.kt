@@ -56,6 +56,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.SectionItemBorderedRowUniversalClear
 import io.horizontalsystems.walletkit.ui.compose.components.headline2_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBar
 import io.horizontalsystems.walletkit.uiv3.components.bottom.BottomSearchBarSpace
@@ -123,6 +124,7 @@ fun MarketSearchScreen(
             MenuItem(
                 title = TranslatableString.ResString(R.string.Market_Filters),
                 icon = R.drawable.manage_24,
+                testTag = TestTags.MARKET_SEARCH_FILTERS,
                 onClick = {
                     coroutineScope.launch {
                         if (isSearchActive) {
