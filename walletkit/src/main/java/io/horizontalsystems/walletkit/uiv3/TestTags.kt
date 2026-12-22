@@ -369,6 +369,10 @@ object TestTags {
     const val FEE_SETTINGS_TIPS_INPUT = "fee_settings_tips_input"
     const val FEE_SETTINGS_TIPS_MINUS = "fee_settings_tips_minus"
     const val FEE_SETTINGS_TIPS_PLUS = "fee_settings_tips_plus"
+
+    const val NONCE_INPUT = "nonce_input"
+    const val NONCE_MINUS = "nonce_minus"
+    const val NONCE_PLUS = "nonce_plus"
 }
 
 // Read once; previews have no App, so they get false

@@ -6,6 +6,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -44,6 +45,7 @@ import io.horizontalsystems.walletkit.modules.send.evm.settings.SendEvmSettingsV
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
 import io.horizontalsystems.walletkit.ui.compose.components.MenuItem
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.info.TextBlock
 import io.horizontalsystems.ethereumkit.models.Address
@@ -399,7 +401,10 @@ fun SendEvmNonceSettingsScreen(
                     nonceViewModel.onEnterNonce(it.toLong())
                 },
                 onClickIncrement = nonceViewModel::onIncrementNonce,
-                onClickDecrement = nonceViewModel::onDecrementNonce
+                onClickDecrement = nonceViewModel::onDecrementNonce,
+                inputModifier = Modifier.testTag(TestTags.NONCE_INPUT),
+                minusModifier = Modifier.testTag(TestTags.NONCE_MINUS),
+                plusModifier = Modifier.testTag(TestTags.NONCE_PLUS)
             )
 
             Cautions(viewModel.cautions)
