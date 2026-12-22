@@ -207,7 +207,8 @@ fun MarketSearchScreen(
                                                     MarketSearchSection.Popular ->
                                                         Modifier.testTag(TestTags.marketSearchPopular(coin.uid))
 
-                                                    else -> Modifier
+                                                    MarketSearchSection.SearchResults ->
+                                                        Modifier.testTag(TestTags.marketSearchCoin(coin.uid))
                                                 },
                                             )
                                         }

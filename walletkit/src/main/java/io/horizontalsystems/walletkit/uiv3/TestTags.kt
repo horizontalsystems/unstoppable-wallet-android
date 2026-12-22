@@ -123,6 +123,7 @@ object TestTags {
     const val MARKET_SEARCH_FAVORITE = "market_search_favorite"
     fun marketSearchRecent(coinUid: String) = "market_search_recent_$coinUid"
     fun marketSearchPopular(coinUid: String) = "market_search_popular_$coinUid"
+    fun marketSearchCoin(coinUid: String) = "market_search_coin_$coinUid"
     fun etfTab(key: String) = "etf_tab_$key"
     fun faqTab(index: Int) = "faq_tab_$index"
     const val USED_ADDRESSES_TAB_RECEIVE = "used_addresses_tab_receive"
