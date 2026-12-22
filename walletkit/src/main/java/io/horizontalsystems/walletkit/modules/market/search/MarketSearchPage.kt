@@ -200,10 +200,14 @@ fun MarketSearchScreen(
                                                         section = section.statSection
                                                     )
                                                 },
-                                                modifier = if (section == MarketSearchSection.Recent) {
-                                                    Modifier.testTag(TestTags.marketSearchRecent(coin.uid))
-                                                } else {
-                                                    Modifier
+                                                modifier = when (section) {
+                                                    MarketSearchSection.Recent ->
+                                                        Modifier.testTag(TestTags.marketSearchRecent(coin.uid))
+
+                                                    MarketSearchSection.Popular ->
+                                                        Modifier.testTag(TestTags.marketSearchPopular(coin.uid))
+
+                                                    else -> Modifier
                                                 },
                                             )
                                         }
