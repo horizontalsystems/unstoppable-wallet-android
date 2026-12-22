@@ -27,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
@@ -48,6 +49,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.HeaderText
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.AlertCard
 import io.horizontalsystems.walletkit.uiv3.components.AlertFormat
 import io.horizontalsystems.walletkit.uiv3.components.AlertType
@@ -136,7 +138,10 @@ fun Eip1559FeeSettings(
                     },
                     onClickDecrement = {
                         viewModel.onDecrementPriorityFee(maxFee.weiValue, priorityFee.weiValue)
-                    }
+                    },
+                    inputModifier = Modifier.testTag(TestTags.FEE_SETTINGS_TIPS_INPUT),
+                    minusModifier = Modifier.testTag(TestTags.FEE_SETTINGS_TIPS_MINUS),
+                    plusModifier = Modifier.testTag(TestTags.FEE_SETTINGS_TIPS_PLUS)
                 )
             }
         }

@@ -50,7 +50,10 @@ fun NumberInputWithButtons(
     textColor: Color,
     onValueChange: (BigDecimal) -> Unit,
     onClickIncrement: () -> Unit,
-    onClickDecrement: () -> Unit
+    onClickDecrement: () -> Unit,
+    inputModifier: Modifier = Modifier,
+    minusModifier: Modifier = Modifier,
+    plusModifier: Modifier = Modifier
 ) {
     var textState by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         val text = value.toString()
@@ -80,7 +83,7 @@ fun NumberInputWithButtons(
         textColor = textColor,
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        textFieldModifier = Modifier.shake(
+        textFieldModifier = inputModifier.shake(
             enabled = playShakeAnimation,
             onAnimationFinish = { playShakeAnimation = false }
         ),
@@ -89,12 +92,14 @@ fun NumberInputWithButtons(
             icon = painterResource(id = R.drawable.minus_24),
             variant = ButtonVariant.Secondary,
             size = ButtonSize.Small,
+            modifier = minusModifier,
             onClick = onClickDecrement
         )
         HSIconButton(
             icon = painterResource(id = R.drawable.plus_24),
             variant = ButtonVariant.Secondary,
             size = ButtonSize.Small,
+            modifier = plusModifier,
             onClick = onClickIncrement
         )
     }
@@ -170,7 +175,10 @@ fun EvmSettingsInput(
     navigation: HSNavigation,
     onValueChange: (BigDecimal) -> Unit,
     onClickIncrement: () -> Unit,
-    onClickDecrement: () -> Unit
+    onClickDecrement: () -> Unit,
+    inputModifier: Modifier = Modifier,
+    minusModifier: Modifier = Modifier,
+    plusModifier: Modifier = Modifier
 ) {
     val textColor = when {
         errors.isNotEmpty() -> ComposeAppTheme.colors.lucian
@@ -187,7 +195,10 @@ fun EvmSettingsInput(
         navigation = navigation,
         onValueChange = onValueChange,
         onClickIncrement = onClickIncrement,
-        onClickDecrement = onClickDecrement
+        onClickDecrement = onClickDecrement,
+        inputModifier = inputModifier,
+        minusModifier = minusModifier,
+        plusModifier = plusModifier
     )
 }
 
@@ -233,6 +244,9 @@ private fun EvmSettingsInput(
     onValueChange: (BigDecimal) -> Unit,
     onClickIncrement: () -> Unit,
     onClickDecrement: () -> Unit,
+    inputModifier: Modifier = Modifier,
+    minusModifier: Modifier = Modifier,
+    plusModifier: Modifier = Modifier,
 ) {
     HeaderText(text = title) {
         navigation.slideFromBottom(
@@ -241,11 +255,14 @@ private fun EvmSettingsInput(
     }
 
     NumberInputWithButtons(
-        value,
-        decimals,
-        textColor,
-        onValueChange,
-        onClickIncrement,
-        onClickDecrement
+        value = value,
+        decimals = decimals,
+        textColor = textColor,
+        onValueChange = onValueChange,
+        onClickIncrement = onClickIncrement,
+        onClickDecrement = onClickDecrement,
+        inputModifier = inputModifier,
+        minusModifier = minusModifier,
+        plusModifier = plusModifier
     )
 }

@@ -365,6 +365,10 @@ object TestTags {
 
     const val DAPP_CONNECTION_DISCONNECT = "dapp_connection_disconnect"
     const val DAPP_CONNECTION_INFO = "dapp_connection_info"
+
+    const val FEE_SETTINGS_TIPS_INPUT = "fee_settings_tips_input"
+    const val FEE_SETTINGS_TIPS_MINUS = "fee_settings_tips_minus"
+    const val FEE_SETTINGS_TIPS_PLUS = "fee_settings_tips_plus"
 }
 
 // Read once; previews have no App, so they get false
