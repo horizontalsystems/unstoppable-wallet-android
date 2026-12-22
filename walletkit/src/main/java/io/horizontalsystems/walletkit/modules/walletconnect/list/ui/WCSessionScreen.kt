@@ -57,6 +57,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.headline1_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead_grey
 import io.horizontalsystems.walletkit.ui.helpers.TextHelper
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.HSScaffold
 import io.horizontalsystems.walletkit.uiv3.components.bottombars.ButtonsGroupHorizontal
 import io.horizontalsystems.walletkit.uiv3.components.bottomsheet.BottomSheetContent
@@ -127,6 +128,7 @@ fun WCSessionsScreen(
                 title = TranslatableString.ResString(R.string.Info_Title),
                 icon = R.drawable.info_24,
                 tint = ComposeAppTheme.colors.grey,
+                testTag = TestTags.DAPP_CONNECTION_INFO,
                 onClick = {
                     FaqManager.showFaqPage(navigation, FaqManager.faqPathDefiRisks)
                 }

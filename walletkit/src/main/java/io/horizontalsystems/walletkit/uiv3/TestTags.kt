@@ -364,6 +364,7 @@ object TestTags {
     const val WC_REQUEST_FEE_INFO = "wc_request_fee_info"
 
     const val DAPP_CONNECTION_DISCONNECT = "dapp_connection_disconnect"
+    const val DAPP_CONNECTION_INFO = "dapp_connection_info"
 }
 
 // Read once; previews have no App, so they get false
