@@ -377,6 +377,7 @@ object TestTags {
     const val PRIVACY_SHARE_UI_DATA = "privacy_share_ui_data"
 
     const val MARKET_FAVORITES_EDIT = "market_favorites_edit"
+    fun marketFavoritesMoveUp(coinUid: String) = "market_favorites_move_up_$coinUid"
 }
 
 // Read once; previews have no App, so they get false
