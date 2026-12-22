@@ -27,7 +27,8 @@ fun CellMiddleInfoTextIcon(
     text: HSString,
     icon: Painter? = null,
     iconTint: Color = LocalContentColor.current.copy(alpha = LocalContentAlpha.current),
-    onIconClick: (() -> Unit)? = null
+    onIconClick: (() -> Unit)? = null,
+    iconModifier: Modifier = Modifier
 ) {
     Row(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -56,7 +57,8 @@ fun CellMiddleInfoTextIcon(
             Icon(
                 modifier = Modifier
                     .size(20.dp)
-                    .then(clickModifier),
+                    .then(clickModifier)
+                    .then(iconModifier),
                 painter = icon,
                 contentDescription = null,
                 tint = iconTint

@@ -360,6 +360,8 @@ object TestTags {
 
     const val MONERO_ACCOUNTS_ADD = "monero_accounts_add"
     fun moneroAccountRename(index: Int) = "monero_account_rename_$index"
+
+    const val WC_REQUEST_FEE_INFO = "wc_request_fee_info"
 }
 
 // Read once; previews have no App, so they get false
