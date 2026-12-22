@@ -138,6 +138,7 @@ class WalletConnectListViewModel(
                 title = session.metaData?.name ?: "",
                 subtitle = session.metaData?.url?.let { TextHelper.getCleanedUrl(it) } ?: "",
                 url = session.metaData?.url ?: "",
+                host = session.metaData?.url?.let { dappHost(it) },
                 imageUrl = session.metaData?.icons?.lastOrNull(),
                 pendingRequestsCount = pendingRequestCountMap[session.topic] ?: 0,
                 requests = getPendingRequestViewItems(session.topic)

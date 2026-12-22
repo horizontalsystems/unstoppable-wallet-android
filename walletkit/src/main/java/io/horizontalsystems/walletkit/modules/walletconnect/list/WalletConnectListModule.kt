@@ -23,6 +23,7 @@ object WalletConnectListModule {
         val title: String,
         val subtitle: String,
         val url: String,
+        val host: String?,
         val imageUrl: String?,
         val pendingRequestsCount: Int = 0,
         val requests: List<WCRequestViewItem>,

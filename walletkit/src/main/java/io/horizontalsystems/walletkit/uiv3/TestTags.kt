@@ -363,8 +363,8 @@ object TestTags {
 
     const val WC_REQUEST_FEE_INFO = "wc_request_fee_info"
 
-    const val DAPP_CONNECTION_DISCONNECT = "dapp_connection_disconnect"
     const val DAPP_CONNECTION_INFO = "dapp_connection_info"
+    fun dappConnectionDisconnect(host: String) = "dapp_connection_disconnect_$host"
 
     const val FEE_SETTINGS_TIPS_INPUT = "fee_settings_tips_input"
     const val FEE_SETTINGS_TIPS_MINUS = "fee_settings_tips_minus"

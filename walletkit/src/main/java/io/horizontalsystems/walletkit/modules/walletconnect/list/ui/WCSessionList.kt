@@ -131,7 +131,9 @@ fun DappCell(
                     variant = ButtonVariant.Secondary,
                     size = ButtonSize.Small,
                     icon = painterResource(R.drawable.trash_24),
-                    modifier = Modifier.testTag(TestTags.DAPP_CONNECTION_DISCONNECT)
+                    modifier = Modifier.then(
+                        session.host?.let { Modifier.testTag(TestTags.dappConnectionDisconnect(it)) } ?: Modifier
+                    )
                 ) {
                     onDeleteClick(session)
                 }
