@@ -7,6 +7,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -36,6 +38,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.HeaderSorting
 import io.horizontalsystems.walletkit.ui.compose.components.ListEmptyView
 import io.horizontalsystems.walletkit.ui.compose.components.ListErrorView
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuGroup
 import io.horizontalsystems.walletkit.uiv3.components.menu.MenuItemX
 import io.horizontalsystems.subscriptions.core.TradeSignals
@@ -136,6 +139,7 @@ fun MarketFavoritesScreen(
                                                 variant = ButtonVariant.Secondary,
                                                 size = ButtonSize.Small,
                                                 icon = painterResource(R.drawable.pen_24),
+                                                modifier = Modifier.testTag(TestTags.MARKET_FAVORITES_EDIT),
                                                 onClick = {
                                                     manualOrderEnabled = !manualOrderEnabled
                                                 }
