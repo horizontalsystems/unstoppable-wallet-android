@@ -270,6 +270,9 @@ private fun CoinCell(
                 modifier = Modifier.testTag(
                     TestTags.manageCoin(viewItem.item.coin.code, viewItem.item.blockchainType.uid)
                 ),
+                infoModifier = Modifier.testTag(
+                    TestTags.manageCoinsInfo(viewItem.item.coin.code, viewItem.item.blockchainType.uid)
+                ),
                 onInfoClick = if (viewItem.hasInfo) onInfoClick else null,
                 onCheckedChange = { onItemClick.invoke() }
             )

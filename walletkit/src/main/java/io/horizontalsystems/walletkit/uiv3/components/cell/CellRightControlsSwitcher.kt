@@ -32,6 +32,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.HSpacer
 fun CellRightControlsSwitcher(
     checked: Boolean,
     modifier: Modifier = Modifier,
+    infoModifier: Modifier = Modifier,
     enabled: Boolean = true,
     onInfoClick: (() -> Unit)? = null,
     confirmChange: (() -> Boolean) = { true },
@@ -47,7 +48,7 @@ fun CellRightControlsSwitcher(
     Row(verticalAlignment = Alignment.CenterVertically) {
         onInfoClick?.let {
             Icon(
-                modifier = Modifier
+                modifier = infoModifier
                     .size(20.dp)
                     .clip(CircleShape)
                     .clickable(onClick = onInfoClick),

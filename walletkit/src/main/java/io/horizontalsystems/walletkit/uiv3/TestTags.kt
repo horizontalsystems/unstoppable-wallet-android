@@ -111,6 +111,7 @@ object TestTags {
     const val SEARCH_BAR = "search_bar"
 
     fun manageCoin(coinCode: String, blockchainUid: String) = "manage_coin_${coinCode}_$blockchainUid"
+    fun manageCoinsInfo(coinCode: String, blockchainUid: String) = "manage_coins_info_${coinCode}_$blockchainUid"
     // A blockchain's tab, by its uid; `all` for the tab that shows every blockchain
     fun manageTab(blockchainUid: String) = "manage_tab_$blockchainUid"
     const val MANAGE_COINS_ADD_TOKEN = "manage_coins_add_token"
