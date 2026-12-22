@@ -733,7 +733,6 @@
     <ID>ModifierMissing:CellLeftCoinIcon.kt:@Composable fun CellLeftCoinIcon</ID>
     <ID>ModifierMissing:CellLeftSelectors.kt:@Composable fun CellLeftSelectors</ID>
     <ID>ModifierMissing:CellMiddleInfo.kt:@Composable fun CellMiddleInfo</ID>
-    <ID>ModifierMissing:CellMiddleInfoTextIcon.kt:@Composable fun CellMiddleInfoTextIcon</ID>
     <ID>ModifierMissing:CellNews.kt:@OptIn(ExperimentalMaterialApi::class) @Composable fun CellNews</ID>
     <ID>ModifierMissing:CellRightControlsButtonText.kt:@Composable fun CellRightControlsButtonText</ID>
     <ID>ModifierMissing:CellRightInfoTextIcon.kt:@Composable fun CellRightInfoTextIcon</ID>

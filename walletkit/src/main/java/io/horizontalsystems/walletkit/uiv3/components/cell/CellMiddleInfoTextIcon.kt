@@ -25,12 +25,14 @@ import io.horizontalsystems.walletkit.R
 @Composable
 fun CellMiddleInfoTextIcon(
     text: HSString,
+    modifier: Modifier = Modifier,
     icon: Painter? = null,
     iconTint: Color = LocalContentColor.current.copy(alpha = LocalContentAlpha.current),
     onIconClick: (() -> Unit)? = null,
     iconModifier: Modifier = Modifier
 ) {
     Row(
+        modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
