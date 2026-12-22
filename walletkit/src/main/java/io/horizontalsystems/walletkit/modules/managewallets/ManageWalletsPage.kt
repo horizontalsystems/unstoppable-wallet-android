@@ -118,6 +118,7 @@ private fun ManageWalletsScreen(
                 MenuItem(
                     title = TranslatableString.ResString(R.string.ManageCoins_AddToken),
                     icon = R.drawable.plus_24,
+                    testTag = TestTags.MANAGE_COINS_ADD_TOKEN,
                     onClick = {
                         navigation.slideFromRight(AddTokenPage)
 
