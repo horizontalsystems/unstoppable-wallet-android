@@ -139,9 +139,11 @@ fun PrivacyScreen(
 fun ShareUiDataBlock(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
     switchModifier: Modifier = Modifier,
 ) {
     SecurityCenterCell(
+        modifier = modifier,
         start = {
             Icon(
                 modifier = Modifier.size(24.dp),

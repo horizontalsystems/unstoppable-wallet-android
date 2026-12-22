@@ -316,11 +316,12 @@ private val IPaidAction.testTag: String
 fun SecurityCenterCell(
     start: @Composable RowScope.() -> Unit,
     center: @Composable RowScope.() -> Unit,
+    modifier: Modifier = Modifier,
     end: @Composable() (RowScope.() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
 ) {
     RowUniversal(
-        modifier = Modifier
+        modifier = modifier
             .padding(horizontal = 16.dp)
             .height(48.dp),
         verticalPadding = 0.dp,
