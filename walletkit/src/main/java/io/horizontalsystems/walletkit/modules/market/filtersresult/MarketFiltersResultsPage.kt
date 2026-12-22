@@ -112,6 +112,7 @@ private fun SearchResultsScreen(
                                 )
                             },
                             itemModifier = { Modifier.testTag(TestTags.marketSearchCoin(it.coinUid)) },
+                            favoriteModifier = { Modifier.testTag(TestTags.MARKET_SEARCH_FAVORITE) },
                             preItems = {
                                 stickyHeader {
                                     HeaderSorting(borderBottom = true, borderTop = true) {

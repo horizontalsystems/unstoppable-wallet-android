@@ -157,6 +157,7 @@ fun CoinList(
     onCoinClick: (String) -> Unit,
     userScrollEnabled: Boolean = true,
     itemModifier: (MarketViewItem) -> Modifier = { Modifier },
+    favoriteModifier: (MarketViewItem) -> Modifier = { Modifier },
     preItems: LazyListScope.() -> Unit
 ) {
     val coroutineScope = rememberCoroutineScope()
@@ -206,7 +207,7 @@ fun CoinList(
                     }
                     if (item.favorited) {
                         HsIconButton(
-                            modifier = Modifier
+                            modifier = favoriteModifier(item)
                                 .padding(end = 16.dp)
                                 .size(20.dp),
                             onClick = {
@@ -222,7 +223,7 @@ fun CoinList(
                         }
                     } else {
                         HsIconButton(
-                            modifier = Modifier
+                            modifier = favoriteModifier(item)
                                 .padding(end = 16.dp)
                                 .size(20.dp),
                             onClick = {
