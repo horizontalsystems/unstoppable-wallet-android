@@ -222,11 +222,21 @@ private fun MainScreen(
         }
     }
 
-    if (uiState.showWhatsNew) {
+    // Held while locked: the notes page needs the wallet, so opening it would bring up the
+    // keypad over a Market tab that is being browsed locked.
+    if (uiState.showWhatsNew && !isLocked) {
         LaunchedEffect(Unit) {
-            navigation.slideFromBottom(
-                ReleaseNotesPage(ReleaseNotesPage.Input(true))
-            )
+            // isLocked above is the value of the last composition. Locked since then: leave
+            // the offer pending, this effect starts again after the unlock.
+            if (App.pinComponent.isLocked) return@LaunchedEffect
+            // The offer may have waited while another page covered this one: the notes page
+            // itself, when the offer was repeated with it open, or Settings, where the notes
+            // can be read too.
+            if (viewModel.isWhatsNewUnseen()) {
+                navigation.slideFromBottom(
+                    ReleaseNotesPage(ReleaseNotesPage.Input(true))
+                )
+            }
             viewModel.whatsNewShown()
         }
     }

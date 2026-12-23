@@ -105,6 +105,16 @@ class MainViewModel(
     private var snapTabSwitch = false
     private var showChangeWalletWarning = false
 
+    private val whatsNewTrigger = WhatsNewTrigger(
+        isLockedFlow = pinComponent.isLockedFlow,
+        shouldShowChangeLog = releaseNotesManager::shouldShowChangeLog,
+        scope = viewModelScope,
+        onShow = {
+            showWhatsNew = true
+            emitState()
+        },
+    )
+
     // App locked while a public screen was showing: fall back to the Market tab so the user
     // keeps browsing instead of getting the keypad. The stored launch tab is left untouched.
     private val restrictedLockListener: () -> Unit = {
@@ -209,6 +219,8 @@ class MainViewModel(
     private fun isSwapTabEnabled(): Boolean = accountManager.activeAccount?.isWatchAccount != true
 
 
+    fun isWhatsNewUnseen(): Boolean = releaseNotesManager.shouldShowChangeLog()
+
     fun whatsNewShown() {
         showWhatsNew = false
         emitState()
@@ -226,11 +238,7 @@ class MainViewModel(
     }
 
     fun onResume() {
-        viewModelScope.launch {
-            if (!pinComponent.isLocked && releaseNotesManager.shouldShowChangeLog()) {
-                showWhatsNew()
-            }
-        }
+        whatsNewTrigger.check()
     }
 
     fun onSelect(mainNavItem: MainNavigation) {
@@ -467,12 +475,6 @@ class MainViewModel(
             reportSelectedTab()
             emitState()
         }
-    }
-
-    private suspend fun showWhatsNew() {
-        delay(2000)
-        showWhatsNew = true
-        emitState()
     }
 
     private suspend fun showDonationPage() {
