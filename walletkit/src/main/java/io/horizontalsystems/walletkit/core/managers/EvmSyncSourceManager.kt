@@ -54,8 +54,13 @@ class EvmSyncSourceManager(
                 ),
                 evmSyncSource(
                     blockchainType,
-                    "LlamaNodes",
-                    listOf(URI("https://eth.llamarpc.com"))
+                    "Tenderly",
+                    listOf(URI("https://gateway.tenderly.co/public/mainnet"))
+                ),
+                evmSyncSource(
+                    blockchainType,
+                    "PublicNode",
+                    listOf(URI("https://ethereum-rpc.publicnode.com"))
                 )
             )
 
@@ -79,11 +84,6 @@ class EvmSyncSourceManager(
                     blockchainType,
                     "BSC RPC",
                     listOf(URI("https://bscrpc.com"))
-                ),
-                evmSyncSource(
-                    blockchainType,
-                    "Omnia",
-                    listOf(URI("https://endpoints.omniatech.io/v1/bsc/mainnet/public"))
                 )
             )
 

@@ -21,7 +21,7 @@ class HsApiKeyTest {
 
     @Test
     fun otherHostsReceiveNothing() {
-        assertEquals(emptyMap<String, String>(), headers("https://eth.llamarpc.com"))
+        assertEquals(emptyMap<String, String>(), headers("https://ethereum-rpc.publicnode.com"))
         assertEquals(emptyMap<String, String>(), headers("https://mainnet.infura.io/v3/id"))
         assertEquals(emptyMap<String, String>(), headers("https://unstoppable.bsc.blockrazor.xyz"))
     }
