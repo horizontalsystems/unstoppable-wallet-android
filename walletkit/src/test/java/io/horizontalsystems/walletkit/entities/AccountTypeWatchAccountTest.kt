@@ -15,6 +15,20 @@ import java.math.BigInteger
  */
 class AccountTypeWatchAccountTest {
 
+    // A viewing key is valid in all lower or all upper case; the account's id derives from the
+    // stored text, so both must store the same.
+    @Test
+    fun aZcashViewingKeyIsStoredInOneCase() {
+        val lower = "uview1qqqqqqqqqqqqqqqqexample"
+
+        assertEquals(lower, AccountType.ZcashViewingKey.normalized(lower.uppercase()))
+        assertEquals(lower, AccountType.ZcashViewingKey.normalized(lower))
+        assertEquals(
+            AccountType.ZcashViewingKey(AccountType.ZcashViewingKey.normalized(lower.uppercase()), 1),
+            AccountType.ZcashViewingKey(AccountType.ZcashViewingKey.normalized(lower), 1),
+        )
+    }
+
     @Test
     fun addressOnlyTypesAreWatchAccounts() {
         val addressOnly = listOf(

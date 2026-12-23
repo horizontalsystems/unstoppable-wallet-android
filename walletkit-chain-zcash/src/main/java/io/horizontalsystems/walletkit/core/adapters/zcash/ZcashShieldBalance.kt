@@ -23,6 +23,8 @@ sealed class ZcashSpendStep {
  * @param transparent transparent funds, spendable only once shielded
  * @param shielding whether a shielding is in flight
  * @param heldOutput output of the newest shielding while it is short of the anchor depth
+ * @param postQuantum confirmed funds at the wallet's post-quantum address. They are public and
+ * cannot be shielded, so they are no part of [transparent]; only an ordinary send may spend them.
  */
 data class ZcashShieldBalance(
     val available: BigDecimal,
@@ -31,6 +33,7 @@ data class ZcashShieldBalance(
     val threshold: BigDecimal,
     val shielding: Boolean = false,
     val heldOutput: BigDecimal = BigDecimal.ZERO,
+    val postQuantum: BigDecimal = BigDecimal.ZERO,
 ) {
     /** Transparent funds a shielding takes; at or below the threshold the SDK takes none. */
     val shieldable: BigDecimal
@@ -58,7 +61,19 @@ data class ZcashShieldBalance(
     val balance: BigDecimal
         get() = full.max(available) + shieldable
 
-    /** The step [amount] needs, or null when it can be spent now or exceeds [balance]. */
+    /**
+     * [balance] for an ordinary send, which may also spend [postQuantum]. A swap or another
+     * deposit to a provider may not: it would make the amount and the address public without
+     * the warning the send confirmation shows.
+     */
+    val sendBalance: BigDecimal
+        get() = balance + postQuantum
+
+    /**
+     * The step [amount] needs, or null when it can be spent now or exceeds [balance]. Judged on
+     * the shielded funds alone: an amount they will cover once confirmed or shielded waits for
+     * that, and is not paid from [postQuantum] in the meantime.
+     */
     fun step(amount: BigDecimal): ZcashSpendStep? {
         return when {
             amount <= spendable -> null

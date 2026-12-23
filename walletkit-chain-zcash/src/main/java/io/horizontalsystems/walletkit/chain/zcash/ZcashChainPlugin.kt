@@ -77,7 +77,7 @@ class ZcashChainPlugin(
         memo: String?,
         extraInput: String?,
         settings: SendChainSettings?,
-    ) = SendTransactionData.Zcash.Regular(address, amount, memo.orEmpty())
+    ) = SendTransactionData.Zcash.Regular(address, amount, memo.orEmpty(), postQuantumSpendAllowed = true)
 
     // Encrypted memos travel only to destinations with a shielded receiver: Sapling and
     // unified addresses. Transparent (including Tex) destinations have no memo field.
@@ -301,6 +301,14 @@ class ZcashChainPlugin(
 
     override fun spendBalance(token: Token): BigDecimal? =
         App.adapterManager.getAdapterForToken<ZcashAdapter>(token)?.shieldBalance?.balance
+
+    override fun spendBalance(token: Token, purpose: SpendPurpose): BigDecimal? {
+        val balance = App.adapterManager.getAdapterForToken<ZcashAdapter>(token)?.shieldBalance ?: return null
+        return when (purpose) {
+            SpendPurpose.Send -> balance.sendBalance
+            SpendPurpose.Swap -> balance.balance
+        }
+    }
 
     override fun spendStep(
         token: Token,

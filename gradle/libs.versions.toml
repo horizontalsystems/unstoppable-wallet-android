@@ -83,7 +83,7 @@ marketKit = "3b12d2e"
 solanaKit = "d5a3b0f"
 tronKit = "2118b16"
 thorchainKit = "165fcb0"
-zcashSdk = "c611f90700"
+zcashSdk = "9.0.0-20261218.175159-1"
 
 # Binance
 binanceConnector = "3.4.1"
@@ -257,19 +257,21 @@ kit-market = { module = "com.github.horizontalsystems:market-kit-android", versi
 kit-solana = { module = "com.github.horizontalsystems:solana-kit-android", version.ref = "solanaKit" }
 kit-tron = { module = "com.github.horizontalsystems:tron-kit-android", version.ref = "tronKit" }
 kit-thorchain = { module = "com.github.horizontalsystems:thorchain-kit-android", version.ref = "thorchainKit" }
-# horizontalsystems build of the Zodl Zcash SDK, built by JitPack from the fork
-# horizontalsystems/zodl-android-wallet-sdk (branch hs/nu8-on-8.3.0: NU8 at the activation heights of
-# ZIP 280), until Zodl releases an SDK that knows NU8. zcashSdk is the commit of that branch.
-# The JitPack build has only the ARM ABIs the app ships (armeabi-v7a, arm64-v8a).
-zcash-android-sdk = { module = "com.github.horizontalsystems.zodl-android-wallet-sdk:zcash-android-sdk", version.ref = "zcashSdk" }
+# Zodl's own build of its Zcash SDK 9.0.0 (tag v9.0.0), taken as the timestamped snapshot Zodl
+# published: there is no 9.0.0 release on Maven Central. The repository is in settings.gradle.kts.
+zcash-android-sdk = { module = "com.zodl.android:zcash-android-sdk", version.ref = "zcashSdk" }
 # rust backend of the sdk (transitive implementation dep) — needed at compile time for
 # synchronizer-free address validation (RustBackend.isValid*Addr)
-zcash-android-backend = { module = "com.github.horizontalsystems.zodl-android-wallet-sdk:zcash-android-backend", version.ref = "zcashSdk" }
+zcash-android-backend = { module = "com.zodl.android:zcash-android-backend", version.ref = "zcashSdk" }
 # Slipstream sync engine — version-locked sibling of zcash-android-sdk, must always match zcashSdk
-zcash-android-slipstream = { module = "com.github.horizontalsystems.zodl-android-wallet-sdk:zcash-android-sdk-slipstream", version.ref = "zcashSdk" }
+zcash-android-slipstream = { module = "com.zodl.android:zcash-android-sdk-slipstream", version.ref = "zcashSdk" }
 # lightwalletd gRPC client — transitive dependency of zcash-android-sdk, declared here so the
 # version stays pinned together with the other SDK modules (also used directly by the endpoint pinger)
-zcash-android-lightwallet-client = { module = "com.github.horizontalsystems.zodl-android-wallet-sdk:lightwallet-client", version.ref = "zcashSdk" }
+zcash-android-lightwallet-client = { module = "com.zodl.android:lightwallet-client", version.ref = "zcashSdk" }
+# protobuf runtime of the SDK's generated classes — the SDK declares it `implementation`, so it is
+# not on our compile classpath; the Zcash module reads the SDK's proposal message (ZcashProposalPools).
+# Compile-only: at run time the SDK brings its own version.
+zcash-protobuf-javalite = { module = "com.google.protobuf:protobuf-javalite", version = "4.34.0" }
 
 # Binance
 binance-connector = { module = "io.github.binance:binance-connector-java", version.ref = "binanceConnector" }

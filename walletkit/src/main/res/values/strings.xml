@@ -2413,4 +2413,5 @@
     <string name="Thorchain_Bond_Request_Sending">Sending Request…</string>
     <string name="Transactions_WhitelistRequest">Whitelist request</string>
     <string name="Thorchain_Bond_Error_Unsettled">An earlier bond or unbond to this node has not been confirmed yet. Wait for its outcome before sending another.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Warning">This payment spends funds from your post-quantum address. Its amount and that address will be visible on the blockchain.</string>
 </resources>

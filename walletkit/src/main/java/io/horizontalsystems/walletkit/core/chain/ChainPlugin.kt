@@ -150,6 +150,12 @@ interface ChainPlugin {
     fun spendBalance(token: Token): BigDecimal? = null
 
     /**
+     * [spendBalance] for a form of the given [purpose], for a chain that offers a send funds
+     * it does not offer a swap. Zcash lets only a send spend post-quantum funds.
+     */
+    fun spendBalance(token: Token, purpose: SpendPurpose): BigDecimal? = spendBalance(token)
+
+    /**
      * What a form must wait for or start before it can spend [amount] of [token], or null
      * when the amount is spendable now or exceeds [spendBalance]. An action in progress
      * keeps the form waiting, the way swap waits on an approval.
@@ -594,6 +600,10 @@ enum class SpendPurpose { Send, Swap }
 /** The balance of [token] a form or token picker offers; see [ChainPlugin.spendBalance]. */
 fun IBalanceAdapter.spendBalance(token: Token): BigDecimal? =
     ChainRegistry[token.blockchainType]?.spendBalance(token) ?: balanceData?.available
+
+/** The balance of [token] a form of the given [purpose] offers; see [ChainPlugin.spendBalance]. */
+fun IBalanceAdapter.spendBalance(token: Token, purpose: SpendPurpose): BigDecimal? =
+    ChainRegistry[token.blockchainType]?.spendBalance(token, purpose) ?: balanceData?.available
 
 /**
  * The address a watch-only account follows on [token]'s blockchain. Null for an account

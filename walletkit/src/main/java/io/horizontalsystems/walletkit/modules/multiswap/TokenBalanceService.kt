@@ -120,7 +120,7 @@ class TokenBalanceService(
     private fun refreshAvailableBalance() {
         val token = token
         adapter = token?.let { adapterManager.getAdapterForToken<IBalanceAdapter>(it) }
-        balance = token?.let { adapter?.spendBalance(it) }
+        balance = token?.let { adapter?.spendBalance(it, purpose) }
     }
 
     /**

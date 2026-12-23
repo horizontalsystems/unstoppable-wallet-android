@@ -2,8 +2,13 @@ package io.horizontalsystems.walletkit.modules.multiswap.sendtransaction
 
 import cash.z.ecc.android.sdk.ext.convertZatoshiToZec
 import cash.z.ecc.android.sdk.ext.convertZecToZatoshi
+import cash.z.ecc.android.sdk.exception.TransactionEncoderException
 import cash.z.ecc.android.sdk.model.Zatoshi
 import cash.z.ecc.android.sdk.model.Proposal
+import cash.z.ecc.android.sdk.model.TransactionPool
+import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.core.LocalizedException
+import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.coinCodeWithNetwork
 import io.horizontalsystems.walletkit.core.InsufficientBalance
@@ -32,6 +37,7 @@ class SendTransactionServiceZcash(
     private var error: Throwable? = null
     private var fee: BigDecimal? = null
     private var maxSendable: BigDecimal? = null
+    private var spendsPostQuantum = false
 
     // Only until a proposal succeeds: the fee of the full amount includes a change output that
     // the lowered amount does not need, so its own fee then gives the exact maximum.
@@ -73,20 +79,32 @@ class SendTransactionServiceZcash(
             }
         }
 
+        val postQuantumSpendAllowed = (data as? SendTransactionData.Zcash.Regular)?.postQuantumSpendAllowed == true
+
         error = null
         proposal = null
         fee = null
+        spendsPostQuantum = false
         try {
-            proposal = adapter.createProposal(outputs)
-            fee = proposal?.totalFeeRequired()?.convertZatoshiToZec()
+            val created = adapter.createProposal(outputs)
+            // A transfer of a seed account draws from the transparent pool only when it takes
+            // coins of the wallet's post-quantum address.
+            val publicDraw = created.amountDrawnFrom(TransactionPool.TRANSPARENT).value
+            when (postQuantumSpend(publicDraw, postQuantumSpendAllowed)) {
+                PostQuantumSpend.Refused -> error = InsufficientBalance(feeToken.coinCodeWithNetwork)
+                PostQuantumSpend.Warned, PostQuantumSpend.None -> {
+                    proposal = created
+                    fee = created.totalFeeRequired().convertZatoshiToZec(ZEC_DECIMALS)
+                    spendsPostQuantum = publicDraw > 0
+                }
+            }
         } catch (e: Throwable) {
-            val message = e.message
-            maxSendable = maxSendableZatoshi(message, amount.convertZecToZatoshi().value)
-                ?.let { Zatoshi(it).convertZatoshiToZec() }
-            error = if (message != null && message.contains("Insufficient balance", ignoreCase = true)) {
+            val message = messageChain(e)
+            maxSendable = maxSendableZec(message, amount.convertZecToZatoshi().value)
+            error = if (message.contains("Insufficient balance", ignoreCase = true)) {
                 InsufficientBalance(feeToken.coinCodeWithNetwork)
             } else {
-                e
+                proposalError(e)
             }
         }
 
@@ -104,15 +122,72 @@ class SendTransactionServiceZcash(
         networkFee = fee?.let {
             getAmountData(CoinValue(feeToken, it))
         },
-        cautions = listOfNotNull(error?.let { CautionViewItem.fromThrowable(it) }),
+        cautions = listOfNotNull(
+            error?.let { CautionViewItem.fromThrowable(it) },
+            postQuantumSpendCaution().takeIf { spendsPostQuantum && error == null },
+        ),
         sendable = proposal != null && error == null,
         loading = proposal == null && error == null,
         fields = listOf(),
     )
 
 
+    private fun postQuantumSpendCaution() = CautionViewItem(
+        title = Translator.getString(R.string.Alert_TitleWarning),
+        text = Translator.getString(R.string.Send_Zcash_PostQuantumSpend_Warning),
+        type = CautionViewItem.Type.Warning,
+    )
+
+    /** What a proposal that takes post-quantum coins means for the operation it is for. */
+    enum class PostQuantumSpend { None, Warned, Refused }
+
     companion object {
-        private val insufficientFunds = Regex("""Insufficient balance \(have (\d+), need (\d+) including fee\)""")
+        // The first form is the SDK's text up to 8.3.0, the second the one from 9.0.0.
+        private val insufficientFunds = Regex(
+            """Insufficient balance \((?:have|available) (\d+), (?:need|required) (\d+)(?: including fee)?\)"""
+        )
+
+        private const val CAUSE_DEPTH = 10
+
+        // One zatoshi is the eighth decimal of a ZEC. The SDK's conversion rounds to six unless
+        // told otherwise, which is for display only.
+        private const val ZEC_DECIMALS = 8
+
+        /**
+         * A payment that takes post-quantum coins makes its amount and the wallet's
+         * post-quantum address public. A send may, with a warning on its confirmation; a swap
+         * or another deposit to a provider has no place for the warning and is refused.
+         */
+        fun postQuantumSpend(publicDrawZatoshi: Long, allowed: Boolean): PostQuantumSpend = when {
+            publicDrawZatoshi <= 0 -> PostQuantumSpend.None
+            allowed -> PostQuantumSpend.Warned
+            else -> PostQuantumSpend.Refused
+        }
+
+        /**
+         * The messages of [error] and its causes. From 9.0.0 the SDK wraps the Rust core's
+         * refusal in a typed exception, so the text the wallet reads is no longer the first one.
+         */
+        fun messageChain(error: Throwable): String =
+            generateSequence(error) { it.cause }
+                .take(CAUSE_DEPTH)
+                .mapNotNull { it.message }
+                .joinToString(": ")
+
+        /**
+         * [error] of a proposal as the form shows it. The refusals that have a text of ours
+         * get it; a proposal too large for one transaction keeps the SDK's own message, which
+         * says so in English.
+         */
+        fun proposalError(error: Throwable): Throwable = when (error) {
+            is TransactionEncoderException.ProposalUnsupportedRecipientException ->
+                LocalizedException(R.string.Send_Address_Error_InvalidAddress)
+
+            is TransactionEncoderException.ProposalInvalidAmountException ->
+                LocalizedException(R.string.Send_Error_MinimumAmount_Title)
+
+            else -> error
+        }
 
         /**
          * What a transfer of [amount] zatoshi the wallet cannot fund could be lowered to, or null.
@@ -128,5 +203,13 @@ class SendTransactionServiceZcash(
             if (fee <= 0) return null
             return (have - fee).takeIf { it > 0 }
         }
+
+        /**
+         * [maxSendableZatoshi] in ZEC, to the zatoshi. An amount rounded up is more than the
+         * wallet has, and one rounded down leaves a change too small for the SDK to create, so
+         * either way the lowered amount would be refused as well.
+         */
+        fun maxSendableZec(message: String?, amount: Long): BigDecimal? =
+            maxSendableZatoshi(message, amount)?.let { Zatoshi(it).convertZatoshiToZec(ZEC_DECIMALS) }
     }
 }

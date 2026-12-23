@@ -35,6 +35,8 @@ dependencies {
     implementation(libs.zcash.android.backend)
     implementation(libs.zcash.android.slipstream)
     implementation(libs.zcash.android.lightwallet.client)
+    compileOnly(libs.zcash.protobuf.javalite)
+    testCompileOnly(libs.zcash.protobuf.javalite)
 
     testImplementation(libs.junit)
 }

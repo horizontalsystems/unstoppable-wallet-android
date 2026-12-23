@@ -2048,4 +2048,5 @@
     <string name="Thorchain_Bond_Request_Sending">Anfrage wird gesendet…</string>
     <string name="Transactions_WhitelistRequest">Whitelist-Anfrage</string>
     <string name="Thorchain_Bond_Error_Unsettled">Ein früherer Bond oder Unbond für diesen Node ist noch nicht bestätigt. Warten Sie das Ergebnis ab, bevor Sie erneut senden.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Warning">Diese Zahlung verwendet Guthaben von Ihrer Post-Quanten-Adresse. Der Betrag und diese Adresse werden auf der Blockchain sichtbar sein.</string>
 </resources>

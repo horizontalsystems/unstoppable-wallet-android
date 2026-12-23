@@ -19,6 +19,7 @@ class ZcashShieldBalanceTest {
         t: String,
         shielding: Boolean = false,
         held: String = "0",
+        pq: String = "0",
     ) = ZcashShieldBalance(
         available = BigDecimal(a),
         full = BigDecimal(f),
@@ -26,7 +27,37 @@ class ZcashShieldBalanceTest {
         threshold = threshold,
         shielding = shielding,
         heldOutput = BigDecimal(held),
+        postQuantum = BigDecimal(pq),
     )
+
+    @Test
+    fun postQuantumFundsAreOfferedToASendOnly() {
+        val balance = balance(a = "10", f = "10", t = "0", pq = "5")
+
+        assertDecimal("15", balance.sendBalance)
+        assertDecimal("10", balance.balance)
+        assertDecimal("10", balance.spendable)
+    }
+
+    @Test
+    fun postQuantumFundsAreNeverShieldable() {
+        // nothing transparent to shield: post-quantum funds alone offer no shielding
+        val balance = balance(a = "0", f = "0", t = "0", pq = "5")
+
+        assertDecimal("0", balance.shieldable)
+        assertNull(balance.step(BigDecimal("5")))
+        assertDecimal("5", balance.sendBalance)
+    }
+
+    @Test
+    fun anAmountShieldedFundsWillCoverWaitsForThemEvenWithPostQuantumFunds() {
+        // 3 of the shielded funds still confirm: they are waited for, not replaced by public coins
+        val balance = balance(a = "10", f = "13", t = "0", pq = "5")
+
+        assertEquals(ZcashSpendStep.Confirming, balance.step(BigDecimal("12")))
+        // beyond every shielded fund only the send balance covers it, and no step is in the way
+        assertNull(balance.step(BigDecimal("14")))
+    }
 
     private fun assertDecimal(expected: String, actual: BigDecimal) =
         assertEquals(0, BigDecimal(expected).compareTo(actual))

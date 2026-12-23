@@ -2047,4 +2047,5 @@
     <string name="Thorchain_Bond_Request_Sending">در حال ارسال درخواست…</string>
     <string name="Transactions_WhitelistRequest">درخواست وایت‌لیست</string>
     <string name="Thorchain_Bond_Error_Unsettled">یک باند یا آنباند قبلی برای این نود هنوز تأیید نشده است. پیش از ارسال دوباره، منتظر نتیجهٔ آن بمانید.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Warning">این پرداخت از موجودی آدرس پساکوانتومی شما خرج می‌کند. مبلغ آن و این آدرس در بلاک‌چین قابل مشاهده خواهد بود.</string>
 </resources>

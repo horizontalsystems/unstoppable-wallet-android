@@ -16,6 +16,13 @@ class ZcashTransaction : Comparable<ZcashTransaction> {
     val transactionHash: ByteArray
     val transactionIndex: Int
     val recipients: List<TransactionRecipient>?
+
+    /**
+     * Whom the transaction paid. The SDK lists the change a payment sends back to the wallet's
+     * post-quantum address among the recipients, so another recipient is named when there is
+     * one.
+     */
+    val recipientAddress: String?
     val expiryHeight: Int?
     val minedHeight: Long?
     val timestamp: Long
@@ -39,43 +46,38 @@ class ZcashTransaction : Comparable<ZcashTransaction> {
         blockTimeEpochSeconds: Long? = confirmedTransaction.blockTimeEpochSeconds,
     ) {
         confirmedTransaction.let {
-            val hasSpentAndReceived = it.totalSpent.value > 0 && it.totalReceived.value > 0
-
-            val internalTransaction = hasSpentAndReceived &&
-                    !recipients.isNullOrEmpty() &&
-                    it.isSentTransaction &&
-                    recipients.all { recipient -> recipient.accountUuid == accountId }
-
             // Unshielding is a self-transfer with a transparent output; a shielded
             // self-transfer is a migration only when its txid was recorded at broadcast,
             // otherwise it is an ordinary send to own address. A recorded migration txid
             // classifies on its own: after the transaction is mined and re-scanned from
             // the chain, recipients are no longer reported as the wallet's own account,
             // so the internal-transaction heuristic stops matching.
-            val isUnshielding = internalTransaction &&
-                    outputs.any { output -> output.pool == TransactionPool.TRANSPARENT }
-
-            if (it.isShielding || internalTransaction || isIronwoodMigration) {
-                shieldDirection = when {
-                    it.isShielding -> ShieldDirection.Shield
-                    isIronwoodMigration -> ShieldDirection.MigrateToIronwood
-                    isUnshielding -> ShieldDirection.Unshield
-                    else -> null
-                }
-                sentToSelf = shieldDirection == null
-                feePaid = it.feePaid
-                value = it.totalReceived
-            } else {
-                shieldDirection = null
-                sentToSelf = false
-                feePaid = it.feePaid
-                value = it.netValue
-            }
+            val kind = ZcashTransactionKind.of(
+                isSent = it.isSentTransaction,
+                isShielding = it.isShielding,
+                isIronwoodMigration = isIronwoodMigration,
+                totalSpent = it.totalSpent.value,
+                totalReceived = it.totalReceived.value,
+                netValue = it.netValue.value,
+                postQuantumReceived = it.tpqReceived?.value,
+                ownRecipientsOnly = !recipients.isNullOrEmpty() &&
+                    recipients.all { recipient -> recipient.accountUuid == accountId },
+                hasTransparentOutput = outputs.any { output -> output.pool == TransactionPool.TRANSPARENT },
+            )
+            shieldDirection = kind.shieldDirection
+            sentToSelf = kind.sentToSelf
+            value = Zatoshi(kind.value)
+            feePaid = it.feePaid
 
             rawId = it.txId.value
             transactionHash = it.txId.value.byteArray
             transactionIndex = it.index?.toInt() ?: -1
             this.recipients = recipients
+            recipientAddress = zcashRecipientAddress(
+                recipients.orEmpty().map { recipient ->
+                    recipient.addressValue to (recipient.accountUuid == accountId)
+                }
+            )
             expiryHeight = it.expiryHeight?.value?.toInt()
             minedHeight = it.minedHeight?.value
             timestamp = blockTimeEpochSeconds ?: when (it.transactionState) {
@@ -117,3 +119,74 @@ class ZcashTransaction : Comparable<ZcashTransaction> {
     }
 
 }
+
+/** How the history shows a transaction: its row type and the amount on it, in zatoshi. */
+internal data class ZcashTransactionKind(
+    val shieldDirection: ShieldDirection?,
+    val sentToSelf: Boolean,
+    val value: Long,
+) {
+    companion object {
+        /**
+         * @param postQuantumReceived what the transaction paid to the wallet's own post-quantum
+         * address, change included, or null
+         * @param ownRecipientsOnly whether every recipient the SDK reports is the wallet itself
+         */
+        @Suppress("LongParameterList")
+        fun of(
+            isSent: Boolean,
+            isShielding: Boolean,
+            isIronwoodMigration: Boolean,
+            totalSpent: Long,
+            totalReceived: Long,
+            netValue: Long,
+            postQuantumReceived: Long?,
+            ownRecipientsOnly: Boolean,
+            hasTransparentOutput: Boolean,
+        ): ZcashTransactionKind {
+            val sentToOwn = isSent && ownRecipientsOnly
+            val internalTransaction = sentToOwn && totalSpent > 0 && totalReceived > 0
+
+            // A move of the wallet's funds to its own post-quantum address. What arrived there
+            // is the amount; the rest of what the wallet received is shielded change, so the
+            // total received would show the whole balance as moved. Change at the post-quantum
+            // address of a payment to someone else is not a move: it has another recipient.
+            val ownTransfer = sentToOwn && !isShielding && !isIronwoodMigration
+            val postQuantumMoved = postQuantumReceived?.takeIf { it > 0 && ownTransfer }
+
+            val shieldDirection = shieldDirection(
+                isShielding = isShielding,
+                isIronwoodMigration = isIronwoodMigration,
+                unshields = postQuantumMoved != null || (internalTransaction && hasTransparentOutput),
+            )
+            // Neither a shielding, a migration, a move nor a transfer within the wallet.
+            if (shieldDirection == null && !internalTransaction) {
+                return ZcashTransactionKind(shieldDirection = null, sentToSelf = false, value = netValue)
+            }
+            return ZcashTransactionKind(
+                shieldDirection = shieldDirection,
+                sentToSelf = shieldDirection == null,
+                value = postQuantumMoved ?: totalReceived,
+            )
+        }
+
+        private fun shieldDirection(
+            isShielding: Boolean,
+            isIronwoodMigration: Boolean,
+            unshields: Boolean,
+        ): ShieldDirection? = when {
+            isShielding -> ShieldDirection.Shield
+            isIronwoodMigration -> ShieldDirection.MigrateToIronwood
+            unshields -> ShieldDirection.Unshield
+            else -> null
+        }
+    }
+}
+
+/**
+ * Whom a transaction paid, of [recipients] as pairs of an address and whether it is the
+ * wallet's own. The SDK lists the change a payment sends back to the wallet's post-quantum
+ * address among the recipients, so another recipient is named when there is one.
+ */
+internal fun zcashRecipientAddress(recipients: List<Pair<String?, Boolean>>): String? =
+    (recipients.firstOrNull { (_, own) -> !own } ?: recipients.firstOrNull())?.first

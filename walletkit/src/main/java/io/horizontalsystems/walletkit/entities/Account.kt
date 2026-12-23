@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.entities
 
+import java.util.Locale
 import io.horizontalsystems.walletkit.core.managers.BirthdayHeightHelper
 import io.horizontalsystems.hdwalletkit.HDExtendedKey
 import io.horizontalsystems.hdwalletkit.HDWallet
@@ -204,6 +205,13 @@ sealed class AccountType {
         override fun toString() = "ZcashViewingKey(ufvk=***, birthdayHeight=$birthdayHeight)"
 
         companion object {
+            /**
+             * [input] as the wallet stores a viewing key. Bech32m is valid in all lower or all
+             * upper case, and the account's id derives from the stored text, so one key typed
+             * in either case must not become two accounts.
+             */
+            fun normalized(input: String): String = input.lowercase(Locale.ROOT)
+
             fun fromSerialized(serialized: String): ZcashViewingKey {
                 val split = serialized.split("|")
                 require(split.size == 2) { "Invalid Zcash viewing key serialization format" }

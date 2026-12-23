@@ -212,7 +212,7 @@ class WatchAddressViewModel(
     }
 
     private fun setZcashViewingKey(input: String) {
-        zcashViewingKey = input
+        zcashViewingKey = AccountType.ZcashViewingKey.normalized(input)
         type = Type.ZcashViewingKey
         inputState = DataState.Success(input)
 

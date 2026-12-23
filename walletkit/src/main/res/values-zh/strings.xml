@@ -2058,4 +2058,5 @@
     <string name="Thorchain_Bond_Request_Sending">正在发送申请…</string>
     <string name="Transactions_WhitelistRequest">白名单申请</string>
     <string name="Thorchain_Bond_Error_Unsettled">此前向该节点发送的绑定或解绑尚未确认。请等待结果后再发送。</string>
+    <string name="Send_Zcash_PostQuantumSpend_Warning">此付款将花费您后量子地址中的资金。付款金额和该地址将在区块链上公开可见。</string>
 </resources>

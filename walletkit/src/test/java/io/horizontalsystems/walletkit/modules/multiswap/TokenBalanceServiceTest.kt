@@ -55,10 +55,17 @@ class TokenBalanceServiceTest {
         override fun clearAccountData(accountId: String) = Unit
 
         var balance: BigDecimal? = null
+        // funds only a send may spend, as Zcash's post-quantum funds
+        var sendOnly: BigDecimal = BigDecimal.ZERO
         var action: ISwapProviderAction? = null
         val requestedPurposes = mutableListOf<SpendPurpose>()
 
         override fun spendBalance(token: Token) = balance
+
+        override fun spendBalance(token: Token, purpose: SpendPurpose) = when (purpose) {
+            SpendPurpose.Send -> balance?.plus(sendOnly)
+            SpendPurpose.Swap -> balance
+        }
 
         override fun spendStep(
             token: Token,
@@ -116,6 +123,18 @@ class TokenBalanceServiceTest {
         service.refresh()
 
         assertEquals(BigDecimal("12"), service.stateFlow.value.balance)
+    }
+
+    @Test
+    fun balance_isTheOneOfTheFormsPurpose() {
+        plugin.balance = BigDecimal("12")
+        plugin.sendOnly = BigDecimal("3")
+        service.refresh()
+        assertEquals(BigDecimal("15"), service.stateFlow.value.balance)
+
+        val swap = TokenBalanceService(FakeAdapterManager(adapter), SpendPurpose.Swap)
+        swap.setToken(zec)
+        assertEquals(BigDecimal("12"), swap.stateFlow.value.balance)
     }
 
     @Test

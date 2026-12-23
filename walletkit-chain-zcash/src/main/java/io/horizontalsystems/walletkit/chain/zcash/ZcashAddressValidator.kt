@@ -58,8 +58,16 @@ class ZcashAddressValidator(
 
         // A swap pays its recipient later and from someone else's funds, so a recipient that
         // only the Sapling pool can receive for is refused before NU8 closes it as well.
-        if (allowOwnAddress && ZcashStaticAddressValidator.isSaplingOnly(address.hex)) {
+        if (allowOwnAddress && ZcashStaticAddressValidator.isSapling(address.hex)) {
             throw saplingDepositsClosed()
+        }
+
+        // Providers pay shielded or legacy transparent receivers; none is known to pay a
+        // post-quantum one, and a payout that cannot be made is a stuck swap.
+        if (allowOwnAddress && ZcashStaticAddressValidator.isPostQuantumOnly(address.hex)) {
+            throw AddressValidationError.InvalidAddress(
+                Translator.getString(R.string.Send_Address_Error_InvalidAddress)
+            )
         }
 
         if (transparentOnly && !ZcashStaticAddressValidator.isTransparent(address.hex)) {
@@ -108,12 +116,18 @@ internal object ZcashStaticAddressValidator {
     fun isValidBlocking(address: String): Boolean = runBlocking { isValid(address) }
 
     /**
-     * Whether the wallet can pay [address] only through a Sapling receiver: a Sapling address,
-     * or a Unified Address with a Sapling receiver and no Orchard one. A transparent receiver
-     * beside the Sapling one does not help: the SDK pays the shielded receiver.
+     * Whether [address] is a Sapling address. A unified address with a Sapling receiver and no
+     * Orchard one is paid through Sapling as well, but the SDK cannot tell whether an Orchard
+     * receiver is present; such an address is caught on its proposal when the wallet pays it
+     * (saplingDepositsClosedFor) and not at all when a swap provider does.
      */
-    suspend fun isSaplingOnly(address: String): Boolean = withContext(Dispatchers.IO) {
-        backend().isValidSaplingAddr(address) || RustBackend.isSaplingOnlyUnifiedAddress(address)
+    suspend fun isSapling(address: String): Boolean = withContext(Dispatchers.IO) {
+        backend().isValidSaplingAddr(address)
+    }
+
+    /** Whether [address] is a unified address whose only receiver is post-quantum. */
+    suspend fun isPostQuantumOnly(address: String): Boolean = withContext(Dispatchers.IO) {
+        backend().isTPQAddr(address)
     }
 
     // TEX counts as transparent, mirroring ZcashAdapter's AddressType.Tex mapping

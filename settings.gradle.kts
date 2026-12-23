@@ -13,6 +13,14 @@ dependencyResolutionManagement {
         mavenCentral()
         mavenLocal()
         maven { url = uri("https://jitpack.io") }
+        // Zodl Zcash SDK. Zodl has published no release of 9.0.0 to Maven Central, only a snapshot
+        // to the Sonatype snapshot repository, so zcashSdk pins a timestamped (unique) snapshot
+        // build: a re-upload of the same -SNAPSHOT version cannot change what the app builds
+        // against. Snapshots are removed after some months; move to the release once there is one.
+        maven {
+            url = uri("https://central.sonatype.com/repository/maven-snapshots/")
+            content { includeGroup("com.zodl.android") }
+        }
     }
 }
 
