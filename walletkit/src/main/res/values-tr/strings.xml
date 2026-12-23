@@ -1255,6 +1255,10 @@
     <string name="AddZanoNode_Error_InvalidUrl">Girilen URL geçersizdir. Geçerli URL\'ler aşağıdaki şemalardan birine sahip olmalıdır: http, https</string>
     <string name="Balance_Zcash_ShieldedDescription">Cüzdanlar arasında kişisel ve özel transferler için kullanın.</string>
     <string name="Balance_Zcash_TransparentDescription">Korumalı adresleri desteklemeyen borsalar veya hizmetlerden almak için kullanın.</string>
+    <string name="Balance_Zcash_PostQuantumDescription">Cüzdanınızda, kuantum çağı için tasarlanmış şeffaf bir adres.</string>
+    <string name="Balance_Receive_ZcashPostQuantumAlert">Birçok borsa ve cüzdan henüz kuantum sonrası (PQ) şeffaf adreslere gönderim yapamıyor.</string>
+    <string name="Balance_Receive_ZcashPostQuantumBadge">Gizli Değil</string>
+    <string name="Balance_Receive_ZcashPostQuantumTitle">Zcash PQ Transparent Adresi</string>
     <string name="RiskLevel_ProviderRiskLevel">Rota Puanı</string>
     <string name="RiskLevel_ProviderRiskLevel_Description">Bu seviyeler, rotaların swapları ve işlem kontrollerini nasıl yönettiğini gösterir.</string>
     <string name="RiskLevel_Excellent_Description">Doğrudan zincir üstü yürütme. Rota kontrolleri veya dondurmaları yok. Swap başarısız olursa otomatik geri ödeme.</string>
@@ -2060,5 +2064,7 @@
     <string name="Thorchain_Bond_Request_Sending">Talep Gönderiliyor…</string>
     <string name="Transactions_WhitelistRequest">Beyaz liste talebi</string>
     <string name="Thorchain_Bond_Error_Unsettled">Bu düğüme gönderilen önceki bir bond veya bond geri alma işlemi henüz onaylanmadı. Yenisini göndermeden önce sonucunu bekleyin.</string>
-    <string name="Send_Zcash_PostQuantumSpend_Warning">Bu ödeme, kuantum sonrası adresinizdeki fonları harcar. Tutarı ve bu adres blok zincirinde görünür olacaktır.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Warning">Shielded bakiyeniz yeterli değil, bu nedenle bu gönderim PQ Transparent fonlarınızı kullanıyor. Tutar ve PQ Transparent adresiniz blok zincirinde herkese açık olacak.</string>
+    <string name="Send_Zcash_PostQuantumSpend_PartWarning">Shielded bakiyeniz yeterli değil, bu nedenle bu gönderimin bir kısmı PQ Transparent fonlarınızı kullanıyor. Tutar ve PQ Transparent adresiniz blok zincirinde herkese açık olacak.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Title">Bu Gönderim PQ Transparent Fonlarını Kullanıyor</string>
 </resources>

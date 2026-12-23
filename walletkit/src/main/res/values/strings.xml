@@ -473,6 +473,11 @@
     <string name="Balance_Zcash_ShieldedDescription">Use for personal and private transfers between wallets.</string>
     <string name="Balance_Zcash_Transparent">Transparent</string>
     <string name="Balance_Zcash_TransparentDescription">Use for receiving from exchanges or services that don\'t support unified addresses.</string>
+    <string name="Balance_Zcash_PostQuantum" translatable="false">PQ Transparent</string>
+    <string name="Balance_Zcash_PostQuantumDescription">A transparent address in your wallet, made for the quantum era.</string>
+    <string name="Balance_Receive_ZcashPostQuantumAlert">Many exchanges and wallets can\'t send to post-quantum (PQ) transparent addresses yet.</string>
+    <string name="Balance_Receive_ZcashPostQuantumBadge">Not Private</string>
+    <string name="Balance_Receive_ZcashPostQuantumTitle">Zcash PQ Transparent Address</string>
 
     <!--Send-->
 
@@ -2413,5 +2418,7 @@
     <string name="Thorchain_Bond_Request_Sending">Sending Request…</string>
     <string name="Transactions_WhitelistRequest">Whitelist request</string>
     <string name="Thorchain_Bond_Error_Unsettled">An earlier bond or unbond to this node has not been confirmed yet. Wait for its outcome before sending another.</string>
-    <string name="Send_Zcash_PostQuantumSpend_Warning">This payment spends funds from your post-quantum address. Its amount and that address will be visible on the blockchain.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Warning">Your shielded balance isn\'t enough, so this send uses your PQ transparent funds. The amount and your PQ transparent address will be public on the blockchain.</string>
+    <string name="Send_Zcash_PostQuantumSpend_PartWarning">Your shielded balance isn\'t enough, so part of this send uses your PQ transparent funds. The amount and your PQ transparent address will be public on the blockchain.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Title">This Send Uses PQ Transparent Funds</string>
 </resources>

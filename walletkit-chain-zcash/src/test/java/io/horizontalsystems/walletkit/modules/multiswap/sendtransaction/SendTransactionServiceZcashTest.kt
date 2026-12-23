@@ -80,6 +80,22 @@ class SendTransactionServiceZcashTest {
     }
 
     @Test
+    fun aSendPaidOnlyFromPostQuantumCoinsSaysTheWholeSendUsesThem() {
+        assertEquals(
+            R.string.Send_Zcash_PostQuantumSpend_Warning,
+            SendTransactionServiceZcash.postQuantumSpendTextRes(shieldedDrawZatoshi = 0)
+        )
+    }
+
+    @Test
+    fun aSendThatAlsoTakesShieldedFundsSaysAPartUsesPostQuantumCoins() {
+        assertEquals(
+            R.string.Send_Zcash_PostQuantumSpend_PartWarning,
+            SendTransactionServiceZcash.postQuantumSpendTextRes(shieldedDrawZatoshi = 1)
+        )
+    }
+
+    @Test
     fun aSwapThatWouldTakePostQuantumCoinsIsRefused() {
         assertEquals(PostQuantumSpend.Refused, SendTransactionServiceZcash.postQuantumSpend(1, allowed = false))
     }

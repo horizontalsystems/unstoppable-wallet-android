@@ -12,6 +12,7 @@ import io.horizontalsystems.walletkit.core.bitcoinCashCoinType
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.entities.ViewState
 import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.modules.receive.ReceiveAddressKind
 import io.horizontalsystems.walletkit.modules.receive.ReceiveModule
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenType
@@ -22,7 +23,7 @@ import java.math.BigDecimal
 class ReceiveAddressViewModel(
     private val wallet: Wallet,
     private val adapterManager: IAdapterManager,
-    private val isTransparentAddress: Boolean,
+    private val addressKind: ReceiveAddressKind,
 ) : ViewModelUiState<ReceiveModule.UiState>() {
 
     private var viewState: ViewState = ViewState.Loading
@@ -35,6 +36,9 @@ class ReceiveAddressViewModel(
     private var addressType: String? = null
     private var mainNet = true
     private var watchAccount = wallet.account.isWatchAccount
+    private val alertText = receiveAlertRes(addressKind)?.let {
+        ReceiveModule.AlertText.Warning(Translator.getString(it.title), Translator.getString(it.text))
+    }
     private val addressUriService = AddressUriService(wallet.token)
 
     private var addressUriState = addressUriService.stateFlow.value
@@ -78,7 +82,7 @@ class ReceiveAddressViewModel(
         watchAccount = watchAccount,
         amount = amount,
         amountString = amount?.let { App.numberFormatter.formatCoinFull(it, wallet.token.coin.code, wallet.token.decimals) },
-        alertText = null,
+        alertText = alertText,
     )
 
     private fun setNetworkName() {
@@ -93,8 +97,7 @@ class ReceiveAddressViewModel(
 
             else -> {
                 if (wallet.token.blockchainType == BlockchainType.Zcash) {
-                    addressType =
-                        Translator.getString(if (isTransparentAddress) R.string.Balance_Zcash_Transparent else R.string.Balance_Zcash_Shielded)
+                    addressType = Translator.getString(zcashAddressTypeRes(addressKind))
                 } else {
                     blockchainName = wallet.token.blockchain.name
                 }
@@ -105,8 +108,9 @@ class ReceiveAddressViewModel(
 
     private suspend fun setData() {
         val adapter = adapterManager.getReceiveAdapterForWallet(wallet)
-        if (adapter != null) {
-            address = getFreshReceiveAddress(adapter, isTransparentAddress)
+        val freshAddress = adapter?.let { getFreshReceiveAddress(it, addressKind) }
+        if (adapter != null && freshAddress != null) {
+            address = freshAddress
             addressUriService.setAddress(address)
             usedAddresses = adapter.usedAddresses(false)
             usedChangeAddresses = adapter.usedAddresses(true)
@@ -118,14 +122,17 @@ class ReceiveAddressViewModel(
         emitState()
     }
 
+    // Null when the adapter cannot hand out an address of this kind now; the page then shows
+    // its error view, whose retry asks again.
     private suspend fun getFreshReceiveAddress(
         adapter: IReceiveAdapter,
-        transparentAddress: Boolean
-    ): String {
-        return if (transparentAddress) {
-            adapter.getFreshReceiveAddressTransparent() ?: adapter.receiveAddressTransparent ?: ""
-        } else {
-            adapter.getFreshReceiveAddress()
+        addressKind: ReceiveAddressKind
+    ): String? {
+        return when (addressKind) {
+            ReceiveAddressKind.Default -> adapter.getFreshReceiveAddress()
+            ReceiveAddressKind.Transparent ->
+                adapter.getFreshReceiveAddressTransparent() ?: adapter.receiveAddressTransparent ?: ""
+            ReceiveAddressKind.PostQuantum -> adapter.getPostQuantumReceiveAddress()
         }
     }
 
@@ -143,4 +150,32 @@ class ReceiveAddressViewModel(
         emitState()
     }
 
+}
+
+/** The name of a Zcash address kind, as the receive page's "Address type" row shows it. */
+internal fun zcashAddressTypeRes(addressKind: ReceiveAddressKind): Int = when (addressKind) {
+    ReceiveAddressKind.Default -> R.string.Balance_Zcash_Shielded
+    ReceiveAddressKind.Transparent -> R.string.Balance_Zcash_Transparent
+    ReceiveAddressKind.PostQuantum -> R.string.Balance_Zcash_PostQuantum
+}
+
+/** The texts of a warning above the address: a short badge-like title and the line under it. */
+internal data class ReceiveAlertRes(val title: Int, val text: Int)
+
+/**
+ * The warning shown above an address of this kind. A post-quantum address is public and many
+ * senders cannot pay to it yet, which the user has to know before handing it out.
+ */
+internal fun receiveAlertRes(addressKind: ReceiveAddressKind): ReceiveAlertRes? = when (addressKind) {
+    ReceiveAddressKind.Default, ReceiveAddressKind.Transparent -> null
+    ReceiveAddressKind.PostQuantum -> ReceiveAlertRes(
+        title = R.string.Balance_Receive_ZcashPostQuantumBadge,
+        text = R.string.Balance_Receive_ZcashPostQuantumAlert,
+    )
+}
+
+/** The receive page's own title for this address kind; null for the usual "Receive <coin>". */
+fun receiveTitleRes(addressKind: ReceiveAddressKind): Int? = when (addressKind) {
+    ReceiveAddressKind.Default, ReceiveAddressKind.Transparent -> null
+    ReceiveAddressKind.PostQuantum -> R.string.Balance_Receive_ZcashPostQuantumTitle
 }

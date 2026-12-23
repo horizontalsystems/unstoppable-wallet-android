@@ -356,6 +356,10 @@
     <string name="Balance_Zcash_UnshieldedBalance_Info_Description">Tienes un saldo de ZEC en una dirección transparent. Para usarlo en Unstoppable, debe pasar por shielding para garantizar total privacidad.</string>
     <string name="Balance_Zcash_Transparent">Transparent</string>
     <string name="Balance_Zcash_TransparentDescription">Usa esta opción para recibir desde exchanges o servicios que no admiten direcciones unified.</string>
+    <string name="Balance_Zcash_PostQuantumDescription">Una dirección transparent en tu billetera, creada para la era cuántica.</string>
+    <string name="Balance_Receive_ZcashPostQuantumAlert">Muchos exchanges y billeteras aún no pueden enviar a direcciones transparent poscuánticas (PQ).</string>
+    <string name="Balance_Receive_ZcashPostQuantumBadge">No privada</string>
+    <string name="Balance_Receive_ZcashPostQuantumTitle">Dirección Zcash PQ Transparent</string>
     <!--Send-->
     <string name="Send_EnterAddress">Introduce una dirección</string>
     <string name="Send_Title">Enviar %s</string>
@@ -2048,5 +2052,7 @@
     <string name="Thorchain_Bond_Request_Sending">Enviando solicitud…</string>
     <string name="Transactions_WhitelistRequest">Solicitud de whitelist</string>
     <string name="Thorchain_Bond_Error_Unsettled">Un bond o unbond anterior con este nodo aún no se ha confirmado. Espere el resultado antes de enviar otro.</string>
-    <string name="Send_Zcash_PostQuantumSpend_Warning">Este pago gasta fondos de tu dirección poscuántica. El importe y esa dirección serán visibles en la blockchain.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Warning">Tu saldo shielded no es suficiente, por lo que este envío usa tus fondos PQ Transparent. El importe y tu dirección PQ Transparent serán públicos en la blockchain.</string>
+    <string name="Send_Zcash_PostQuantumSpend_PartWarning">Tu saldo shielded no es suficiente, por lo que parte de este envío usa tus fondos PQ Transparent. El importe y tu dirección PQ Transparent serán públicos en la blockchain.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Title">Este envío usa fondos PQ Transparent</string>
 </resources>

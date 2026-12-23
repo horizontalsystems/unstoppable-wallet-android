@@ -327,8 +327,20 @@ private fun WarningTextView(
     when (alertText) {
         is ReceiveModule.AlertText.Critical -> {
             TextImportantError(
-                modifier = Modifier.padding(horizontal = 16.dp),
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .testTag(TestTags.RECEIVE_ALERT),
                 text = alertText.content,
+            )
+        }
+
+        is ReceiveModule.AlertText.Warning -> {
+            TextImportantWarning(
+                modifier = Modifier
+                    .padding(horizontal = 16.dp)
+                    .testTag(TestTags.RECEIVE_ALERT),
+                text = alertText.content,
+                title = alertText.title,
             )
         }
     }

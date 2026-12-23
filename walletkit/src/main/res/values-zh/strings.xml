@@ -355,6 +355,10 @@
     <string name="Balance_Zcash_UnshieldedBalance_Info_Description">您在透明地址中持有 ZEC 余额。要在 Unstoppable 中使用，必须将其屏蔽（shield）以实现完全隐私。</string>
     <string name="Balance_Zcash_Transparent">透明的</string>
     <string name="Balance_Zcash_TransparentDescription">用于从不支持受保护地址的交易所或服务接收资金。</string>
+    <string name="Balance_Zcash_PostQuantumDescription">您钱包中的一个透明地址，为量子时代而设计。</string>
+    <string name="Balance_Receive_ZcashPostQuantumAlert">许多交易所和钱包暂时无法向后量子（PQ）透明地址转账。</string>
+    <string name="Balance_Receive_ZcashPostQuantumBadge">非隐私</string>
+    <string name="Balance_Receive_ZcashPostQuantumTitle">Zcash PQ Transparent 地址</string>
     <!--Send-->
     <string name="Send_EnterAddress">输入地址</string>
     <string name="Send_Title">发送%s</string>
@@ -2058,5 +2062,7 @@
     <string name="Thorchain_Bond_Request_Sending">正在发送申请…</string>
     <string name="Transactions_WhitelistRequest">白名单申请</string>
     <string name="Thorchain_Bond_Error_Unsettled">此前向该节点发送的绑定或解绑尚未确认。请等待结果后再发送。</string>
-    <string name="Send_Zcash_PostQuantumSpend_Warning">此付款将花费您后量子地址中的资金。付款金额和该地址将在区块链上公开可见。</string>
+    <string name="Send_Zcash_PostQuantumSpend_Warning">您的屏蔽余额不足，因此此次发送将使用您的 PQ Transparent 资金。金额和您的 PQ Transparent 地址将在区块链上公开。</string>
+    <string name="Send_Zcash_PostQuantumSpend_PartWarning">您的屏蔽余额不足，因此此次发送的一部分将使用您的 PQ Transparent 资金。金额和您的 PQ Transparent 地址将在区块链上公开。</string>
+    <string name="Send_Zcash_PostQuantumSpend_Title">此次发送将使用 PQ Transparent 资金</string>
 </resources>

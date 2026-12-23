@@ -288,7 +288,7 @@ class ZcashChainPlugin(
         // shielded address to show, so the address-type choice is skipped.
         val adapter = App.adapterManager.getReceiveAdapterForWallet(wallet)
         return if (adapter != null && adapter.receiveAddressTransparent == null) {
-            ReceivePage(ReceivePage.Input(wallet, entryPoint, isTransparentAddress = false))
+            ReceivePage(ReceivePage.Input(wallet, entryPoint))
         } else {
             ZcashAddressTypeSelectPage(ZcashAddressTypeSelectPage.Input(wallet, entryPoint))
         }

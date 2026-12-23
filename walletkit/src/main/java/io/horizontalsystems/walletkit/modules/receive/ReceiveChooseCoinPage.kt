@@ -132,14 +132,9 @@ data object NetworkSelectPage : HSPage() {
 private fun onSelectWallet(
     wallet: Wallet,
     navigation: HSNavigation,
-    isTransparentAddress: Boolean = false,
 ) {
     navigation.slideFromRight(
-        ReceivePage(ReceivePage.Input(
-            wallet,
-            ReceiveChooseCoinPage::class,
-            isTransparentAddress
-        ))
+        ReceivePage(ReceivePage.Input(wallet, ReceiveChooseCoinPage::class))
     )
 
     stat(page = StatPage.ReceiveTokenList, event = StatEvent.OpenReceive(wallet.token))

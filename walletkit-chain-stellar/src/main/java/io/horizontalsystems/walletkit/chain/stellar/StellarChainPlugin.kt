@@ -221,7 +221,7 @@ class StellarChainPlugin : ChainPlugin {
         if (wallet.token.type is TokenType.Asset) {
             ReceiveActivatableTokenScreen(navigation, wallet, receiveEntryPointDestId, stellarActivationInfo)
         } else {
-            ReceiveScreen(navigation, wallet, receiveEntryPointDestId, false)
+            ReceiveScreen(navigation, wallet, receiveEntryPointDestId)
         }
     }
 

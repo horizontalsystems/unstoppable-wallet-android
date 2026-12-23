@@ -611,6 +611,10 @@
     <string name="AddZanoNode_Error_InvalidUrl">URL وارد شده نامعتبر است. URL های معتبر باید یکی از طرح های زیر را داشته باشند: http, https</string>
     <string name="Balance_Zcash_ShieldedDescription">برای انتقالات شخصی و خصوصی بین کیف پولها استفاده کنید.</string>
     <string name="Balance_Zcash_TransparentDescription">برای دریافت از صرافی‌ها یا سرویس‌هایی که آدرس‌های محافظت شده را پشتیبانی نمی‌کنند استفاده کنید.</string>
+    <string name="Balance_Zcash_PostQuantumDescription">یک آدرس شفاف در کیف پول شما، ساخته‌شده برای عصر کوانتوم.</string>
+    <string name="Balance_Receive_ZcashPostQuantumAlert">بسیاری از صرافی‌ها و کیف پول‌ها هنوز نمی‌توانند به آدرس‌های شفاف پساکوانتومی (PQ) ارسال کنند.</string>
+    <string name="Balance_Receive_ZcashPostQuantumBadge">غیرخصوصی</string>
+    <string name="Balance_Receive_ZcashPostQuantumTitle">آدرس Zcash PQ Transparent</string>
     <string name="RiskLevel_ProviderRiskLevel">امتیاز مسیر</string>
     <string name="RiskLevel_ProviderRiskLevel_Description">این سطوح نشان می‌دهند که مسیرها چگونه swapها و بررسی‌های معامله را انجام می‌دهند.</string>
     <string name="RiskLevel_Excellent_Description">اجرای مستقیم on-chain. بدون بررسی یا انجماد مسیر. بازپرداخت خودکار در صورت ناموفقیت swap.</string>
@@ -2047,5 +2051,7 @@
     <string name="Thorchain_Bond_Request_Sending">در حال ارسال درخواست…</string>
     <string name="Transactions_WhitelistRequest">درخواست وایت‌لیست</string>
     <string name="Thorchain_Bond_Error_Unsettled">یک باند یا آنباند قبلی برای این نود هنوز تأیید نشده است. پیش از ارسال دوباره، منتظر نتیجهٔ آن بمانید.</string>
-    <string name="Send_Zcash_PostQuantumSpend_Warning">این پرداخت از موجودی آدرس پساکوانتومی شما خرج می‌کند. مبلغ آن و این آدرس در بلاک‌چین قابل مشاهده خواهد بود.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Warning">موجودی محافظت‌شده (Shielded) شما کافی نیست، بنابراین این ارسال از موجودی PQ Transparent شما استفاده می‌کند. مبلغ و آدرس PQ Transparent شما در بلاک‌چین عمومی خواهد بود.</string>
+    <string name="Send_Zcash_PostQuantumSpend_PartWarning">موجودی محافظت‌شده (Shielded) شما کافی نیست، بنابراین بخشی از این ارسال از موجودی PQ Transparent شما استفاده می‌کند. مبلغ و آدرس PQ Transparent شما در بلاک‌چین عمومی خواهد بود.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Title">این ارسال از موجودی PQ Transparent استفاده می‌کند</string>
 </resources>

@@ -106,7 +106,7 @@ class XrpChainPlugin : ChainPlugin {
         if (wallet.token.type is TokenType.XrpAsset) {
             ReceiveActivatableTokenScreen(navigation, wallet, receiveEntryPointDestId, activationInfo(wallet))
         } else {
-            ReceiveScreen(navigation, wallet, receiveEntryPointDestId, false)
+            ReceiveScreen(navigation, wallet, receiveEntryPointDestId)
         }
     }
 

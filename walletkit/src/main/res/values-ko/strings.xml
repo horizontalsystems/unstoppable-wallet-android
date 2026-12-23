@@ -337,6 +337,10 @@
     <string name="Balance_Zcash_UnshieldedBalance_Info_Description">투명 주소에 보유 중인 ZEC 잔액이 있습니다. Unstoppable에서 사용하려면 완전한 프라이버시 보호를 위해 보호(Shield) 처리해야 합니다.</string>
     <string name="Balance_Zcash_Transparent">透明</string>
     <string name="Balance_Zcash_TransparentDescription">보호된 주소를 지원하지 않는 거래소 또는 서비스로부터 수신할 때 사용합니다.</string>
+    <string name="Balance_Zcash_PostQuantumDescription">양자 시대를 위해 만들어진, 지갑 속 투명 주소입니다.</string>
+    <string name="Balance_Receive_ZcashPostQuantumAlert">많은 거래소와 지갑이 아직 양자 내성(PQ) 투명 주소로 보낼 수 없습니다.</string>
+    <string name="Balance_Receive_ZcashPostQuantumBadge">비공개 아님</string>
+    <string name="Balance_Receive_ZcashPostQuantumTitle">Zcash PQ Transparent 주소</string>
     <!--Send-->
     <string name="Send_EnterAddress">주소 입력</string>
     <string name="Send_Title">전송 %s</string>
@@ -2054,5 +2058,7 @@
     <string name="Thorchain_Bond_Request_Sending">요청 보내는 중…</string>
     <string name="Transactions_WhitelistRequest">화이트리스트 요청</string>
     <string name="Thorchain_Bond_Error_Unsettled">이 노드에 보낸 이전 본딩 또는 언본딩이 아직 확인되지 않았습니다. 결과를 기다린 후 다시 보내세요.</string>
-    <string name="Send_Zcash_PostQuantumSpend_Warning">이 결제는 양자 내성 주소의 자금을 사용합니다. 결제 금액과 해당 주소가 블록체인에 공개됩니다.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Warning">보호된(Shielded) 잔액이 부족하여 이 전송에 PQ Transparent 자금이 사용됩니다. 금액과 PQ Transparent 주소가 블록체인에 공개됩니다.</string>
+    <string name="Send_Zcash_PostQuantumSpend_PartWarning">보호된(Shielded) 잔액이 부족하여 이 전송의 일부에 PQ Transparent 자금이 사용됩니다. 금액과 PQ Transparent 주소가 블록체인에 공개됩니다.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Title">이 전송은 PQ Transparent 자금을 사용합니다</string>
 </resources>

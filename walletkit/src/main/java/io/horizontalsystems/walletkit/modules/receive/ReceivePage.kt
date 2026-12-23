@@ -20,6 +20,7 @@ import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.modules.receive.ui.ReceiveAddressScreen
 import io.horizontalsystems.walletkit.modules.receive.ui.UsedAddressesParams
 import io.horizontalsystems.walletkit.modules.receive.viewmodels.ReceiveAddressViewModel
+import io.horizontalsystems.walletkit.modules.receive.viewmodels.receiveTitleRes
 import io.horizontalsystems.walletkit.serializers.HSScreenKClassSerializer
 import io.horizontalsystems.walletkit.ui.compose.components.HsDivider
 import io.horizontalsystems.walletkit.ui.compose.components.RowUniversal
@@ -63,7 +64,7 @@ data class ReceivePage(val input: Input) : HSPage() {
                     if (plugin?.hasReceiveScreen == true) {
                         plugin.ReceiveScreen(navigation, wallet, input.receiveEntryPointDestId)
                     } else {
-                        ReceiveScreen(navigation, wallet, input.receiveEntryPointDestId, input.isTransparentAddress)
+                        ReceiveScreen(navigation, wallet, input.receiveEntryPointDestId, input.addressKind)
                     }
                 }
             }
@@ -73,7 +74,7 @@ data class ReceivePage(val input: Input) : HSPage() {
     data class Input(
         val wallet: Wallet,
         @Serializable(with = HSScreenKClassSerializer::class) val receiveEntryPointDestId: KClass<out HSPage>? = null,
-        val isTransparentAddress: Boolean = false
+        val addressKind: ReceiveAddressKind = ReceiveAddressKind.Default
     )
 }
 
@@ -82,14 +83,13 @@ fun ReceiveScreen(
     navigation: HSNavigation,
     wallet: Wallet,
     receiveEntryPointDestId: KClass<out HSPage>?,
-    isTransparentAddress: Boolean,
+    addressKind: ReceiveAddressKind = ReceiveAddressKind.Default,
+    addressViewModel: ReceiveAddressViewModel = viewModel(factory = ReceiveModule.Factory(wallet, addressKind)),
 ) {
-    val addressViewModel =
-        viewModel<ReceiveAddressViewModel>(factory = ReceiveModule.Factory(wallet, isTransparentAddress))
-
     val uiState = addressViewModel.uiState
     ReceiveAddressScreen(
-        title = stringResource(R.string.Deposit_Title, wallet.coin.code),
+        title = receiveTitleRes(addressKind)?.let { stringResource(it) }
+            ?: stringResource(R.string.Deposit_Title, wallet.coin.code),
         uiState = uiState,
         setAmount = { amount -> addressViewModel.setAmount(amount) },
         onErrorClick = { addressViewModel.onErrorClick() },

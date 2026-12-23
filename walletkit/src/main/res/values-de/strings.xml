@@ -356,6 +356,10 @@
     <string name="Balance_Zcash_UnshieldedBalance_Info_Description">Sie besitzen ein ZEC-Guthaben auf einer Transparent-Adresse. Um es in Unstoppable zu verwenden, muss es für vollständige Privatsphäre per Shielding geschützt werden.</string>
     <string name="Balance_Zcash_Transparent">Transparent</string>
     <string name="Balance_Zcash_TransparentDescription">Verwenden Sie diese Option, um Zahlungen von Börsen oder Diensten zu empfangen, die keine Unified-Adressen unterstützen.</string>
+    <string name="Balance_Zcash_PostQuantumDescription">Eine Transparent-Adresse in Ihrer Wallet, gemacht für das Quantenzeitalter.</string>
+    <string name="Balance_Receive_ZcashPostQuantumAlert">Viele Börsen und Wallets können noch nicht an Post-Quanten-Transparent-Adressen (PQ) senden.</string>
+    <string name="Balance_Receive_ZcashPostQuantumBadge">Nicht privat</string>
+    <string name="Balance_Receive_ZcashPostQuantumTitle">Zcash PQ Transparent-Adresse</string>
     <!--Send-->
     <string name="Send_EnterAddress">Adresse eingeben</string>
     <string name="Send_Title">Senden %s</string>
@@ -2048,5 +2052,7 @@
     <string name="Thorchain_Bond_Request_Sending">Anfrage wird gesendet…</string>
     <string name="Transactions_WhitelistRequest">Whitelist-Anfrage</string>
     <string name="Thorchain_Bond_Error_Unsettled">Ein früherer Bond oder Unbond für diesen Node ist noch nicht bestätigt. Warten Sie das Ergebnis ab, bevor Sie erneut senden.</string>
-    <string name="Send_Zcash_PostQuantumSpend_Warning">Diese Zahlung verwendet Guthaben von Ihrer Post-Quanten-Adresse. Der Betrag und diese Adresse werden auf der Blockchain sichtbar sein.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Warning">Ihr Shielded-Guthaben reicht nicht aus, daher verwendet diese Sendung Ihr PQ Transparent-Guthaben. Der Betrag und Ihre PQ Transparent-Adresse werden auf der Blockchain öffentlich sein.</string>
+    <string name="Send_Zcash_PostQuantumSpend_PartWarning">Ihr Shielded-Guthaben reicht nicht aus, daher verwendet ein Teil dieser Sendung Ihr PQ Transparent-Guthaben. Der Betrag und Ihre PQ Transparent-Adresse werden auf der Blockchain öffentlich sein.</string>
+    <string name="Send_Zcash_PostQuantumSpend_Title">Diese Sendung verwendet PQ Transparent-Guthaben</string>
 </resources>

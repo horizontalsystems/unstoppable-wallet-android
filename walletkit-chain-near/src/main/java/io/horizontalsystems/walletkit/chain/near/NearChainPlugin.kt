@@ -83,7 +83,7 @@ class NearChainPlugin : ChainPlugin {
 
     @Composable
     override fun ReceiveScreen(navigation: HSNavigation, wallet: Wallet, receiveEntryPointDestId: KClass<out HSPage>?) {
-        ReceiveScreen(navigation, wallet, receiveEntryPointDestId, false)
+        ReceiveScreen(navigation, wallet, receiveEntryPointDestId)
     }
 
     override fun clearAccountData(accountId: String) {

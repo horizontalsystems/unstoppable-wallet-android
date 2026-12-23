@@ -38,6 +38,7 @@ class SendTransactionServiceZcash(
     private var fee: BigDecimal? = null
     private var maxSendable: BigDecimal? = null
     private var spendsPostQuantum = false
+    private var postQuantumSpendTextRes = R.string.Send_Zcash_PostQuantumSpend_Warning
 
     // Only until a proposal succeeds: the fee of the full amount includes a change output that
     // the lowered amount does not need, so its own fee then gives the exact maximum.
@@ -96,6 +97,7 @@ class SendTransactionServiceZcash(
                     proposal = created
                     fee = created.totalFeeRequired().convertZatoshiToZec(ZEC_DECIMALS)
                     spendsPostQuantum = publicDraw > 0
+                    postQuantumSpendTextRes = postQuantumSpendTextRes(shieldedDraw(created))
                 }
             }
         } catch (e: Throwable) {
@@ -133,10 +135,14 @@ class SendTransactionServiceZcash(
 
 
     private fun postQuantumSpendCaution() = CautionViewItem(
-        title = Translator.getString(R.string.Alert_TitleWarning),
-        text = Translator.getString(R.string.Send_Zcash_PostQuantumSpend_Warning),
+        title = Translator.getString(R.string.Send_Zcash_PostQuantumSpend_Title),
+        text = Translator.getString(postQuantumSpendTextRes),
         type = CautionViewItem.Type.Warning,
     )
+
+    private fun shieldedDraw(proposal: Proposal): Long =
+        listOf(TransactionPool.SAPLING, TransactionPool.ORCHARD, TransactionPool.IRONWOOD)
+            .sumOf { proposal.amountDrawnFrom(it).value }
 
     /** What a proposal that takes post-quantum coins means for the operation it is for. */
     enum class PostQuantumSpend { None, Warned, Refused }
@@ -158,6 +164,17 @@ class SendTransactionServiceZcash(
          * post-quantum address public. A send may, with a warning on its confirmation; a swap
          * or another deposit to a provider has no place for the warning and is refused.
          */
+        /**
+         * The warning's message: a send that also takes shielded funds spends post-quantum
+         * coins for a part of it only, and says so.
+         */
+        fun postQuantumSpendTextRes(shieldedDrawZatoshi: Long): Int =
+            if (shieldedDrawZatoshi > 0) {
+                R.string.Send_Zcash_PostQuantumSpend_PartWarning
+            } else {
+                R.string.Send_Zcash_PostQuantumSpend_Warning
+            }
+
         fun postQuantumSpend(publicDrawZatoshi: Long, allowed: Boolean): PostQuantumSpend = when {
             publicDrawZatoshi <= 0 -> PostQuantumSpend.None
             allowed -> PostQuantumSpend.Warned

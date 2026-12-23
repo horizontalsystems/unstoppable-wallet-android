@@ -7,17 +7,26 @@ import io.horizontalsystems.walletkit.core.UsedAddress
 import io.horizontalsystems.walletkit.entities.ViewState
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.receive.viewmodels.ReceiveAddressViewModel
+import kotlinx.serialization.Serializable
 import java.math.BigDecimal
+
+/** Which of the wallet's addresses the receive page shows. Only Zcash has more than the default one. */
+@Serializable
+enum class ReceiveAddressKind {
+    Default,
+    Transparent,
+    PostQuantum,
+}
 
 object ReceiveModule {
 
     class Factory(
         private val wallet: Wallet,
-        private val isTransparentAddress: Boolean,
+        private val addressKind: ReceiveAddressKind,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return ReceiveAddressViewModel(wallet, App.adapterManager, isTransparentAddress) as T
+            return ReceiveAddressViewModel(wallet, App.adapterManager, addressKind) as T
         }
     }
 
@@ -58,6 +67,7 @@ object ReceiveModule {
 
     sealed class AlertText {
         class Critical(val content: String) : AlertText()
+        class Warning(val title: String?, val content: String) : AlertText()
     }
 
 }

@@ -130,6 +130,8 @@ class ZcashAdapter(
 
     override val receiveAddressTransparent: String?
 
+    private val postQuantumReceiver: ZcashPostQuantumReceiver
+
     override val isMainNet: Boolean = true
 
     private var currentSyncProgress: Float = 0f
@@ -288,6 +290,9 @@ class ZcashAdapter(
         // unified address with all its receivers. The receive screen hands out a fresh
         // Orchard-only one instead, see getFreshReceiveAddress.
         receiveAddress = runBlocking { synchronizer.getUnifiedAddress(zcashAccount) }
+        postQuantumReceiver = ZcashPostQuantumReceiver(synchronizer, zcashAccount, isSeedWallet = seed != null) {
+            syncState == AdapterState.Synced
+        }
         // A viewing key may leave out the transparent component, and then has no transparent address.
         receiveAddressTransparent = runBlocking {
             try {
@@ -379,7 +384,9 @@ class ZcashAdapter(
         get() = balanceData?.available ?: BigDecimal.ZERO
 
     override suspend fun validate(address: String): ZCashAddressType {
-        if (address == receiveAddress) throw ZcashError.SendToSelfNotAllowed
+        if (ZcashPostQuantumAddress.isOwn(address, receiveAddress, postQuantumReceiver.knownAddress)) {
+            throw ZcashError.SendToSelfNotAllowed
+        }
         val recipient = synchronizer.validateAddress(address)
         recipient.checkSaplingDeposit(synchronizer.latestHeight?.value)
         return when (recipient) {
@@ -445,6 +452,11 @@ class ZcashAdapter(
 //            receiveAddressTransparent
 //        }
     }
+
+    /** Whether the receive screen offers the wallet's post-quantum address. */
+    suspend fun isPostQuantumAddressOffered(): Boolean = postQuantumReceiver.isOffered()
+
+    override suspend fun getPostQuantumReceiveAddress(): String? = postQuantumReceiver.address()
 
     /**
      * Proposes an immediate full-balance Orchard -> Ironwood migration and returns the

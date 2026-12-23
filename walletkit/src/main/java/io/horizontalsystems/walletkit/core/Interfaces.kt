@@ -391,6 +391,14 @@ interface IReceiveAdapter {
         return receiveAddressTransparent
     }
 
+    /**
+     * The wallet's post-quantum address, on the chains that have one (Zcash). Null when the
+     * wallet has none or cannot hand it out right now.
+     */
+    suspend fun getPostQuantumReceiveAddress(): String? {
+        return null
+    }
+
     fun usedAddresses(change: Boolean): List<UsedAddress> {
         return listOf()
     }

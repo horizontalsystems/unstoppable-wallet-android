@@ -106,6 +106,11 @@ object TestTags {
     const val RECEIVE_SET_AMOUNT = "receive_set_amount"
     const val RECEIVE_SHARE = "receive_share"
     const val RECEIVE_COPY = "receive_copy"
+    // The warning above the address, for the address kinds that carry one
+    const val RECEIVE_ALERT = "receive_alert"
+
+    // The rows of the Zcash address-type choice that Receive opens: shielded, transparent, pq_transparent
+    fun zcashAddressTypeSelect(kind: String) = "zcash_address_type_select_$kind"
 
     // The floating search bar shared by list screens; a screen has at most one
     const val SEARCH_BAR = "search_bar"
