@@ -25,9 +25,6 @@ class LegacyGasPriceService(
     private var setGasPriceJob: Job? = null
     private var recommendedGasPrice: Long? = null
 
-    private val overpricingBound = Bound.Multiplied(BigDecimal(1.5))
-    private val riskOfStuckBound = Bound.Multiplied(BigDecimal(0.9))
-
     private var state: DataState<GasPriceInfo> = DataState.Loading
 
     override fun createState() = state
@@ -80,21 +77,11 @@ class LegacyGasPriceService(
                         errors = listOf()
                     )
                 } else {
-                    val warnings = buildList {
-                        if (value < riskOfStuckBound.calculate(recommended)) {
-                            add(FeeSettingsWarning.RiskOfGettingStuckLegacy)
-                        }
-
-                        if (value >= overpricingBound.calculate(recommended)) {
-                            add(FeeSettingsWarning.Overpricing)
-                        }
-                    }
-
                     GasPriceInfo(
                         gasPrice = GasPrice.Legacy(value),
                         gasPriceDefault = GasPrice.Legacy(recommended),
                         default = false,
-                        warnings = warnings,
+                        warnings = warnings(value, recommended),
                         errors = listOf()
                     )
                 }
@@ -110,6 +97,20 @@ class LegacyGasPriceService(
 
     companion object {
         private const val PRIORITY_PERCENT = 120L
+
+        private val overpricingBound = Bound.Multiplied(BigDecimal("1.5"))
+        private val riskOfStuckBound = Bound.Multiplied(BigDecimal("0.9"))
+
+        /** Warnings for a custom legacy [value] against the [recommended] gas price. */
+        internal fun warnings(value: Long, recommended: Long): List<FeeSettingsWarning> = buildList {
+            if (value < riskOfStuckBound.calculate(recommended)) {
+                add(FeeSettingsWarning.RiskOfGettingStuckLegacy)
+            }
+
+            if (value >= overpricingBound.calculate(recommended)) {
+                add(FeeSettingsWarning.Overpricing)
+            }
+        }
 
         /** [gasPrice] raised by 20% and rounded up for [FeePriority.Priority]. */
         fun prioritized(gasPrice: Long, feePriority: FeePriority): Long {
