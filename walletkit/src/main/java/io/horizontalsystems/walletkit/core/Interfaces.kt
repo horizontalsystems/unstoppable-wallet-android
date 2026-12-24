@@ -327,13 +327,10 @@ data class BalanceData(
     val reserve: ReserveInfo? = null,
     val unshielded: BigDecimal = BigDecimal.ZERO,
     // staked with the network (THORChain node bond): the wallet's, but not spendable until unbonded
-    val bonded: BigDecimal = BigDecimal.ZERO,
-    // confirmed funds at the wallet's post-quantum transparent address (Zcash): spendable by a
-    // send, but public and not shieldable, so apart from both available and unshielded
-    val postQuantum: BigDecimal = BigDecimal.ZERO
+    val bonded: BigDecimal = BigDecimal.ZERO
 ) {
     val total: BigDecimal
-        get() = available + timeLocked + notRelayed + pending + minimumBalance + unshielded + bonded + postQuantum
+        get() = available + timeLocked + notRelayed + pending + minimumBalance + unshielded + bonded
 
     fun serialize(gson: Gson): String {
         // the reserve breakdown is presentation state rebuilt by the adapter; not cached
@@ -350,17 +347,9 @@ data class BalanceData(
                 it.available != null && it.timeLocked != null && it.notRelayed != null &&
                     it.pending != null && it.minimumBalance != null && it.unshielded != null
             }?.let {
-                // a row cached before `bonded` or `postQuantum` existed has no such key; it is
-                // still a valid balance, so it is kept instead of being dropped with the
-                // malformed ones
-                if (it.bonded == null || it.postQuantum == null) {
-                    it.copy(
-                        bonded = if (it.bonded == null) BigDecimal.ZERO else it.bonded,
-                        postQuantum = if (it.postQuantum == null) BigDecimal.ZERO else it.postQuantum,
-                    )
-                } else {
-                    it
-                }
+                // a row cached before `bonded` existed has no such key; it is still a valid
+                // balance, so it is kept instead of being dropped with the malformed ones
+                if (it.bonded == null) it.copy(bonded = BigDecimal.ZERO) else it
             }
         }
     }

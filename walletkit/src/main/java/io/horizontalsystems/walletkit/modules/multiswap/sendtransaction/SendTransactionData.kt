@@ -77,10 +77,6 @@ sealed class SendTransactionData {
             val address: String,
             val amount: BigDecimal,
             val memo: String,
-            // Whether the transfer may spend funds of the wallet's post-quantum address, which
-            // makes its amount and that address public. Only the send form allows it, where the
-            // confirmation warns the user; a swap or another deposit to a provider is refused.
-            val postQuantumSpendAllowed: Boolean = false,
         ) : Zcash()
 
         data class ShieldedMemo(

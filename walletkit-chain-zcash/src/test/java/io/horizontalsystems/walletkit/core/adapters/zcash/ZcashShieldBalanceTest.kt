@@ -31,11 +31,11 @@ class ZcashShieldBalanceTest {
     )
 
     @Test
-    fun postQuantumFundsAreOfferedToASendOnly() {
+    fun postQuantumFundsAreOfferedToEveryForm() {
         val balance = balance(a = "10", f = "10", t = "0", pq = "5")
 
-        assertDecimal("15", balance.sendBalance)
-        assertDecimal("10", balance.balance)
+        assertDecimal("15", balance.balance)
+        assertDecimal("10", balance.shieldedBalance)
         assertDecimal("10", balance.spendable)
     }
 
@@ -46,7 +46,7 @@ class ZcashShieldBalanceTest {
 
         assertDecimal("0", balance.shieldable)
         assertNull(balance.step(BigDecimal("5")))
-        assertDecimal("5", balance.sendBalance)
+        assertDecimal("5", balance.balance)
     }
 
     @Test
@@ -55,7 +55,7 @@ class ZcashShieldBalanceTest {
         val balance = balance(a = "10", f = "13", t = "0", pq = "5")
 
         assertEquals(ZcashSpendStep.Confirming, balance.step(BigDecimal("12")))
-        // beyond every shielded fund only the send balance covers it, and no step is in the way
+        // beyond every shielded fund the post-quantum funds cover it, and no step is in the way
         assertNull(balance.step(BigDecimal("14")))
     }
 

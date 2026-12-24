@@ -3,10 +3,11 @@ package io.horizontalsystems.walletkit.modules.multiswap.sendtransaction
 import cash.z.ecc.android.sdk.exception.TransactionEncoderException
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.LocalizedException
-import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceZcash.PostQuantumSpend
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.math.BigDecimal
 
@@ -69,14 +70,14 @@ class SendTransactionServiceZcashTest {
     }
 
     @Test
-    fun aProposalWithoutPostQuantumCoinsNeedsNothing() {
-        assertEquals(PostQuantumSpend.None, SendTransactionServiceZcash.postQuantumSpend(0, allowed = true))
-        assertEquals(PostQuantumSpend.None, SendTransactionServiceZcash.postQuantumSpend(0, allowed = false))
+    fun aProposalWithoutPostQuantumCoinsNeedsNoWarning() {
+        assertFalse(SendTransactionServiceZcash.spendsPostQuantum(publicDrawZatoshi = 0))
     }
 
+    // The same for a send, a swap deposit and a payment: none is refused, each is warned.
     @Test
-    fun aSendThatTakesPostQuantumCoinsIsWarned() {
-        assertEquals(PostQuantumSpend.Warned, SendTransactionServiceZcash.postQuantumSpend(1, allowed = true))
+    fun aProposalThatTakesPostQuantumCoinsIsWarned() {
+        assertTrue(SendTransactionServiceZcash.spendsPostQuantum(publicDrawZatoshi = 1))
     }
 
     @Test
@@ -93,17 +94,6 @@ class SendTransactionServiceZcashTest {
             R.string.Send_Zcash_PostQuantumSpend_PartWarning,
             SendTransactionServiceZcash.postQuantumSpendTextRes(shieldedDrawZatoshi = 1)
         )
-    }
-
-    @Test
-    fun aSwapThatWouldTakePostQuantumCoinsIsRefused() {
-        assertEquals(PostQuantumSpend.Refused, SendTransactionServiceZcash.postQuantumSpend(1, allowed = false))
-    }
-
-    @Test
-    fun aSwapDepositDoesNotAllowPostQuantumCoinsUnlessTheSendFormSaysSo() {
-        val deposit = SendTransactionData.Zcash.Regular("address", java.math.BigDecimal.ONE, "")
-        assertEquals(false, deposit.postQuantumSpendAllowed)
     }
 
     @Test

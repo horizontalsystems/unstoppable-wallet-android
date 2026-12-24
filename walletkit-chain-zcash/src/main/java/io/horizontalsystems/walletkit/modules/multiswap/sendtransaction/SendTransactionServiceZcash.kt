@@ -80,26 +80,18 @@ class SendTransactionServiceZcash(
             }
         }
 
-        val postQuantumSpendAllowed = (data as? SendTransactionData.Zcash.Regular)?.postQuantumSpendAllowed == true
-
         error = null
         proposal = null
         fee = null
         spendsPostQuantum = false
         try {
             val created = adapter.createProposal(outputs)
+            proposal = created
+            fee = created.totalFeeRequired().convertZatoshiToZec(ZEC_DECIMALS)
             // A transfer of a seed account draws from the transparent pool only when it takes
             // coins of the wallet's post-quantum address.
-            val publicDraw = created.amountDrawnFrom(TransactionPool.TRANSPARENT).value
-            when (postQuantumSpend(publicDraw, postQuantumSpendAllowed)) {
-                PostQuantumSpend.Refused -> error = InsufficientBalance(feeToken.coinCodeWithNetwork)
-                PostQuantumSpend.Warned, PostQuantumSpend.None -> {
-                    proposal = created
-                    fee = created.totalFeeRequired().convertZatoshiToZec(ZEC_DECIMALS)
-                    spendsPostQuantum = publicDraw > 0
-                    postQuantumSpendTextRes = postQuantumSpendTextRes(shieldedDraw(created))
-                }
-            }
+            spendsPostQuantum = spendsPostQuantum(created.amountDrawnFrom(TransactionPool.TRANSPARENT).value)
+            postQuantumSpendTextRes = postQuantumSpendTextRes(shieldedDraw(created))
         } catch (e: Throwable) {
             val message = messageChain(e)
             maxSendable = maxSendableZec(message, amount.convertZecToZatoshi().value)
@@ -144,9 +136,6 @@ class SendTransactionServiceZcash(
         listOf(TransactionPool.SAPLING, TransactionPool.ORCHARD, TransactionPool.IRONWOOD)
             .sumOf { proposal.amountDrawnFrom(it).value }
 
-    /** What a proposal that takes post-quantum coins means for the operation it is for. */
-    enum class PostQuantumSpend { None, Warned, Refused }
-
     companion object {
         // The first form is the SDK's text up to 8.3.0, the second the one from 9.0.0.
         private val insufficientFunds = Regex(
@@ -160,11 +149,6 @@ class SendTransactionServiceZcash(
         private const val ZEC_DECIMALS = 8
 
         /**
-         * A payment that takes post-quantum coins makes its amount and the wallet's
-         * post-quantum address public. A send may, with a warning on its confirmation; a swap
-         * or another deposit to a provider has no place for the warning and is refused.
-         */
-        /**
          * The warning's message: a send that also takes shielded funds spends post-quantum
          * coins for a part of it only, and says so.
          */
@@ -175,11 +159,12 @@ class SendTransactionServiceZcash(
                 R.string.Send_Zcash_PostQuantumSpend_Warning
             }
 
-        fun postQuantumSpend(publicDrawZatoshi: Long, allowed: Boolean): PostQuantumSpend = when {
-            publicDrawZatoshi <= 0 -> PostQuantumSpend.None
-            allowed -> PostQuantumSpend.Warned
-            else -> PostQuantumSpend.Refused
-        }
+        /**
+         * A payment that takes post-quantum coins makes its amount and the wallet's
+         * post-quantum address public. Every operation may: a send, a swap deposit or a
+         * payment shows the warning on its confirmation.
+         */
+        fun spendsPostQuantum(publicDrawZatoshi: Long): Boolean = publicDrawZatoshi > 0
 
         /**
          * The messages of [error] and its causes. From 9.0.0 the SDK wraps the Rust core's

@@ -24,7 +24,8 @@ sealed class ZcashSpendStep {
  * @param shielding whether a shielding is in flight
  * @param heldOutput output of the newest shielding while it is short of the anchor depth
  * @param postQuantum confirmed funds at the wallet's post-quantum address. They are public and
- * cannot be shielded, so they are no part of [transparent]; only an ordinary send may spend them.
+ * cannot be shielded, so they are no part of [transparent]; a proposal spends them once the
+ * shielded funds are used up, and the confirmation then warns the user.
  */
 data class ZcashShieldBalance(
     val available: BigDecimal,
@@ -54,20 +55,19 @@ data class ZcashShieldBalance(
         get() = available - heldBack
 
     /**
-     * What the user can spend now, once their funds confirm, or after shielding. One number for
-     * every form; its fee and the shielding fee are left to the proposal, as on other chains.
-     * The max covers a cached available above full under the SDK's balance mask.
+     * What the shielded funds cover now, once they confirm, or after shielding. The max covers
+     * a cached available above full under the SDK's balance mask.
      */
-    val balance: BigDecimal
+    val shieldedBalance: BigDecimal
         get() = full.max(available) + shieldable
 
     /**
-     * [balance] for an ordinary send, which may also spend [postQuantum]. A swap or another
-     * deposit to a provider may not: it would make the amount and the address public without
-     * the warning the send confirmation shows.
+     * What the user can spend: [shieldedBalance] and [postQuantum]. One number for every form,
+     * a send, a swap or a payment alike; its fee and the shielding fee are left to the
+     * proposal, as on other chains.
      */
-    val sendBalance: BigDecimal
-        get() = balance + postQuantum
+    val balance: BigDecimal
+        get() = shieldedBalance + postQuantum
 
     /**
      * The step [amount] needs, or null when it can be spent now or exceeds [balance]. Judged on
@@ -79,10 +79,10 @@ data class ZcashShieldBalance(
             amount <= spendable -> null
             // Its transparent inputs are spent already, so the shielding is waited out even
             // when new transparent funds have arrived since.
-            shielding && amount <= balance -> ZcashSpendStep.Shielding
+            shielding && amount <= shieldedBalance -> ZcashSpendStep.Shielding
             // Unconfirmed funds cover it; shielding is offered only when they will not.
             amount <= full.max(available) -> ZcashSpendStep.Confirming
-            amount <= balance -> ZcashSpendStep.Shield
+            amount <= shieldedBalance -> ZcashSpendStep.Shield
             else -> null
         }
     }
