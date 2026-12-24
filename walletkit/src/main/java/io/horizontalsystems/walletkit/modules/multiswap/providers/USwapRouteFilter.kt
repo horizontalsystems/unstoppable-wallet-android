@@ -33,13 +33,16 @@ object USwapRouteFilter {
     /**
      * A vault deposit needs the swap memo to reach the vault. The app can carry it on chains
      * whose memo is public on-chain (UTXO OP_RETURN, THORChain / Maya memo, a TON comment, a
-     * Stellar text memo), inside a server-built EVM transaction (calldata / router call), or
-     * through a vault's shielded memo address on Zcash. An XRP payment carries a destination
-     * tag, not a text memo, and Solana, Tron and the private chains carry none, so they are not
-     * offered as a sell side even when the server quotes them.
+     * Stellar text memo), inside a server-built transaction (EVM calldata / router call, the
+     * data field of a Tron transfer), or through a vault's shielded memo address on Zcash. A
+     * Tron transfer built here carries no memo, so a Tron route is executable only with the
+     * server's transaction; without one the preview is refused. An XRP payment carries a
+     * destination tag, not a text memo, and Solana and the private chains carry none, so they
+     * are not offered as a sell side even when the server quotes them.
      */
     fun supportsVaultDeposit(blockchainType: BlockchainType): Boolean =
         blockchainType.isEvm ||
+            blockchainType == BlockchainType.Tron ||
             blockchainType == BlockchainType.Zcash ||
             (blockchainType != BlockchainType.Xrp && blockchainType.memoDelivery == MemoDelivery.OnChainPublic)
 }

@@ -22,10 +22,14 @@ class USwapRouteFilterTest {
 
     @Test
     fun `a vault deposit is executable only where the memo reaches the vault`() {
-        for (type in listOf(BlockchainType.Bitcoin, BlockchainType.Litecoin, BlockchainType.Ethereum, BlockchainType.Zcash, BlockchainType.Thorchain, BlockchainType.Ton)) {
+        val executable = listOf(
+            BlockchainType.Bitcoin, BlockchainType.Litecoin, BlockchainType.Ethereum, BlockchainType.Tron,
+            BlockchainType.Zcash, BlockchainType.Thorchain, BlockchainType.Ton,
+        )
+        for (type in executable) {
             assertTrue(type.uid, USwapRouteFilter.isExecutable("thorchain_deposit", token(type)))
         }
-        for (type in listOf(BlockchainType.Xrp, BlockchainType.Solana, BlockchainType.Tron, BlockchainType.Monero, BlockchainType.Zano)) {
+        for (type in listOf(BlockchainType.Xrp, BlockchainType.Solana, BlockchainType.Monero, BlockchainType.Zano)) {
             assertFalse(type.uid, USwapRouteFilter.isExecutable("thorchain_deposit", token(type)))
         }
     }
