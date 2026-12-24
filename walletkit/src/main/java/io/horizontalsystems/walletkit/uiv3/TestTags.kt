@@ -98,6 +98,8 @@ object TestTags {
     const val TOKEN_SWAP = "token_swap"
     // "View my Address" on the sheet a new, unactivated Tron wallet shows over the token screen
     const val TOKEN_TRON_VIEW_ADDRESS = "token_tron_view_address"
+    // Zcash: the funds at the wallet's post-quantum transparent address, as a line of the page
+    const val TOKEN_POST_QUANTUM = "token_post_quantum"
 
     const val RECEIVE_ADDRESS = "receive_address"
     const val RECEIVE_NETWORK = "receive_network"

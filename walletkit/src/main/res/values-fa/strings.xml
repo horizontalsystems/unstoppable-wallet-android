@@ -612,6 +612,7 @@
     <string name="Balance_Zcash_ShieldedDescription">برای انتقالات شخصی و خصوصی بین کیف پولها استفاده کنید.</string>
     <string name="Balance_Zcash_TransparentDescription">برای دریافت از صرافی‌ها یا سرویس‌هایی که آدرس‌های محافظت شده را پشتیبانی نمی‌کنند استفاده کنید.</string>
     <string name="Balance_Zcash_PostQuantumDescription">یک آدرس شفاف در کیف پول شما، ساخته‌شده برای عصر کوانتوم.</string>
+    <string name="Balance_Zcash_PostQuantum_Info_Description">این موجودی در آدرس PQ Transparent شماست و مستقیماً قابل خرج است؛ نیازی به محافظت (shielding) نیست. هر کسی می‌تواند موجودی و پرداخت‌های این آدرس را ببیند. برای حفظ حریم خصوصی، از آدرس محافظت‌شده (shielded) خود استفاده کنید.</string>
     <string name="Balance_Receive_ZcashPostQuantumAlert">بسیاری از صرافی‌ها و کیف پول‌ها هنوز نمی‌توانند به آدرس‌های شفاف پساکوانتومی (PQ) ارسال کنند.</string>
     <string name="Balance_Receive_ZcashPostQuantumBadge">غیرخصوصی</string>
     <string name="Balance_Receive_ZcashPostQuantumTitle">آدرس Zcash PQ Transparent</string>

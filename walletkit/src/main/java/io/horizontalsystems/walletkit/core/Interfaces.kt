@@ -327,7 +327,11 @@ data class BalanceData(
     val reserve: ReserveInfo? = null,
     val unshielded: BigDecimal = BigDecimal.ZERO,
     // staked with the network (THORChain node bond): the wallet's, but not spendable until unbonded
-    val bonded: BigDecimal = BigDecimal.ZERO
+    val bonded: BigDecimal = BigDecimal.ZERO,
+    // funds at the wallet's post-quantum transparent address (Zcash). They are already inside
+    // `available` (confirmed) and `pending` (confirming): this is a breakdown for the token
+    // page, never added to the total a second time
+    val postQuantum: BigDecimal = BigDecimal.ZERO
 ) {
     val total: BigDecimal
         get() = available + timeLocked + notRelayed + pending + minimumBalance + unshielded + bonded
@@ -347,9 +351,17 @@ data class BalanceData(
                 it.available != null && it.timeLocked != null && it.notRelayed != null &&
                     it.pending != null && it.minimumBalance != null && it.unshielded != null
             }?.let {
-                // a row cached before `bonded` existed has no such key; it is still a valid
-                // balance, so it is kept instead of being dropped with the malformed ones
-                if (it.bonded == null) it.copy(bonded = BigDecimal.ZERO) else it
+                // a row cached before `bonded` or `postQuantum` existed has no such key; it is
+                // still a valid balance, so it is kept instead of being dropped with the
+                // malformed ones
+                if (it.bonded == null || it.postQuantum == null) {
+                    it.copy(
+                        bonded = if (it.bonded == null) BigDecimal.ZERO else it.bonded,
+                        postQuantum = if (it.postQuantum == null) BigDecimal.ZERO else it.postQuantum,
+                    )
+                } else {
+                    it
+                }
             }
         }
     }

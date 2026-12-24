@@ -624,9 +624,9 @@ private fun LockedBalanceSection(
                     title = lockedValue.title.getString(),
                     lockedAmount = lockedValue.coinValue,
                     balanceHidden = balanceViewItem.balanceHidden,
-                ) {
-                    showBottomSheet(lockedValue)
-                }
+                    onClickInfo = { showBottomSheet(lockedValue) },
+                    modifier = lockedValue.testTag?.let { Modifier.testTag(it) } ?: Modifier,
+                )
             }
         }
     }
@@ -808,7 +808,8 @@ private fun LockedBalanceCell(
     title: String,
     lockedAmount: DeemedValue<String>,
     balanceHidden: Boolean,
-    onClickInfo: () -> Unit
+    onClickInfo: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     BoxBordered(bottom = true) {
         CellPrimary(
@@ -825,6 +826,7 @@ private fun LockedBalanceCell(
                     text = if (!balanceHidden) lockedAmount.value.hs else "*****".hs,
                 )
             },
+            modifier = modifier,
             backgroundColor = ComposeAppTheme.colors.lawrence
         )
     }

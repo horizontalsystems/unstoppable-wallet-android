@@ -356,6 +356,7 @@
     <string name="Balance_Zcash_Transparent">透明的</string>
     <string name="Balance_Zcash_TransparentDescription">用于从不支持受保护地址的交易所或服务接收资金。</string>
     <string name="Balance_Zcash_PostQuantumDescription">您钱包中的一个透明地址，为量子时代而设计。</string>
+    <string name="Balance_Zcash_PostQuantum_Info_Description">这些资金位于您的 PQ Transparent 地址，无需屏蔽即可直接使用。任何人都可以看到此地址的余额和付款。如需隐私，请使用您的屏蔽地址。</string>
     <string name="Balance_Receive_ZcashPostQuantumAlert">许多交易所和钱包暂时无法向后量子（PQ）透明地址转账。</string>
     <string name="Balance_Receive_ZcashPostQuantumBadge">非隐私</string>
     <string name="Balance_Receive_ZcashPostQuantumTitle">Zcash PQ Transparent 地址</string>

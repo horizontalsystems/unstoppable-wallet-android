@@ -357,6 +357,7 @@
     <string name="Balance_Zcash_Transparent">Transparent</string>
     <string name="Balance_Zcash_TransparentDescription">À utiliser pour recevoir depuis des plateformes ou services ne prenant pas en charge les adresses unified.</string>
     <string name="Balance_Zcash_PostQuantumDescription">Une adresse transparente dans votre portefeuille, conçue pour l\'ère quantique.</string>
+    <string name="Balance_Zcash_PostQuantum_Info_Description">Ces fonds se trouvent sur votre adresse PQ Transparent et peuvent être dépensés directement, sans shielding. Tout le monde peut voir le solde et les paiements ici. Pour plus de confidentialité, utilisez votre adresse shielded.</string>
     <string name="Balance_Receive_ZcashPostQuantumAlert">De nombreuses plateformes et portefeuilles ne peuvent pas encore envoyer vers les adresses transparentes post-quantiques (PQ).</string>
     <string name="Balance_Receive_ZcashPostQuantumBadge">Non privée</string>
     <string name="Balance_Receive_ZcashPostQuantumTitle">Adresse Zcash PQ Transparent</string>

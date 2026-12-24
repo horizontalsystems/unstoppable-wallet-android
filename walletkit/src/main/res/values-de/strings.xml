@@ -357,6 +357,7 @@
     <string name="Balance_Zcash_Transparent">Transparent</string>
     <string name="Balance_Zcash_TransparentDescription">Verwenden Sie diese Option, um Zahlungen von Börsen oder Diensten zu empfangen, die keine Unified-Adressen unterstützen.</string>
     <string name="Balance_Zcash_PostQuantumDescription">Eine Transparent-Adresse in Ihrer Wallet, gemacht für das Quantenzeitalter.</string>
+    <string name="Balance_Zcash_PostQuantum_Info_Description">Dieses Guthaben liegt auf Ihrer PQ Transparent-Adresse und kann direkt ausgegeben werden, ohne Shielding. Jeder kann das Guthaben und die Zahlungen hier sehen. Für Privatsphäre verwenden Sie Ihre Shielded-Adresse.</string>
     <string name="Balance_Receive_ZcashPostQuantumAlert">Viele Börsen und Wallets können noch nicht an Post-Quanten-Transparent-Adressen (PQ) senden.</string>
     <string name="Balance_Receive_ZcashPostQuantumBadge">Nicht privat</string>
     <string name="Balance_Receive_ZcashPostQuantumTitle">Zcash PQ Transparent-Adresse</string>

@@ -1256,6 +1256,7 @@
     <string name="Balance_Zcash_ShieldedDescription">Cüzdanlar arasında kişisel ve özel transferler için kullanın.</string>
     <string name="Balance_Zcash_TransparentDescription">Korumalı adresleri desteklemeyen borsalar veya hizmetlerden almak için kullanın.</string>
     <string name="Balance_Zcash_PostQuantumDescription">Cüzdanınızda, kuantum çağı için tasarlanmış şeffaf bir adres.</string>
+    <string name="Balance_Zcash_PostQuantum_Info_Description">Bu fonlar PQ Transparent adresinizde duruyor ve shield edilmeden doğrudan harcanabilir. Buradaki bakiyeyi ve ödemeleri herkes görebilir. Gizlilik için shielded adresinizi kullanın.</string>
     <string name="Balance_Receive_ZcashPostQuantumAlert">Birçok borsa ve cüzdan henüz kuantum sonrası (PQ) şeffaf adreslere gönderim yapamıyor.</string>
     <string name="Balance_Receive_ZcashPostQuantumBadge">Gizli Değil</string>
     <string name="Balance_Receive_ZcashPostQuantumTitle">Zcash PQ Transparent Adresi</string>

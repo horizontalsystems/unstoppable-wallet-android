@@ -727,19 +727,7 @@ class ZcashAdapter(
 
     private fun onBalance(balance: AccountBalance) {
         accountBalance = balance
-        // Confirmed funds at the post-quantum address are spent like shielded ones, by a
-        // send, a swap or a payment, so they count as available. They are public and cannot
-        // be shielded, which keeps them out of unshielded.
-        val balanceAvailable = (balance.available + balance.tpq.spendable).convertZatoshiToZec(decimalCount)
-        // Post-quantum coins still confirming wait like any other incoming funds.
-        val balancePending = (balance.pending + balance.tpq.pending).convertZatoshiToZec(decimalCount)
-        val balanceUnshielded = balance.unshielded.convertZatoshiToZec(decimalCount)
-
-        balanceData = BalanceData(
-            available = balanceAvailable,
-            pending = balancePending,
-            unshielded = balanceUnshielded,
-        )
+        balanceData = balance.toBalanceData(decimalCount)
 
         refreshShieldBalance()
         _balanceUpdatedFlow.tryEmit(Unit)

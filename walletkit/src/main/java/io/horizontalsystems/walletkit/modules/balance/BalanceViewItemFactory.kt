@@ -13,6 +13,7 @@ import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.helpers.DateHelper
 import io.horizontalsystems.walletkit.modules.balance.BalanceModule.warningText
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
+import io.horizontalsystems.walletkit.uiv3.TestTags
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import java.math.BigDecimal
@@ -48,7 +49,8 @@ data class WarningText(
 open class LockedValue(
     val title: TranslatableString,
     val info: TranslatableString,
-    val coinValue: DeemedValue<String>
+    val coinValue: DeemedValue<String>,
+    val testTag: String? = null,
 )
 
 data class AttentionIcon(
@@ -224,29 +226,11 @@ class BalanceViewItemFactory {
         return DeemedValue(value, deemed)
     }
 
-    fun viewItem(
-        item: BalanceModule.BalanceItem,
-        currency: Currency,
-        hideBalance: Boolean,
-        watchAccount: Boolean,
-        balanceViewType: BalanceViewType,
-        networkAvailable: Boolean
-    ): BalanceViewItem {
+    private fun lockedValues(item: BalanceModule.BalanceItem): List<LockedValue> {
         val wallet = item.wallet
         val state = item.state
-        val latestRate = item.coinPrice
 
-        val (primaryValue, secondaryValue) = BalanceViewHelper.getPrimaryAndSecondaryValues(
-            balance = item.balanceData.total,
-            fullFormat = true,
-            coinDecimals = wallet.decimal,
-            dimmed = networkAvailable && state !is AdapterState.Synced,
-            coinPrice = latestRate,
-            currency = currency,
-            balanceViewType = balanceViewType
-        )
-
-        val lockedValues = buildList {
+        return buildList {
             lockedCoinValue(
                 state,
                 item.balanceData.timeLocked,
@@ -300,6 +284,16 @@ class BalanceViewItemFactory {
                 )
             }
 
+            addAll(zcashValues(item))
+        }
+    }
+
+    /** Zcash: transparent funds waiting to be shielded, and the post-quantum breakdown. */
+    private fun zcashValues(item: BalanceModule.BalanceItem): List<LockedValue> {
+        val wallet = item.wallet
+        val state = item.state
+
+        return buildList {
             lockedCoinValue(
                 state,
                 item.balanceData.unshielded,
@@ -314,7 +308,49 @@ class BalanceViewItemFactory {
                     )
                 )
             }
+
+            // a breakdown of the balance, not a locked part: these funds are spendable
+            lockedCoinValue(
+                state,
+                item.balanceData.postQuantum,
+                wallet.decimal,
+                wallet.token
+            )?.let {
+                add(
+                    LockedValue(
+                        title = TranslatableString.ResString(R.string.Balance_Zcash_PostQuantum),
+                        info = TranslatableString.ResString(R.string.Balance_Zcash_PostQuantum_Info_Description),
+                        coinValue = it,
+                        testTag = TestTags.TOKEN_POST_QUANTUM,
+                    )
+                )
+            }
         }
+    }
+
+    fun viewItem(
+        item: BalanceModule.BalanceItem,
+        currency: Currency,
+        hideBalance: Boolean,
+        watchAccount: Boolean,
+        balanceViewType: BalanceViewType,
+        networkAvailable: Boolean
+    ): BalanceViewItem {
+        val wallet = item.wallet
+        val state = item.state
+        val latestRate = item.coinPrice
+
+        val (primaryValue, secondaryValue) = BalanceViewHelper.getPrimaryAndSecondaryValues(
+            balance = item.balanceData.total,
+            fullFormat = true,
+            coinDecimals = wallet.decimal,
+            dimmed = networkAvailable && state !is AdapterState.Synced,
+            coinPrice = latestRate,
+            currency = currency,
+            balanceViewType = balanceViewType
+        )
+
+        val lockedValues = lockedValues(item)
 
         val errorMessage = if (networkAvailable) {
             (state as? AdapterState.NotSynced)?.error?.message

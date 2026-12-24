@@ -357,6 +357,7 @@
     <string name="Balance_Zcash_Transparent">Transparent</string>
     <string name="Balance_Zcash_TransparentDescription">Usa esta opción para recibir desde exchanges o servicios que no admiten direcciones unified.</string>
     <string name="Balance_Zcash_PostQuantumDescription">Una dirección transparent en tu billetera, creada para la era cuántica.</string>
+    <string name="Balance_Zcash_PostQuantum_Info_Description">Estos fondos están en tu dirección PQ Transparent y se pueden gastar directamente, sin shielding. Cualquiera puede ver el saldo y los pagos aquí. Para mayor privacidad, usa tu dirección shielded.</string>
     <string name="Balance_Receive_ZcashPostQuantumAlert">Muchos exchanges y billeteras aún no pueden enviar a direcciones transparent poscuánticas (PQ).</string>
     <string name="Balance_Receive_ZcashPostQuantumBadge">No privada</string>
     <string name="Balance_Receive_ZcashPostQuantumTitle">Dirección Zcash PQ Transparent</string>

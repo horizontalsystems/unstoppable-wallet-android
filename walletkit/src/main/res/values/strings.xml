@@ -475,6 +475,7 @@
     <string name="Balance_Zcash_TransparentDescription">Use for receiving from exchanges or services that don\'t support unified addresses.</string>
     <string name="Balance_Zcash_PostQuantum" translatable="false">PQ Transparent</string>
     <string name="Balance_Zcash_PostQuantumDescription">A transparent address in your wallet, made for the quantum era.</string>
+    <string name="Balance_Zcash_PostQuantum_Info_Description">These funds are at your PQ Transparent address and can be spent directly, no shielding needed. Anyone can see the balance and payments here. For privacy, use your shielded address.</string>
     <string name="Balance_Receive_ZcashPostQuantumAlert">Many exchanges and wallets can\'t send to post-quantum (PQ) transparent addresses yet.</string>
     <string name="Balance_Receive_ZcashPostQuantumBadge">Not Private</string>
     <string name="Balance_Receive_ZcashPostQuantumTitle">Zcash PQ Transparent Address</string>

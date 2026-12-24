@@ -358,6 +358,7 @@
     <string name="Balance_Zcash_Transparent">Transparent</string>
     <string name="Balance_Zcash_TransparentDescription">Используется для получения средств от бирж или сервисов, которые не поддерживают unified-адреса.</string>
     <string name="Balance_Zcash_PostQuantumDescription">Transparent-адрес в вашем кошельке, созданный для квантовой эры.</string>
+    <string name="Balance_Zcash_PostQuantum_Info_Description">Эти средства находятся на вашем адресе PQ Transparent, и их можно тратить напрямую, без shielding. Баланс и платежи этого адреса видны всем. Для приватности используйте ваш shielded-адрес.</string>
     <string name="Balance_Receive_ZcashPostQuantumAlert">Многие биржи и кошельки пока не могут отправлять на постквантовые (PQ) transparent-адреса.</string>
     <string name="Balance_Receive_ZcashPostQuantumBadge">Не приватный</string>
     <string name="Balance_Receive_ZcashPostQuantumTitle">Адрес Zcash PQ Transparent</string>

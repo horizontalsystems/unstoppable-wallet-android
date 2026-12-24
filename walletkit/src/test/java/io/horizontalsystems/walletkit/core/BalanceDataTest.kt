@@ -36,7 +36,40 @@ class BalanceDataTest {
         assertEquals(0, BigDecimal("1.5").compareTo(restored.available))
         assertEquals(0, BigDecimal("0.25").compareTo(restored.pending))
         assertEquals(BigDecimal.ZERO, restored.bonded)
+        assertEquals(BigDecimal.ZERO, restored.postQuantum)
         assertEquals(0, BigDecimal("1.75").compareTo(restored.total))
+    }
+
+    // post-quantum funds (Zcash) are already inside available and pending
+    @Test
+    fun `post-quantum funds are not added to the total a second time`() {
+        val balanceData = BalanceData(
+            available = BigDecimal("1.5"),
+            pending = BigDecimal("0.25"),
+            postQuantum = BigDecimal("0.75"),
+        )
+
+        assertEquals(BigDecimal("1.75"), balanceData.total)
+    }
+
+    @Test
+    fun `post-quantum funds survive the cache`() {
+        val balanceData = BalanceData(available = BigDecimal("1.5"), postQuantum = BigDecimal("0.75"))
+
+        val restored = BalanceData.deserialize(balanceData.serialize(gson), gson)
+
+        assertEquals(balanceData, restored)
+    }
+
+    @Test
+    fun `a balance cached without post-quantum funds loads with none`() {
+        val cached = """{"available":1.5,"timeLocked":0,"notRelayed":0,"pending":0,"minimumBalance":0,"unshielded":0,"bonded":2}"""
+
+        val restored = BalanceData.deserialize(cached, gson)!!
+
+        assertEquals(BigDecimal.ZERO, restored.postQuantum)
+        assertEquals(0, BigDecimal("2").compareTo(restored.bonded))
+        assertEquals(0, BigDecimal("3.5").compareTo(restored.total))
     }
 
     @Test
