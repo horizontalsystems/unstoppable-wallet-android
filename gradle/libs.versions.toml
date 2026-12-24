@@ -81,7 +81,7 @@ ethereumKit = "1540f38"
 feeRateKit = "e8fd6a9"
 marketKit = "3b12d2e"
 solanaKit = "d5a3b0f"
-tronKit = "2118b16"
+tronKit = "d9493fa"
 thorchainKit = "568a089"
 zcashSdk = "c611f90700"
 
