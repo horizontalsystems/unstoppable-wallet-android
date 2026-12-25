@@ -37,6 +37,13 @@ enum class SendInputType { Amount, Address, Extra }
 internal fun sameAmount(a: BigDecimal?, b: BigDecimal?) =
     if (a == null || b == null) a == b else a.compareTo(b) == 0
 
+/** Exact [percentage] of [balance], rounded down to [decimals] without binary float drift. */
+internal fun percentageOfBalance(balance: BigDecimal, percentage: Int, decimals: Int): BigDecimal =
+    balance
+        .times(BigDecimal.valueOf(percentage.toLong(), 2))
+        .setScale(decimals, RoundingMode.DOWN)
+        .stripTrailingZeros()
+
 sealed class SendStep {
     data class InputRequired(val inputType: SendInputType) : SendStep()
     data class Error(val error: Throwable) : SendStep()
@@ -228,9 +235,7 @@ class SendFormViewModel(
     private fun availableBalance(): BigDecimal? = chainBalance ?: balanceState.balance
 
     private fun amountOfBalance(percentage: Int): BigDecimal? = availableBalance()
-        ?.times(BigDecimal(percentage / 100.0))
-        ?.setScale(wallet.token.decimals, RoundingMode.DOWN)
-        ?.stripTrailingZeros()
+        ?.let { percentageOfBalance(it, percentage, wallet.token.decimals) }
 
     // A balance change, such as the fee of a shielding started from this form, would otherwise
     // leave Max above the balance and turn it into an insufficient-balance error.

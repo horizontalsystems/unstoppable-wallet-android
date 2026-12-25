@@ -44,8 +44,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import io.horizontalsystems.walletkit.modules.send.v2.percentageOfBalance
 import java.math.BigDecimal
-import java.math.RoundingMode
 
 class SwapViewModel(
     private val quoteService: SwapQuoteService,
@@ -518,10 +518,7 @@ class SwapViewModel(
         if (tokenInWalletState(tokenIn) != TokenInWalletState.Ready) return
         val availableBalance = balanceState.balance ?: return
 
-        val amount = availableBalance
-            .times(BigDecimal(percentage / 100.0))
-            .setScale(tokenIn.decimals, RoundingMode.DOWN)
-            .stripTrailingZeros()
+        val amount = percentageOfBalance(availableBalance, percentage, tokenIn.decimals)
 
         quoteService.setAmount(amount)
     }

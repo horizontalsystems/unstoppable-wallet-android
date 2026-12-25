@@ -4,7 +4,6 @@ import java.math.BigDecimal
 import java.math.BigInteger
 import java.math.RoundingMode
 import kotlin.math.log10
-import kotlin.math.pow
 
 class NumberRounding {
 
@@ -142,7 +141,7 @@ class NumberRounding {
             null -> BigDecimalRounded.Large(value, LargeNumberName.None)
             else -> {
                 val t = groupCount * 3
-                val shortened = value.divide(BigDecimal(10.0.pow(t.toDouble())))
+                val shortened = value.divide(BigDecimal.TEN.pow(t))
                 if (shortened >= BigDecimal("999.5")) {
                     shortByGroupCount(groupCount + 1, value)
                 } else {
