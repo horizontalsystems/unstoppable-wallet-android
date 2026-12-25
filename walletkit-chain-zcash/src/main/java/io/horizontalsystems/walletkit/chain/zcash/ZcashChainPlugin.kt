@@ -220,7 +220,15 @@ class ZcashChainPlugin(
         token: Token,
         allowOwnAddress: Boolean,
         transparentOnly: Boolean,
-    ): EnterAddressValidator = ZcashAddressValidator(token, App.adapterManager, allowOwnAddress, transparentOnly)
+    ): EnterAddressValidator = addressValidator(token, allowOwnAddress, transparentOnly, paidByProvider = allowOwnAddress)
+
+    override fun addressValidator(
+        token: Token,
+        allowOwnAddress: Boolean,
+        transparentOnly: Boolean,
+        paidByProvider: Boolean,
+    ): EnterAddressValidator =
+        ZcashAddressValidator(token, App.adapterManager, allowOwnAddress, transparentOnly, paidByProvider)
 
     override fun newWalletBirthdayHeight(): Long = birthdayProvider.getLatestCheckpointBlockHeight()
 

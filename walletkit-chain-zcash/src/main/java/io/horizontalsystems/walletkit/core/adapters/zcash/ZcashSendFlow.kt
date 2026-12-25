@@ -41,7 +41,11 @@ internal sealed class Submission {
      */
     data class Refused(val message: String, val neverMinable: Boolean = false) : Submission()
 
-    /** No answer: the server may have the transaction. */
+    /**
+     * Nothing that settles it: the server gave no answer and may have the transaction, or it
+     * gave one the wallet does not take as final. The wallet keeps the transaction and submits
+     * it again by itself until it expires.
+     */
     data class Unanswered(val message: String) : Submission()
 }
 
@@ -130,19 +134,30 @@ internal class ZcashSendFlow<T, E>(
     }
 }
 
-/** What the SDK's answer to one submission means for the send. */
+/**
+ * What the SDK's answer to one submission means for the send.
+ *
+ * The SDK submits every transaction it built again, about every five minutes, until a block
+ * takes it, it expires, or the SDK itself judged the refusal final. So a server's refusal is
+ * "not sent" only with that verdict ([TransactionSubmitResult.Failure.rejection]). Any other
+ * refusal (an anchor or input the server does not know yet, a node behind an upgrade, a text
+ * the SDK does not know) leaves the transaction on its way out, and a second send would pay
+ * twice.
+ */
 internal fun TransactionSubmitResult.toSubmission(): Submission = when (this) {
     is TransactionSubmitResult.Success -> Submission.Taken
 
     is TransactionSubmitResult.Failure -> {
         val message = "Transaction submission failed. TxId: ${txIdString()}, gRPC error: $grpcError, " +
             "Code: $code, Description: ${description ?: "None"}"
-        if (grpcError) {
-            Submission.Unanswered(message)
-        } else {
-            Submission.Refused(message, neverMinable = isExpired || isWrongConsensusBranch)
+        when {
+            // Held back by the wallet itself: nothing was sent and no block can take it
+            isExpired || isWrongConsensusBranch -> Submission.Refused(message, neverMinable = true)
+            rejection != null -> Submission.Refused(message)
+            else -> Submission.Unanswered(message)
         }
     }
 
-    is TransactionSubmitResult.NotAttempted -> Submission.Refused("Transaction not attempted. TxId: ${txIdString()}")
+    // Built and stored, and not handed to a server: the SDK submits it later
+    is TransactionSubmitResult.NotAttempted -> Submission.Unanswered("Transaction not attempted. TxId: ${txIdString()}")
 }

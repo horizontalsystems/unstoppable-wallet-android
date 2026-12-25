@@ -2000,7 +2000,7 @@
     <ID>ViewModelInjection:Eip20RevokeConfirmPage.kt:val viewModel = viewModel&lt;Eip20RevokeConfirmViewModel&gt;( factory = Eip20RevokeConfirmViewModel.Factory( input.token, input.spenderAddress, input.allowance ) )</ID>
     <ID>ViewModelInjection:EmaSettingsScreen.kt:val viewModel = viewModel&lt;MovingAverageSettingViewModel&gt;( factory = MovingAverageSettingViewModel.Factory(indicatorSetting) )</ID>
     <ID>ViewModelInjection:EnterAddressScreen.kt:val paymentAddressViewModel = viewModel&lt;AddressParserViewModel&gt;( factory = AddressParserModule.Factory(token = token, prefilledAmount = null) )</ID>
-    <ID>ViewModelInjection:EnterAddressScreen.kt:val viewModel = viewModel&lt;EnterAddressViewModel&gt;( factory = EnterAddressViewModel.Factory( token = token, address = initialAddress, allowNull = allowNull, allowOwnAddress = allowOwnAddress, zcashTransparentOnly = zcashTransparentOnly, ) )</ID>
+    <ID>ViewModelInjection:EnterAddressScreen.kt:val viewModel = viewModel&lt;EnterAddressViewModel&gt;( factory = EnterAddressViewModel.Factory( token = token, address = initialAddress, allowNull = allowNull, allowOwnAddress = allowOwnAddress, zcashTransparentOnly = zcashTransparentOnly, paidByProvider = paidByProvider, ) )</ID>
     <ID>ViewModelInjection:EvmNetworkPage.kt:val viewModel = viewModel&lt;EvmNetworkViewModel&gt;( factory = EvmNetworkModule.Factory(blockchain) )</ID>
     <ID>ViewModelInjection:IndicatorsPage.kt:val chartIndicatorsViewModel = viewModel&lt;ChartIndicatorsViewModel&gt;(factory = ChartIndicatorsViewModel.Factory())</ID>
     <ID>ViewModelInjection:MacdSettingsScreen.kt:val viewModel = viewModel&lt;MacdSettingViewModel&gt;( factory = MacdSettingViewModel.Factory(indicatorSetting) )</ID>

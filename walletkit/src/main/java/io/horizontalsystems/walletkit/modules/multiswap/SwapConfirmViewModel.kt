@@ -130,6 +130,11 @@ class SwapConfirmViewModel(
     // Stands in for the send service's cautions while the quote has nothing to estimate: the
     // only check possible before the order exists is the amount against the balance.
     private var unpricedCaution: CautionViewItem? = null
+    // Warnings of a committed deposit that the screen had not shown, see unseenWarnings. They
+    // stay on the screen, so the next press is made with them in view.
+    // Set while sending, off the main thread.
+    @Volatile
+    private var depositWarnings: List<CautionViewItem> = emptyList()
     private var fetchFinalQuoteJob: Job? = null
     // From the moment Swap is pressed until the send ends, nothing may replace the quote or the
     // data the send service holds: a refresh landing in between would commit another quote, or
@@ -340,6 +345,7 @@ class SwapConfirmViewModel(
         // A quote with nothing to build before the order exists has no estimate to show, and the
         // send service's state describes whatever it was last fed, not this quote.
         val unpriced = finalQuote != null && finalQuote?.sendTransactionData == null
+        val estimateCautions = if (unpriced) listOfNotNull(unpricedCaution) else sendTransactionState.cautions
 
         return SwapConfirmUiState(
             initialLoading = initialLoading,
@@ -354,8 +360,8 @@ class SwapConfirmViewModel(
             fiatAmountOutMin = fiatAmountOutMin,
             currency = currency,
             networkFee = if (unpriced) null else sendTransactionState.networkFee,
-            cautions = listOfNotNull(maybeSentCaution) +
-                if (unpriced) listOfNotNull(unpricedCaution) else sendTransactionState.cautions,
+            cautions = listOfNotNull(maybeSentCaution) + estimateCautions +
+                unseenWarnings(shown = estimateCautions, rebuilt = depositWarnings),
             maybeSent = maybeSentCaution != null,
             // Frozen while sending: the committed deposit is re-estimated through the on-screen
             // service on chains without a fresh instance, and its interim not-sendable state
@@ -541,6 +547,9 @@ class SwapConfirmViewModel(
         // Read once: setRecipient() can change the field while the send is suspended, and the
         // record and the wallet to enable must describe the swap that was actually sent.
         val recipient = this@SwapConfirmViewModel.recipient
+        // What the user pressed Swap under. Read before the deposit is rebuilt: the on-screen
+        // service may take the rebuilt one, and its cautions with it.
+        val shownCautions = uiState.cautions
 
         synchronized(this@SwapConfirmViewModel) {
             // Checked here and not only by the button: nothing may send this swap again
@@ -584,7 +593,7 @@ class SwapConfirmViewModel(
             // The order exists from here on. A deposit that cannot be built or sent leaves it to
             // lapse unfunded, and the screen re-quotes so a retry never reuses it.
             val service = try {
-                sendServiceFor(quote, commitment)
+                sendServiceFor(quote, commitment, shownCautions)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
@@ -710,8 +719,16 @@ class SwapConfirmViewModel(
      * is rebuilt now: the on-screen service takes it when it reflects new data as soon as it is
      * set, otherwise a fresh instance does, so no state built for the stand-in can be signed. The
      * fee choices carry over; the estimate is redone for the real destination.
+     *
+     * A rebuilt deposit with a warning that is not among [shownCautions] is not signed: the
+     * warning is put on the screen and the order is left to lapse, as for a deposit that
+     * cannot be built. The next press is made with the warning in view.
      */
-    private suspend fun sendServiceFor(quote: SwapFinalQuote, commitment: SwapCommitment): AbstractSendTransactionService {
+    private suspend fun sendServiceFor(
+        quote: SwapFinalQuote,
+        commitment: SwapCommitment,
+        shownCautions: List<CautionViewItem>,
+    ): AbstractSendTransactionService {
         val data = commitment.quote.sendTransactionData
             ?: throw IllegalStateException("The order names no deposit to send")
         if (data == quote.sendTransactionData) return sendTransactionService
@@ -719,12 +736,7 @@ class SwapConfirmViewModel(
         val service = sendTransactionService.fresh()?.also { it.start(viewModelScope) } ?: sendTransactionService
         try {
             service.setSendTransactionData(data)
-            val state = service.awaitSettled()
-            if (!state.sendable) {
-                // A caution's text can be blank while its title carries the reason.
-                val caution = state.cautions.firstOrNull { it.type == CautionViewItem.Type.Error }
-                throw DepositNotSendableException(caution?.text?.ifBlank { null } ?: caution?.title ?: "Deposit cannot be sent")
-            }
+            checkSignable(service.awaitSettled(), shownCautions) { depositWarnings = depositWarnings + it }
             return service
         } catch (e: Throwable) {
             if (service !== sendTransactionService) service.clear()

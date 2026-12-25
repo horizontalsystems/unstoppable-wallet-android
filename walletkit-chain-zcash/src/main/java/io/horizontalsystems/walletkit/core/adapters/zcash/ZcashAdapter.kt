@@ -407,6 +407,14 @@ class ZcashAdapter(
     private suspend fun checkSaplingDeposit(address: String) =
         synchronizer.validateAddress(address).checkSaplingDeposit(synchronizer.latestHeight?.value)
 
+    // For an address that goes into a payment request, see zcashPaymentUri: a swap's deposit
+    // address comes from a server, so one that is no address at all is refused as well.
+    private suspend fun checkPayable(address: String) {
+        val recipient = synchronizer.validateAddress(address)
+        if (recipient is AddressType.Invalid) throw ZcashError.InvalidAddress
+        recipient.checkSaplingDeposit(synchronizer.latestHeight?.value)
+    }
+
     /**
      * Gets a fresh unified address with an Orchard receiver only: NU8 closes Sapling deposits
      * (ZIP 219), so a new address carries no Sapling receiver a sender could be steered to.
@@ -589,7 +597,7 @@ class ZcashAdapter(
         }
 
     suspend fun createProposal(outputs: List<TransferOutput>): Proposal {
-        outputs.forEach { checkSaplingDeposit(it.address) }
+        outputs.forEach { checkPayable(it.address) }
         val paymentUri = zcashPaymentUri(outputs)
         return synchronizer.proposeFulfillingPaymentUri(
             zcashAccount,
@@ -868,9 +876,9 @@ class ZcashAdapter(
 
     /**
      * A transaction the wallet built was not taken. [grpcError]: no server the wallet may use
-     * answered, so whether one received it is not known; the wallet keeps the transaction
-     * and submits it again by itself until it expires. Otherwise a server answered and
-     * refused it.
+     * settled it. None answered, or the answer was a refusal that is not final, so whether
+     * the transaction is out is not known; the wallet keeps it and submits it again by itself
+     * until it expires. Otherwise it was refused for good.
      */
     class ZcashSubmitException(
         message: String,

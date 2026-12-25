@@ -328,6 +328,7 @@ class EnterAddressViewModel(
         private val allowNull: Boolean,
         private val allowOwnAddress: Boolean = false,
         private val zcashTransparentOnly: Boolean = false,
+        private val paidByProvider: Boolean = allowOwnAddress,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -345,7 +346,7 @@ class EnterAddressViewModel(
             domainHandlers.add(udnHandler)
             val addressParserChain = AddressParserChain(domainHandlers = domainHandlers)
             val addressUriParser = AddressUriParser(token.blockchainType, token.type)
-            val addressValidator = AddressValidatorFactory.get(token, allowOwnAddress, zcashTransparentOnly)
+            val addressValidator = AddressValidatorFactory.get(token, allowOwnAddress, zcashTransparentOnly, paidByProvider)
             val addressCheckManager = AddressCheckManager(App.spamManager)
             return EnterAddressViewModel(
                 token,

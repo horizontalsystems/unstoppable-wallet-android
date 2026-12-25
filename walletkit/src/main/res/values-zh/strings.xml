@@ -1859,6 +1859,7 @@
     <string name="Send_Error_MemoTooLong">备忘录过长</string>
     <string name="Send_NodeSwitched_Title">节点已切换</string>
     <string name="Send_NodeSwitched_Description">节点停止响应，钱包已切换到 %s。请核对详情后重新发送。</string>
+    <string name="Send_DepositWarning_Review">出现了一条之前未显示的警告。请查看后再次确认。</string>
     <string name="Send_TransactionRebuilt_Description">钱包不得不重新准备交易，金额或手续费可能已变化。请核对详情后重新发送。</string>
     <string name="Send_MaybeSent_Title">交易可能已发送</string>
     <string name="Send_MaybeSent_Description">节点未确认该交易，因此交易可能已发送。重新发送前请先查看交易记录。</string>

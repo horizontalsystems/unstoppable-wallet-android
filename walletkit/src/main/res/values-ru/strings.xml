@@ -1852,6 +1852,7 @@
     <string name="Send_Error_MemoTooLong">Заметка слишком длинная</string>
     <string name="Send_NodeSwitched_Title">Узел изменён</string>
     <string name="Send_NodeSwitched_Description">Узел перестал отвечать, поэтому кошелёк переключился на %s. Проверьте данные и отправьте ещё раз.</string>
+    <string name="Send_DepositWarning_Review">Появилось предупреждение, которого раньше не было. Проверьте его и подтвердите снова.</string>
     <string name="Send_TransactionRebuilt_Description">Кошельку пришлось заново подготовить транзакцию, поэтому сумма или комиссия могли измениться. Проверьте данные и отправьте ещё раз.</string>
     <string name="Send_MaybeSent_Title">Транзакция могла быть отправлена</string>
     <string name="Send_MaybeSent_Description">Узел не подтвердил транзакцию, поэтому она могла быть отправлена. Проверьте историю транзакций, прежде чем отправлять снова.</string>

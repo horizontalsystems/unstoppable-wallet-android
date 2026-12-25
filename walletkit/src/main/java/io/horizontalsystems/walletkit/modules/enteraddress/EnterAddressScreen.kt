@@ -60,6 +60,8 @@ fun EnterAddressScreen(
     buttonTitleEmpty: String? = null,
     allowOwnAddress: Boolean = false,
     zcashTransparentOnly: Boolean = false,
+    // a swap provider pays the recipient, not this wallet
+    paidByProvider: Boolean = allowOwnAddress,
     backIcon: Int? = null,
     onResult: (address: Address?, risky: Boolean, owner: AddressOwner?) -> Unit
 ) {
@@ -70,6 +72,7 @@ fun EnterAddressScreen(
             allowNull = allowNull,
             allowOwnAddress = allowOwnAddress,
             zcashTransparentOnly = zcashTransparentOnly,
+            paidByProvider = paidByProvider,
         )
     )
     val paymentAddressViewModel = viewModel<AddressParserViewModel>(

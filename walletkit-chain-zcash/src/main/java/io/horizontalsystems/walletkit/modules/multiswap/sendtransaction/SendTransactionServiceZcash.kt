@@ -182,7 +182,9 @@ class SendTransactionServiceZcash(
          * says so in English.
          */
         fun proposalError(error: Throwable): Throwable = when (error) {
-            is TransactionEncoderException.ProposalUnsupportedRecipientException ->
+            is TransactionEncoderException.ProposalUnsupportedRecipientException,
+            // A deposit address from a swap server that is no Zcash address
+            is ZcashAdapter.ZcashError.InvalidAddress ->
                 LocalizedException(R.string.Send_Address_Error_InvalidAddress)
 
             is TransactionEncoderException.ProposalInvalidAmountException ->

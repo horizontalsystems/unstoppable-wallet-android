@@ -12,9 +12,17 @@ import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.nav3.LocalResultEventBus
 import kotlinx.serialization.Serializable
 
-/** Recipient entry for [SendV2Page]; returns the validated address as [Result]. */
+/**
+ * Recipient entry for [SendV2Page] and the CrossPay tab; returns the validated address as
+ * [Result]. [paidByProvider]: a swap provider pays the recipient, not this wallet (CrossPay),
+ * so an address no provider is known to pay is refused.
+ */
 @Serializable
-data class SendAddressPage(val token: Token, val address: String? = null) : HSPage() {
+data class SendAddressPage(
+    val token: Token,
+    val address: String? = null,
+    val paidByProvider: Boolean = false,
+) : HSPage() {
 
     @Composable
     override fun GetContent(navigation: HSNavigation) {
@@ -27,6 +35,7 @@ data class SendAddressPage(val token: Token, val address: String? = null) : HSPa
             buttonTitle = stringResource(R.string.Button_Apply),
             allowNull = false,
             initialAddress = address,
+            paidByProvider = paidByProvider,
             backIcon = R.drawable.close_24
         ) { result, risky, owner ->
             result?.let {

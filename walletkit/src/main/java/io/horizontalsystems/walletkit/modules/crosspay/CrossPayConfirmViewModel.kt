@@ -10,11 +10,12 @@ import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.core.managers.CurrencyManager
 import io.horizontalsystems.walletkit.entities.Currency
 import io.horizontalsystems.walletkit.entities.SwapRecord
-import io.horizontalsystems.walletkit.modules.multiswap.DepositNotSendableException
 import io.horizontalsystems.walletkit.modules.multiswap.SwapCommitFailedException
 import io.horizontalsystems.walletkit.modules.multiswap.SwapCommitFailure
 import io.horizontalsystems.walletkit.modules.multiswap.TimerService
 import io.horizontalsystems.walletkit.modules.multiswap.UnpricedDeposit
+import io.horizontalsystems.walletkit.modules.multiswap.checkSignable
+import io.horizontalsystems.walletkit.modules.multiswap.unseenWarnings
 import io.horizontalsystems.walletkit.modules.multiswap.history.SwapOperation
 import io.horizontalsystems.walletkit.modules.multiswap.history.SwapRecordManager
 import io.horizontalsystems.walletkit.modules.multiswap.history.SwapStatus
@@ -79,6 +80,10 @@ class CrossPayConfirmViewModel(
     // Stands in for the send service's cautions while the preview has nothing to estimate: the
     // only check possible before the order exists is the deposit against the balance.
     private var unpricedCaution: CautionViewItem? = null
+    // Warnings of a committed deposit that the screen had not shown, see unseenWarnings. They
+    // stay on the screen, so the next press is made with them in view.
+    @Volatile
+    private var depositWarnings: List<CautionViewItem> = emptyList()
     private var error: Throwable? = null
     private var initialLoading = true
     private var sendTransactionState = sendTransactionService.stateFlow.value
@@ -155,6 +160,7 @@ class CrossPayConfirmViewModel(
         // With no stand-in there is no estimate to show, and the send service's state describes
         // whatever it was last fed, not this preview.
         val unpriced = preview != null && preview.stubDepositAddress == null
+        val estimateCautions = if (unpriced) listOfNotNull(unpricedCaution) else sendTransactionState.cautions
 
         return CrossPayConfirmUiState(
             initialLoading = initialLoading,
@@ -169,7 +175,7 @@ class CrossPayConfirmViewModel(
             estimatedTime = preview?.estimatedTime,
             currency = currency,
             networkFee = if (unpriced) null else sendTransactionState.networkFee,
-            cautions = if (unpriced) listOfNotNull(unpricedCaution) else sendTransactionState.cautions,
+            cautions = estimateCautions + unseenWarnings(shown = estimateCautions, rebuilt = depositWarnings),
             transactionFields = if (unpriced) emptyList() else sendTransactionState.fields,
             canSend = preview != null && error == null &&
                     (if (unpriced) unpricedCaution == null else sendTransactionState.sendable),
@@ -286,6 +292,9 @@ class CrossPayConfirmViewModel(
      */
     suspend fun send(): SendTransactionResult = withContext(serviceDispatcher) {
         val preview = preview ?: throw CrossPayError.CommitFailed()
+        // What the user pressed Send under. Read before the deposit is built: the on-screen
+        // service may take it, and its cautions with it.
+        val shownCautions = uiState.cautions
 
         synchronized(this@CrossPayConfirmViewModel) {
             if (isSending) throw CrossPayError.CommitFailed()
@@ -318,7 +327,10 @@ class CrossPayConfirmViewModel(
             // The order exists from here on. A deposit that cannot be built or sent leaves it to
             // lapse unfunded, and the screen re-previews so a retry never reuses it.
             val service = try {
-                sendServiceFor(depositData(preview, order.depositAmount, order.depositAddress, order.attachment))
+                sendServiceFor(
+                    depositData(preview, order.depositAmount, order.depositAddress, order.attachment),
+                    shownCautions,
+                )
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Throwable) {
@@ -371,17 +383,19 @@ class CrossPayConfirmViewModel(
      * The service that signs the committed deposit. The on-screen one when it reflects new data as
      * soon as it is set; otherwise a fresh instance, so no state built for the stand-in can be
      * signed. The fee choices carry over; the estimate is redone for the real destination.
+     *
+     * A deposit with a warning that is not among [shownCautions] is not signed: the warning is
+     * put on the screen and the order is left to lapse, as for a deposit that cannot be built.
+     * The next press is made with the warning in view.
      */
-    private suspend fun sendServiceFor(data: SendTransactionData): AbstractSendTransactionService {
+    private suspend fun sendServiceFor(
+        data: SendTransactionData,
+        shownCautions: List<CautionViewItem>,
+    ): AbstractSendTransactionService {
         val service = sendTransactionService.fresh()?.also { it.start(serviceScope) } ?: sendTransactionService
         try {
             service.setSendTransactionData(data)
-            val state = service.awaitSettled()
-            if (!state.sendable) {
-                // A caution's text can be blank while its title carries the reason.
-                val caution = state.cautions.firstOrNull { it.type == CautionViewItem.Type.Error }
-                throw DepositNotSendableException(caution?.text?.ifBlank { null } ?: caution?.title ?: "Deposit cannot be sent")
-            }
+            checkSignable(service.awaitSettled(), shownCautions) { depositWarnings = depositWarnings + it }
             return service
         } catch (e: Throwable) {
             if (service !== sendTransactionService) service.clear()

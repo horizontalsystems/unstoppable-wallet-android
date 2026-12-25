@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.multiswap.sendtransaction
 import cash.z.ecc.android.sdk.exception.TransactionEncoderException
 import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.LocalizedException
+import io.horizontalsystems.walletkit.core.adapters.zcash.ZcashAdapter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -109,6 +110,15 @@ class SendTransactionServiceZcashTest {
             TransactionEncoderException.ProposalInvalidAmountException(cause)
         )
         assertEquals(R.string.Send_Error_MinimumAmount_Title, (belowMinimum as LocalizedException).errorTextRes)
+    }
+
+    // A swap server's deposit address that is no Zcash address: the confirmation says so in
+    // the wallet's words, not with a class name
+    @Test
+    fun aDepositAddressThatIsNoAddressGetsTheWalletsText() {
+        val refused = SendTransactionServiceZcash.proposalError(ZcashAdapter.ZcashError.InvalidAddress)
+
+        assertEquals(R.string.Send_Address_Error_InvalidAddress, (refused as LocalizedException).errorTextRes)
     }
 
     @Test

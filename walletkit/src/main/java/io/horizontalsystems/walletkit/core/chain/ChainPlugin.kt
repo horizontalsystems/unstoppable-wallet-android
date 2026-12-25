@@ -133,6 +133,19 @@ interface ChainPlugin {
     fun addressValidator(token: Token, allowOwnAddress: Boolean, transparentOnly: Boolean): EnterAddressValidator? =
         addressValidator(token)
 
+    /**
+     * The validator above for a recipient that a swap provider pays and not this wallet, when
+     * [paidByProvider] is set: a swap's destination, and a CrossPay recipient, which unlike a
+     * swap's may not be the wallet's own address. A chain refuses there what no provider is
+     * known to pay (Zcash). Defaults to the validator above.
+     */
+    fun addressValidator(
+        token: Token,
+        allowOwnAddress: Boolean,
+        transparentOnly: Boolean,
+        paidByProvider: Boolean,
+    ): EnterAddressValidator? = addressValidator(token, allowOwnAddress, transparentOnly)
+
     /** Page replacing the default receive flow (e.g. Zcash address-type picker). */
     fun receivePage(wallet: Wallet, entryPoint: KClass<out HSPage>? = null): HSPage? = null
 

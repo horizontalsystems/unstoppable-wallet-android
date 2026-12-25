@@ -132,7 +132,7 @@ fun CrossPayTabBody(
     }
 
     val openAddress = navigation.slideFromBottomForResult<SendAddressPage.Result>(
-        { SendAddressPage(checkNotNull(uiState.tokenOut), uiState.address?.hex) }
+        { SendAddressPage(checkNotNull(uiState.tokenOut), uiState.address?.hex, paidByProvider = true) }
     ) {
         viewModel.onSelectRecipient(SendRecipient(it.address, it.risky, it.owner))
     }
