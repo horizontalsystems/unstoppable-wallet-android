@@ -46,6 +46,7 @@ import io.horizontalsystems.walletkit.modules.receive.ReceiveActivatableTokenScr
 import io.horizontalsystems.walletkit.core.TokenActivationInfo
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.R
+import io.horizontalsystems.walletkit.modules.receive.ReceiveAddressKind
 import io.horizontalsystems.walletkit.modules.receive.ReceiveScreen
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
 import io.horizontalsystems.walletkit.modules.send.address.XrpAddressValidator
@@ -106,7 +107,9 @@ class XrpChainPlugin : ChainPlugin {
         if (wallet.token.type is TokenType.XrpAsset) {
             ReceiveActivatableTokenScreen(navigation, wallet, receiveEntryPointDestId, activationInfo(wallet))
         } else {
-            ReceiveScreen(navigation, wallet, receiveEntryPointDestId)
+            // The address kind is named so this is the shared screen: without it the call is this
+            // method calling itself.
+            ReceiveScreen(navigation, wallet, receiveEntryPointDestId, ReceiveAddressKind.Default)
         }
     }
 

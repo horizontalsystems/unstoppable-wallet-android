@@ -32,6 +32,7 @@ import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTran
 import io.horizontalsystems.walletkit.modules.address.AddressHandlerStellar
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
+import io.horizontalsystems.walletkit.modules.receive.ReceiveAddressKind
 import io.horizontalsystems.walletkit.modules.receive.ReceiveScreen
 import io.horizontalsystems.walletkit.modules.receive.ReceiveActivatableTokenScreen
 import io.horizontalsystems.walletkit.core.TokenActivationInfo
@@ -221,7 +222,9 @@ class StellarChainPlugin : ChainPlugin {
         if (wallet.token.type is TokenType.Asset) {
             ReceiveActivatableTokenScreen(navigation, wallet, receiveEntryPointDestId, stellarActivationInfo)
         } else {
-            ReceiveScreen(navigation, wallet, receiveEntryPointDestId)
+            // The address kind is named so this is the shared screen: without it the call is this
+            // method calling itself.
+            ReceiveScreen(navigation, wallet, receiveEntryPointDestId, ReceiveAddressKind.Default)
         }
     }
 

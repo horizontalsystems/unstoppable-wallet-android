@@ -42,6 +42,7 @@ import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTran
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceNear
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
+import io.horizontalsystems.walletkit.modules.receive.ReceiveAddressKind
 import io.horizontalsystems.walletkit.modules.receive.ReceiveScreen
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
 import io.horizontalsystems.walletkit.modules.send.address.NearAddressValidator
@@ -83,7 +84,9 @@ class NearChainPlugin : ChainPlugin {
 
     @Composable
     override fun ReceiveScreen(navigation: HSNavigation, wallet: Wallet, receiveEntryPointDestId: KClass<out HSPage>?) {
-        ReceiveScreen(navigation, wallet, receiveEntryPointDestId)
+        // The address kind is named so this is the shared screen: without it the call is this
+        // method calling itself.
+        ReceiveScreen(navigation, wallet, receiveEntryPointDestId, ReceiveAddressKind.Default)
     }
 
     override fun clearAccountData(accountId: String) {
