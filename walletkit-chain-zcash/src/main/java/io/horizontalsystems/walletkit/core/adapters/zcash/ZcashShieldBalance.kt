@@ -25,7 +25,7 @@ sealed class ZcashSpendStep {
  * @param heldOutput output of the newest shielding while it is short of the anchor depth
  * @param postQuantum confirmed funds at the wallet's post-quantum address. They are public and
  * cannot be shielded, so they are no part of [transparent]; a proposal spends them once the
- * shielded funds are used up, and the confirmation then warns the user.
+ * spendable shielded funds are used up, and the confirmation then warns the user.
  */
 data class ZcashShieldBalance(
     val available: BigDecimal,
@@ -70,20 +70,24 @@ data class ZcashShieldBalance(
         get() = shieldedBalance + postQuantum
 
     /**
-     * The step [amount] needs, or null when it can be spent now or exceeds [balance]. Judged on
-     * the shielded funds alone: an amount they will cover once confirmed or shielded waits for
-     * that, and is not paid from [postQuantum] in the meantime.
+     * The step [amount] needs, or null when it can be spent now or exceeds [balance]. A running
+     * shielding is waited out; shielded funds still confirming are waited for when they cover
+     * the amount; only then the transparent funds are shielded.
+     *
+     * [postQuantum] counts as spendable now: a payment draws on it when the shielded funds
+     * fall short, so an amount it covers needs no step, and an amount above it is short only
+     * by the rest.
      */
     fun step(amount: BigDecimal): ZcashSpendStep? {
         return when {
-            amount <= spendable -> null
+            amount <= spendable + postQuantum -> null
+            amount > balance -> null
             // Its transparent inputs are spent already, so the shielding is waited out even
             // when new transparent funds have arrived since.
-            shielding && amount <= shieldedBalance -> ZcashSpendStep.Shielding
-            // Unconfirmed funds cover it; shielding is offered only when they will not.
-            amount <= full.max(available) -> ZcashSpendStep.Confirming
-            amount <= shieldedBalance -> ZcashSpendStep.Shield
-            else -> null
+            shielding -> ZcashSpendStep.Shielding
+            // Unconfirmed funds cover the rest; shielding is offered only when they will not.
+            amount <= full.max(available) + postQuantum -> ZcashSpendStep.Confirming
+            else -> ZcashSpendStep.Shield
         }
     }
 
