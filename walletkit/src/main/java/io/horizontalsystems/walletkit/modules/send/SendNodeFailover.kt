@@ -104,11 +104,17 @@ class SendNodeFailover(
 
     private val unfinishedSwitch = AtomicReference<UnfinishedSwitch?>(null)
 
-    suspend fun handle(error: Throwable): Outcome {
+    /**
+     * [moveChain] is false for a screen that cannot replace its send service after a node
+     * change. There a failure before the broadcast stands as it is, and the chain stays on its
+     * node; a failure that may have delivered the transaction is told apart all the same.
+     */
+    suspend fun handle(error: Throwable, moveChain: Boolean = true): Outcome {
         val nodeError = classify(error)
         return when {
             nodeError == null -> Outcome.Unhandled
             !nodeError.preBroadcast -> Outcome.MaybeSent(nodeError.transactionHash, nodeError.partlySent)
+            !moveChain -> Outcome.Unhandled
             !switched.compareAndSet(false, true) -> Outcome.Unhandled
             else -> switchForCaller() ?: Outcome.Unhandled
         }

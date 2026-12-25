@@ -102,6 +102,19 @@ class SendNodeFailoverTest {
         assertEquals(1, switches)
     }
 
+    // A screen that keeps its send service: the chain is not moved under it. It is still told
+    // of a send that may be out, and the chain can be moved once to look for that one
+    @Test
+    fun nodeFailingBeforeTheBroadcastIsLeftAloneOnAScreenThatDoesNotFollowTheChain() = runBlocking {
+        assertEquals(Outcome.Unhandled, failover.handle(BeforeBroadcast(), moveChain = false))
+        assertEquals(0, switches)
+
+        assertEquals(Outcome.MaybeSent("the-send"), failover.handle(MaybeBroadcastOf("the-send"), moveChain = false))
+        sentAfter = listOf("the-send", "earlier")
+        assertEquals(Delivery.Found("the-send"), failover.confirmDelivery("the-send"))
+        assertEquals(1, switches)
+    }
+
     @Test
     fun errorStandsWhenThereIsNoOtherNode() = runBlocking {
         otherNode = null
