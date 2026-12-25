@@ -41,10 +41,16 @@ internal class CrossPayDeliveryGuard(
      * Runs [send], which broadcasts the deposit and gives its hash, where the chain names one.
      * A send that fails is passed to [deliveredHash], so this returns the hash the deposit was
      * found by, or throws what [deliveredHash] throws.
+     *
+     * A send that is cancelled leaves the caution set, although it may have sent nothing.
      */
     suspend fun hashOfDeposit(send: suspend () -> String?): String? = try {
         send()
     } catch (e: CancellationException) {
+        // The screen was left while the deposit was being signed or broadcast, and its view
+        // model can outlive that. Nothing says which side of the broadcast the send was cut
+        // on, and nothing names a transaction to look for, so the send stays closed.
+        show(R.string.Send_MaybeSent_Description)
         throw e
     } catch (expected: Throwable) {
         deliveredHash(expected)

@@ -144,17 +144,27 @@ class CrossPayDeliveryGuardTest {
         assertEquals(0, switches)
     }
 
-    // The screen was left during the send itself: nothing is known to have failed
+    // The screen was left during the send itself, and its view model can outlive that. The
+    // deposit may be out or not, and no transaction is named to look for: the chain is not
+    // moved, and Send must not open again
     @Test
-    fun sendThatIsCancelledIsNotLookedFor() = runBlocking {
+    fun sendThatIsCancelledLeavesTheSendClosed() = runBlocking {
         val guard = guard()
 
         try {
             guard.hashOfDeposit { throw CancellationException("the screen was left") }
             fail("The cancellation was swallowed")
         } catch (expected: CancellationException) {
-            assertNull(guard.caution)
-            assertEquals(0, switches)
+            assertEquals("the screen was left", expected.message)
+        }
+
+        assertEquals(maybeSent(text(R.string.Send_MaybeSent_Description)), guard.caution)
+        assertEquals(0, switches)
+        try {
+            guard.requireNothingMaybeSent()
+            fail("A second send was let through")
+        } catch (expected: DepositMaybeSentException) {
+            assertEquals(guard.caution?.text, expected.message)
         }
     }
 
