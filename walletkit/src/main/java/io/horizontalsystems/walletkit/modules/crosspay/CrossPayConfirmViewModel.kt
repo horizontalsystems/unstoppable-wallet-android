@@ -101,6 +101,10 @@ class CrossPayConfirmViewModel(
     // estimates again: a new press would create a second order and pay that one too.
     private val deliveryGuard = CrossPayDeliveryGuard(SendNodeFailover.forToken(tokenIn)) { emitState() }
 
+    // The preview a commit has consumed. It stays on screen until its replacement lands, and
+    // Send stays closed for it meanwhile.
+    private val spentPreview = CrossPaySpentPreview()
+
     // The in-flight preview. A new preview cancels the previous one so two responses never
     // interleave their `preview`/`depositData` writes.
     private var previewJob: Job? = null
@@ -184,7 +188,7 @@ class CrossPayConfirmViewModel(
             transactionFields = if (unpriced) emptyList() else sendTransactionState.fields,
             canSend = preview != null && error == null &&
                     (if (unpriced) unpricedCaution == null else sendTransactionState.sendable) &&
-                    deliveryGuard.caution == null,
+                    deliveryGuard.caution == null && !spentPreview.isSpent(preview),
             hasSettings = sendTransactionService.hasSettings,
             hasNonceSettings = sendTransactionService.hasNonceSettings,
             error = error,
@@ -310,6 +314,7 @@ class CrossPayConfirmViewModel(
 
         synchronized(this@CrossPayConfirmViewModel) {
             deliveryGuard.requireNothingMaybeSent()
+            spentPreview.requireFresh(preview)
             if (isSending) throw CrossPayError.CommitFailed()
             isSending = true
         }
@@ -390,7 +395,14 @@ class CrossPayConfirmViewModel(
     // The preview on screen is spent or stale: load a new one, keeping the screen's numbers until
     // the fresh ones land.
     private fun requote() {
-        synchronized(this) { isSending = false }
+        synchronized(this) {
+            // In one step with the send ending, so a press that gets in from here on is refused
+            spentPreview.mark(preview)
+            isSending = false
+        }
+        // The button goes by the published state, and the request below publishes nothing
+        // until the server has answered.
+        emitState()
         requestPreview()
     }
 
