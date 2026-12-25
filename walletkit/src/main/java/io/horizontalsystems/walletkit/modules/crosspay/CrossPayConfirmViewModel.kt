@@ -395,7 +395,12 @@ class CrossPayConfirmViewModel(
         val service = sendTransactionService.fresh()?.also { it.start(serviceScope) } ?: sendTransactionService
         try {
             service.setSendTransactionData(data)
-            checkSignable(service.awaitSettled(), shownCautions) { depositWarnings = depositWarnings + it }
+            checkSignable(service.awaitSettled(), shownCautions) {
+                depositWarnings = depositWarnings + it
+                // Published now: the fresh preview that follows publishes nothing until the
+                // server has answered, and the next press must be made with the warning shown.
+                emitState()
+            }
             return service
         } catch (e: Throwable) {
             if (service !== sendTransactionService) service.clear()
