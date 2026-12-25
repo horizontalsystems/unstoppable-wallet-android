@@ -10,44 +10,43 @@ object Migration_40_41 : Migration(40, 41) {
         val btcRestoreKey = BlockchainSettingsStorage.keyBtcRestore
         db.execSQL("CREATE TABLE IF NOT EXISTS `BlockchainSettingRecord` (`blockchainUid` TEXT NOT NULL, `key` TEXT NOT NULL, `value` TEXT NOT NULL, PRIMARY KEY(`blockchainUid`, `key`))")
 
-        val cursor = db.query("SELECT * FROM BlockchainSetting")
-        while (cursor.moveToNext()) {
-            val coinTypeColumnIndex = cursor.getColumnIndex("coinType")
-            val keyColumnIndex = cursor.getColumnIndex("key")
-            val valueColumnIndex = cursor.getColumnIndex("value")
+        db.query("SELECT * FROM BlockchainSetting").use { cursor ->
+            while (cursor.moveToNext()) {
+                val coinTypeColumnIndex = cursor.getColumnIndex("coinType")
+                val keyColumnIndex = cursor.getColumnIndex("key")
+                val valueColumnIndex = cursor.getColumnIndex("value")
 
-            if (coinTypeColumnIndex >= 0 && keyColumnIndex >= 0 && valueColumnIndex >= 0) {
-                val coinType = cursor.getString(coinTypeColumnIndex)
-                val key = cursor.getString(keyColumnIndex)
-                val value = cursor.getString(valueColumnIndex)
-
-                if (key == "sync_mode") {
-                    val btcBlockchain = when (coinType) {
-                        "bitcoin" -> BtcBlockchain.Bitcoin
-                        "bitcoinCash" -> BtcBlockchain.BitcoinCash
-                        "litecoin" -> BtcBlockchain.Litecoin
-                        "dash" -> BtcBlockchain.Dash
-                        else -> null
-                    }
-                    val btcRestoreMode = when (value) {
-                        "Slow" -> BtcRestoreMode.Blockchain
-                        else -> BtcRestoreMode.Hybrid
-                    }
-                    btcBlockchain?.let { blockchain ->
-                        db.execSQL(
-                            """
-                                INSERT INTO BlockchainSettingRecord (`blockchainUid`,`key`,`value`) 
-                                VALUES ('${blockchain.raw}', '$btcRestoreKey', '${btcRestoreMode.raw}')
-                                """.trimIndent()
-                        )
-                    }
+                if (coinTypeColumnIndex >= 0 && keyColumnIndex >= 0 && valueColumnIndex >= 0) {
+                    migrateSyncModeRow(
+                        db = db,
+                        btcRestoreKey = btcRestoreKey,
+                        coinType = cursor.getString(coinTypeColumnIndex),
+                        key = cursor.getString(keyColumnIndex),
+                        value = cursor.getString(valueColumnIndex),
+                    )
                 }
-
             }
-
         }
         db.execSQL("DROP TABLE BlockchainSetting")
         db.execSQL("DROP TABLE AccountSettingRecord")
+    }
+
+    private fun migrateSyncModeRow(
+        db: SupportSQLiteDatabase,
+        btcRestoreKey: String,
+        coinType: String?,
+        key: String?,
+        value: String?,
+    ) {
+        if (key != "sync_mode") return
+        val btcBlockchain = BtcBlockchain.fromCoinType(coinType) ?: return
+        val btcRestoreMode = if (value == "Slow") BtcRestoreMode.Blockchain else BtcRestoreMode.Hybrid
+        db.execSQL(
+            """
+                INSERT INTO BlockchainSettingRecord (`blockchainUid`,`key`,`value`) 
+                VALUES ('${btcBlockchain.raw}', '$btcRestoreKey', '${btcRestoreMode.raw}')
+                """.trimIndent()
+        )
     }
 }
 
@@ -56,4 +55,8 @@ private enum class BtcBlockchain(val raw: String) {
     BitcoinCash("bitcoinCash"),
     Litecoin("litecoin"),
     Dash("dash");
+
+    companion object {
+        fun fromCoinType(coinType: String?): BtcBlockchain? = entries.firstOrNull { it.raw == coinType }
+    }
 }
