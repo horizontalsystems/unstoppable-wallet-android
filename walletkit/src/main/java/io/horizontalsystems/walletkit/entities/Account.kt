@@ -207,8 +207,9 @@ sealed class AccountType {
         companion object {
             /**
              * [input] as the wallet stores a viewing key. Bech32m is valid in all lower or all
-             * upper case, and the account's id derives from the stored text, so one key typed
-             * in either case must not become two accounts.
+             * upper case; lower case gives the key one stored form however it was typed. It
+             * does not stop the same key from being imported twice: a watch account's id is
+             * random, and nothing compares the stored keys.
              */
             fun normalized(input: String): String = input.lowercase(Locale.ROOT)
 
