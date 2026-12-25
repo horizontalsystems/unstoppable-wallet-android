@@ -28,8 +28,10 @@ class ZcashLightWalletEndpointManager(
         ZcashEndpoint("https://sa.zec.rocks:443", "sa.zec.rocks"),
         ZcashEndpoint("https://eu.zec.rocks:443", "eu.zec.rocks"),
         ZcashEndpoint("https://ap.zec.rocks:443", "ap.zec.rocks"),
+        ZcashEndpoint("https://zero.zec.rocks:443", "zero.zec.rocks"),
         ZcashEndpoint("https://us.zec.stardust.rest:443", "us.zec.stardust.rest"),
         ZcashEndpoint("https://eu.zec.stardust.rest:443", "eu.zec.stardust.rest"),
+        ZcashEndpoint("https://shield.fastz.cash:443", "shield.fastz.cash"),
     )
 
     val defaultEndpoints: List<ZcashEndpoint> get() = defaultEndpointsInitial
