@@ -8,6 +8,9 @@ import io.horizontalsystems.walletkit.core.signing.SigningFixture
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.AccountType
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertThrows
@@ -156,9 +159,20 @@ class AccountManagerTest {
         val accounts = (1..3).map {
             Account("$it", "Wallet $it", AccountType.EvmPrivateKey(it.toBigInteger()), AccountOrigin.Restored, 0)
         }
+        // Unconfined: the collector runs inside the emission, before save or import goes on
+        val keysAtEmission = mutableListOf<Boolean>()
+        val collector = CoroutineScope(Dispatchers.Unconfined).launch {
+            manager.accountsFlow.collect { announced ->
+                keysAtEmission.add(announced.all { publicKeyManager.publicKey(it, CoreKeyRefs.secp256k1AccountKey) != null })
+            }
+        }
+
         // the keys are there when the account is announced, so nothing waits for a background job
         manager.save(accounts[0])
         manager.import(accounts.drop(1))
+        collector.cancel()
+
+        assertEquals(listOf(true, true), keysAtEmission)
         for (account in accounts) {
             assertNotNull(publicKeyManager.publicKey(account, CoreKeyRefs.secp256k1AccountKey))
         }

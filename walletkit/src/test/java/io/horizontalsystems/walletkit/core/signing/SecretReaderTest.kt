@@ -32,6 +32,21 @@ class SecretReaderTest {
         body: (AccountSecret) -> T,
     ): T = runBlocking { withSecret(accountId, purpose, initiation, onServedLater, body) }
 
+    // The record is read and the secret is used on the reader's dispatcher, not on the caller's thread.
+    @Test
+    fun secretIsReadAndUsedOffTheCallersThread() {
+        val (reader, source, store) = reader(requiresUserInteraction = true)
+        val caller = Thread.currentThread()
+        val threads = mutableListOf<Thread>()
+        source.onRead = { threads.add(Thread.currentThread()) }
+        store.park(PendingSecretRequest(purpose) { threads.add(Thread.currentThread()) }, accountId)
+
+        reader.read(SecretInitiation.User, otherPurpose) { threads.add(Thread.currentThread()) }
+
+        assertEquals(3, threads.size)
+        assertTrue(threads.none { it === caller })
+    }
+
     @Test
     fun backgroundReadOfASourceWithoutPromptIsServedAtOnce() {
         val (reader, source, store) = reader(requiresUserInteraction = false)
