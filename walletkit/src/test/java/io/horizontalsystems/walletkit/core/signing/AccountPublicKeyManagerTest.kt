@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.core.signing
 
+import io.horizontalsystems.hdwalletkit.Base58
 import io.horizontalsystems.hdwalletkit.HDExtendedKey
 import io.horizontalsystems.hdwalletkit.HDExtendedKeyVersion
 import io.horizontalsystems.hdwalletkit.HDWallet
@@ -32,7 +33,7 @@ class AccountPublicKeyManagerTest {
         // Cash under its own coin type, the ones under Bitcoin's being Bitcoin's own
         assertEquals(113, dao.rows.size)
 
-        assertArrayEquals(HDWallet(seed, 60, HDWallet.Purpose.BIP44).privateKey(0, 0, true).pubKey, manager.publicKey(account, CoreKeyRefs.evm))
+        assertArrayEquals(HDWallet(seed, 60, HDWallet.Purpose.BIP44).privateKey(0, 0, true).pubKey, manager.publicKey(account, CoreKeyRefs.evm(60)))
         assertArrayEquals(HDWallet(seed, 195, HDWallet.Purpose.BIP44).privateKey(0, 0, true).pubKey, manager.publicKey(account, CoreKeyRefs.tron))
 
         for ((purpose, coinType, index) in listOf(Triple(HDWallet.Purpose.BIP84, 0, 0), Triple(HDWallet.Purpose.BIP44, 145, 9), Triple(HDWallet.Purpose.BIP86, 2, 3))) {
@@ -91,7 +92,7 @@ class AccountPublicKeyManagerTest {
         manager.backfillIfNeeded(listOf(SigningFixture.account(AccountType.EvmAddress("0x00"), "watch"), account))
 
         assertTrue(dao.rows.isEmpty())
-        assertNull(manager.publicKey(account, CoreKeyRefs.evm))
+        assertNull(manager.publicKey(account, CoreKeyRefs.evm(60)))
     }
 
     @Test
@@ -106,6 +107,51 @@ class AccountPublicKeyManagerTest {
         assertEquals(1, lines.size)
         assertTrue(lines.single().endsWith("InvalidSecret"))
         assertTrue(invalid.id !in lines.single())
+    }
+
+    // An invalid key saved by an earlier version keeps neither the fingerprint nor the other accounts out.
+    @Test
+    fun invalidKeyDoesNotStopTheBackfill() {
+        val invalid = SigningFixture.account(AccountType.TronPrivateKey(BigInteger.ZERO), "invalid")
+        val valid = SigningFixture.account(AccountType.EvmPrivateKey(BigInteger.ONE), "valid")
+        val dao = FakeAccountPublicKeysDao(mutableSetOf(invalid.id, valid.id))
+        val manager = SigningFixture.publicKeyManager(dao)
+
+        manager.backfillIfNeeded(listOf(invalid, valid))
+
+        assertTrue(manager.fingerprint(invalid) != null)
+        assertNull(manager.publicKey(invalid, CoreKeyRefs.secp256k1AccountKey))
+        assertTrue(manager.publicKey(valid, CoreKeyRefs.secp256k1AccountKey) != null)
+    }
+
+    // The checksum of an xprv says nothing about its key: 0 and the numbers from the curve order up are no keys.
+    @Test
+    fun invalidExtendedKeyDoesNotStopTheBackfill() {
+        val order = "fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141".hex()
+        val invalid = listOf(ByteArray(32), order, ByteArray(32) { 0xFF.toByte() }).flatMap { privateKey ->
+            listOf(0, 3).map { depth ->
+                SigningFixture.account(AccountType.HdExtendedKey(xprv(privateKey, depth)), "invalid-${privateKey.hex().take(4)}-$depth")
+            }
+        }
+        val valid = SigningFixture.account(AccountType.EvmPrivateKey(BigInteger.ONE), "valid")
+        val dao = FakeAccountPublicKeysDao((invalid + valid).map { it.id }.toMutableSet())
+        val manager = SigningFixture.publicKeyManager(dao)
+
+        manager.backfillIfNeeded(invalid + valid)
+
+        for (account in invalid) {
+            assertEquals(listOf("fingerprint"), dao.records(account.id).map { it.kind })
+        }
+        assertTrue(manager.publicKey(valid, CoreKeyRefs.secp256k1AccountKey) != null)
+    }
+
+    /** An `xprv` as a user enters it, with a chain code of ones. */
+    private fun xprv(privateKey: ByteArray, depth: Int): String {
+        val payload = "0488ade4".hex() + depth.toByte() + ByteArray(8) + ByteArray(32) { 1 } + 0.toByte() + privateKey
+        val sha256 = MessageDigest.getInstance("SHA-256")
+        val checksum = sha256.digest(sha256.digest(payload)).copyOf(4)
+
+        return Base58.encode(payload + checksum)
     }
 
     @Test

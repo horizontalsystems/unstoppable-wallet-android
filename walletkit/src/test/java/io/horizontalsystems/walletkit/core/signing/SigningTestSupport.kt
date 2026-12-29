@@ -7,10 +7,14 @@ import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.AccountType
 
-/** Hands out a fixed secret and counts the reads. */
+/**
+ * Hands out a fixed secret and counts the reads. [onRead] runs before the secret is handed out,
+ * as the prompt of an interactive source does.
+ */
 internal class InMemorySecretSource(
     private val secret: AccountSecret,
     override val requiresUserInteraction: Boolean = false,
+    var onRead: () -> Unit = {},
 ) : ISecretSource {
     var readCount = 0
         private set
@@ -22,6 +26,7 @@ internal class InMemorySecretSource(
         body: (AccountSecret) -> T,
     ): T {
         readCount += 1
+        onRead()
         return body(secret)
     }
 }
@@ -60,6 +65,9 @@ internal class FakeAccountPublicKeysDao(val existingAccounts: MutableSet<String>
 internal object SigningFixture {
     val words = List(11) { "abandon" } + "about"
     val mnemonic = AccountType.Mnemonic(words, "")
+
+    /** A composed character: the seed of the passphrase as it is and the standard one differ. */
+    val nonStandardMnemonic = AccountType.Mnemonic(words, "p\u00E1ss")
 
     val blockchainTypes = listOf(
         BlockchainType.Ethereum,

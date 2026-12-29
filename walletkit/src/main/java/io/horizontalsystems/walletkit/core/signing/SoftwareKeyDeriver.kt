@@ -11,14 +11,15 @@ import io.horizontalsystems.hdwalletkit.HDKey
 import io.horizontalsystems.hdwalletkit.HDKeyDerivation
 import io.horizontalsystems.hdwalletkit.Mnemonic
 import io.horizontalsystems.walletkit.core.signing.Secp256k1.toFixedBytes
+import io.horizontalsystems.walletkit.entities.normalizeNFKD
 import org.bouncycastle.crypto.params.Ed25519PrivateKeyParameters
 import org.bouncycastle.crypto.signers.Ed25519Signer
 import java.math.BigInteger
 
 /**
  * Everything the software signer does with secret bytes: seed, child keys, public keys and
- * signatures. It lives inside one `withSecret` call and must not be kept. The seed and every
- * key are derived once.
+ * signatures. It lives inside one `withSecret` call and must not be kept. The seed of each
+ * kind and every key are derived once.
  *
  * Nothing here is wiped. The seed, the derived keys and the copies the libraries make of them
  * are byte arrays, strings and `BigInteger`s, whose memory is only released when this object
@@ -122,7 +123,9 @@ internal class SoftwareKeyDeriver(private val secret: AccountSecret) {
                 if (!isSecp256k1 && source.path.any { it and KeyRef.HARDENED_BIT == 0 }) {
                     throw AccountSignerError.UnsupportedKey(key)
                 }
-                hdKey(HDNode(HDRoot.Seed(source.seed, key.curve), source.path))
+                // one seed for both kinds when the stored form is the standard one
+                val seedKind = if (secret.isBip39Compliant) KeyRef.SeedKind.Bip39Standard else source.seed
+                hdKey(HDNode(HDRoot.Seed(seedKind, key.curve), source.path))
             }
             source is KeyRef.Source.ExtendedKeyChild && secret is AccountSecret.HdExtendedKey && isSecp256k1 ->
                 hdKey(HDNode(HDRoot.ExtendedKey, source.path))
@@ -171,12 +174,15 @@ internal class SoftwareKeyDeriver(private val secret: AccountSecret) {
     private fun seed(kind: KeyRef.SeedKind): ByteArray = seeds.getOrPut(kind) {
         val mnemonic = secret as? AccountSecret.Mnemonic ?: throw AccountSignerError.SecretUnavailable()
 
-        when (kind) {
-            KeyRef.SeedKind.AccountDefault -> try {
-                Mnemonic().toSeed(mnemonic.words, mnemonic.passphrase)
-            } catch (e: Mnemonic.MnemonicException) {
-                throw AccountSignerError.InvalidSecret().apply { initCause(e) }
-            }
+        val (words, passphrase) = when (kind) {
+            KeyRef.SeedKind.AccountDefault -> mnemonic.words to mnemonic.passphrase
+            KeyRef.SeedKind.Bip39Standard -> mnemonic.words.map { it.normalizeNFKD() } to mnemonic.passphrase.normalizeNFKD()
+        }
+
+        try {
+            Mnemonic().toSeed(words, passphrase)
+        } catch (e: Mnemonic.MnemonicException) {
+            throw AccountSignerError.InvalidSecret().apply { initCause(e) }
         }
     }
 
@@ -205,6 +211,10 @@ private fun publicKey(curve: SigningCurve, privateKey: ByteArray): ByteArray = w
     SigningCurve.Secp256k1 -> Secp256k1.publicKey(privateKey)
     SigningCurve.Ed25519 -> Ed25519PrivateKeyParameters(privateKey, 0).generatePublicKey().encoded
 }
+
+/** Whether the standard BIP39 seed is the one the account derives its keys from. */
+private val AccountSecret.Mnemonic.isBip39Compliant: Boolean
+    get() = words.all { it == it.normalizeNFKD() } && passphrase == passphrase.normalizeNFKD()
 
 /** The generic `xpub` for a mnemonic account, and the one of the imported key for an extended key account. */
 private fun extendedPublicKeyVersion(secret: AccountSecret): HDExtendedKeyVersion = when (secret) {

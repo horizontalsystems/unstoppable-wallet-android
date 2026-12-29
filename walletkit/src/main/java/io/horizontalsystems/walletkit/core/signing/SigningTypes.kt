@@ -12,7 +12,7 @@ enum class SigningCurve(val id: String) {
 data class KeyRef(val curve: SigningCurve, val source: Source) {
 
     sealed class Source {
-        /** A path from the account's seed; [HARDENED_BIT] is set in the hardened elements. */
+        /** A path from the BIP39 seed; [HARDENED_BIT] is set in the hardened elements. */
         data class Derived(val path: List<Int>, val seed: SeedKind = SeedKind.AccountDefault) : Source()
 
         /** The key a private-key account stores: an EVM or Tron private key, a Stellar secret seed, an imported xprv itself. */
@@ -23,8 +23,15 @@ data class KeyRef(val curve: SigningCurve, val source: Source) {
     }
 
     enum class SeedKind(val id: String) {
-        /** The seed the account derives all its keys from, as `AccountType.Mnemonic.seed` does. */
+        /**
+         * The seed of the words and the passphrase as they are stored, as
+         * `AccountType.Mnemonic.seed` makes it. It differs from the standard one for an
+         * account whose words or passphrase are not in the NFKD form.
+         */
         AccountDefault("accountDefault"),
+
+        /** Always the standard BIP39 seed, of the NFKD form of the words and the passphrase. */
+        Bip39Standard("bip39Standard"),
     }
 
     /** Canonical JSON with sorted keys and unsigned path elements. */

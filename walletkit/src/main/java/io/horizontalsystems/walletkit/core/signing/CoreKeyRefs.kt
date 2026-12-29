@@ -17,16 +17,18 @@ object CoreKeyRefs {
     /** How many HD accounts of each Bitcoin-family coin and purpose have their extended public key stored up front. */
     const val BITCOIN_ACCOUNT_COUNT = 10
 
-    private const val EVM_COIN_TYPE = 60
     private const val TRON_COIN_TYPE = 195
+
+    /** The coin type of every EVM chain the wallet supports; it has no testnet, whose coin type is 1. */
+    val evmCoinTypes = listOf(60)
 
     /** The key of an account that stores a raw secp256k1 private key. */
     val secp256k1AccountKey = KeyRef(SigningCurve.Secp256k1, KeyRef.Source.AccountKey)
 
-    /** Every EVM chain the wallet supports derives the same key. */
-    val evm = bip44Address(EVM_COIN_TYPE)
-
     val tron = bip44Address(TRON_COIN_TYPE)
+
+    /** [coinType] is the one of the kit's `Chain`. */
+    fun evm(coinType: Int): KeyRef = bip44Address(coinType)
 
     /** m/purpose'/coin'/account' */
     fun bitcoinAccountPath(purpose: Purpose, coinType: Int, account: Int): List<Int> =
@@ -56,7 +58,7 @@ object CoreKeyRefs {
 
         return when (accountType) {
             is AccountType.Mnemonic -> {
-                val keys = listOfNotNull(evm.takeIf { hasEvm }, tron.takeIf { hasTron })
+                val keys = evmCoinTypes.filter { hasEvm }.map { evm(it) } + listOfNotNull(tron.takeIf { hasTron })
                 val accountPaths = bitcoinAccountPaths(blockchainTypes) { bitcoinPurposes(it) }
 
                 keys.map { PublicKeyRequest(it, PublicKeyRequest.Kind.PublicKey) } +

@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.core.signing
 
 import io.horizontalsystems.hdwalletkit.Base58
+import io.horizontalsystems.hdwalletkit.Curve
 import io.horizontalsystems.hdwalletkit.ECKey
 import io.horizontalsystems.hdwalletkit.HDExtendedKey
 import io.horizontalsystems.hdwalletkit.HDWallet
@@ -9,6 +10,7 @@ import io.horizontalsystems.walletkit.core.signing.SigningFixture.hex
 import io.horizontalsystems.walletkit.entities.AccountType
 import kotlinx.coroutines.runBlocking
 import org.bouncycastle.crypto.digests.KeccakDigest
+import org.bouncycastle.crypto.params.Ed25519PrivateKeyParameters
 import org.bouncycastle.crypto.params.Ed25519PublicKeyParameters
 import org.bouncycastle.crypto.signers.Ed25519Signer
 import org.junit.Assert.assertArrayEquals
@@ -24,7 +26,7 @@ class SoftwareAccountSignerTest {
     private val accountId = "account"
     private val context = SigningContext(accountId, null, SigningContext.Purpose.Transaction)
     private val digest = sha256("digest".toByteArray())
-    private val evm = CoreKeyRefs.evm
+    private val evm = CoreKeyRefs.evm(60)
 
     private fun sha256(data: ByteArray) = MessageDigest.getInstance("SHA-256").digest(data)
 
@@ -106,13 +108,47 @@ class SoftwareAccountSignerTest {
         val words = "illness spike retreat truth genius clock brain pass fit cave bargain toe".split(" ")
         val path = listOf(44, 148, 0).map { KeyRef.hardened(it) }
 
-        val derived = publicKey(AccountType.Mnemonic(words, ""), KeyRef.derived(SigningCurve.Ed25519, path))
+        val derived = publicKey(AccountType.Mnemonic(words, ""), KeyRef.derived(SigningCurve.Ed25519, path, KeyRef.SeedKind.Bip39Standard))
+        assertArrayEquals(derived, publicKey(AccountType.Mnemonic(words, ""), KeyRef.derived(SigningCurve.Ed25519, path)))
         val imported = publicKey(
             AccountType.StellarSecretKey("SBGWSG6BTNCKCOB3DIFBGCVMUPQFYPA2G4O34RMTB343OYPXU5DJDVMN"),
             KeyRef(SigningCurve.Ed25519, KeyRef.Source.AccountKey),
         )
 
         assertArrayEquals(imported, derived)
+    }
+
+    @Test
+    fun seedKindOfNonStandardMnemonic() {
+        val type = SigningFixture.nonStandardMnemonic
+        val asStored = Mnemonic().toSeed(type.words, type.passphrase)
+        val standard = Mnemonic().toSeed(type.words, "pa\u0301ss")
+        assertTrue(!asStored.contentEquals(standard))
+
+        val path = listOf(44, 148, 0).map { KeyRef.hardened(it) }
+        for ((kind, seed) in listOf(KeyRef.SeedKind.AccountDefault to asStored, KeyRef.SeedKind.Bip39Standard to standard)) {
+            val privateKey = HDWallet(seed, 148, HDWallet.Purpose.BIP44, Curve.Ed25519).privateKey(0).privKeyBytes
+            val expected = Ed25519PrivateKeyParameters(privateKey.takeLast(32).toByteArray(), 0).generatePublicKey().encoded
+
+            assertArrayEquals(expected, publicKey(type, KeyRef.derived(SigningCurve.Ed25519, path, kind)))
+        }
+
+        // the keys the app derives today are those of the seed as it is stored
+        assertArrayEquals(HDWallet(asStored, 60, HDWallet.Purpose.BIP44).privateKey(0, 0, true).pubKey, publicKey(type, evm))
+    }
+
+    @Test
+    fun rawKeyAccounts() {
+        val key = BigInteger(1, ByteArray(32) { it.toByte() })
+        val expected = ECKey(key, true).pubKey
+
+        for (type in listOf(AccountType.EvmPrivateKey(key), AccountType.TronPrivateKey(key))) {
+            assertArrayEquals(expected, publicKey(type, CoreKeyRefs.secp256k1AccountKey))
+
+            val signature = sign(type, CoreKeyRefs.secp256k1AccountKey, SignatureScheme.EcdsaRecoverable)
+            val recovered = Secp256k1.recoverPublicKey(signature, digest)
+            assertArrayEquals(ECKey.ecParams.curve.decodePoint(expected).getEncoded(false), recovered)
+        }
     }
 
     @Test
@@ -289,6 +325,10 @@ class SoftwareAccountSignerTest {
             evm.encoded,
         )
         assertEquals("""{"curve":"secp256k1","source":{"accountKey":{}}}""", CoreKeyRefs.secp256k1AccountKey.encoded)
+        assertEquals(
+            """{"curve":"ed25519","source":{"derived":{"path":[2147483692],"seed":"bip39Standard"}}}""",
+            KeyRef.derived(SigningCurve.Ed25519, listOf(KeyRef.hardened(44)), KeyRef.SeedKind.Bip39Standard).encoded,
+        )
         assertEquals(
             """{"curve":"secp256k1","source":{"extendedKeyChild":{"path":[1,5]}}}""",
             KeyRef(SigningCurve.Secp256k1, KeyRef.Source.ExtendedKeyChild(listOf(1, 5))).encoded,

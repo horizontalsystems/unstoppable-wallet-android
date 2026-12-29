@@ -1,5 +1,6 @@
 package io.horizontalsystems.walletkit.core.signing
 
+import io.horizontalsystems.hdwalletkit.HDExtendedKey
 import io.horizontalsystems.walletkit.core.toPrivateKeyBytes
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
@@ -29,13 +30,25 @@ sealed class AccountSecret {
             is AccountType.TronPrivateKey -> TronPrivateKey(accountType.key.toPrivateKeyBytes())
             is AccountType.StellarSecretKey -> StellarSecretKey(accountType.key)
             is AccountType.HdExtendedKey ->
-                if (accountType.hdExtendedKey.isPublic) null else HdExtendedKey(accountType.keySerialized)
+                HdExtendedKey(accountType.keySerialized).takeIf { isPrivateExtendedKey(accountType.keySerialized) }
             is AccountType.MoneroMnemonic -> MoneroMnemonic(accountType.words, accountType.passphrase)
             else -> null
         }
     }
 }
 
+/**
+ * By the version bytes alone: the key itself is not parsed, since the checksum of an `xprv`
+ * does not cover the validity of its key and parsing an invalid one throws.
+ */
+internal fun isPrivateExtendedKey(serialized: String): Boolean =
+    runCatching { !HDExtendedKey.version(serialized).isPublic }.getOrDefault(false)
+
 /** Whether the account stores a secret that can sign. */
 val Account.hasSecret: Boolean
-    get() = type !is AccountType.Passkey && !isWatchAccount
+    get() = when (val type = type) {
+        is AccountType.Passkey -> false
+        // not through isWatchAccount, which parses the key
+        is AccountType.HdExtendedKey -> isPrivateExtendedKey(type.keySerialized)
+        else -> !isWatchAccount
+    }

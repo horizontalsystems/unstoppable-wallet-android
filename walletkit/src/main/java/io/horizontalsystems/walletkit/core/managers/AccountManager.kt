@@ -74,7 +74,9 @@ class AccountManager(
         storage.save(account)
 
         updateCache(account)
-        publicKeyManager?.startBackfill(listOf(account))
+        // before the account is announced, so that whoever hears of it finds its keys. A failure
+        // is logged and does not fail the save: the next backfill tries again
+        publicKeyManager?.backfillIfNeeded(listOf(account))
         _accountsFlow.tryEmit(accounts)
 
         setActiveAccountId(account.id)
@@ -94,7 +96,7 @@ class AccountManager(
             if (savedAny) onWalletAdded()
         }
 
-        publicKeyManager?.startBackfill(accounts)
+        publicKeyManager?.backfillIfNeeded(accounts)
 
         _accountsFlow.tryEmit(accounts)
 

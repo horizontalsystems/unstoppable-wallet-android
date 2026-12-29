@@ -2,11 +2,16 @@ package io.horizontalsystems.walletkit.core.managers
 
 import io.horizontalsystems.walletkit.core.IAccountCleaner
 import io.horizontalsystems.walletkit.core.IAccountsStorage
+import io.horizontalsystems.walletkit.core.signing.CoreKeyRefs
+import io.horizontalsystems.walletkit.core.signing.FakeAccountPublicKeysDao
+import io.horizontalsystems.walletkit.core.signing.SigningFixture
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.AccountType
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AccountManagerTest {
@@ -133,5 +138,40 @@ class AccountManagerTest {
         fixture.manager.clear()
 
         assertEquals(0, fixture.walletsAdded)
+    }
+
+    @Test
+    fun publicKeysFollowTheAccounts() {
+        val storage = Storage()
+        val dao = FakeAccountPublicKeysDao(storage.accounts.keys)
+        val publicKeyManager = SigningFixture.publicKeyManager(dao)
+        val manager = AccountManager(
+            storage = storage,
+            accountCleaner = object : IAccountCleaner {
+                override fun clearAccounts(accountIds: List<String>) = Unit
+            },
+            onWalletAdded = { },
+            publicKeyManager = publicKeyManager,
+        )
+        val accounts = (1..3).map {
+            Account("$it", "Wallet $it", AccountType.EvmPrivateKey(it.toBigInteger()), AccountOrigin.Restored, 0)
+        }
+        // the keys are there when the account is announced, so nothing waits for a background job
+        manager.save(accounts[0])
+        manager.import(accounts.drop(1))
+        for (account in accounts) {
+            assertNotNull(publicKeyManager.publicKey(account, CoreKeyRefs.secp256k1AccountKey))
+        }
+
+        manager.delete(accounts[0].id)
+        assertTrue(dao.records(accounts[0].id).isEmpty())
+        assertTrue(dao.records(accounts[1].id).isNotEmpty())
+
+        manager.clear()
+        assertTrue(dao.rows.isEmpty())
+
+        // a backfill that was still running does not bring the keys back
+        publicKeyManager.backfillIfNeeded(accounts)
+        assertTrue(dao.rows.isEmpty())
     }
 }

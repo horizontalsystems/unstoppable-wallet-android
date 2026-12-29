@@ -1,6 +1,5 @@
 package io.horizontalsystems.walletkit.core.signing
 
-import io.horizontalsystems.hdwalletkit.HDExtendedKey
 import io.horizontalsystems.walletkit.core.storage.AccountRecord
 import io.horizontalsystems.walletkit.core.storage.AccountsStorage
 import io.horizontalsystems.walletkit.core.toPrivateKeyBytes
@@ -61,7 +60,4 @@ internal class KeystoreSecretSource(private val record: (String) -> AccountRecor
         // not a number, or one that is no 32-byte key
         throw AccountSignerError.SecretUnavailable().apply { initCause(e) }
     }
-
-    private fun isPrivateExtendedKey(serialized: String): Boolean =
-        runCatching { !HDExtendedKey.version(serialized).isPublic }.getOrDefault(false)
 }

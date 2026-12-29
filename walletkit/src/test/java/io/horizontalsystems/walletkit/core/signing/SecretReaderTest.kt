@@ -4,6 +4,9 @@ import io.horizontalsystems.walletkit.core.storage.AccountRecord
 import io.horizontalsystems.walletkit.core.storage.AccountsStorage
 import io.horizontalsystems.walletkit.core.storage.SecretList
 import io.horizontalsystems.walletkit.core.storage.SecretString
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
@@ -114,6 +117,69 @@ class SecretReaderTest {
         reader.read(SecretInitiation.User, otherPurpose) { }
 
         assertEquals(false, served)
+    }
+
+    // A request that fails after its account was removed has nothing to wait for.
+    @Test
+    fun failedRequestOfARemovedAccountIsNotRestored() {
+        val (reader, _, store) = reader(requiresUserInteraction = true)
+
+        for (removal in listOf({ store.remove(accountId) }, { store.clear() })) {
+            store.park(PendingSecretRequest(purpose) { removal(); error("failed") }, accountId)
+
+            reader.read(SecretInitiation.User, otherPurpose) { }
+            assertTrue(store.pending(accountId).isEmpty())
+        }
+    }
+
+    // The newer request was served by another drain while the older one was still being served.
+    @Test
+    fun obsoleteRequestIsNotRestored() {
+        val store = PendingSecretRequestStore()
+        val request = PendingSecretRequest(purpose) { }
+
+        store.park(request, accountId)
+        val older = store.drain(accountId)
+        store.park(request, accountId)
+        val newer = store.drain(accountId)
+        assertEquals(1, newer.requests.size)
+
+        store.finish(newer, emptyList())
+        store.finish(older, older.requests)
+        assertTrue(store.pending(accountId).isEmpty())
+    }
+
+    @Test
+    fun removalOfTheAccountStopsTheServing() {
+        val (reader, _, store) = reader(requiresUserInteraction = true)
+        val served = mutableListOf<String>()
+
+        store.park(PendingSecretRequest(purpose) { served.add("first"); store.remove(accountId) }, accountId)
+        store.park(PendingSecretRequest(otherPurpose) { served.add("second") }, accountId)
+
+        reader.read(SecretInitiation.User, otherPurpose) { }
+        assertEquals(listOf("first"), served)
+        assertTrue(store.pending(accountId).isEmpty())
+    }
+
+    // The call is cancelled while the source prompts the user.
+    @Test
+    fun readCancelledDuringThePromptUsesNoSecret() = runBlocking {
+        val (reader, source, store) = reader(requiresUserInteraction = true)
+        var useCount = 0
+        store.park(PendingSecretRequest(purpose) { useCount += 1 }, accountId)
+
+        // a job of its own, so that the test's is not cancelled
+        val read = launch(Dispatchers.Default, CoroutineStart.LAZY) {
+            reader.withSecret(accountId, otherPurpose, SecretInitiation.User) { useCount += 1 }
+        }
+        source.onRead = { read.cancel() }
+        read.join()
+
+        assertTrue(read.isCancelled)
+        assertEquals(1, source.readCount)
+        assertEquals(0, useCount)
+        assertEquals(1, store.pending(accountId).size)
     }
 
     @Test

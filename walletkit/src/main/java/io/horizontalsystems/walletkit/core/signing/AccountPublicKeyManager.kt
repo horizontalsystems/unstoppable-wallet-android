@@ -50,9 +50,8 @@ class AccountPublicKeyManager(
         runCatching { dao.value(account.id, FINGERPRINT, FINGERPRINT) }.getOrNull()
 
     /**
-     * Stores what is missing for [accounts] in the background, one call after another, after
-     * deleting what a failed removal left behind. An account that has everything costs one
-     * database read.
+     * [backfillIfNeeded] in the background, one call after another, after deleting what a
+     * failed removal left behind.
      */
     fun startBackfill(accounts: List<Account>): Job = scope.launch {
         backfillMutex.withLock {
@@ -61,12 +60,16 @@ class AccountPublicKeyManager(
         }
     }
 
-    /** A failure is logged, and the next call tries again. */
+    /**
+     * Derives what is not stored yet; an account that has everything costs one database read.
+     * It never throws: a failure is logged, the other accounts go on, and the next call tries
+     * again.
+     */
     internal fun backfillIfNeeded(accounts: List<Account>) {
         for (account in accounts) {
-            val secret = AccountSecret.from(account.type) ?: continue
-
-            runCatching { populate(account, secret) }.onFailure { log(logLine(account.id, it)) }
+            runCatching {
+                AccountSecret.from(account.type)?.let { populate(account, it) }
+            }.onFailure { log(logLine(account.id, it)) }
         }
     }
 
@@ -87,9 +90,11 @@ class AccountPublicKeyManager(
         }
 
         val deriver = SoftwareKeyDeriver(secret)
-        var failure: Throwable? = null
+        // an account whose key does not parse has no requests, and still gets its fingerprint
+        val requests = runCatching { publicKeyRequests(account) }
+        var failure: Throwable? = requests.exceptionOrNull()
 
-        for (request in publicKeyRequests(account).filter { it.key.encoded to it.kind.id !in stored }) {
+        for (request in requests.getOrDefault(emptyList()).filter { it.key.encoded to it.kind.id !in stored }) {
             val error = runCatching {
                 records.add(AccountPublicKeyRecord(account.id, request.key.encoded, request.kind.id, deriver.publicKey(request)))
             }.exceptionOrNull()
