@@ -68,6 +68,11 @@ import io.horizontalsystems.walletkit.core.providers.EvmLabelProvider
 import io.horizontalsystems.walletkit.core.providers.FeeTokenProvider
 import io.horizontalsystems.walletkit.core.providers.IAppConfigProvider
 import io.horizontalsystems.walletkit.core.stats.StatsManager
+import io.horizontalsystems.walletkit.core.signing.AccountPublicKeyManager
+import io.horizontalsystems.walletkit.core.signing.IAccountSecretExporter
+import io.horizontalsystems.walletkit.core.signing.ISignerProvider
+import io.horizontalsystems.walletkit.core.signing.Signing
+import io.horizontalsystems.walletkit.core.signing.publicKeyRequests
 import io.horizontalsystems.walletkit.core.storage.AccountsStorage
 import io.horizontalsystems.walletkit.core.storage.AppDatabase
 import io.horizontalsystems.walletkit.core.storage.BlockchainSettingsStorage
@@ -158,6 +163,9 @@ abstract class App : CoreApp(), WorkConfiguration.Provider, ImageLoaderFactory {
         lateinit var tokenAutoEnableManager: TokenAutoEnableManager
         lateinit var walletStorage: IWalletStorage
         lateinit var accountManager: IAccountManager
+        lateinit var accountPublicKeyManager: AccountPublicKeyManager
+        lateinit var signerProvider: ISignerProvider
+        lateinit var secretExporter: IAccountSecretExporter
         lateinit var userManager: UserManager
         lateinit var accountFactory: IAccountFactory
         lateinit var backupManager: IBackupManager
@@ -293,10 +301,22 @@ abstract class App : CoreApp(), WorkConfiguration.Provider, ImageLoaderFactory {
         AppLog.logsDao = appDatabase.logsDao()
 
         accountCleaner = AccountCleaner()
+        accountPublicKeyManager = AccountPublicKeyManager(
+            dao = appDatabase.accountPublicKeysDao(),
+            runInTransaction = { appDatabase.runInTransaction(it) },
+            publicKeyRequests = { ChainRegistry.publicKeyRequests(it) },
+            log = { AppLog.info("Signing", it) },
+        )
+        val signing = Signing(appDatabase.accountsDao()::getRecord, accountPublicKeyManager)
+        signerProvider = signing.signerProvider
+        secretExporter = signing.secretExporter
+
         accountManager = AccountManager(
             accountsStorage,
             accountCleaner,
             onWalletAdded = { if (!localStorage.mainShowedOnce) localStorage.mainShowedOnce = true },
+            publicKeyManager = accountPublicKeyManager,
+            onAccountRemoved = signing::removePendingRequests,
         )
         userManager = UserManager(accountManager)
 

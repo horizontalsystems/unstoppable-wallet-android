@@ -14,10 +14,10 @@ class AccountsStorage(appDatabase: AppDatabase) : IAccountsStorage {
 
     companion object {
         // account type codes stored in db
-        private const val MNEMONIC = "mnemonic"
-        private const val PRIVATE_KEY = "private_key"
-        private const val TRON_PRIVATE_KEY = "tron_private_key"
-        private const val SECRET_KEY = "secret_key"
+        internal const val MNEMONIC = "mnemonic"
+        internal const val PRIVATE_KEY = "private_key"
+        internal const val TRON_PRIVATE_KEY = "tron_private_key"
+        internal const val SECRET_KEY = "secret_key"
         private const val ADDRESS = "address"
         private const val SOLANA_ADDRESS = "solana_address"
         private const val TRON_ADDRESS = "tron_address"
@@ -28,10 +28,10 @@ class AccountsStorage(appDatabase: AppDatabase) : IAccountsStorage {
         private const val THORCHAIN_ADDRESS = "thorchain_address"
         private const val MAYACHAIN_ADDRESS = "mayachain_address"
         private const val BITCOIN_ADDRESS = "bitcoin_address"
-        private const val HD_EXTENDED_LEY = "hd_extended_key"
+        internal const val HD_EXTENDED_LEY = "hd_extended_key"
         private const val MONERO_WATCH_ACCOUNT = "monero_watch_account"
         private const val ZCASH_VIEWING_KEY = "zcash_viewing_key"
-        private const val MONERO_MNEMONIC = "monero_mnemonic"
+        internal const val MONERO_MNEMONIC = "monero_mnemonic"
         private const val PASSKEY = "passkey"
     }
 

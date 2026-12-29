@@ -6,6 +6,7 @@ import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.signing.PublicKeyRequest
 import io.horizontalsystems.walletkit.core.supports
 import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.ITransactionsAdapter
@@ -112,6 +113,14 @@ interface ChainPlugin {
      * recreated on the next reloadWallets for this chain).
      */
     fun createAdapter(wallet: Wallet, restoreSettings: RestoreSettings): IAdapter? = null
+
+    /**
+     * The public keys to store for [account] (`AccountPublicKeyManager`), whether or not its
+     * coins are enabled; empty for an account the chain does not support. Pure; called on any
+     * thread, and for accounts that are not saved yet. The EVM chains, Tron and the Bitcoin
+     * family need none here: `CoreKeyRefs` names theirs.
+     */
+    fun publicKeyRequests(account: Account): List<PublicKeyRequest> = emptyList()
 
     /** Releases kit-manager resources held for [account] when its last wallet is unlinked. */
     fun unlink(account: Account) = Unit

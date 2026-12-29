@@ -28,6 +28,9 @@ interface AccountsDao {
     @Query("SELECT * FROM AccountRecord WHERE deleted = 0 AND level >= :accountsMinLevel")
     fun getAll(accountsMinLevel: Int): List<AccountRecord>
 
+    @Query("SELECT * FROM AccountRecord WHERE id = :id AND deleted = 0")
+    fun getRecord(id: String): AccountRecord?
+
     @Query("SELECT id FROM AccountRecord WHERE deleted = 1")
     fun getDeletedIds(): List<String>
 

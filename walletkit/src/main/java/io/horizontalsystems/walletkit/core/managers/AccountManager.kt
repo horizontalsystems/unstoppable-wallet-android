@@ -5,6 +5,7 @@ import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.IAccountCleaner
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.core.IAccountsStorage
+import io.horizontalsystems.walletkit.core.signing.AccountPublicKeyManager
 import io.horizontalsystems.walletkit.entities.Account
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
@@ -21,6 +22,9 @@ class AccountManager(
     private val accountCleaner: IAccountCleaner,
     // Called each time a wallet is created, imported or restored
     private val onWalletAdded: () -> Unit,
+    private val publicKeyManager: AccountPublicKeyManager? = null,
+    // Called with the id of a deleted account, and with null when all are cleared
+    private val onAccountRemoved: (String?) -> Unit = {},
 ) : IAccountManager {
     private val coroutineScope = CoroutineScope(Dispatchers.Default)
     private var accountsCache = mutableMapOf<String, Account>()
@@ -70,6 +74,7 @@ class AccountManager(
         storage.save(account)
 
         updateCache(account)
+        publicKeyManager?.startBackfill(listOf(account))
         _accountsFlow.tryEmit(accounts)
 
         setActiveAccountId(account.id)
@@ -88,6 +93,8 @@ class AccountManager(
             // A save that fails part-way leaves the wallets before it stored
             if (savedAny) onWalletAdded()
         }
+
+        publicKeyManager?.startBackfill(accounts)
 
         _accountsFlow.tryEmit(accounts)
 
@@ -123,6 +130,8 @@ class AccountManager(
     override fun delete(id: String) {
         accountsCache.remove(id)
         storage.delete(id)
+        publicKeyManager?.remove(id)
+        onAccountRemoved(id)
 
         _accountsFlow.tryEmit(accounts)
         _accountsDeletedFlow.tryEmit(Unit)
@@ -134,6 +143,8 @@ class AccountManager(
 
     override fun clear() {
         storage.clear()
+        publicKeyManager?.clear()
+        onAccountRemoved(null)
         accountsCache.clear()
         _accountsFlow.tryEmit(listOf())
         _accountsDeletedFlow.tryEmit(Unit)
@@ -144,6 +155,8 @@ class AccountManager(
         currentLevel = level
 
         accountsCache = storage.allAccounts(level).associateBy { it.id }.toMutableMap()
+        // for the accounts saved before their public keys were stored
+        publicKeyManager?.startBackfill(accounts)
 
         val activeAccountIdForLevel = storage.getActiveAccountId(level)
         if (activeAccount == null || activeAccount?.id != activeAccountIdForLevel) {
