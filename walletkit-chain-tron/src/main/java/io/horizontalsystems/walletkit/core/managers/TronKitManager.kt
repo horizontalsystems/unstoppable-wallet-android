@@ -4,6 +4,9 @@ import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.core.signing.AccountSigningKeys
+import io.horizontalsystems.walletkit.core.signing.TronSignerAdapter
+import io.horizontalsystems.walletkit.core.signing.tronSigningKey
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.marketkit.models.BlockchainType
@@ -12,6 +15,7 @@ import io.horizontalsystems.tronkit.models.Address
 import io.horizontalsystems.tronkit.models.RpcSource
 import io.horizontalsystems.tronkit.models.TransactionSource
 import io.horizontalsystems.tronkit.network.Network
+import io.horizontalsystems.tronkit.transaction.ISigner
 import io.horizontalsystems.tronkit.transaction.Signer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,7 +30,8 @@ import kotlinx.coroutines.launch
 
 class TronKitManager(
     private val evmSyncSourceManager: EvmSyncSourceManager,
-    private val backgroundManager: BackgroundManager
+    private val backgroundManager: BackgroundManager,
+    private val signingKeys: AccountSigningKeys,
 ) {
     private val scope = CoroutineScope(Dispatchers.Default)
     private var job: Job? = null
@@ -87,9 +92,8 @@ class TronKitManager(
         if (this.tronKitWrapper == null) {
             val accountType = account.type
             this.tronKitWrapper = when (accountType) {
-                is AccountType.Mnemonic -> createKitInstance(accountType, account)
+                is AccountType.Mnemonic, is AccountType.TronPrivateKey -> createSigningKitInstance(account)
                 is AccountType.TronAddress -> createKitInstance(accountType, account)
-                is AccountType.TronPrivateKey -> createKitInstance(accountType, account)
                 // externally-resolved watch address (e.g. a GasFree wallet):
                 // no signer — sends go through the app's own pipeline
                 else -> TronAddressResolver.provider?.tronAddress(account)
@@ -105,23 +109,22 @@ class TronKitManager(
         return this.tronKitWrapper!!
     }
 
-    private fun createKitInstance(
-        accountType: AccountType.Mnemonic,
-        account: Account
-    ): TronKitWrapper {
-        val seed = accountType.seed
-        val signer = Signer.getInstance(seed, network)
+    // The address is the one of the stored public key, which is also the key the signer signs
+    // for: no secret is read to create the kit
+    private fun createSigningKitInstance(account: Account): TronKitWrapper {
+        val key = account.type.tronSigningKey() ?: throw UnsupportedAccountException()
+        val signingKey = signingKeys.signingKey(account, key, BlockchainType.Tron.uid)
 
         val kit = TronKit.getInstance(
             application = App.instance,
-            seed = seed,
+            address = Signer.address(signingKey.publicKey, network),
             network = network,
             rpcSource = tronRpcSource(),
             transactionSource = tronTransactionSource(),
             walletId = account.id
         )
 
-        return TronKitWrapper(kit, signer)
+        return TronKitWrapper(kit, TronSignerAdapter(signingKey))
     }
 
     private fun createKitInstance(
@@ -154,25 +157,6 @@ class TronKitManager(
         )
 
         return TronKitWrapper(kit, null)
-    }
-
-    private fun createKitInstance(
-        accountType: AccountType.TronPrivateKey,
-        account: Account
-    ): TronKitWrapper {
-        val signer = Signer(accountType.key)
-        val address = Signer.address(accountType.key, network)
-
-        val kit = TronKit.getInstance(
-            application = App.instance,
-            address = address,
-            network = network,
-            rpcSource = tronRpcSource(),
-            transactionSource = tronTransactionSource(),
-            walletId = account.id
-        )
-
-        return TronKitWrapper(kit, signer)
     }
 
     @Synchronized
@@ -224,4 +208,5 @@ class TronKitManager(
     }
 }
 
-class TronKitWrapper(val tronKit: TronKit, val signer: Signer?)
+/** [signer] is `null` when the account cannot sign. */
+class TronKitWrapper(val tronKit: TronKit, val signer: ISigner?)

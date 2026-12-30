@@ -7,6 +7,7 @@ import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.core.managers.EvmBlockchainManager
 import io.horizontalsystems.walletkit.core.managers.EvmKitWrapper
+import io.horizontalsystems.walletkit.core.signing.SigningContext
 import io.horizontalsystems.walletkit.core.toHexString
 import io.horizontalsystems.walletkit.modules.walletconnect.WCUtils
 import io.horizontalsystems.walletkit.modules.walletconnect.WCDelegate
@@ -107,22 +108,12 @@ class WCRequestEvmViewModel(
 
     suspend fun allow() {
         val evmKit = evmKitWrapper ?: throw WCSessionManager.RequestDataError.NoSuitableEvmKit
-        val signer = evmKit.signer ?: throw WCSessionManager.RequestDataError.NoSigner
+        val sessionRequest = sessionRequestUi as? SessionRequestUI.Content
+        // Signed before the response is set up: the signer suspends, and may wait for the user
+        val result = sessionRequest?.let { sign(evmKit, it) }
+
         return suspendCoroutine { continuation ->
-            val sessionRequest = sessionRequestUi as? SessionRequestUI.Content
-            if (sessionRequest != null) {
-                val result = when (sessionRequest.method) {
-                    PERSONAL_SIGN_METHOD -> {
-                        signer.signByteArray(message = sessionRequest.param.toByteArray())
-                    }
-
-                    TYPED_DATA_METHOD, TYPED_DATA_METHOD_V4 -> {
-                        signer.signTypedData(rawJsonMessage = sessionRequest.param)
-                    }
-
-                    else -> throw Exception("Unsupported method: ${sessionRequest.method}")
-                }
-
+            if (sessionRequest != null && result != null) {
                 WCDelegate.discardActiveSessionRequest(sessionRequest.requestId)
                 WCDelegate.respondPendingRequest(
                     sessionRequest.requestId,
@@ -140,6 +131,23 @@ class WCRequestEvmViewModel(
             }
         }
     }
+
+    private suspend fun sign(evmKit: EvmKitWrapper, sessionRequest: SessionRequestUI.Content): ByteArray =
+        when (sessionRequest.method) {
+            PERSONAL_SIGN_METHOD -> {
+                val signer = evmKit.externalSigner(SigningContext.Purpose.Message)
+                    ?: throw WCSessionManager.RequestDataError.NoSigner
+                signer.signed(message = sessionRequest.param.toByteArray())
+            }
+
+            TYPED_DATA_METHOD, TYPED_DATA_METHOD_V4 -> {
+                val signer = evmKit.externalSigner(SigningContext.Purpose.TypedData)
+                    ?: throw WCSessionManager.RequestDataError.NoSigner
+                signer.sign(eip712TypedData = sessionRequest.param)
+            }
+
+            else -> throw Exception("Unsupported method: ${sessionRequest.method}")
+        }
 
     fun reject() {
         val sessionRequest = sessionRequestUi as? SessionRequestUI.Content ?: return

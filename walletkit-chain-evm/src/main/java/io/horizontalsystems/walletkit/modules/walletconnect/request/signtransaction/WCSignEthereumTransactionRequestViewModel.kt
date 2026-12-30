@@ -8,6 +8,7 @@ import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.core.ethereum.EvmCoinService
 import io.horizontalsystems.walletkit.core.ethereum.EvmCoinServiceFactory
+import io.horizontalsystems.walletkit.core.signing.SigningContext
 import io.horizontalsystems.walletkit.core.managers.EvmKitWrapper
 import io.horizontalsystems.walletkit.core.toHexString
 import io.horizontalsystems.walletkit.modules.evmfee.GasData
@@ -91,10 +92,11 @@ class WCSignEthereumTransactionRequestViewModel(
     }
 
     // NonCancellable: the caller is a UI-scoped coroutine that dies with the composition (locking
-    // the app tears the sheet down mid-flight). The body has no suspension points today, but that
-    // atomicity is incidental — keep sign-and-respond explicitly uninterruptible once confirmed.
+    // the app tears the sheet down mid-flight). The signer suspends, so without it a confirmed
+    // request could be signed and never answered.
     suspend fun sign() = withContext(Dispatchers.Default + NonCancellable) {
-        val signer = evmKit.signer ?: throw WCSessionManager.RequestDataError.NoSigner
+        val signer = evmKit.externalSigner(SigningContext.Purpose.Transaction)
+            ?: throw WCSessionManager.RequestDataError.NoSigner
         val gasData = gasData ?: throw WCSessionManager.RequestDataError.InvalidGasPrice
         val nonce = nonce ?: throw WCSessionManager.RequestDataError.InvalidNonce
 

@@ -69,6 +69,7 @@ import io.horizontalsystems.walletkit.core.providers.FeeTokenProvider
 import io.horizontalsystems.walletkit.core.providers.IAppConfigProvider
 import io.horizontalsystems.walletkit.core.stats.StatsManager
 import io.horizontalsystems.walletkit.core.signing.AccountPublicKeyManager
+import io.horizontalsystems.walletkit.core.signing.AccountSigningKeys
 import io.horizontalsystems.walletkit.core.signing.IAccountSecretExporter
 import io.horizontalsystems.walletkit.core.signing.ISignerProvider
 import io.horizontalsystems.walletkit.core.signing.Signing
@@ -165,6 +166,7 @@ abstract class App : CoreApp(), WorkConfiguration.Provider, ImageLoaderFactory {
         lateinit var accountManager: IAccountManager
         lateinit var accountPublicKeyManager: AccountPublicKeyManager
         lateinit var signerProvider: ISignerProvider
+        lateinit var accountSigningKeys: AccountSigningKeys
         lateinit var secretExporter: IAccountSecretExporter
         lateinit var userManager: UserManager
         lateinit var accountFactory: IAccountFactory
@@ -309,6 +311,7 @@ abstract class App : CoreApp(), WorkConfiguration.Provider, ImageLoaderFactory {
         )
         val signing = Signing(appDatabase.accountsDao()::getRecord, accountPublicKeyManager)
         signerProvider = signing.signerProvider
+        accountSigningKeys = AccountSigningKeys(signerProvider, accountPublicKeyManager)
         secretExporter = signing.secretExporter
 
         accountManager = AccountManager(

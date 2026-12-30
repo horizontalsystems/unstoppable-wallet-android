@@ -79,7 +79,7 @@ class TronChainPlugin : ChainPlugin {
 
     override val blockchainType = BlockchainType.Tron
 
-    val kitManager by lazy { TronKitManager(App.evmSyncSourceManager, App.backgroundManager) }
+    val kitManager by lazy { TronKitManager(App.evmSyncSourceManager, App.backgroundManager, App.accountSigningKeys) }
 
     private val accountManager by lazy {
         TronAccountManager(

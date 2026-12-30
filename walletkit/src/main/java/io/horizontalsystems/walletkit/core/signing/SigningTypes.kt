@@ -59,6 +59,17 @@ data class KeyRef(val curve: SigningCurve, val source: Source) {
     }
 }
 
+/**
+ * Whether [publicKey] has the form the public keys of this curve are stored in. A secp256k1
+ * value that is not a point of the curve has no address.
+ */
+fun KeyRef.isValid(publicKey: ByteArray): Boolean = when (curve) {
+    SigningCurve.Secp256k1 -> Secp256k1.isValidPublicKey(publicKey)
+    SigningCurve.Ed25519 -> publicKey.size == ED25519_PUBLIC_KEY_SIZE
+}
+
+private const val ED25519_PUBLIC_KEY_SIZE = 32
+
 enum class SignatureScheme(val curve: SigningCurve) {
     /** secp256k1: a 32-byte digest in, 65 bytes `r | s | recovery id` out, with a low `s` and a recovery id of 0 or 1. */
     EcdsaRecoverable(SigningCurve.Secp256k1),

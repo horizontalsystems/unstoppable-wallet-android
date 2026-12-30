@@ -11,7 +11,7 @@ import io.horizontalsystems.tronkit.models.Contract
 import io.horizontalsystems.tronkit.network.CreatedTransaction
 import io.horizontalsystems.tronkit.network.Network
 import io.horizontalsystems.tronkit.transaction.Fee
-import io.horizontalsystems.tronkit.transaction.Signer
+import io.horizontalsystems.tronkit.transaction.ISigner
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.math.BigDecimal
@@ -23,7 +23,7 @@ abstract class BaseTronAdapter(
 ) : IAdapter, IBalanceAdapter, IReceiveAdapter, ISendTronAdapter {
 
     val tronKit = tronKitWrapper.tronKit
-    protected val signer: Signer? = tronKitWrapper.signer
+    protected val signer: ISigner? = tronKitWrapper.signer
 
     override val debugInfo: String
         get() = ""

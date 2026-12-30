@@ -125,3 +125,17 @@ fun ChainRegistry.publicKeyRequests(account: Account): List<PublicKeyRequest> {
 
     return (core + all.flatMap { it.publicKeyRequests(account) }).distinct()
 }
+
+/** The key the account signs with on an EVM chain of [coinType], `null` for an account that has none. */
+fun AccountType.evmSigningKey(coinType: Int): KeyRef? = when (this) {
+    is AccountType.Mnemonic -> CoreKeyRefs.evm(coinType)
+    is AccountType.EvmPrivateKey -> CoreKeyRefs.secp256k1AccountKey
+    else -> null
+}
+
+/** The key the account signs with on Tron, `null` for an account that has none. */
+fun AccountType.tronSigningKey(): KeyRef? = when (this) {
+    is AccountType.Mnemonic -> CoreKeyRefs.tron
+    is AccountType.TronPrivateKey -> CoreKeyRefs.secp256k1AccountKey
+    else -> null
+}

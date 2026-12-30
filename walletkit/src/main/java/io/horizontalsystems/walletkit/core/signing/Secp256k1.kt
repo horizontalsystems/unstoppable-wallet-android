@@ -13,6 +13,8 @@ import java.math.BigInteger
 /** secp256k1 on 32-byte keys and digests. `walletkit` does not depend on a kit that has it. */
 internal object Secp256k1 {
     private const val SIZE = 32
+    private const val EVEN_PREFIX: Byte = 2
+    private const val ODD_PREFIX: Byte = 3
     private val params = ECKey.ecParams
     private val order: BigInteger = params.n
 
@@ -20,6 +22,12 @@ internal object Secp256k1 {
         if (key.size != SIZE) return false
         val scalar = BigInteger(1, key)
         return scalar.signum() > 0 && scalar < order
+    }
+
+    /** Compressed, and a point of the curve other than the one at infinity. */
+    fun isValidPublicKey(key: ByteArray): Boolean {
+        if (key.size != SIZE + 1 || key[0] != EVEN_PREFIX && key[0] != ODD_PREFIX) return false
+        return runCatching { params.curve.decodePoint(key) }.getOrNull()?.let { !it.isInfinity && it.isValid } ?: false
     }
 
     fun publicKey(privateKey: ByteArray, compressed: Boolean = true): ByteArray =

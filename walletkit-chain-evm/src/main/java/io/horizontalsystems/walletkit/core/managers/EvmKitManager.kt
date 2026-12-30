@@ -5,11 +5,17 @@ import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.core.signing.AccountSigningKeys
+import io.horizontalsystems.walletkit.core.signing.EvmSignerAdapter
+import io.horizontalsystems.walletkit.core.signing.SigningContext
+import io.horizontalsystems.walletkit.core.signing.SigningKey
+import io.horizontalsystems.walletkit.core.signing.evmSigningKey
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.erc20kit.core.Erc20Kit
 import io.horizontalsystems.ethereumkit.core.EthereumKit
 import io.horizontalsystems.ethereumkit.core.TransactionBuilder
+import io.horizontalsystems.ethereumkit.core.signer.ExternalSigner
 import io.horizontalsystems.ethereumkit.core.signer.Signer
 import io.horizontalsystems.ethereumkit.core.toHexString
 import io.horizontalsystems.ethereumkit.crypto.CryptoUtils
@@ -30,6 +36,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -43,7 +50,8 @@ import java.net.URI
 class EvmKitManager(
     val chain: Chain,
     private val backgroundManager: BackgroundManager,
-    private val syncSourceManager: EvmSyncSourceManager
+    private val syncSourceManager: EvmSyncSourceManager,
+    private val signingKeys: AccountSigningKeys,
 ) {
     private val coroutineScope = CoroutineScope(Dispatchers.Default)
     private var job: Job? = null
@@ -113,35 +121,10 @@ class EvmKitManager(
     ): EvmKitWrapper {
         val syncSources = syncSourceManager.autoSelect.failoverSyncSources(blockchainType)
 
-        val address: Address
-        var signer: Signer? = null
-
-        when (accountType) {
-            is AccountType.Mnemonic -> {
-                val seed: ByteArray = accountType.seed
-                address = Signer.address(seed, chain)
-                signer = Signer.getInstance(seed, chain)
-            }
-
-            is AccountType.EvmPrivateKey -> {
-                address = Signer.address(accountType.key)
-                signer = Signer.getInstance(accountType.key, chain)
-            }
-
-            is AccountType.EvmAddress -> {
-                address = Address(accountType.address)
-            }
-
-            is AccountType.Passkey -> {
-                // Smart-account: the address comes from the app's AA layer via the
-                // registered resolver; the kit runs in watch mode (signing goes
-                // through the ERC-4337 pipeline, not the kit signer).
-                address = SmartAccountAddressResolver.provider?.evmAddress(account, blockchainType)
-                    ?: throw UnsupportedAccountException()
-            }
-
-            else -> throw UnsupportedAccountException()
-        }
+        // The address of an account that signs is the one of its stored public key, which is
+        // also the key the signer signs for: no secret is read to create the kit
+        val signingKey = accountType.evmSigningKey(chain.coinType)?.let { signingKeys.signingKey(account, it, blockchainType.uid) }
+        val address = signingKey?.let { Signer.address(it.publicKey) } ?: watchAddress(account, blockchainType)
 
         val evmKit = EthereumKit.getInstance(
             App.instance,
@@ -182,7 +165,20 @@ class EvmKitManager(
 
         evmKit.start()
 
-        return EvmKitWrapper(evmKit, blockchainType, signer, merkleTransactionAdapter)
+        return EvmKitWrapper(evmKit, blockchainType, signingKey, merkleTransactionAdapter)
+    }
+
+    /** The address of an account that has a kit without a signer. */
+    private fun watchAddress(account: Account, blockchainType: BlockchainType): Address = when (val accountType = account.type) {
+        is AccountType.EvmAddress -> Address(accountType.address)
+
+        // Smart-account: the address comes from the app's AA layer via the registered
+        // resolver; the kit runs in watch mode (signing goes through the ERC-4337 pipeline,
+        // not the kit signer).
+        is AccountType.Passkey -> SmartAccountAddressResolver.provider?.evmAddress(account, blockchainType)
+            ?: throw UnsupportedAccountException()
+
+        else -> throw UnsupportedAccountException()
     }
 
     @Synchronized
@@ -237,9 +233,13 @@ val RpcSource.uris: List<URI>
 class EvmKitWrapper(
     val evmKit: EthereumKit,
     val blockchainType: BlockchainType,
-    val signer: Signer?,
+    private val signingKey: SigningKey?,
     val merkleTransactionAdapter: MerkleTransactionAdapter?
 ) {
+
+    /** [purpose] is what the user is asked to approve. `null` when the account cannot sign. */
+    fun externalSigner(purpose: SigningContext.Purpose): ExternalSigner? =
+        signingKey?.let { ExternalSigner(evmKit.chain, EvmSignerAdapter(it, purpose)) }
 
     suspend fun send(
         transactionData: TransactionData,
@@ -248,11 +248,14 @@ class EvmKitWrapper(
         nonce: Long?,
         mevProtectionEnabled: Boolean
     ): FullTransaction = withContext(Dispatchers.IO) {
-        if (signer == null) throw Exception()
+        val signer = externalSigner(SigningContext.Purpose.Transaction) ?: throw SignerNotAvailable()
         if (mevProtectionEnabled && merkleTransactionAdapter == null) throw Exception()
 
         val rawTransaction = evmKit.rawTransaction(transactionData, gasPrice, gasLimit, nonce)
         val signature = signer.signature(rawTransaction)
+
+        // the signature may have waited for the user: a send cancelled meanwhile is not broadcast
+        ensureActive()
 
         if (mevProtectionEnabled && merkleTransactionAdapter != null) {
             merkleTransactionAdapter.send(rawTransaction, signature)
@@ -267,12 +270,14 @@ class EvmKitWrapper(
         gasLimit: Long,
         nonce: Long?,
     ): EvmKitManager.SignedTx = withContext(Dispatchers.IO) {
-        if (signer == null) throw IllegalStateException("Signer not available")
+        val signer = externalSigner(SigningContext.Purpose.Transaction) ?: throw SignerNotAvailable()
         val rawTransaction = evmKit.rawTransaction(transactionData, gasPrice, gasLimit, nonce)
         val signature = signer.signature(rawTransaction)
         val encoded = TransactionBuilder.encode(rawTransaction, signature, evmKit.chain.id)
         EvmKitManager.SignedTx(hex = encoded.toHexString(), txHash = CryptoUtils.sha3(encoded).toHexString())
     }
+
+    class SignerNotAvailable : IllegalStateException("Signer not available")
 }
 
 /**
@@ -310,7 +315,7 @@ object EvmKitManagerRegistry {
     @Synchronized
     private fun managers(blockchainType: BlockchainType): Pair<EvmKitManager, EvmAccountManager> =
         evmKitManagersMap.getOrPut(blockchainType) {
-            val evmKitManager = EvmKitManager(getChain(blockchainType), App.backgroundManager, App.evmSyncSourceManager)
+            val evmKitManager = EvmKitManager(getChain(blockchainType), App.backgroundManager, App.evmSyncSourceManager, App.accountSigningKeys)
             val evmAccountManager = evmAccountManagerFactory.evmAccountManager(blockchainType, evmKitManager)
             Pair(evmKitManager, evmAccountManager)
         }
