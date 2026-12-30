@@ -95,6 +95,9 @@ class SendTronFeeService(private val adapter: ISendTronAdapter, private val feeT
                             App.numberFormatter.formatNumberShort(fee.required.toBigDecimal(), 0)
                         energy = "$formattedEnergy Energy"
                     }
+
+                    // Has no line of its own in the breakdown: it is part of the total below
+                    is Fee.Memo -> Unit
                 }
             }
 
