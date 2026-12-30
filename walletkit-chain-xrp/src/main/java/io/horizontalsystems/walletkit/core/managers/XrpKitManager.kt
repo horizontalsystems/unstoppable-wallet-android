@@ -1,16 +1,22 @@
 package io.horizontalsystems.walletkit.core.managers
 
 import android.util.Log
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.xrpkit.XrpKit
-import io.horizontalsystems.xrpkit.XrpWallet
 import io.horizontalsystems.xrpkit.models.TrustLine
 import io.horizontalsystems.xrpkit.network.Network
+import io.horizontalsystems.xrpkit.transaction.ISigner
+import io.horizontalsystems.xrpkit.transaction.Signer
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.core.signing.AccountSigningKeys
+import io.horizontalsystems.walletkit.core.signing.SigningKey
+import io.horizontalsystems.walletkit.core.signing.XrpSignerAdapter
+import io.horizontalsystems.walletkit.core.signing.xrpSigningKey
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
 import kotlinx.coroutines.CancellationException
@@ -31,6 +37,7 @@ import kotlinx.coroutines.launch
 class XrpKitManager(
     private val backgroundManager: BackgroundManager,
     private val rpcSourceManager: XrpRpcSourceManager,
+    private val signingKeys: AccountSigningKeys,
 ) {
     private val scope = CoroutineScope(Dispatchers.Default)
     private var job: Job? = null
@@ -55,8 +62,9 @@ class XrpKitManager(
     var currentAccount: Account? = null
         private set
 
+    // The kit holds no key, so by itself it calls every account watch-only
     val statusInfo: Map<String, Any>?
-        get() = kitWrapper?.kit?.statusInfo()
+        get() = kitWrapper?.let { it.kit.statusInfo() + ("Watch Only" to (it.signer() == null)) }
 
     @Synchronized
     fun getKitWrapper(account: Account): XrpKitWrapper {
@@ -65,13 +73,7 @@ class XrpKitManager(
         }
 
         if (this.kitWrapper == null) {
-            val accountType = account.type
-            this.kitWrapper = when (accountType) {
-                is AccountType.Mnemonic,
-                is AccountType.XrpAddress -> createKitInstance(accountType, account)
-
-                else -> throw UnsupportedAccountException()
-            }
+            this.kitWrapper = createKitInstance(account)
             scope.launch {
                 start()
             }
@@ -83,15 +85,17 @@ class XrpKitManager(
         return this.kitWrapper!!
     }
 
-    private fun createKitInstance(accountType: AccountType, account: Account): XrpKitWrapper {
+    // The kit gets only the address: it holds no key, and each send is given a signer
+    private fun createKitInstance(account: Account): XrpKitWrapper {
+        val signingKey = signingKey(account)
         val kit = XrpKit.getInstance(
             App.instance,
-            accountType.toXrpWallet(),
+            address(account, signingKey),
             Network.MainNet,
             account.id,
             rpcUrls = rpcSourceManager.rpcUrls(),
         )
-        return XrpKitWrapper(kit)
+        return XrpKitWrapper(kit, signingKey)
     }
 
     @Synchronized
@@ -159,16 +163,25 @@ class XrpKitManager(
         }
     }
 
-    fun getAddress(accountType: AccountType): String {
-        return XrpKit.getAddress(accountType.toXrpWallet())
-    }
+    fun getAddress(account: Account): String = address(account, signingKey(account))
+
+    private fun signingKey(account: Account): SigningKey? =
+        account.type.xrpSigningKey()?.let { signingKeys.signingKey(account, it, BlockchainType.Xrp.uid) }
+
+    private fun address(account: Account, signingKey: SigningKey?): String =
+        (account.type as? AccountType.XrpAddress)?.address
+            ?: signingKey?.let { Signer.address(it.publicKey) }
+            ?: throw UnsupportedAccountException()
 
     companion object {
         private const val TAG = "XrpKitManager"
     }
 }
 
-class XrpKitWrapper(val kit: XrpKit) {
+class XrpKitWrapper(val kit: XrpKit, private val signingKey: SigningKey?) {
+    /** `null` when the account cannot sign. */
+    fun signer(): ISigner? = signingKey?.let { XrpSignerAdapter(it) }
+
     /**
      * Trust lines the kit had in storage when this wrapper was created, before the kit was
      * started: the baseline XrpAccountManager's restore-time auto-enable gate is keyed on.
@@ -180,12 +193,6 @@ fun XrpKit.SyncState.toAdapterState(): AdapterState = when (this) {
     is XrpKit.SyncState.NotSynced -> AdapterState.NotSynced(error)
     is XrpKit.SyncState.Synced -> AdapterState.Synced
     is XrpKit.SyncState.Syncing -> AdapterState.Syncing()
-}
-
-fun AccountType.toXrpWallet(): XrpWallet = when (this) {
-    is AccountType.Mnemonic -> XrpWallet.Seed(seed)
-    is AccountType.XrpAddress -> XrpWallet.WatchOnly(address)
-    else -> throw IllegalArgumentException("Account type ${this.javaClass.simpleName} can not be converted to XrpWallet")
 }
 
 val TokenType.XrpAsset.displayCode: String

@@ -93,6 +93,26 @@ class SigningKeyTest {
         assertEquals("9aa7f8356a9bf77f0b7ecddd596f1aec9cf1ba69d105f35fd3a5e162fa9b946e", publicKey(SigningFixture.nonStandardMnemonic))
     }
 
+    // The values are the ones XrpSignerAdapterTest and ThorchainSignerAdapterTest hold for the
+    // signers of the kits with the key of the seed: the same address, and the bytes the kits made.
+    @Test
+    fun compactSignaturesAreTheOnesTheXrpAndThorchainKitsMadeWithTheSeed() {
+        fun keyAndSignatures(type: AccountType, coinType: Int): String = runBlocking {
+            val path = listOf(KeyRef.hardened(44), KeyRef.hardened(coinType), KeyRef.hardened(0), 0, 0)
+            val account = SigningFixture.account(type)
+            val signingKey = Fixture(account).signingKeys.signingKey(account, KeyRef.derived(SigningCurve.Secp256k1, path), "chain")
+            val signatures = (0 until 16).map {
+                signingKey.sign(sha256(byteArrayOf(it.toByte())), SignatureScheme.EcdsaCompact, SigningContext.Purpose.Transaction)
+            }
+            sha256(signatures.fold(signingKey.publicKey, ByteArray::plus)).hex()
+        }
+
+        assertEquals("ac4504c059a0154c9ebe8c0a492e64c96924745e3e9bd57195d815372ec92d34", keyAndSignatures(SigningFixture.mnemonic, coinType = 144))
+        assertEquals("f5d16fd2e42acc9dd547fb7693661e7d5e37e2234bc2ee2ab3d02558b2de080c", keyAndSignatures(SigningFixture.nonStandardMnemonic, coinType = 144))
+        assertEquals("010029cadde916a1163d74365c68610a031f2b4701eb314daf77f9ba6d2baa18", keyAndSignatures(SigningFixture.mnemonic, coinType = 931))
+        assertEquals("28dc973bb7e74748b258db64bc0c4a3c0fb1ca4f9874d7dfc79f4f69f0adc6bf", keyAndSignatures(SigningFixture.nonStandardMnemonic, coinType = 931))
+    }
+
     @Test
     fun storedPublicKeyIsUsedWithoutReadingTheSecret() {
         val fixture = Fixture(mnemonicAccount)

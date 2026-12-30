@@ -87,7 +87,7 @@ class XrpTokenAdapter(
     override suspend fun getMinimumSendAmount(address: String): BigDecimal? = null
 
     override suspend fun send(amount: BigDecimal, address: String, destinationTag: Long?, memo: String?): String {
-        return kit.sendToken(currency, issuer, address, amount, destinationTag, memo).hash
+        return kit.sendToken(currency, issuer, address, amount, destinationTag, memo, signer()).hash
     }
 
     override fun validate(address: String) {
@@ -110,6 +110,6 @@ class XrpTokenAdapter(
     }
 
     override suspend fun activate() {
-        kit.setTrustLine(currency, issuer)
+        kit.setTrustLine(currency, issuer, signer = signer())
     }
 }

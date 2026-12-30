@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.core.adapters
 
 import io.horizontalsystems.xrpkit.XrpKit
+import io.horizontalsystems.xrpkit.transaction.ISigner
 import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.IBalanceAdapter
 import io.horizontalsystems.walletkit.core.IReceiveAdapter
@@ -10,7 +11,7 @@ import java.math.BigDecimal
 
 /** Shared kit access for the XRP and issued-token adapters of one account. */
 abstract class BaseXrpAdapter(
-    xrpKitWrapper: XrpKitWrapper,
+    private val xrpKitWrapper: XrpKitWrapper,
 ) : IAdapter, IBalanceAdapter, IReceiveAdapter, ISendXrpAdapter {
     val kit: XrpKit = xrpKitWrapper.kit
 
@@ -27,6 +28,9 @@ abstract class BaseXrpAdapter(
     override suspend fun requiresDestinationTag(address: String): Boolean {
         return kit.requiresDestinationTag(classicAddress(address))
     }
+
+    /** Asked for each send; it holds no key material. */
+    protected fun signer(): ISigner = xrpKitWrapper.signer() ?: throw XrpKit.WalletError.WatchOnly()
 
     protected fun classicAddress(address: String): String =
         XrpKit.decodeXAddress(address)?.first ?: address

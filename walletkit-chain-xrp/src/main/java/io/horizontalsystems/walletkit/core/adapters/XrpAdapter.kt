@@ -111,6 +111,6 @@ class XrpAdapter(
     }
 
     override suspend fun send(amount: BigDecimal, address: String, destinationTag: Long?, memo: String?): String {
-        return kit.sendXrp(address, amount, destinationTag, memo).hash
+        return kit.sendXrp(address, amount, destinationTag, memo, signer()).hash
     }
 }

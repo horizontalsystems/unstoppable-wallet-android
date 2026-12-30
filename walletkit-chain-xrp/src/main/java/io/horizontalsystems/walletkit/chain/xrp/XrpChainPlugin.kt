@@ -37,6 +37,8 @@ import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTran
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.core.managers.XrpRpcSourceManager
+import io.horizontalsystems.walletkit.core.signing.PublicKeyRequest
+import io.horizontalsystems.walletkit.core.signing.xrpSigningKey
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.modules.blockchainsettings.BlockchainSettingsModule
@@ -65,7 +67,7 @@ class XrpChainPlugin : ChainPlugin {
         XrpRpcSourceManager(App.blockchainSettingsStorage, App.marketKit)
     }
 
-    val kitManager by lazy { XrpKitManager(App.backgroundManager, rpcSourceManager) }
+    val kitManager by lazy { XrpKitManager(App.backgroundManager, rpcSourceManager, App.accountSigningKeys) }
 
     private val accountManager by lazy {
         XrpAccountManager(App.accountManager, App.walletManager, kitManager, App.tokenAutoEnableManager)
@@ -124,6 +126,9 @@ class XrpChainPlugin : ChainPlugin {
         return XrpTransactionsAdapter(wrapper, converter)
     }
 
+    override fun publicKeyRequests(account: Account): List<PublicKeyRequest> =
+        listOfNotNull(account.type.xrpSigningKey()).map { PublicKeyRequest(it, PublicKeyRequest.Kind.PublicKey) }
+
     override fun unlink(account: Account) {
         kitManager.unlink(account)
     }
@@ -158,7 +163,7 @@ class XrpChainPlugin : ChainPlugin {
     }
 
     override suspend fun swapDestinationAddress(account: Account): String =
-        kitManager.getAddress(account.type)
+        withContext(Dispatchers.IO) { kitManager.getAddress(account) }
 
     override fun sendTransactionService(token: Token): AbstractSendTransactionService =
         SendTransactionServiceXrp(token)
