@@ -5,6 +5,7 @@ import io.horizontalsystems.nearkit.models.NearAmount
 import io.horizontalsystems.nearkit.crypto.AccountId
 import io.horizontalsystems.nearkit.transaction.FeeCalculator
 import io.horizontalsystems.nearkit.transaction.Action
+import io.horizontalsystems.nearkit.transaction.ISigner
 import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.IBalanceAdapter
 import io.horizontalsystems.walletkit.core.IReceiveAdapter
@@ -27,6 +28,9 @@ abstract class BaseNearAdapter(
 
     override val pendingTransactionHashes: Set<String>
         get() = kit.getPendingTransactions().mapTo(mutableSetOf()) { it.hash }
+
+    /** Asked for each send; it holds no key material. */
+    protected fun signer(): ISigner = kitWrapper.signer() ?: throw NearKit.WalletError.WatchOnly()
 
     override fun validate(address: String) {
         NearKit.validateAccountId(address)

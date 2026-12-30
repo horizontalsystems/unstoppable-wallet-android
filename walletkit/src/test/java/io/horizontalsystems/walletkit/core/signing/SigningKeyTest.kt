@@ -78,6 +78,21 @@ class SigningKeyTest {
         assertEquals("f7139a2b3d4bda8de2b3d1498eafb7c265448fc51b60067ff92e2dc1ef6051de", keyAndSignatures(SigningFixture.nonStandardMnemonic))
     }
 
+    // The values are the ones NearSignerAdapterTest holds for the keys the NEAR kit derives from
+    // the seed. The first is the implicit account of the words in the vectors of near-api-js.
+    @Test
+    fun nearKeyIsTheOneTheNearKitDerivesFromTheSeed() {
+        val near = KeyRef.derived(SigningCurve.Ed25519, listOf(44, 397, 0).map { KeyRef.hardened(it) })
+
+        fun publicKey(type: AccountType): String {
+            val account = SigningFixture.account(type)
+            return Fixture(account).signingKeys.signingKey(account, near, "near-protocol").publicKey.hex()
+        }
+
+        assertEquals("5510e2b44cae6eb807e3e0e45d579dda058c274abcba15e5cb84636f5d1ee412", publicKey(SigningFixture.mnemonic))
+        assertEquals("9aa7f8356a9bf77f0b7ecddd596f1aec9cf1ba69d105f35fd3a5e162fa9b946e", publicKey(SigningFixture.nonStandardMnemonic))
+    }
+
     @Test
     fun storedPublicKeyIsUsedWithoutReadingTheSecret() {
         val fixture = Fixture(mnemonicAccount)

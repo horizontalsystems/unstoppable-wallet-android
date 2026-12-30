@@ -272,7 +272,6 @@
     <ID>CyclomaticComplexMethod:SectorsSelectorPage.kt:@Composable fun SectorsSelectorScreen</ID>
     <ID>CyclomaticComplexMethod:SendBtcSettingsPage.kt:SendBtcSettingsPage$@Composable override fun GetContent</ID>
     <ID>CyclomaticComplexMethod:SendFormViewModel.kt:SendFormViewModel$private fun step: SendStep</ID>
-    <ID>CyclomaticComplexMethod:SendTransactionServiceNear.kt:SendTransactionServiceNear$override suspend fun sendTransaction: SendTransactionResult</ID>
     <ID>CyclomaticComplexMethod:SendV2Screen.kt:@Composable private fun ColumnScope.SendFormTab</ID>
     <ID>CyclomaticComplexMethod:SolanaTransactionConverter.kt:SolanaTransactionConverter$suspend fun transactionRecord: SolanaTransactionRecord</ID>
     <ID>CyclomaticComplexMethod:SplitSwapRecipientsPage.kt:@Composable private fun SplitSwapRecipientsScreen</ID>
@@ -1824,7 +1823,6 @@
     <ID>TooManyFunctions:SendFormViewModel.kt:SendFormViewModel : ViewModelUiState</ID>
     <ID>TooManyFunctions:SendTransactionServiceBtc.kt:SendTransactionServiceBtc : AbstractSendTransactionServiceISignOnlySendTransactionService</ID>
     <ID>TooManyFunctions:SendTransactionServiceEvm.kt:SendTransactionServiceEvm : AbstractSendTransactionService</ID>
-    <ID>TooManyFunctions:SendTransactionServiceNear.kt:SendTransactionServiceNear : AbstractSendTransactionService</ID>
     <ID>TooManyFunctions:SendV2ConfirmViewModel.kt:SendV2ConfirmViewModel : ViewModelUiState</ID>
     <ID>TooManyFunctions:SolanaChainPlugin.kt:SolanaChainPlugin : ChainPlugin</ID>
     <ID>TooManyFunctions:StellarChainPlugin.kt:StellarChainPlugin : ChainPlugin</ID>

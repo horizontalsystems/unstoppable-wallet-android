@@ -87,7 +87,7 @@ class NearTokenAdapter(
 
     override suspend fun send(amount: BigDecimal, address: String, memo: String?, estimate: NearSendEstimate): String {
         require(estimate is FtSendEstimate) { "Not a token transfer estimate" }
-        return kit.sendFt(contractId, address, toUnits(amount), memo, estimate = estimate.kitEstimate).hash
+        return kit.sendFt(contractId, address, toUnits(amount), memo, estimate = estimate.kitEstimate, signer = signer()).hash
     }
 
     private fun toUnits(amount: BigDecimal) = amount.movePointRight(decimals).toBigIntegerExact()

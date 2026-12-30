@@ -21,6 +21,8 @@ import io.horizontalsystems.walletkit.core.factories.NearTransactionConverter
 import io.horizontalsystems.walletkit.core.managers.NearAccountManager
 import io.horizontalsystems.walletkit.core.managers.NearKitManager
 import io.horizontalsystems.walletkit.core.managers.NearRpcSourceManager
+import io.horizontalsystems.walletkit.core.signing.PublicKeyRequest
+import io.horizontalsystems.walletkit.core.signing.nearSigningKey
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.modules.blockchainsettings.BlockchainSettingsModule
@@ -58,7 +60,9 @@ class NearChainPlugin : ChainPlugin {
         NearRpcSourceManager(App.blockchainSettingsStorage, App.marketKit)
     }
 
-    val kitManager by lazy { NearKitManager(App.backgroundManager, rpcSourceManager, App.restoreSettingsManager) }
+    val kitManager by lazy {
+        NearKitManager(App.backgroundManager, rpcSourceManager, App.restoreSettingsManager, App.accountSigningKeys)
+    }
 
     private val accountManager by lazy {
         NearAccountManager(App.accountManager, App.walletManager, kitManager, App.tokenAutoEnableManager, App.coinManager)
@@ -99,6 +103,9 @@ class NearChainPlugin : ChainPlugin {
         val converter = NearTransactionConverter(source, wrapper.kit, App.coinManager, baseToken)
         return NearTransactionsAdapter(wrapper, converter)
     }
+
+    override fun publicKeyRequests(account: Account): List<PublicKeyRequest> =
+        listOfNotNull(account.type.nearSigningKey()).map { PublicKeyRequest(it, PublicKeyRequest.Kind.PublicKey) }
 
     override fun unlink(account: Account) {
         kitManager.unlink(account)

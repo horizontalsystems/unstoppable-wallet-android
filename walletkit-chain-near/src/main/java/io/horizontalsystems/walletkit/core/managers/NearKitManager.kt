@@ -5,11 +5,18 @@ import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.nearkit.NearKit
 import io.horizontalsystems.nearkit.NearWallet
 import io.horizontalsystems.nearkit.network.Network
+import io.horizontalsystems.nearkit.transaction.ISigner
+import io.horizontalsystems.nearkit.transaction.Signer
 import io.horizontalsystems.walletkit.core.AdapterState
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.core.signing.AccountSigningKeys
+import io.horizontalsystems.walletkit.core.signing.NearSignerAdapter
+import io.horizontalsystems.walletkit.core.signing.SigningContext
+import io.horizontalsystems.walletkit.core.signing.SigningKey
+import io.horizontalsystems.walletkit.core.signing.nearSigningKey
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
 import kotlinx.coroutines.CancellationException
@@ -31,6 +38,7 @@ class NearKitManager(
     private val backgroundManager: BackgroundManager,
     private val rpcSourceManager: NearRpcSourceManager,
     private val restoreSettingsManager: RestoreSettingsManager,
+    private val signingKeys: AccountSigningKeys,
 ) {
     private val scope = CoroutineScope(Dispatchers.Default)
     private var job: Job? = null
@@ -54,45 +62,47 @@ class NearKitManager(
     private var useCount = 0
     var currentAccount: Account? = null
         private set
-    private var currentWallet: NearWallet? = null
+    private var currentNearAccountId: String? = null
 
     val statusInfo: Map<String, Any>?
         get() = kitWrapper?.kit?.statusInfo()
 
     @Synchronized
     fun getKitWrapper(account: Account): NearKitWrapper {
-        val nearWallet = nearWallet(account)
+        val nearAccountId = chosenNearAccountId(account)
 
         // The chosen NEAR account is a restore setting, not part of Account, so a change of it
         // alone must also replace the kit.
-        if (this.kitWrapper != null && (currentAccount != account || currentWallet != nearWallet)) {
+        if (this.kitWrapper != null && (currentAccount != account || currentNearAccountId != nearAccountId)) {
             stop()
         }
 
         if (this.kitWrapper == null) {
-            this.kitWrapper = createKitInstance(nearWallet, account)
+            this.kitWrapper = createKitInstance(account, nearAccountId)
             scope.launch {
                 start()
             }
             useCount = 0
             currentAccount = account
-            currentWallet = nearWallet
+            currentNearAccountId = nearAccountId
         }
 
         useCount++
         return this.kitWrapper!!
     }
 
-    private fun createKitInstance(nearWallet: NearWallet, account: Account): NearKitWrapper {
+    // The kit gets only the account id: it holds no key, and each send is given a signer
+    private fun createKitInstance(account: Account, nearAccountId: String?): NearKitWrapper {
+        val signingKey = signingKey(account)
         val kit = NearKit.getInstance(
             App.instance,
-            nearWallet,
+            nearWallet(account, nearAccountId) { signingKey },
             Network.MainNet,
             account.id,
             rpcUrls = rpcSourceManager.rpcUrls(),
             fastNearApiKey = App.appConfigProvider.fastNearApiKey,
         )
-        return NearKitWrapper(kit)
+        return NearKitWrapper(kit, signingKey)
     }
 
     @Synchronized
@@ -118,7 +128,7 @@ class NearKitManager(
         sourceJob?.cancel()
         kitWrapper = null
         currentAccount = null
-        currentWallet = null
+        currentNearAccountId = null
     }
 
     private fun start() {
@@ -160,16 +170,31 @@ class NearKitManager(
         }
     }
 
-    fun getAddress(account: Account): String =
-        NearKit.accountId(nearWallet(account))
+    fun getAddress(account: Account): String {
+        val nearAccountId = chosenNearAccountId(account)
+        return NearKit.accountId(nearWallet(account, nearAccountId) { signingKey(account) })
+    }
 
-    private fun nearWallet(account: Account): NearWallet {
+    private fun signingKey(account: Account): SigningKey? =
+        account.type.nearSigningKey()?.let { signingKeys.signingKey(account, it, BlockchainType.Near.uid) }
+
+    /** The named account the user chose for the key, `null` for its implicit account. */
+    private fun chosenNearAccountId(account: Account): String? {
         val accountType = account.type
         if (accountType !is AccountType.Mnemonic && accountType !is AccountType.NearAddress) {
             throw UnsupportedAccountException()
         }
-        val nearAccountId = restoreSettingsManager.settings(account, BlockchainType.Near).nearAccountId
-        return accountType.toNearWallet(nearAccountId)
+        return restoreSettingsManager.settings(account, BlockchainType.Near).nearAccountId
+    }
+
+    // The key is asked for only where the address is made from it
+    private fun nearWallet(account: Account, nearAccountId: String?, signingKey: () -> SigningKey?): NearWallet {
+        val watchedAddress = (account.type as? AccountType.NearAddress)?.address
+        val accountId = watchedAddress
+            ?: nearAccountId
+            ?: signingKey()?.let { Signer.address(it.publicKey) }
+            ?: throw UnsupportedAccountException()
+        return NearWallet.WatchOnly(accountId)
     }
 
     companion object {
@@ -177,9 +202,13 @@ class NearKitManager(
     }
 }
 
-class NearKitWrapper(val kit: NearKit) {
+class NearKitWrapper(val kit: NearKit, private val signingKey: SigningKey?) {
     /** Token contracts of the enabled NEP-141 wallets; their balances are read from the contracts every sync. */
     private val watchedTokens = mutableSetOf<String>()
+
+    /** [purpose] is what the user is asked to approve. `null` when the account cannot sign. */
+    fun signer(purpose: SigningContext.Purpose = SigningContext.Purpose.Transaction): ISigner? =
+        signingKey?.let { NearSignerAdapter(it, purpose) }
 
     @Synchronized
     fun watchToken(contractId: String) {
@@ -196,14 +225,4 @@ fun NearKit.SyncState.toAdapterState(): AdapterState = when (this) {
     is NearKit.SyncState.NotSynced -> AdapterState.NotSynced(error)
     is NearKit.SyncState.Synced -> AdapterState.Synced
     is NearKit.SyncState.Syncing -> AdapterState.Syncing()
-}
-
-/**
- * Mnemonic accounts use the key at m/44'/397'/0', as MyNearWallet and Trust Wallet do, on [nearAccountId]
- * when the user chose a named account it controls, else on the key's implicit account.
- */
-fun AccountType.toNearWallet(nearAccountId: String? = null): NearWallet = when (this) {
-    is AccountType.Mnemonic -> NearWallet.Seed(seed, nearAccountId)
-    is AccountType.NearAddress -> NearWallet.WatchOnly(address)
-    else -> throw IllegalArgumentException("Account type ${this.javaClass.simpleName} can not be converted to NearWallet")
 }
