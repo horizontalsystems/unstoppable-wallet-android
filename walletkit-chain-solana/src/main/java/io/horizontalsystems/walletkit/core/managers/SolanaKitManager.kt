@@ -4,9 +4,16 @@ import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.core.signing.AccountSigningKeys
+import io.horizontalsystems.walletkit.core.signing.SigningContext
+import io.horizontalsystems.walletkit.core.signing.SigningKey
+import io.horizontalsystems.walletkit.core.signing.SolanaSignerAdapter
+import io.horizontalsystems.walletkit.core.signing.solanaSigningKey
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
+import io.horizontalsystems.solanakit.ISigner
 import io.horizontalsystems.solanakit.Signer
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.solanakit.SolanaKit
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -22,7 +29,8 @@ import timber.log.Timber
 class SolanaKitManager(
     private val rpcSourceManager: SolanaRpcSourceManager,
     private val walletManager: SolanaWalletManager,
-    private val backgroundManager: BackgroundManager
+    private val backgroundManager: BackgroundManager,
+    private val signingKeys: AccountSigningKeys,
 ) {
 
     private val coroutineScope = CoroutineScope(Dispatchers.Default)
@@ -64,7 +72,7 @@ class SolanaKitManager(
             val accountType = account.type
             this.solanaKitWrapper = when (accountType) {
                 is AccountType.Mnemonic -> {
-                    createKitInstanceFromMnemonic(accountType, account)
+                    createSigningKitInstance(account)
                 }
 
                 is AccountType.SolanaAddress -> {
@@ -83,22 +91,20 @@ class SolanaKitManager(
         return this.solanaKitWrapper!!
     }
 
-    private fun createKitInstanceFromMnemonic(
-        accountType: AccountType.Mnemonic,
-        account: Account
-    ): SolanaKitWrapper {
-        val seed = accountType.seed
-        val address = Signer.address(seed)
-        val signer = Signer.getInstance(seed)
+    // The address is the one of the stored public key, which is also the key the signer signs
+    // for: no secret is read to create the kit
+    private fun createSigningKitInstance(account: Account): SolanaKitWrapper {
+        val key = account.type.solanaSigningKey() ?: throw UnsupportedAccountException()
+        val signingKey = signingKeys.signingKey(account, key, BlockchainType.Solana.uid)
 
         val kit = SolanaKit.getInstance(
             application = App.instance,
-            addressString = address,
+            addressString = Signer.addressFromPublicKey(signingKey.publicKey),
             rpcSource = rpcSourceManager.rpcSource,
             walletId = account.id,
         )
 
-        return SolanaKitWrapper(kit, signer)
+        return SolanaKitWrapper(kit, signingKey)
     }
 
     private fun createKitInstanceFromAddress(
@@ -193,4 +199,8 @@ class SolanaKitManager(
 
 }
 
-class SolanaKitWrapper(val solanaKit: SolanaKit, val signer: Signer?)
+class SolanaKitWrapper(val solanaKit: SolanaKit, private val signingKey: SigningKey?) {
+    /** [purpose] is what the user is asked to approve. `null` when the account cannot sign. */
+    fun signer(purpose: SigningContext.Purpose = SigningContext.Purpose.Transaction): ISigner? =
+        signingKey?.let { SolanaSignerAdapter(it, purpose) }
+}

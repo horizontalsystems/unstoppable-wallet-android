@@ -18,6 +18,8 @@ import io.horizontalsystems.walletkit.core.managers.SolanaRpcSourceManager
 import io.horizontalsystems.walletkit.core.managers.SolanaWalletManager
 import io.horizontalsystems.walletkit.core.stats.StatEvent
 import io.horizontalsystems.walletkit.core.stats.StatPage
+import io.horizontalsystems.walletkit.core.signing.PublicKeyRequest
+import io.horizontalsystems.walletkit.core.signing.solanaSigningKey
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.addtoken.AddSolanaTokenBlockchainService
@@ -69,6 +71,7 @@ class SolanaChainPlugin(
             rpcSourceManager,
             SolanaWalletManager(App.walletManager, App.accountManager, App.marketKit, App.tokenAutoEnableManager),
             App.backgroundManager,
+            App.accountSigningKeys,
         )
     }
 
@@ -86,6 +89,9 @@ class SolanaChainPlugin(
 
         return SolanaTransactionsAdapter(solanaKitWrapper, converter)
     }
+
+    override fun publicKeyRequests(account: Account): List<PublicKeyRequest> =
+        listOfNotNull(account.type.solanaSigningKey()).map { PublicKeyRequest(it, PublicKeyRequest.Kind.PublicKey) }
 
     override fun unlink(account: Account) {
         kitManager.unlink(account)

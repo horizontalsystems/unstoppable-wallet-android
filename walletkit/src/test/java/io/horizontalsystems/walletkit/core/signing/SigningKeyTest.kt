@@ -59,6 +59,25 @@ class SigningKeyTest {
         assertEquals(rawKeySignatures, signatures(tronKeyAccount, CoreKeyRefs.secp256k1AccountKey))
     }
 
+    // The values are the ones SolanaSignerAdapterTest holds for the kit's signer of the seed
+    // the app handed to it: the same address, and the bytes the kit made.
+    @Test
+    fun ed25519KeyAndSignaturesAreTheOnesTheSolanaKitMadeWithTheSeed() {
+        val solana = KeyRef.derived(SigningCurve.Ed25519, listOf(44, 501, 0, 0).map { KeyRef.hardened(it) })
+
+        fun keyAndSignatures(type: AccountType): String = runBlocking {
+            val account = SigningFixture.account(type)
+            val signingKey = Fixture(account).signingKeys.signingKey(account, solana, "solana")
+            val signatures = (0 until 16).map {
+                signingKey.sign(ByteArray(it * 7 + 1) { _ -> it.toByte() }, SignatureScheme.Ed25519, SigningContext.Purpose.Transaction)
+            }
+            sha256(signatures.fold(signingKey.publicKey, ByteArray::plus)).hex()
+        }
+
+        assertEquals("83015a7ccf6602fb66e9575dc84a58976419b430f5db5693855c101181d98ce3", keyAndSignatures(SigningFixture.mnemonic))
+        assertEquals("f7139a2b3d4bda8de2b3d1498eafb7c265448fc51b60067ff92e2dc1ef6051de", keyAndSignatures(SigningFixture.nonStandardMnemonic))
+    }
+
     @Test
     fun storedPublicKeyIsUsedWithoutReadingTheSecret() {
         val fixture = Fixture(mnemonicAccount)

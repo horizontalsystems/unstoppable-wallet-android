@@ -6,7 +6,7 @@ import io.horizontalsystems.walletkit.core.IReceiveAdapter
 import io.horizontalsystems.walletkit.core.ISendSolanaAdapter
 import io.horizontalsystems.walletkit.core.managers.SolanaKitWrapper
 import io.horizontalsystems.walletkit.entities.transactionrecords.solana.SolanaTransactionRecord
-import io.horizontalsystems.solanakit.Signer
+import io.horizontalsystems.solanakit.ISigner
 import io.horizontalsystems.solanakit.models.FullTransaction
 import java.math.BigDecimal
 
@@ -16,7 +16,7 @@ abstract class BaseSolanaAdapter(
 ) : IAdapter, IBalanceAdapter, IReceiveAdapter, ISendSolanaAdapter {
 
     val solanaKit = solanaKitWrapper.solanaKit
-    protected val signer: Signer? = solanaKitWrapper.signer
+    protected val signer: ISigner? = solanaKitWrapper.signer()
 
     override val debugInfo: String
         get() = solanaKit.debugInfo()

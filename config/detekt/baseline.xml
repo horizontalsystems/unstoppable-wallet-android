@@ -427,7 +427,6 @@
     <ID>LongMethod:BalanceCard2.kt:@Composable fun BalanceCardInner2</ID>
     <ID>LongMethod:BalanceForAccount.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun BalanceForAccount</ID>
     <ID>LongMethod:BalanceItems.kt:@Composable fun BalanceItems</ID>
-    <ID>LongMethod:BalanceViewItemFactory.kt:BalanceViewItemFactory$fun viewItem: BalanceViewItem</ID>
     <ID>LongMethod:BaseCurrencySettingsPage.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun BaseCurrencyScreen</ID>
     <ID>LongMethod:BitcoinBaseAdapter.kt:BitcoinBaseAdapter$fun transactionRecord: BitcoinTransactionRecord</ID>
     <ID>LongMethod:BlockchainsSelectorPage.kt:@Composable private fun FilterByBlockchainsScreen</ID>
@@ -906,7 +905,6 @@
     <ID>ModifierMissing:SharedComponents.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ConfirmCopyBottomSheet</ID>
     <ID>ModifierMissing:SharedComposables.kt:@Composable fun ButtonsGroupWithShade</ID>
     <ID>ModifierMissing:SharedComposables.kt:@Composable fun Cautions</ID>
-    <ID>ModifierMissing:SharedComposables.kt:@Composable fun NumberInputWithButtons</ID>
     <ID>ModifierMissing:SharedSendComponents.kt:@Composable fun UtxoSwitch</ID>
     <ID>ModifierMissing:SharedTransactionViews.kt:@Composable fun Amount</ID>
     <ID>ModifierMissing:SharedTransactionViews.kt:@Composable fun AmountWithTitle</ID>
@@ -1488,7 +1486,6 @@
     <ID>ThrowsCount:RestorePrivateKeyViewModel.kt:RestorePrivateKeyViewModel$@Throws(Exception::class) private fun accountTypes: List&lt;AccountType&gt;</ID>
     <ID>ThrowsCount:SendTransactionServiceNear.kt:SendTransactionServiceNear$override suspend fun sendTransaction: SendTransactionResult</ID>
     <ID>ThrowsCount:SendTransactionServiceTron.kt:SendTransactionServiceTron$override suspend fun sendTransaction: SendTransactionResult</ID>
-    <ID>ThrowsCount:SwapConfirmViewModel.kt:SwapConfirmViewModel$private suspend fun sendServiceFor: AbstractSendTransactionService</ID>
     <ID>ThrowsCount:ThorChainDepositRoute.kt:ThorChainDepositRoute$fun requireEvmCalldata</ID>
     <ID>ThrowsCount:ThorChainDepositRoute.kt:ThorChainDepositRoute$fun settlementTransfer: SettlementTransfer</ID>
     <ID>ThrowsCount:ThorChainDepositRoute.kt:ThorChainDepositRoute$fun shieldedMemoDeposit: ShieldedMemoDeposit</ID>
@@ -1500,9 +1497,7 @@
     <ID>ThrowsCount:USwapProvider.kt:USwapProvider$private fun getSendTransactionData: SendTransactionData</ID>
     <ID>ThrowsCount:USwapProvider.kt:USwapProvider$private suspend fun commitSplit: SwapCommitment</ID>
     <ID>ThrowsCount:USwapProvider.kt:USwapProvider$suspend fun commitPreview: UnstoppableAPI.Response.Commit</ID>
-    <ID>ThrowsCount:WCHandlerSolana.kt:WCHandlerSolana$private fun signer: Signer</ID>
     <ID>ThrowsCount:WCManager.kt:WCManager$fun validate</ID>
-    <ID>ThrowsCount:WCRequestEvmViewModel.kt:WCRequestEvmViewModel$suspend fun allow</ID>
     <ID>ThrowsCount:XrpAddressValidator.kt:XrpAddressValidator$override suspend fun validate</ID>
     <ID>ThrowsCount:ZcashAdapter.kt:ZcashAdapter$private suspend fun send: List&lt;String&gt;</ID>
     <ID>ThrowsCount:ZcashAddressValidator.kt:ZcashAddressValidator$override suspend fun validate</ID>
@@ -1855,7 +1850,6 @@
     <ID>TooManyFunctions:TransactionsService.kt:TransactionsService : Clearable</ID>
     <ID>TooManyFunctions:TransactionsViewModel.kt:TransactionsViewModel : ViewModelUiState</ID>
     <ID>TooManyFunctions:TronChainPlugin.kt:TronChainPlugin : ChainPlugin</ID>
-    <ID>TooManyFunctions:TronKitManager.kt:TronKitManager</ID>
     <ID>TooManyFunctions:USwapProvider.kt:USwapProvider : ISplitSwapProvider</ID>
     <ID>TooManyFunctions:UnstoppableAPI.kt:UnstoppableAPI</ID>
     <ID>TooManyFunctions:WCDelegate.kt:WCDelegate : DAppServiceCallback</ID>
@@ -2026,7 +2020,6 @@
     <ID>ViewModelInjection:PublicKeysPage.kt:val viewModel = viewModel&lt;PublicKeysViewModel&gt;(factory = PublicKeysModule.Factory(account))</ID>
     <ID>ViewModelInjection:ReceiveActivatableTokenScreen.kt:val viewModel = viewModel&lt;ReceiveActivatableTokenViewModel&gt;(factory = ReceiveActivatableTokenViewModel.Factory(wallet))</ID>
     <ID>ViewModelInjection:ReceiveMoneroScreen.kt:val addressViewModel = viewModel&lt;ReceiveMoneroAddressViewModel&gt;(factory = ReceiveMoneroAddressViewModel.Factory(wallet))</ID>
-    <ID>ViewModelInjection:ReceivePage.kt:val addressViewModel = viewModel&lt;ReceiveAddressViewModel&gt;(factory = ReceiveModule.Factory(wallet, isTransparentAddress))</ID>
     <ID>ViewModelInjection:ReceiveTokenSelectScreen.kt:val viewModel = viewModel&lt;ReceiveTokenSelectViewModel&gt;( factory = ReceiveTokenSelectViewModel.Factory(activeAccount) )</ID>
     <ID>ViewModelInjection:RecoveryPhrasePage.kt:val viewModel = viewModel&lt;RecoveryPhraseViewModel&gt;(factory = RecoveryPhraseModule.Factory(account))</ID>
     <ID>ViewModelInjection:RestoreBlockchains.kt:val blockchainTokensViewModel: BlockchainTokensViewModel = viewModel(factory = factory)</ID>

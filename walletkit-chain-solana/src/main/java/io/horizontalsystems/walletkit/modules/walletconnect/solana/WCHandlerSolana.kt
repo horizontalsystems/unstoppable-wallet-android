@@ -9,7 +9,8 @@ import io.horizontalsystems.walletkit.modules.walletconnect.handler.MethodData
 import io.horizontalsystems.walletkit.modules.walletconnect.handler.UnsupportedMethodException
 import io.horizontalsystems.walletkit.modules.walletconnect.request.AbstractWCAction
 import io.horizontalsystems.dapp.core.HSDAppRequest
-import io.horizontalsystems.solanakit.Signer
+import io.horizontalsystems.walletkit.core.signing.SigningContext
+import io.horizontalsystems.solanakit.ISigner
 
 class WCHandlerSolana(private val solanaKitManager: SolanaKitManager) : IWCHandler {
     override val chainNamespace = WCSolanaHelper.chainNamespace
@@ -22,7 +23,7 @@ class WCHandlerSolana(private val solanaKitManager: SolanaKitManager) : IWCHandl
         return when (request.method) {
             "solana_signMessage" -> WCActionSolanaSignMessage(
                 request.params,
-                signer(),
+                signer(SigningContext.Purpose.Message),
                 expectedPubkey = activeSolanaAddress(),
             )
 
@@ -55,10 +56,11 @@ class WCHandlerSolana(private val solanaKitManager: SolanaKitManager) : IWCHandl
     // throw UnsupportedAccountException. Guard the type up front so we neither spin up the kit for a
     // non-signing account nor leak that exception; a NoSignerException here is caught by
     // WCManager.getActionForRequest and surfaced as an error screen.
-    private fun signer(): Signer {
-        val account = App.accountManager.activeAccount ?: throw WCSolanaHelper.NoSignerException()
-        if (account.type !is AccountType.Mnemonic) throw WCSolanaHelper.NoSignerException()
-        return solanaKitManager.getSolanaKitWrapper(account).signer ?: throw WCSolanaHelper.NoSignerException()
+    private fun signer(purpose: SigningContext.Purpose = SigningContext.Purpose.Transaction): ISigner {
+        val account = App.accountManager.activeAccount?.takeIf { it.type is AccountType.Mnemonic }
+
+        return account?.let { solanaKitManager.getSolanaKitWrapper(it).signer(purpose) }
+            ?: throw WCSolanaHelper.NoSignerException()
     }
 
     // Base58 address of the active account, so solana_signMessage can reject a request whose

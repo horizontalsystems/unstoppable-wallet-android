@@ -10,7 +10,8 @@ import io.horizontalsystems.walletkit.modules.sendevmtransaction.ViewItem
 import io.horizontalsystems.walletkit.modules.walletconnect.request.AbstractWCAction
 import io.horizontalsystems.walletkit.modules.walletconnect.request.WCActionState
 import io.horizontalsystems.walletkit.ui.compose.TranslatableString
-import io.horizontalsystems.solanakit.Signer
+import io.horizontalsystems.solanakit.ISigner
+import io.horizontalsystems.solanakit.SolanaKit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -22,17 +23,17 @@ import java.nio.charset.StandardCharsets
 // Response: { signature: <base58> }.
 //
 // SECURITY: `solana_signMessage` and `solana_signTransaction` are the SAME ed25519 operation over
-// raw bytes — Signer.signMessage does account.sign(bytes), Signer.signTransaction does
-// account.sign(message.serialize()) — with no domain separation. So a signature over an
+// raw bytes — one signs the bytes as given, the other the serialized transaction message — with
+// no domain separation. So a signature over an
 // attacker-chosen "message" that happens to BE a serialized Solana transaction message is a valid
 // transaction signature the dApp can broadcast, draining the wallet. The sign screen would only
 // show that payload as text, hiding the real recipient, amount and fee. To close this oracle we
-// refuse any payload the signer flags as a serialized transaction message
-// (Signer.isTransactionMessage) and any payload whose `pubkey` names an account other than the
+// refuse any payload the kit flags as a serialized transaction message
+// (SolanaKit.isTransactionMessage) and any payload whose `pubkey` names an account other than the
 // active wallet. Genuine off-chain messages are unaffected.
 class WCActionSolanaSignMessage(
     private val paramsJsonStr: String,
-    private val signer: Signer,
+    private val signer: ISigner,
     // Base58 address of the active (signing) wallet, used to reject requests whose `pubkey` names a
     // different account. Null when it can't be resolved; a request that DOES supply a `pubkey` is
     // then failed closed (refused), since we can't verify it matches this wallet.
@@ -65,10 +66,10 @@ class WCActionSolanaSignMessage(
 
     // Non-null string resource when the request MUST be refused. Computed once so createState()
     // (disable approve + explain) and performAction() (hard gate) can never disagree. The
-    // transaction-message check lives in the signer (which owns the sol4k codec it signs with), so
+    // transaction-message check lives in the kit (which owns the sol4k codec it signs with), so
     // detection matches the exact bytes that would be signed.
     private val rejectionReasonRes: Int? = when {
-        signer.isTransactionMessage(messageBytes) -> R.string.WalletConnect_Solana_SignMessage_LooksLikeTransaction
+        SolanaKit.isTransactionMessage(messageBytes) -> R.string.WalletConnect_Solana_SignMessage_LooksLikeTransaction
         pubkeyMismatch() -> R.string.WalletConnect_Solana_SignMessage_ForeignPubkey
         else -> null
     }
@@ -97,7 +98,7 @@ class WCActionSolanaSignMessage(
 
         // Signing is a cryptographic operation; run it off the caller's dispatcher (approve() uses
         // Dispatchers.Default) on Dispatchers.IO per the crypto-on-IO coding guideline.
-        val signature = withContext(Dispatchers.IO) { signer.signMessage(messageBytes) }
+        val signature = withContext(Dispatchers.IO) { SolanaKit.signMessage(messageBytes, signer) }
         return gson.toJson(mapOf("signature" to WCSolanaHelper.base58Encode(signature)))
     }
 
