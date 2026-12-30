@@ -35,5 +35,6 @@ dependencies {
     api(libs.kit.thorchain)
 
     testImplementation(libs.junit)
+    testImplementation(libs.secp256k1.jni.jvm)
 }
 

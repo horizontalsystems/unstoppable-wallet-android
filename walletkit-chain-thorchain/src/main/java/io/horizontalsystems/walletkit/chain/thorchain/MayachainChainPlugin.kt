@@ -12,6 +12,8 @@ import io.horizontalsystems.walletkit.core.adapters.ThorchainTransactionsAdapter
 import io.horizontalsystems.walletkit.core.chain.ChainPlugin
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.managers.ThorchainAccountManager
+import io.horizontalsystems.walletkit.core.signing.PublicKeyRequest
+import io.horizontalsystems.walletkit.core.signing.thorchainSigningKey
 import io.horizontalsystems.walletkit.core.managers.ThorchainKitManager
 import io.horizontalsystems.walletkit.core.managers.ThorchainRpcSourceManager
 import io.horizontalsystems.walletkit.entities.Account
@@ -31,7 +33,9 @@ import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.thorchainkit.ThorchainKit
 import io.horizontalsystems.thorchainkit.network.Network
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.withContext
 
 class MayachainChainPlugin : ChainPlugin {
 
@@ -59,7 +63,13 @@ class MayachainChainPlugin : ChainPlugin {
     }
 
     val kitManager by lazy {
-        ThorchainKitManager(App.backgroundManager, rpcSourceManager, Network.MayaMainnet)
+        ThorchainKitManager(
+            App.backgroundManager,
+            rpcSourceManager,
+            Network.MayaMainnet,
+            BlockchainType.Mayachain,
+            App.accountSigningKeys,
+        )
     }
 
     private val accountManager by lazy {
@@ -105,6 +115,10 @@ class MayachainChainPlugin : ChainPlugin {
         return ThorchainTransactionsAdapter(thorchainKitWrapper, transactionConverter)
     }
 
+    // One key serves THORChain and Maya
+    override fun publicKeyRequests(account: Account): List<PublicKeyRequest> =
+        listOfNotNull(account.type.thorchainSigningKey()).map { PublicKeyRequest(it, PublicKeyRequest.Kind.PublicKey) }
+
     override fun unlink(account: Account) {
         kitManager.unlink(account)
     }
@@ -115,6 +129,9 @@ class MayachainChainPlugin : ChainPlugin {
     override suspend fun refreshKit() {
         kitManager.thorchainKitWrapper?.thorchainKit?.refresh()
     }
+
+    override suspend fun swapDestinationAddress(account: Account): String =
+        withContext(Dispatchers.IO) { kitManager.getAddress(account) }
 
     override fun sendTransactionService(token: Token): AbstractSendTransactionService {
         val adapter = App.adapterManager.getAdapterForToken<ThorchainAdapter>(token)

@@ -6,12 +6,18 @@ import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.core.signing.AccountSigningKeys
+import io.horizontalsystems.walletkit.core.signing.SigningKey
+import io.horizontalsystems.walletkit.core.signing.ThorchainSignerAdapter
+import io.horizontalsystems.walletkit.core.signing.thorchainSigningKey
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.thorchainkit.ThorchainKit
 import io.horizontalsystems.thorchainkit.models.Address
 import io.horizontalsystems.thorchainkit.network.Network
+import io.horizontalsystems.thorchainkit.transaction.ISigner
 import io.horizontalsystems.thorchainkit.transaction.Signer
+import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +37,8 @@ class ThorchainKitManager(
     // The kit is unified: Network.Mainnet drives THORChain (RUNE), Network.MayaMainnet drives
     // Maya (CACAO). App.kt creates one manager instance per chain, so each keeps its own kit.
     private val network: Network,
+    private val blockchainType: BlockchainType,
+    private val signingKeys: AccountSigningKeys,
 ) {
     private val scope = CoroutineScope(Dispatchers.Default)
     private var job: Job? = null
@@ -66,7 +74,7 @@ class ThorchainKitManager(
         }
 
         if (this.thorchainKitWrapper == null) {
-            this.thorchainKitWrapper = createKitInstance(kitAddress(account.type), account)
+            this.thorchainKitWrapper = createKitInstance(account)
             start()
             useCount = 0
             currentAccount = account
@@ -76,33 +84,37 @@ class ThorchainKitManager(
         return this.thorchainKitWrapper!!
     }
 
-    private fun createKitInstance(address: Address, account: Account): ThorchainKitWrapper {
+    // The kit gets only the address: it holds no key, and each send is given a signer
+    private fun createKitInstance(account: Account): ThorchainKitWrapper {
+        val signingKey = signingKey(account)
         // User-selected thornode provider first, then the others as failover. Overrides the
         // kit's built-in Network defaults; every URL ends in "/" as Retrofit requires.
         val thornodeUrls = rpcSourceManager.thornodeUrls()
         val kit = ThorchainKit.getInstance(
             App.instance,
-            address,
+            address(account, signingKey),
             network,
             account.id,
             thornodeUrls = thornodeUrls,
         )
 
-        return ThorchainKitWrapper(kit)
+        return ThorchainKitWrapper(kit, signingKey)
     }
 
-    fun getSigner(accountType: AccountType): Signer = when (accountType) {
-        is AccountType.Mnemonic -> Signer.getInstance(accountType.seed, network)
-        else -> throw UnsupportedAccountException()
-    }
+    fun getAddress(account: Account): String = address(account, signingKey(account)).toString()
 
-    fun getAddress(accountType: AccountType): String = kitAddress(accountType).toString()
+    private fun signingKey(account: Account): SigningKey? =
+        account.type.thorchainSigningKey()?.let { signingKeys.signingKey(account, it, blockchainType.uid) }
 
-    private fun kitAddress(accountType: AccountType): Address = when {
-        accountType is AccountType.Mnemonic -> ThorchainKit.getAddress(accountType.seed, network)
-        accountType is AccountType.ThorchainAddress && network == Network.Mainnet -> Address.fromString(accountType.address, network)
-        accountType is AccountType.MayachainAddress && network == Network.MayaMainnet -> Address.fromString(accountType.address, network)
-        else -> throw UnsupportedAccountException()
+    // A watched address belongs to one of the two networks
+    private fun address(account: Account, signingKey: SigningKey?): Address {
+        val accountType = account.type
+        return when {
+            signingKey != null -> Signer.address(signingKey.publicKey, network)
+            accountType is AccountType.ThorchainAddress && network == Network.Mainnet -> Address.fromString(accountType.address, network)
+            accountType is AccountType.MayachainAddress && network == Network.MayaMainnet -> Address.fromString(accountType.address, network)
+            else -> throw UnsupportedAccountException()
+        }
     }
 
     @Synchronized
@@ -168,7 +180,10 @@ class ThorchainKitManager(
     }
 }
 
-class ThorchainKitWrapper(val thorchainKit: ThorchainKit)
+class ThorchainKitWrapper(val thorchainKit: ThorchainKit, private val signingKey: SigningKey?) {
+    /** `null` when the account cannot sign. */
+    fun signer(): ISigner? = signingKey?.let { ThorchainSignerAdapter(it) }
+}
 
 fun ThorchainKit.SyncState.toAdapterState(): AdapterState = when (this) {
     is ThorchainKit.SyncState.NotSynced -> AdapterState.NotSynced(error)

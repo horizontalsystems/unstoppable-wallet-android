@@ -82,7 +82,7 @@ feeRateKit = "e8fd6a9"
 marketKit = "3b12d2e"
 solanaKit = "69fc32e"
 tronKit = "92c41a4"
-thorchainKit = "165fcb0"
+thorchainKit = "8c3caad"
 zcashSdk = "9.0.0-20261218.175159-1"
 
 # Binance
@@ -302,6 +302,8 @@ androidx-compose-runtime = { module = "androidx.compose.runtime:runtime", versio
 
 # Testing
 junit = { module = "junit:junit", version.ref = "junit" }
+# The JNI library of thorchain-kit for unit tests on the JVM; keep it at the version of the kit
+secp256k1-jni-jvm = { module = "fr.acinq.secp256k1:secp256k1-kmp-jni-jvm", version = "0.23.0" }
 classgraph = { module = "io.github.classgraph:classgraph", version.ref = "classgraph" }
 junit-ext = { module = "androidx.test.ext:junit", version.ref = "junitExt" }
 arch-core-testing = { module = "androidx.arch.core:core-testing", version.ref = "archCoreTesting" }

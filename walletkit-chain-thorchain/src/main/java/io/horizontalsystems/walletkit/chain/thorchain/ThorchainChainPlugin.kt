@@ -14,6 +14,8 @@ import io.horizontalsystems.walletkit.core.adapters.ThorchainTransactionsAdapter
 import io.horizontalsystems.walletkit.core.chain.ChainPlugin
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.managers.ThorchainAccountManager
+import io.horizontalsystems.walletkit.core.signing.PublicKeyRequest
+import io.horizontalsystems.walletkit.core.signing.thorchainSigningKey
 import io.horizontalsystems.walletkit.core.managers.ThorchainKitManager
 import io.horizontalsystems.walletkit.core.managers.ThorchainRpcSourceManager
 import io.horizontalsystems.walletkit.core.stats.StatEvent
@@ -70,7 +72,13 @@ class ThorchainChainPlugin : ChainPlugin {
     }
 
     val kitManager by lazy {
-        ThorchainKitManager(App.backgroundManager, rpcSourceManager, Network.Mainnet)
+        ThorchainKitManager(
+            App.backgroundManager,
+            rpcSourceManager,
+            Network.Mainnet,
+            BlockchainType.Thorchain,
+            App.accountSigningKeys,
+        )
     }
 
     private val accountManager by lazy {
@@ -118,6 +126,10 @@ class ThorchainChainPlugin : ChainPlugin {
         return ThorchainTransactionsAdapter(thorchainKitWrapper, transactionConverter)
     }
 
+    // One key serves THORChain and Maya
+    override fun publicKeyRequests(account: Account): List<PublicKeyRequest> =
+        listOfNotNull(account.type.thorchainSigningKey()).map { PublicKeyRequest(it, PublicKeyRequest.Kind.PublicKey) }
+
     override fun unlink(account: Account) {
         kitManager.unlink(account)
     }
@@ -152,7 +164,7 @@ class ThorchainChainPlugin : ChainPlugin {
     override fun backupSyncSourceName(): String = rpcSourceManager.rpcSource.name
 
     override suspend fun swapDestinationAddress(account: Account): String =
-        withContext(Dispatchers.IO) { kitManager.getAddress(account.type) }
+        withContext(Dispatchers.IO) { kitManager.getAddress(account) }
 
     override fun sendTransactionService(token: Token): AbstractSendTransactionService {
         val adapter = App.adapterManager.getAdapterForToken<ThorchainAdapter>(token)

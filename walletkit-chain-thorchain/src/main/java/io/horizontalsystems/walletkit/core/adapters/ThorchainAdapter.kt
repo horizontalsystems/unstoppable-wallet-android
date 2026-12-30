@@ -13,13 +13,12 @@ import io.horizontalsystems.walletkit.core.managers.ThorchainKitWrapper
 import io.horizontalsystems.walletkit.core.managers.toAdapterState
 import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainBondAmounts
 import io.horizontalsystems.walletkit.modules.thorchainbond.ThorchainUnsettledBonds
-import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.thorchainkit.models.Address
 import io.horizontalsystems.thorchainkit.models.Asset
 import io.horizontalsystems.thorchainkit.models.NodeStatus
-import io.horizontalsystems.thorchainkit.transaction.Signer
+import io.horizontalsystems.thorchainkit.transaction.ISigner
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
@@ -31,8 +30,8 @@ import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
 class ThorchainAdapter(
-    thorchainKitWrapper: ThorchainKitWrapper,
-    private val wallet: Wallet,
+    private val thorchainKitWrapper: ThorchainKitWrapper,
+    wallet: Wallet,
 ) : IAdapter, IBalanceAdapter, IReceiveAdapter, ISendThorchainAdapter, IThorchainBondAdapter {
 
     private val thorchainKit = thorchainKitWrapper.thorchainKit
@@ -44,12 +43,8 @@ class ThorchainAdapter(
         else -> throw IllegalStateException("Unsupported token type: $tokenType")
     }
 
-    private val signer: Signer by lazy {
-        when (val accountType = wallet.account.type) {
-            is AccountType.Mnemonic -> Signer.getInstance(accountType.seed, thorchainKit.network)
-            else -> throw UnsupportedAccountException()
-        }
-    }
+    /** Asked for each send; it holds no key material. */
+    private fun signer(): ISigner = thorchainKitWrapper.signer() ?: throw UnsupportedAccountException()
 
     // replay = 1, unlike the other adapters: the balance screen (re)subscribes to these
     // flows asynchronously, after the item list is built. The kit's state burst on
@@ -148,7 +143,7 @@ class ThorchainAdapter(
             amount = amount.movePointRight(thorchainKit.decimals).toBigInteger(),
             denom = denom,
             memo = memo,
-            signer = signer
+            signer = signer()
         )
     }
 
@@ -195,7 +190,7 @@ class ThorchainAdapter(
         return thorchainKit.bond(
             nodeAddress = Address.fromString(nodeAddress, thorchainKit.network),
             amount = ThorchainBondAmounts.baseUnits(amount, thorchainKit.decimals),
-            signer = signer
+            signer = signer()
         )
     }
 
@@ -204,7 +199,7 @@ class ThorchainAdapter(
         return thorchainKit.unbond(
             nodeAddress = Address.fromString(nodeAddress, thorchainKit.network),
             amount = ThorchainBondAmounts.baseUnits(amount, thorchainKit.decimals),
-            signer = signer
+            signer = signer()
         )
     }
 
@@ -238,7 +233,7 @@ class ThorchainAdapter(
             asset = Asset.fromString(asset),
             amount = amount.movePointRight(thorchainKit.decimals).toBigInteger(),
             memo = memo,
-            signer = signer
+            signer = signer()
         )
     }
 }
