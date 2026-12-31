@@ -171,11 +171,11 @@ object OcpProofService {
     }
 
     /**
-     * For a signed transaction. OkHttp does not repeat a request whose connection broke: the
-     * caller has to know that an attempt may have been taken, and repeats it itself.
+     * For a signed transaction. OkHttp does not repeat its requests: the caller has to know
+     * that an attempt may have been taken, and repeats it itself.
      */
     fun submissionService(baseUrl: String): OcpProofApi {
-        return APIClient.retrofit(baseUrl, timeout = 30, retryOnConnectionFailure = false)
+        return APIClient.retrofit(baseUrl, timeout = 30, repeatsRequests = false)
             .create(OcpProofApi::class.java)
     }
 

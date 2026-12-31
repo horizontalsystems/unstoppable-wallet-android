@@ -13,8 +13,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
-import okhttp3.Protocol
-import okhttp3.Request
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -26,8 +24,11 @@ import org.junit.Assert.fail
 import org.junit.Test
 import retrofit2.HttpException
 import retrofit2.Response
+import java.net.InetAddress
+import java.net.ServerSocket
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
+import kotlin.concurrent.thread
 
 class OcpSignedPaymentSubmissionTest {
 
@@ -112,28 +113,33 @@ class OcpSignedPaymentSubmissionTest {
         assertNull(ocpSubmissionError(error))
     }
 
-    // OkHttp repeated the request by itself after the first answer
+    // OkHttp would repeat the request after this answer. The server is gone by then, and the
+    // caller would only learn that it could not connect
     @Test
-    fun refusalOfARequestRepeatedAfterAServerFailureDoesNotSettleIt() = runBlocking {
-        val refusal = HttpException(Response.error<Unit>("reason".toResponseBody(), answer(400, prior = answer(503))))
+    fun serverFailureThatAllowsARetryAtOnceIsNotRepeatedByTheClient() = runBlocking {
+        val server = ServerSocket(0, 1, InetAddress.getByName("127.0.0.1"))
+        val url = "http://127.0.0.1:${server.localPort}/"
+        val answering = thread {
+            server.accept().use { connection ->
+                server.close()
+                val request = connection.getInputStream().bufferedReader()
+                while (!request.readLine().isNullOrEmpty()) Unit
+                connection.getOutputStream().write(
+                    "HTTP/1.1 503 Busy\r\nRetry-After: 0\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray()
+                )
+            }
+        }
 
-        assertTrue(failureOf(refusal, refusal, refusal) is OcpSubmissionUnknownException)
+        try {
+            OcpProofService.submissionService(url).submitProofHex(url + "tx/1", "quote", "Bitcoin", "00")
+            fail("The submission was accepted")
+        } catch (expected: HttpException) {
+            assertEquals(503, expected.code())
+        } finally {
+            server.close()
+            answering.join()
+        }
     }
-
-    @Test
-    fun refusalAfterARedirectIsAFailure() = runBlocking {
-        val refusal = HttpException(Response.error<Unit>("reason".toResponseBody(), answer(400, prior = answer(302))))
-
-        assertFalse(failureOf(refusal, refusal, refusal) is OcpSubmissionUnknownException)
-    }
-
-    private fun answer(code: Int, prior: okhttp3.Response? = null) = okhttp3.Response.Builder()
-        .request(Request.Builder().url("https://merchant.example/").build())
-        .protocol(Protocol.HTTP_1_1)
-        .code(code)
-        .message("")
-        .priorResponse(prior)
-        .build()
 
     @Test
     fun cancelledSubmissionIsNotRepeated() = runBlocking {

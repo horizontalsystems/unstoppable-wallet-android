@@ -160,17 +160,28 @@ object APIClient {
         gsonBuilder.create()
     }
 
+    /**
+     * With [repeatsRequests] off every call is at most one request to the server, redirects
+     * aside, and ends with what became of it.
+     */
     fun retrofit(
         apiURL: String,
         timeout: Long = 60,
         headers: Map<String, String> = emptyMap(),
-        retryOnConnectionFailure: Boolean = true,
+        repeatsRequests: Boolean = true,
     ): Retrofit {
 
         val httpClient = okHttpClient.newBuilder()
             .connectTimeout(timeout, TimeUnit.SECONDS)
             .readTimeout(timeout, TimeUnit.SECONDS)
-            .retryOnConnectionFailure(retryOnConnectionFailure)
+            .retryOnConnectionFailure(repeatsRequests)
+
+        if (!repeatsRequests) {
+            // OkHttp repeats a request after a 503 with "Retry-After: 0", whatever is set above
+            httpClient.addNetworkInterceptor { chain ->
+                chain.proceed(chain.request()).newBuilder().removeHeader("Retry-After").build()
+            }
+        }
 
         if (headers.isNotEmpty()) {
             httpClient.addInterceptor { chain ->
