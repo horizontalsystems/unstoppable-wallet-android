@@ -10,6 +10,8 @@ import io.horizontalsystems.walletkit.entities.AddressUri
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenType
 import java.net.URI
+import java.nio.ByteBuffer
+import java.util.Base64
 
 
 class AddressUriParser(private val blockchainType: BlockchainType?, private val tokenType: TokenType?) : IAddressParser {
@@ -98,8 +100,58 @@ class AddressUriParser(private val blockchainType: BlockchainType?, private val 
         // conversion to a readable amount happens where the token is known
         for (parameter in parameters) {
             val (key, value) = parameter
-            AddressUri.Field.entries.firstOrNull { it.value == key }?.let { field ->
+            // `memo` is read for zcash only, below, where it is decoded
+            AddressUri.Field.entries.firstOrNull { it.value == key && it != AddressUri.Field.Memo }?.let { field ->
                 parsedUri.parameters[field] = value
+            }
+        }
+
+        if (scheme == "zcash") {
+            // ZIP-321: a payment parameter is `key=value`. One that cannot be read is not skipped,
+            // so a padded memo (`memo=YQ==`) is refused rather than silently lost. An unknown
+            // optional parameter may come without a value, and empty components are skipped.
+            // A parameter may occur only once: with `amount=1&amount=100` the wallet cannot
+            // know which amount was meant.
+            // `schemeSpecificPart` is already percent-decoded, so `amount=1%30` would read as 10.
+            // ZIP-321 allows percent-encoding only in `qchar` values (label, message, unknown
+            // parameters), never in names, addresses, amounts or memos: check the raw text.
+            val rawQuery = uri.rawSchemeSpecificPart.substringAfter('?', "")
+            for (component in rawQuery.split("&")) {
+                val key = component.substringBefore('=')
+                if ('%' in key) return AddressUriResult.WrongUri
+                if ('%' in component.substringAfter('=', "") && key in zip321NonQcharKeys) {
+                    return AddressUriResult.WrongUri
+                }
+            }
+            val seenKeys = mutableSetOf<String>()
+            for (component in query.split("&")) {
+                if (component.isEmpty()) continue
+                val parts = component.split("=")
+                if (parts.size > 2) return AddressUriResult.WrongUri
+                if (parts.size == 1 && isZip321PaymentKey(parts[0])) return AddressUriResult.WrongUri
+                if (!seenKeys.add(parts[0])) return AddressUriResult.WrongUri
+            }
+            // ZIP-321: a request with a `req-` parameter the wallet does not know is invalid
+            if (parameters.keys.any { it.startsWith("req-") }) return AddressUriResult.WrongUri
+            // Only single-payment requests are supported. Paying one of several payments
+            // would send less than was asked for.
+            if (parameters.keys.any { zip321IndexRegex.containsMatchIn(it) }) return AddressUriResult.WrongUri
+
+            val queryAddress = parameters["address"]
+            if (queryAddress != null) {
+                if (rawPath.isNotEmpty()) return AddressUriResult.WrongUri
+                rawPath = queryAddress
+            }
+            // A payment request without a recipient cannot be paid
+            if (rawPath.isEmpty()) return AddressUriResult.WrongUri
+
+            parameters["memo"]?.let { encoded ->
+                // A memo can only be sent to a shielded address
+                if (rawPath.startsWith("t")) return AddressUriResult.WrongUri
+                // A memo that cannot be read is refused rather than dropped: the payment
+                // would otherwise go out without the reference the recipient asked for
+                val memo = decodeZcashMemo(encoded) ?: return AddressUriResult.WrongUri
+                parsedUri.parameters[AddressUri.Field.Memo] = memo
             }
         }
 
@@ -138,9 +190,28 @@ class AddressUriParser(private val blockchainType: BlockchainType?, private val 
         return AddressUriResult.Uri(parsedUri)
     }
 
+    private fun isZip321PaymentKey(key: String): Boolean {
+        val base = key.substringBefore('.')
+        return base in zip321PaymentKeys || base.startsWith("req-")
+    }
+
     private fun isEvmAddress(address: String): Boolean {
         return evmAddressRegex.matches(address)
     }
+
+    // ZIP-321 memo: base64url (RFC 4648 §5) without padding, at most 512 bytes, read as UTF-8 text
+    private val zip321NonQcharKeys = setOf("address", "amount", "memo")
+
+    private fun decodeZcashMemo(encoded: String): String? =
+        encoded.takeIf { base64UrlRegex.matches(it) }
+            ?.let { runCatching { Base64.getUrlDecoder().decode(it) }.getOrNull() }
+            ?.takeIf { it.size <= ZCASH_MEMO_MAX_BYTES }
+            ?.let { bytes ->
+                // a strict decoder fails on bytes that are not UTF-8 instead of replacing them
+                runCatching { Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)) }.getOrNull()
+            }
+            ?.toString()
+            ?.trimEnd('\u0000')
 
     private fun parseQueryParameters(query: String?): Map<String, String> {
         val parameters = mutableMapOf<String, String>()
@@ -181,6 +252,10 @@ class AddressUriParser(private val blockchainType: BlockchainType?, private val 
 
     companion object {
         private val evmAddressRegex = Regex("^0x[0-9a-fA-F]{40}$")
+        private val base64UrlRegex = Regex("^[A-Za-z0-9_-]*$")
+        private val zip321IndexRegex = Regex("\\.[0-9]+$")
+        private val zip321PaymentKeys = setOf("address", "amount", "memo", "label", "message")
+        private const val ZCASH_MEMO_MAX_BYTES = 512
 
         fun hasUriPrefix(text: String): Boolean {
             return text.split(":").size > 1
