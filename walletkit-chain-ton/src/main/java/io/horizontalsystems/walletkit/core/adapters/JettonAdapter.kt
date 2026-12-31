@@ -69,13 +69,15 @@ class JettonAdapter(
         get() = balance
 
     override suspend fun send(amount: BigDecimal, address: FriendlyAddress, memo: String?) {
-        tonKit.send(
-            jettonBalance?.walletAddress!!,
-            address,
-            amount.movePointRight(decimals).toBigInteger(),
-            memo,
-            signer()
-        )
+        signAndBroadcastTon(signer()) { signer ->
+            tonKit.send(
+                jettonBalance?.walletAddress!!,
+                address,
+                amount.movePointRight(decimals).toBigInteger(),
+                memo,
+                signer
+            )
+        }
     }
 
     override suspend fun estimateFee(

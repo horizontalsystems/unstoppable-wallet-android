@@ -36,7 +36,7 @@ abstract class BaseTonAdapter(
 
     final override suspend fun sign(request: SendRequestEntity) = tonKit.sign(request, signer())
 
-    final override suspend fun send(boc: String) = tonKit.send(boc)
+    final override suspend fun send(boc: String) = broadcastTon { tonKit.send(boc) }
 
     final override suspend fun estimateFee(boc: String): BigDecimal {
         val estimateFee = tonKit.estimateFee(boc)

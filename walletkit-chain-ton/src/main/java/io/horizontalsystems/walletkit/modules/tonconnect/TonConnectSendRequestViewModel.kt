@@ -12,6 +12,7 @@ import io.horizontalsystems.walletkit.core.chain.ChainRegistry
 import io.horizontalsystems.walletkit.core.IAccountManager
 import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.adapters.TonTransactionRecord
+import io.horizontalsystems.walletkit.core.adapters.isTonSendOutcomeUnknown
 import io.horizontalsystems.walletkit.core.managers.TonConnectManager
 import io.horizontalsystems.walletkit.core.managers.TonKitWrapper
 import io.horizontalsystems.walletkit.core.meta

@@ -18,9 +18,11 @@ import io.horizontalsystems.walletkit.core.ITransactionsAdapter
 import io.horizontalsystems.walletkit.core.adapters.JettonAdapter
 import io.horizontalsystems.walletkit.core.adapters.TonAdapter
 import io.horizontalsystems.walletkit.core.adapters.TonTransactionConverter
+import io.horizontalsystems.walletkit.core.adapters.TonSendUnknownException
 import io.horizontalsystems.walletkit.core.adapters.TonTransactionsAdapter
 import io.horizontalsystems.walletkit.core.chain.ChainPlugin
 import io.horizontalsystems.walletkit.core.chain.ChainRegistry
+import io.horizontalsystems.walletkit.core.chain.NodeError
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.managers.TonAccountManager
 import io.horizontalsystems.walletkit.core.managers.TonConnectManager
@@ -57,6 +59,11 @@ import java.util.UUID
 class TonChainPlugin(
     private val appName: String = "unstoppable",
 ) : ChainPlugin {
+
+    // A broadcast whose answer was lost. The TON API names no transaction for it, so the screen
+    // has none to look for and leaves the user to check the history
+    override fun classifyNodeError(error: Throwable): NodeError? =
+        if (error is TonSendUnknownException) NodeError(preBroadcast = false) else null
 
     override fun sendTransactionData(
         token: Token,
