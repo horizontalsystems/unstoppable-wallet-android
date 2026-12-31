@@ -22,8 +22,8 @@ import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.tonkit.models.Event
 import io.horizontalsystems.tonkit.models.SignTransaction
 import io.horizontalsystems.tonkit.signer.ISigner
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -43,12 +43,14 @@ class TonConnectSendRequestViewModel(
     private var signer: ISigner? = null
     private var tonKitWrapper: TonKitWrapper? = null
     private var tonEvent: Event? = null
+    private var confirmation: TonConnectSendConfirmation? = null
 
     override fun createState() = TonConnectSendRequestUiState(
         tonTransactionRecord = tonTransactionRecord,
         error = error,
-        confirmEnabled = sendRequestEntity != null && signer != null,
-        rejectEnabled = sendRequestEntity != null
+        confirmEnabled = sendRequestEntity != null && signer != null && confirmation == null,
+        rejectEnabled = sendRequestEntity != null && confirmation == null,
+        confirmation = confirmation,
     )
 
     init {
@@ -234,11 +236,28 @@ class TonConnectSendRequestViewModel(
         return sendRequestEntity.validUntil < System.currentTimeMillis() / 1000
     }
 
-    /** Throws when the request could not be signed or sent, so that the screen reports it. */
-    suspend fun confirm() {
+    /** The outcome is kept in the state: the user may open another page and return before it is known. */
+    fun confirm() {
         val sendRequestEntity = sendRequestEntity ?: return
-        val signer = signer ?: return
+        val signer = signer?.takeIf { confirmation == null } ?: return
 
+        confirmation = TonConnectSendConfirmation.Sending
+        emitState()
+
+        viewModelScope.launch(Dispatchers.Default) {
+            // NonCancellable: closing the page after the broadcast would leave the dApp without
+            // an answer, and it could ask to send again
+            confirmation = withContext(NonCancellable) {
+                runCatching { signAndSend(sendRequestEntity, signer) }.fold(
+                    onSuccess = { TonConnectSendConfirmation.Sent },
+                    onFailure = { TonConnectSendConfirmation.Failed(it) },
+                )
+            }
+            emitState()
+        }
+    }
+
+    private suspend fun signAndSend(sendRequestEntity: SendRequestEntity, signer: ISigner) {
         if (requestExpired(sendRequestEntity)) {
             viewModelScope.launch(Dispatchers.Default) {
                 responseBadRequest(sendRequestEntity)
@@ -246,18 +265,14 @@ class TonConnectSendRequestViewModel(
             throw IllegalArgumentException("Field validUntil has expired")
         }
 
-        withContext(Dispatchers.Default) {
-            val boc = transactionSigner.sign(sendRequestEntity, signer)
+        val boc = transactionSigner.sign(sendRequestEntity, signer)
 
-            tonKitWrapper?.tonKit?.send(boc)
-            try {
-                tonConnectKit.approve(sendRequestEntity, boc)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                // The transaction is sent: reported as a failure, it would be sent again
-                Timber.e(e, "TonConnect approval did not reach the dApp")
-            }
+        tonKitWrapper?.tonKit?.send(boc)
+        try {
+            tonConnectKit.approve(sendRequestEntity, boc)
+        } catch (e: Exception) {
+            // The transaction is sent: reported as a failure, it would be sent again
+            Timber.e(e, "TonConnect approval did not reach the dApp")
         }
     }
 
@@ -278,9 +293,16 @@ sealed class TonConnectSendRequestError : Error() {
     class Other(override val message: String) : TonConnectSendRequestError()
 }
 
+sealed interface TonConnectSendConfirmation {
+    data object Sending : TonConnectSendConfirmation
+    data object Sent : TonConnectSendConfirmation
+    data class Failed(val error: Throwable) : TonConnectSendConfirmation
+}
+
 data class TonConnectSendRequestUiState(
     val tonTransactionRecord: TonTransactionRecord?,
     val error: TonConnectSendRequestError?,
     val confirmEnabled: Boolean,
     val rejectEnabled: Boolean,
+    val confirmation: TonConnectSendConfirmation?,
 )

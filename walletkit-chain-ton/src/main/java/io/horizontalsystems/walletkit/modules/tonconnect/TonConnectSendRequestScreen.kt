@@ -7,10 +7,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
@@ -43,8 +43,8 @@ import io.horizontalsystems.walletkit.ui.compose.components.TextImportantError
 import io.horizontalsystems.walletkit.ui.compose.components.VSpacer
 import io.horizontalsystems.walletkit.ui.compose.components.cell.SectionUniversalLawrence
 import io.horizontalsystems.marketkit.models.BlockchainType
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 @Composable
 fun TonConnectSendRequestScreen(navigation: HSNavigation) {
@@ -63,13 +63,12 @@ fun TonConnectSendRequestScreen(navigation: HSNavigation) {
 
     val uiState = viewModel.uiState
 
+    ConfirmationEffect(uiState.confirmation, logger, navigation)
+
     ConfirmTransactionScreen(
         onClickBack = navigation::removeLastOrNull,
         onClickFeeSettings = null,
         buttonsSlot = {
-            val coroutineScope = rememberCoroutineScope()
-            val view = LocalView.current
-
             if (uiState.error != null) {
                 HSButton(
                     variant = ButtonVariant.Secondary,
@@ -91,28 +90,8 @@ fun TonConnectSendRequestScreen(navigation: HSNavigation) {
                         if (!buttonEnabled) return@authorizedAction
                         buttonEnabled = false
 
-                        coroutineScope.launch {
-                            HudHelper.showInProcessMessage(
-                                view,
-                                R.string.Send_Sending,
-                                SnackbarDuration.INDEFINITE
-                            )
-
-                            try {
-                                logger.info("click confirm button")
-                                viewModel.confirm()
-                                logger.info("success")
-
-                                HudHelper.showSuccessMessage(view, R.string.Hud_Text_Done)
-                                delay(1200)
-                            } catch (t: Throwable) {
-                                logger.warning("failed", t)
-                                HudHelper.showErrorMessage(view, t.message ?: t.javaClass.simpleName)
-                            }
-
-                            buttonEnabled = true
-                            navigation.removeLastOrNull()
-                        }
+                        logger.info("click confirm button")
+                        viewModel.confirm()
                     }
                 )
                 VSpacer(16.dp)
@@ -163,6 +142,49 @@ fun TonConnectSendRequestScreen(navigation: HSNavigation) {
                         navigation = navigation
                     )
                 }
+            }
+        }
+    }
+}
+
+/** Reports the confirmation and closes the page once it is over, also when the user returns to it later. */
+@Composable
+private fun ConfirmationEffect(
+    confirmation: TonConnectSendConfirmation?,
+    logger: AppLogger,
+    navigation: HSNavigation,
+) {
+    val view = LocalView.current
+
+    LaunchedEffect(confirmation) {
+        when (confirmation) {
+            null -> Unit
+
+            TonConnectSendConfirmation.Sending -> {
+                val snackbar = HudHelper.showInProcessMessage(
+                    view,
+                    R.string.Send_Sending,
+                    SnackbarDuration.INDEFINITE
+                )
+                try {
+                    awaitCancellation()
+                } finally {
+                    snackbar?.dismiss()
+                }
+            }
+
+            TonConnectSendConfirmation.Sent -> {
+                logger.info("success")
+                HudHelper.showSuccessMessage(view, R.string.Hud_Text_Done)
+                delay(1200)
+                navigation.removeLastOrNull()
+            }
+
+            is TonConnectSendConfirmation.Failed -> {
+                val error = confirmation.error
+                logger.warning("failed", error)
+                HudHelper.showErrorMessage(view, error.message ?: error.javaClass.simpleName)
+                navigation.removeLastOrNull()
             }
         }
     }
