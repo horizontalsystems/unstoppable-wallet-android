@@ -35,6 +35,13 @@ class TonSendOutcomeTest {
         assertTrue(isTonSendOutcomeUnknown(ServerException("Server error : 504", 504)))
     }
 
+    // The kit reads the body of a successful answer, and throws these when it is not the JSON it expects
+    @Test
+    fun anAcceptedBroadcastWithAnUnreadableAnswer_isUnknown() {
+        assertTrue(isTonSendOutcomeUnknown(UnsupportedOperationException("only supports JSON body")))
+        assertTrue(isTonSendOutcomeUnknown(RuntimeException("Expected a Unit but was a String")))
+    }
+
     @Test
     fun aRefusal_isAFailure() {
         assertFalse(isTonSendOutcomeUnknown(ClientException("Client error : 400", 400)))
@@ -46,6 +53,7 @@ class TonSendOutcomeTest {
         assertFalse(isTonSendOutcomeUnknown(UnknownHostException("no network")))
         assertFalse(isTonSendOutcomeUnknown(ConnectException("refused")))
         assertFalse(isTonSendOutcomeUnknown(TonKit.WalletError.WatchOnly))
+        assertFalse(isTonSendOutcomeUnknown(TonKit.SignError.SignerMismatch))
     }
 
     @Test

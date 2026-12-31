@@ -1,30 +1,29 @@
 package io.horizontalsystems.walletkit.core.adapters
 
+import io.horizontalsystems.tonkit.core.TonKit
 import io.horizontalsystems.tonkit.signer.ISigner
 import io.tonapi.infrastructure.ClientException
-import io.tonapi.infrastructure.ServerException
-import java.io.IOException
 import java.net.ConnectException
 import java.net.HttpURLConnection
 import java.net.UnknownHostException
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * True when a broadcast that threw [error] may still have been accepted: the answer was lost, or
- * came from a server that failed after it took the message (checklist TX-4). A refusal, such as
- * a rate limit, and a request that never left the phone are failures.
+ * True when a signed message whose broadcast threw [error] may still have been accepted: the
+ * answer was lost or could not be read, or the server failed after it took the message
+ * (checklist TX-4). Only a refusal, such as a rate limit, and a message that never left the
+ * phone are failures; whatever else comes after the signature leaves the question open.
  *
  * The HTTP client sends the message again by itself when a connection breaks, and throws the
  * last failure with the earlier ones suppressed in it. One lost answer among them is enough.
  */
 internal fun isTonSendOutcomeUnknown(error: Throwable): Boolean =
-    isAnswerLost(error) || error.suppressed.any(::isTonSendOutcomeUnknown)
+    mayHaveArrived(error) || error.suppressed.any(::isTonSendOutcomeUnknown)
 
-private fun isAnswerLost(error: Throwable): Boolean = when (error) {
-    is UnknownHostException, is ConnectException -> false
-    is IOException, is ServerException -> true
+private fun mayHaveArrived(error: Throwable): Boolean = when (error) {
+    is UnknownHostException, is ConnectException, is TonKit.SignError, is TonKit.WalletError -> false
     is ClientException -> error.statusCode == HttpURLConnection.HTTP_CLIENT_TIMEOUT
-    else -> false
+    else -> true
 }
 
 /** Runs [send], which only broadcasts a message that is already signed. */
