@@ -78,7 +78,7 @@ class TonAdapter(tonKitWrapper: TonKitWrapper) : BaseTonAdapter(tonKitWrapper, 9
     }
 
     override suspend fun send(amount: BigDecimal, address: FriendlyAddress, memo: String?) {
-        tonKit.send(address, getSendAmount(amount), memo)
+        tonKit.send(address, getSendAmount(amount), memo, signer())
     }
 
     override suspend fun estimateFee(amount: BigDecimal, address: FriendlyAddress, memo: String?): BigDecimal {

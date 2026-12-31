@@ -73,7 +73,8 @@ class JettonAdapter(
             jettonBalance?.walletAddress!!,
             address,
             amount.movePointRight(decimals).toBigInteger(),
-            memo
+            memo,
+            signer()
         )
     }
 

@@ -25,6 +25,8 @@ import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.managers.TonAccountManager
 import io.horizontalsystems.walletkit.core.managers.TonConnectManager
 import io.horizontalsystems.walletkit.core.managers.TonKitManager
+import io.horizontalsystems.walletkit.core.signing.PublicKeyRequest
+import io.horizontalsystems.walletkit.core.signing.tonSigningKey
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule
@@ -47,7 +49,9 @@ import io.horizontalsystems.walletkit.core.chain.SendMemoSupport
 import io.horizontalsystems.walletkit.modules.memo.MemoVisibility
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import java.util.UUID
 
 class TonChainPlugin(
@@ -73,7 +77,7 @@ class TonChainPlugin(
 
     override val blockchainType: BlockchainType = BlockchainType.Ton
 
-    val kitManager by lazy { TonKitManager(App.backgroundManager) }
+    val kitManager by lazy { TonKitManager(App.backgroundManager, App.accountSigningKeys) }
 
     val connectManager by lazy {
         TonConnectManager(App.instance, appName, App.appConfigProvider.appVersion)
@@ -119,6 +123,9 @@ class TonChainPlugin(
         return TonTransactionsAdapter(tonKitWrapper, converter)
     }
 
+    override fun publicKeyRequests(account: Account): List<PublicKeyRequest> =
+        listOfNotNull(account.type.tonSigningKey()).map { PublicKeyRequest(it, PublicKeyRequest.Kind.PublicKey) }
+
     override fun unlink(account: Account) {
         kitManager.unlink(account)
     }
@@ -130,7 +137,7 @@ class TonChainPlugin(
     }
 
     override suspend fun swapDestinationAddress(account: Account): String =
-        kitManager.getAddress(account.type)
+        withContext(Dispatchers.IO) { kitManager.getAddress(account) }
 
     override fun sendTransactionService(token: Token): AbstractSendTransactionService =
         SendTransactionServiceTon(token)

@@ -8,10 +8,11 @@ import io.horizontalsystems.walletkit.core.ISendTonAdapter
 import io.horizontalsystems.walletkit.core.managers.TonKitWrapper
 import io.horizontalsystems.walletkit.core.managers.statusInfo
 import io.horizontalsystems.tonkit.models.Network
+import io.horizontalsystems.tonkit.signer.ISigner
 import java.math.BigDecimal
 
 abstract class BaseTonAdapter(
-    tonKitWrapper: TonKitWrapper,
+    private val tonKitWrapper: TonKitWrapper,
     val decimals: Int
 ) : IAdapter, IBalanceAdapter, IReceiveAdapter, ISendTonAdapter {
 
@@ -31,7 +32,9 @@ abstract class BaseTonAdapter(
     override val isMainNet: Boolean
         get() = tonKit.network == Network.MainNet
 
-    final override suspend fun sign(request: SendRequestEntity) = tonKit.sign(request)
+    protected fun signer(): ISigner = tonKitWrapper.signer()
+
+    final override suspend fun sign(request: SendRequestEntity) = tonKit.sign(request, signer())
 
     final override suspend fun send(boc: String) = tonKit.send(boc)
 

@@ -8,6 +8,11 @@ import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
 import io.horizontalsystems.walletkit.core.adapters.TonTransactionRecord
 import io.horizontalsystems.walletkit.core.providers.Translator
+import io.horizontalsystems.walletkit.core.signing.AccountSigningKeys
+import io.horizontalsystems.walletkit.core.signing.SigningContext
+import io.horizontalsystems.walletkit.core.signing.SigningKey
+import io.horizontalsystems.walletkit.core.signing.TonSignerAdapter
+import io.horizontalsystems.walletkit.core.signing.tonSigningKey
 import io.horizontalsystems.walletkit.core.stats.StatSection
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
@@ -18,8 +23,6 @@ import io.horizontalsystems.walletkit.modules.transactionInfo.TransactionInfoVie
 import io.horizontalsystems.walletkit.modules.transactionInfo.TransactionViewItemFactoryHelper
 import io.horizontalsystems.walletkit.modules.transactions.TransactionStatus
 import io.horizontalsystems.walletkit.modules.transactions.TransactionViewItem
-import io.horizontalsystems.hdwalletkit.Curve
-import io.horizontalsystems.hdwalletkit.HDWallet
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.tonkit.core.TonKit
@@ -27,6 +30,7 @@ import io.horizontalsystems.tonkit.core.TonWallet
 import io.horizontalsystems.tonkit.models.Jetton
 import io.horizontalsystems.tonkit.models.Network
 import io.horizontalsystems.tonkit.models.SyncState
+import io.horizontalsystems.tonkit.signer.ISigner
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -38,6 +42,7 @@ import kotlinx.coroutines.launch
 
 class TonKitManager(
     private val backgroundManager: BackgroundManager,
+    private val signingKeys: AccountSigningKeys,
 ) {
     private val scope = CoroutineScope(Dispatchers.Default)
     private var job: Job? = null
@@ -65,18 +70,7 @@ class TonKitManager(
         }
 
         if (this.tonKitWrapper == null) {
-            val accountType = account.type
-            this.tonKitWrapper = when (accountType) {
-                is AccountType.Mnemonic -> {
-                    createKitInstance(accountType, account)
-                }
-
-                is AccountType.TonAddress -> {
-                    createKitInstance(accountType, account)
-                }
-
-                else -> throw UnsupportedAccountException()
-            }
+            this.tonKitWrapper = createKitInstance(account)
             scope.launch {
                 start()
             }
@@ -88,47 +82,20 @@ class TonKitManager(
         return this.tonKitWrapper!!
     }
 
-    fun getNonActiveTonKitWrapper(account: Account) =
-        when (val accountType = account.type) {
-            is AccountType.Mnemonic -> {
-                createKitInstance(accountType, account)
-            }
+    fun getNonActiveTonKitWrapper(account: Account): TonKitWrapper = createKitInstance(account)
 
-            is AccountType.TonAddress -> {
-                createKitInstance(accountType, account)
-            }
-
-            else -> throw UnsupportedAccountException()
-        }
-
-    private fun createKitInstance(
-        accountType: AccountType.Mnemonic,
-        account: Account,
-    ): TonKitWrapper {
+    // The kit gets only the public key or the address: it holds no private key, and each send is given a signer
+    private fun createKitInstance(account: Account): TonKitWrapper {
+        val signingKey = signingKey(account)
         val kit = TonKit.getInstance(
-            accountType.toTonWallet(),
+            tonWallet(account, signingKey),
             Network.MainNet,
             App.instance,
             account.id,
             App.appConfigProvider.tonApiKey,
         )
 
-        return TonKitWrapper(kit)
-    }
-
-    private fun createKitInstance(
-        accountType: AccountType.TonAddress,
-        account: Account,
-    ): TonKitWrapper {
-        val kit = TonKit.getInstance(
-            accountType.toTonWallet(),
-            Network.MainNet,
-            App.instance,
-            account.id,
-            App.appConfigProvider.tonApiKey,
-        )
-
-        return TonKitWrapper(kit)
+        return TonKitWrapper(kit, signingKey)
     }
 
     @Synchronized
@@ -163,10 +130,36 @@ class TonKitManager(
         }
     }
 
-    fun getAddress(type: AccountType) = type.toTonWallet().address.toUserFriendly(false)
+    fun getAddress(account: Account): String =
+        tonWallet(account, signingKey(account)).address.toUserFriendly(false)
+
+    /**
+     * The signer of an account whose kit is not needed. [purpose] is what the user is asked to
+     * approve. Throws for an account that cannot sign.
+     */
+    fun signer(account: Account, purpose: SigningContext.Purpose): ISigner =
+        signingKey(account).toSigner(purpose)
+
+    private fun signingKey(account: Account): SigningKey? =
+        account.type.tonSigningKey()?.let { signingKeys.signingKey(account, it, BlockchainType.Ton.uid) }
+
+    private fun tonWallet(account: Account, signingKey: SigningKey?): TonWallet {
+        val accountType = account.type
+        return when {
+            signingKey != null -> TonWallet.PublicKey(signingKey.publicKey)
+            accountType is AccountType.TonAddress -> TonWallet.WatchOnly(accountType.address)
+            else -> throw UnsupportedAccountException()
+        }
+    }
 }
 
-class TonKitWrapper(val tonKit: TonKit)
+class TonKitWrapper(val tonKit: TonKit, private val signingKey: SigningKey?) {
+    /** Asked for each signature; it holds no key material. Throws for an account that cannot sign. */
+    fun signer(): ISigner = signingKey.toSigner(SigningContext.Purpose.Transaction)
+}
+
+private fun SigningKey?.toSigner(purpose: SigningContext.Purpose): ISigner =
+    this?.let { TonSignerAdapter(it, purpose) } ?: throw TonKit.WalletError.WatchOnly
 
 fun TonKit.statusInfo() = buildMap {
     put("Sync State", syncStateFlow.value.toAdapterState())
@@ -181,27 +174,4 @@ fun SyncState.toAdapterState(): AdapterState = when (this) {
     is SyncState.NotSynced -> AdapterState.NotSynced(error)
     is SyncState.Synced -> AdapterState.Synced
     is SyncState.Syncing -> AdapterState.Syncing()
-}
-
-fun AccountType.toTonWalletFullAccess(): TonWallet.FullAccess {
-    val toTonWallet = toTonWallet()
-
-    return toTonWallet as? TonWallet.FullAccess ?: throw IllegalArgumentException("Watch Only")
-}
-
-fun AccountType.toTonWallet() = when (this) {
-    is AccountType.Mnemonic -> {
-        val hdWallet = HDWallet(seed, 607, HDWallet.Purpose.BIP44, Curve.Ed25519)
-        val privateKey = hdWallet.privateKey(0)
-        var privateKeyBytes = privateKey.privKeyBytes
-        if (privateKeyBytes.size > 32) {
-            privateKeyBytes = privateKeyBytes.copyOfRange(1, privateKeyBytes.size)
-        }
-        TonWallet.Seed(privateKeyBytes)
-
-    }
-    is AccountType.TonAddress -> {
-        TonWallet.WatchOnly(address)
-    }
-    else -> throw IllegalArgumentException("Account type ${this.javaClass.simpleName} can not be converted to TonKit.WalletType")
 }

@@ -14,18 +14,19 @@ import io.horizontalsystems.walletkit.core.ViewModelUiState
 import io.horizontalsystems.walletkit.core.adapters.TonTransactionRecord
 import io.horizontalsystems.walletkit.core.managers.TonConnectManager
 import io.horizontalsystems.walletkit.core.managers.TonKitWrapper
-import io.horizontalsystems.walletkit.core.managers.toTonWalletFullAccess
 import io.horizontalsystems.walletkit.core.meta
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.tonkit.core.TonWallet
 import io.horizontalsystems.tonkit.models.Event
 import io.horizontalsystems.tonkit.models.SignTransaction
+import io.horizontalsystems.tonkit.signer.ISigner
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import timber.log.Timber
 
 class TonConnectSendRequestViewModel(
     private val signTransaction: SignTransaction?,
@@ -39,14 +40,14 @@ class TonConnectSendRequestViewModel(
     private val tonConnectKit = tonConnectManager.kit
     private var tonTransactionRecord: TonTransactionRecord? = null
 
-    private var tonWallet: TonWallet.FullAccess? = null
+    private var signer: ISigner? = null
     private var tonKitWrapper: TonKitWrapper? = null
     private var tonEvent: Event? = null
 
     override fun createState() = TonConnectSendRequestUiState(
         tonTransactionRecord = tonTransactionRecord,
         error = error,
-        confirmEnabled = sendRequestEntity != null && tonWallet != null,
+        confirmEnabled = sendRequestEntity != null && signer != null,
         rejectEnabled = sendRequestEntity != null
     )
 
@@ -131,11 +132,11 @@ class TonConnectSendRequestViewModel(
             return
         }
 
-        val tonWallet = account.type.toTonWalletFullAccess().also {
-            tonWallet = it
-        }
         val tonKitWrapper = (ChainRegistry[BlockchainType.Ton] as TonChainPlugin).kitManager.getNonActiveTonKitWrapper(account).also {
             tonKitWrapper = it
+        }
+        val signer = tonKitWrapper.signer().also {
+            signer = it
         }
 
         val accountBalance = tonKitWrapper.tonKit.account?.balance
@@ -149,7 +150,7 @@ class TonConnectSendRequestViewModel(
         }
 
         val tonEvent = try {
-            val event = transactionSigner.getDetails(sendRequestEntity, tonWallet)
+            val event = transactionSigner.getDetails(sendRequestEntity, signer.publicKey)
             tonEvent = event
             event
         } catch (e: Exception) {
@@ -233,9 +234,10 @@ class TonConnectSendRequestViewModel(
         return sendRequestEntity.validUntil < System.currentTimeMillis() / 1000
     }
 
-    fun confirm() {
+    /** Throws when the request could not be signed or sent, so that the screen reports it. */
+    suspend fun confirm() {
         val sendRequestEntity = sendRequestEntity ?: return
-        val tonWallet = tonWallet ?: return
+        val signer = signer ?: return
 
         if (requestExpired(sendRequestEntity)) {
             viewModelScope.launch(Dispatchers.Default) {
@@ -244,11 +246,18 @@ class TonConnectSendRequestViewModel(
             throw IllegalArgumentException("Field validUntil has expired")
         }
 
-        viewModelScope.launch(Dispatchers.Default) {
-            val boc = transactionSigner.sign(sendRequestEntity, tonWallet)
+        withContext(Dispatchers.Default) {
+            val boc = transactionSigner.sign(sendRequestEntity, signer)
 
             tonKitWrapper?.tonKit?.send(boc)
-            tonConnectKit.approve(sendRequestEntity, boc)
+            try {
+                tonConnectKit.approve(sendRequestEntity, boc)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // The transaction is sent: reported as a failure, it would be sent again
+                Timber.e(e, "TonConnect approval did not reach the dApp")
+            }
         }
     }
 

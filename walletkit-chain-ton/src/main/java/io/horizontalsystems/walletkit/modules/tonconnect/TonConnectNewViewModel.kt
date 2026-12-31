@@ -7,16 +7,20 @@ import com.tonapps.wallet.data.tonconnect.entities.reply.DAppConnectEventError
 import io.horizontalsystems.walletkit.chain.ton.TonChainPlugin
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ViewModelUiState
-import io.horizontalsystems.walletkit.core.managers.toTonWalletFullAccess
+import io.horizontalsystems.walletkit.core.chain.ChainRegistry
+import io.horizontalsystems.walletkit.core.signing.SigningContext
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
+import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class TonConnectNewViewModel(
     private val requestEntity: DAppRequestEntity,
 ) : ViewModelUiState<TonConnectNewUiState>() {
     private val tonConnectKit = TonChainPlugin.tonConnectManager.kit
+    private val tonKitManager = (ChainRegistry[BlockchainType.Ton] as TonChainPlugin).kitManager
 
     private var manifest: DAppManifestEntity? = null
     private var accounts: List<Account> = listOf()
@@ -66,11 +70,16 @@ class TonConnectNewViewModel(
                 val manifest = manifest ?: throw NoManifestError()
                 val account = account ?: throw IllegalArgumentException("Empty account")
 
+                // the dApp may ask for a proof that the account owns its address
+                val signer = withContext(Dispatchers.IO) {
+                    tonKitManager.signer(account, SigningContext.Purpose.Message)
+                }
+
                 tonConnectKit.connect(
                     requestEntity,
                     manifest,
                     account.id,
-                    account.type.toTonWalletFullAccess()
+                    signer
                 )
                 finish = true
             } catch (e: Throwable) {
