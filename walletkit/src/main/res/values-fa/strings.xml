@@ -653,7 +653,6 @@
     <string name="OpenCryptoPay_Error_NoActivePayment">هیچ پرداخت فعالی در این پایانه وجود ندارد</string>
     <string name="OpenCryptoPay_Error_FetchFailed">بازیابی جزئیات پرداخت ناموفق بود</string>
     <string name="OpenCryptoPay_Error_LoadFailed">بارگیری جزئیات پرداخت ناموفق بود</string>
-    <string name="OpenCryptoPay_Error_SubmitFailed">نتوانست پرداخت را به پذیرنده ارسال کند. لطفا دوباره تلاش کنید.</string>
     <string name="Swap_SwapTime">زمان تبدیل</string>
     <string name="Swap_PopularTokens">توکن های محبوب</string>
     <string name="Swap_YourTokens">توکن های شما</string>

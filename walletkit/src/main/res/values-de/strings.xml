@@ -1631,7 +1631,6 @@
     <string name="OpenCryptoPay_Error_NoActivePayment">Keine aktive Zahlung an diesem Terminal</string>
     <string name="OpenCryptoPay_Error_FetchFailed">Zahlungsdetails konnten nicht abgerufen werden</string>
     <string name="OpenCryptoPay_Error_LoadFailed">Zahlungsdetails konnten nicht geladen werden</string>
-    <string name="OpenCryptoPay_Error_SubmitFailed">Zahlung konnte nicht an den Händler übermittelt werden. Bitte versuchen Sie es erneut.</string>
     <string name="Swap_SwapTime">Swap-Zeit</string>
     <string name="Swap_PopularTokens">Beliebte Token</string>
     <string name="Swap_YourTokens">Ihre Token</string>

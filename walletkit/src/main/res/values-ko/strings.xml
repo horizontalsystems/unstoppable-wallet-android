@@ -1444,7 +1444,6 @@
     <string name="OpenCryptoPay_Error_NoActivePayment">이 단말기에서 활성 결제가 없습니다</string>
     <string name="OpenCryptoPay_Error_FetchFailed">결제 세부 정보를 가져올 수 없습니다</string>
     <string name="OpenCryptoPay_Error_LoadFailed">결제 세부 정보를 로드할 수 없습니다</string>
-    <string name="OpenCryptoPay_Error_SubmitFailed">가맹점에 결제를 제출할 수 없습니다. 다시 시도하세요.</string>
     <string name="Swap_SwapTime">스왑 시간</string>
     <string name="Swap_PopularTokens">인기 토큰</string>
     <string name="Swap_YourTokens">귀하의 토큰</string>

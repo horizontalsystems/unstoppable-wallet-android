@@ -17,16 +17,20 @@ import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceEvm
 import io.horizontalsystems.walletkit.modules.multiswap.ui.DataField
+import io.horizontalsystems.walletkit.modules.send.SendDeliveryGuard
 import io.horizontalsystems.walletkit.modules.send.SendModule
+import io.horizontalsystems.walletkit.modules.send.SendNodeFailover
 import io.horizontalsystems.walletkit.modules.sendevmtransaction.SectionViewItem
 import io.horizontalsystems.walletkit.modules.sendevmtransaction.SendEvmTransactionViewItemFactory
 import io.horizontalsystems.ethereumkit.models.Address
 import io.horizontalsystems.ethereumkit.models.GasPrice
 import io.horizontalsystems.marketkit.models.BlockchainType
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import retrofit2.HttpException
+import kotlinx.coroutines.withContext
 import java.math.BigDecimal
 import java.time.Instant
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.toEvmTransactionData
@@ -55,6 +59,12 @@ class OpenCryptoPayEvmConfirmationViewModel(
     private var countdownJob: Job? = null
     private var sectionViewItems: List<SectionViewItem> = emptyList()
     private var proofUrl: String = ""
+
+    // Holds the caution of a payment that may be out. While it is set nothing is paid again: a
+    // new press would sign another transaction, and both could be paid.
+    private val deliveryGuard = SendDeliveryGuard(
+        SendNodeFailover.forToken(wallet.token, ::ocpSubmissionError)
+    ) { emitState() }
 
     init {
         viewModelScope.launch {
@@ -99,8 +109,9 @@ class OpenCryptoPayEvmConfirmationViewModel(
 
     override fun createState() = OpenCryptoPayConfirmationUiState(
         networkFee = sendTransactionState.networkFee,
-        cautions = fetchError?.let { listOf(it) } ?: sendTransactionState.cautions,
-        payEnabled = fetchError == null && sendTransactionState.sendable,
+        cautions = listOfNotNull(deliveryGuard.caution) +
+                (fetchError?.let { listOf(it) } ?: sendTransactionState.cautions),
+        payEnabled = fetchError == null && sendTransactionState.sendable && deliveryGuard.caution == null,
         transactionFields = sendTransactionState.fields,
         sectionViewItems = sectionViewItems,
         initialLoading = initialLoading,
@@ -132,14 +143,31 @@ class OpenCryptoPayEvmConfirmationViewModel(
         super.onCleared()
     }
 
+    /**
+     * Pays and records the payment. A payment that fails after it may have gone out ends in one
+     * of two ways: it is found on the chain and recorded as sent, or a
+     * `DepositMaybeSentException` is thrown and the screen keeps a caution under which nothing
+     * is paid again.
+     */
     suspend fun pay() {
-        val signed = sendTransactionService.signTransaction()
-        val baseUrl = proofUrl.substringBefore("/tx/").let { it.trimEnd('/') + "/" }
-        submitProofWithRetry(baseUrl, signed.hex)
+        deliveryGuard.requireNothingMaybeSent()
 
+        withContext(Dispatchers.IO) {
+            // The merchant broadcasts the signed transaction, so it has the proof already
+            val txHash = deliveryGuard.hashOfPayment {
+                val signed = sendTransactionService.signTransaction()
+                submitSignedOcpPayment(proofUrl, quoteId, method, signed.hex, signed.txHash)
+                signed.txHash
+            }
+            // Not cut short when the screen is left: the payment is out
+            withContext(NonCancellable) { record(checkNotNull(txHash)) }
+        }
+    }
+
+    private suspend fun record(txHash: String) {
         ocpPaymentDao.insert(
             OcpPaymentRecord(
-                txHash = signed.txHash,
+                txHash = txHash,
                 paymentId = paymentId,
                 quoteId = quoteId,
                 proofUrl = proofUrl,
@@ -150,29 +178,6 @@ class OpenCryptoPayEvmConfirmationViewModel(
                 proofSubmittedAt = System.currentTimeMillis(),
             )
         )
-    }
-
-    private suspend fun submitProofWithRetry(baseUrl: String, rawHex: String) {
-        var lastError: Exception = Exception(Translator.getString(R.string.OpenCryptoPay_Error_SubmitFailed))
-        repeat(3) { attempt ->
-            try {
-                OcpProofService.service(baseUrl).submitProofHex(
-                    url = proofUrl,
-                    quote = quoteId,
-                    method = method,
-                    hex = rawHex,
-                )
-                return
-            } catch (e: HttpException) {
-                val body = e.response()?.errorBody()?.string()
-                lastError = Exception("HTTP ${e.code()}: $body")
-                if (attempt < 2) delay(2000L)
-            } catch (e: Exception) {
-                lastError = e
-                if (attempt < 2) delay(2000L)
-            }
-        }
-        throw lastError
     }
 
     class Factory(

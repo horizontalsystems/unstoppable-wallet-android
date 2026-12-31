@@ -1645,7 +1645,6 @@
     <string name="OpenCryptoPay_Error_NoActivePayment">Nenhum pagamento ativo neste terminal</string>
     <string name="OpenCryptoPay_Error_FetchFailed">Falha ao buscar detalhes de pagamento</string>
     <string name="OpenCryptoPay_Error_LoadFailed">Falha ao carregar detalhes de pagamento</string>
-    <string name="OpenCryptoPay_Error_SubmitFailed">Não foi possível enviar o pagamento ao comerciante. Por favor, tente novamente.</string>
     <string name="Swap_SwapTime">Tempo de Swap</string>
     <string name="Swap_PopularTokens">Tokens Populares</string>
     <string name="Swap_YourTokens">Seus Tokens</string>

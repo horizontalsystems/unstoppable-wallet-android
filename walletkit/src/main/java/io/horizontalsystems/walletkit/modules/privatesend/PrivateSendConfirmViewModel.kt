@@ -25,7 +25,9 @@ import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTran
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.FeePriority
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceFactory
 import io.horizontalsystems.walletkit.modules.multiswap.ui.DataField
+import io.horizontalsystems.walletkit.modules.send.SendDeliveryGuard
 import io.horizontalsystems.walletkit.modules.send.SendModule
+import io.horizontalsystems.walletkit.modules.send.SendNodeFailover
 import io.horizontalsystems.marketkit.models.Token
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -85,6 +87,10 @@ class PrivateSendConfirmViewModel(
     @Volatile
     private var isSending = false
 
+    // Holds the caution of a deposit that may be out. While it is set nothing sends, previews or
+    // estimates again: a new press would create a second order and pay that one too.
+    private val deliveryGuard = SendDeliveryGuard(SendNodeFailover.forToken(token)) { emitState() }
+
     // The in-flight preview. A new preview cancels the previous one so two responses never
     // interleave their `preview`/`depositData` writes.
     private var previewJob: Job? = null
@@ -112,7 +118,7 @@ class PrivateSendConfirmViewModel(
             // downstream throw would kill viewModelScope and freeze the screen; Flow.catch
             // only sees upstream failures) so the collector survives for later changes.
             sendTransactionService.sendTransactionSettingsFlow.collect {
-                if (isSending) return@collect
+                if (isSending || deliveryGuard.caution != null) return@collect
                 val data = depositData ?: return@collect
                 try {
                     withContext(serviceDispatcher) {
@@ -162,10 +168,12 @@ class PrivateSendConfirmViewModel(
             estimatedTime = preview?.estimatedTime,
             currency = currency,
             networkFee = if (unpriced) null else sendTransactionState.networkFee,
-            cautions = if (unpriced) listOfNotNull(unpricedCaution) else sendTransactionState.cautions,
+            cautions = listOfNotNull(deliveryGuard.caution) +
+                    if (unpriced) listOfNotNull(unpricedCaution) else sendTransactionState.cautions,
             transactionFields = if (unpriced) emptyList() else sendTransactionState.fields,
             canSend = preview != null && error == null &&
-                    (if (unpriced) unpricedCaution == null else sendTransactionState.sendable),
+                    (if (unpriced) unpricedCaution == null else sendTransactionState.sendable) &&
+                    deliveryGuard.caution == null,
             hasSettings = sendTransactionService.hasSettings,
             hasNonceSettings = sendTransactionService.hasNonceSettings,
             error = error,
@@ -177,7 +185,7 @@ class PrivateSendConfirmViewModel(
      * deposit data are dropped first, so a stale preview can never sit under a live Send button.
      */
     fun refresh() {
-        if (isSending) return
+        if (isSending || deliveryGuard.caution != null) return
 
         preview = null
         depositData = null
@@ -194,7 +202,7 @@ class PrivateSendConfirmViewModel(
     }
 
     private fun requestPreview() {
-        if (isSending) return
+        if (isSending || deliveryGuard.caution != null) return
 
         previewJob?.cancel()
         previewJob = viewModelScope.launch(serviceDispatcher) {
@@ -279,11 +287,17 @@ class PrivateSendConfirmViewModel(
      * broadcasts it, records the send and reports the hash. A [SwapCommitFailedException] means
      * the order could not be created or its deposit could not be built: a fresh preview is already
      * being loaded, and the screen only shows the reason briefly.
+     *
+     * A send that fails after a node may have taken the deposit ends in one of two ways. Either
+     * the deposit is found on the chain and recorded as sent, as if the send had succeeded; or a
+     * `DepositMaybeSentException` is thrown, and the screen keeps a caution under which nothing
+     * is sent again.
      */
-    suspend fun send(): SendTransactionResult = withContext(serviceDispatcher) {
+    suspend fun send(): Unit = withContext(serviceDispatcher) {
         val preview = preview ?: throw PrivateSendError.CommitFailed()
 
         synchronized(this@PrivateSendConfirmViewModel) {
+            deliveryGuard.requireNothingMaybeSent()
             if (isSending) throw PrivateSendError.CommitFailed()
             isSending = true
         }
@@ -337,13 +351,17 @@ class PrivateSendConfirmViewModel(
             // the spent token already forces one on the next press, through a notice.
             val recordId = swapRecordManager.save(swapRecord(order))
 
-            val result = try {
-                service.sendTransaction()
-            } finally {
-                if (service !== sendTransactionService) service.clear()
+            // There is a hash too when the send failed and the deposit turned out to be delivered
+            // all the same: the guard then gives the hash it was found by.
+            val depositHash = deliveryGuard.hashOfPayment {
+                try {
+                    transactionHash(service.sendTransaction())
+                } finally {
+                    if (service !== sendTransactionService) service.clear()
+                }
             }
 
-            transactionHash(result)?.let { txHash ->
+            depositHash?.let { txHash ->
                 swapRecordManager.updateTransactionHash(recordId, txHash)
                 // Best-effort and off the critical path: funds have moved, so the screen must
                 // not wait on the report, and tracking resolves the send without it.
@@ -355,8 +373,6 @@ class PrivateSendConfirmViewModel(
                 io.horizontalsystems.walletkit.entities.Address(request.recipient),
                 token.blockchainType,
             )
-
-            result
         } finally {
             synchronized(this@PrivateSendConfirmViewModel) { isSending = false }
         }

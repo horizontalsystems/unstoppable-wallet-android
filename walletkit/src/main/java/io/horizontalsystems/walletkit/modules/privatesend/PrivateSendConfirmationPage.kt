@@ -31,6 +31,7 @@ import io.horizontalsystems.walletkit.modules.multiswap.FeeRow
 import io.horizontalsystems.walletkit.helpers.HudHelper
 import io.horizontalsystems.walletkit.modules.confirm.ConfirmTransactionScreen
 import io.horizontalsystems.walletkit.modules.confirm.ErrorSheet
+import io.horizontalsystems.walletkit.modules.multiswap.DepositMaybeSentException
 import io.horizontalsystems.walletkit.modules.multiswap.SwapCommitFailedException
 import io.horizontalsystems.walletkit.modules.multiswap.messageRes
 import io.horizontalsystems.walletkit.modules.evmfee.Cautions
@@ -153,6 +154,8 @@ private fun PrivateSendConfirmationScreen(
                             // No deposit was sent; a fresh preview is already loading, so the
                             // reason is a passing notice rather than an error sheet.
                             HudHelper.showErrorMessage(view, t.detail ?: context.getString(t.failure.messageRes))
+                        } catch (expected: DepositMaybeSentException) {
+                            // The screen says so itself, in a caution that stays
                         } catch (t: Throwable) {
                             navigation.slideFromBottom(
                                 ErrorSheet(ErrorSheet.Input(errorText(context, t)))

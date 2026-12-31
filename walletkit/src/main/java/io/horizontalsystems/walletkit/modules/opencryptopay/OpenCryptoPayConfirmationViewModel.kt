@@ -14,7 +14,9 @@ import io.horizontalsystems.walletkit.core.storage.OcpPaymentDao
 import io.horizontalsystems.walletkit.entities.OcpPaymentRecord
 import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.modules.multiswap.ui.DataField
+import io.horizontalsystems.walletkit.modules.send.SendDeliveryGuard
 import io.horizontalsystems.walletkit.modules.send.SendModule
+import io.horizontalsystems.walletkit.modules.send.SendNodeFailover
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionData
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionResult
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.ISignOnlySendTransactionService
@@ -25,10 +27,10 @@ import io.horizontalsystems.walletkit.modules.sendevmtransaction.ViewItem
 import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import retrofit2.HttpException
 import java.math.BigDecimal
 import java.time.Instant
 
@@ -65,6 +67,12 @@ class OpenCryptoPayConfirmationViewModel(
     private var amount: BigDecimal = BigDecimal.ZERO
     private var proofUrl: String = ""
     private var sectionViewItems: List<SectionViewItem> = emptyList()
+
+    // Holds the caution of a payment that may be out. While it is set nothing is paid again: a
+    // new press would sign another transaction, and both could be paid.
+    private val deliveryGuard = SendDeliveryGuard(
+        SendNodeFailover.forToken(wallet.token, ::ocpSubmissionError)
+    ) { emitState() }
 
     init {
         viewModelScope.launch {
@@ -118,8 +126,9 @@ class OpenCryptoPayConfirmationViewModel(
 
     override fun createState() = OpenCryptoPayConfirmationUiState(
         networkFee = sendTransactionState.networkFee,
-        cautions = fetchError?.let { listOf(it) } ?: sendTransactionState.cautions,
-        payEnabled = fetchError == null && sendTransactionState.sendable,
+        cautions = listOfNotNull(deliveryGuard.caution) +
+                (fetchError?.let { listOf(it) } ?: sendTransactionState.cautions),
+        payEnabled = fetchError == null && sendTransactionState.sendable && deliveryGuard.caution == null,
         transactionFields = sendTransactionState.fields,
         sectionViewItems = sectionViewItems,
         initialLoading = initialLoading,
@@ -152,74 +161,62 @@ class OpenCryptoPayConfirmationViewModel(
         super.onCleared()
     }
 
+    /**
+     * Pays and records the payment. A payment that fails after it may have gone out ends in one
+     * of two ways: it is found on the chain and recorded as sent, or a
+     * `DepositMaybeSentException` is thrown and the screen keeps a caution under which nothing
+     * is paid again.
+     */
     suspend fun pay() {
         // This screen signs with the wallet it captured, so paying after the active account
         // moved on would spend from a wallet the user is no longer looking at.
         if (payingWalletUnusable) throw WatchAccountException()
 
-        val baseUrl = proofUrl.substringBefore("/tx/").let { it.trimEnd('/') + "/" }
-        if (wallet.token.blockchainType == BlockchainType.Bitcoin) {
-            val signed = withContext(Dispatchers.IO) {
-                (sendTransactionService as ISignOnlySendTransactionService).signTransaction()
+        deliveryGuard.requireNothingMaybeSent()
+
+        withContext(Dispatchers.IO) {
+            if (wallet.token.blockchainType == BlockchainType.Bitcoin) {
+                payThroughMerchant()
+            } else {
+                payFromWallet()
             }
-            submitProofHexWithRetry(baseUrl, signed.hex)
-
-            ocpPaymentDao.insert(
-                OcpPaymentRecord(
-                    txHash = signed.transactionHash,
-                    paymentId = paymentId,
-                    quoteId = quoteId,
-                    proofUrl = proofUrl,
-                    method = method,
-                    merchant = merchant,
-                    expirationIso = expirationIso,
-                    createdAt = System.currentTimeMillis(),
-                    proofSubmittedAt = System.currentTimeMillis(),
-                )
-            )
-        } else {
-            val result = withContext(Dispatchers.IO) { sendTransactionService.sendTransaction() }
-            val txHash = extractTxHash(result)
-                ?: throw Exception("Could not get transaction hash")
-
-            ocpPaymentDao.insert(
-                OcpPaymentRecord(
-                    paymentId = paymentId,
-                    quoteId = quoteId,
-                    proofUrl = proofUrl,
-                    method = method,
-                    txHash = txHash,
-                    merchant = merchant,
-                    expirationIso = expirationIso,
-                    createdAt = System.currentTimeMillis(),
-                    proofSubmittedAt = null,
-                )
-            )
-            OcpProofSubmissionWorker.enqueue(App.instance, txHash)
         }
     }
 
-    private suspend fun submitProofHexWithRetry(baseUrl: String, rawHex: String) {
-        var lastError: Exception = Exception(Translator.getString(R.string.OpenCryptoPay_Error_SubmitFailed))
-        repeat(3) { attempt ->
-            try {
-                OcpProofService.service(baseUrl).submitProofHex(
-                    url = proofUrl,
-                    quote = quoteId,
-                    method = method,
-                    hex = rawHex,
-                )
-                return
-            } catch (e: HttpException) {
-                val body = e.response()?.errorBody()?.string()
-                lastError = Exception("HTTP ${e.code()}: $body")
-                if (attempt < 2) delay(2000L)
-            } catch (e: Exception) {
-                lastError = e
-                if (attempt < 2) delay(2000L)
-            }
+    // The merchant broadcasts the signed transaction, so it has the proof already
+    private suspend fun payThroughMerchant() {
+        val txHash = deliveryGuard.hashOfPayment {
+            val signed = (sendTransactionService as ISignOnlySendTransactionService).signTransaction()
+            submitSignedOcpPayment(proofUrl, quoteId, method, signed.hex, signed.transactionHash)
+            signed.transactionHash
         }
-        throw lastError
+        record(txHash, proofSubmittedAt = System.currentTimeMillis())
+    }
+
+    private suspend fun payFromWallet() {
+        val txHash = deliveryGuard.hashOfPayment { extractTxHash(sendTransactionService.sendTransaction()) }
+        record(txHash, proofSubmittedAt = null)
+    }
+
+    // Not cut short when the screen is left: the payment is out, and without its record the
+    // merchant is never told of it
+    private suspend fun record(hash: String?, proofSubmittedAt: Long?) = withContext(NonCancellable) {
+        val txHash = hash ?: throw Exception("Could not get transaction hash")
+
+        ocpPaymentDao.insert(
+            OcpPaymentRecord(
+                txHash = txHash,
+                paymentId = paymentId,
+                quoteId = quoteId,
+                proofUrl = proofUrl,
+                method = method,
+                merchant = merchant,
+                expirationIso = expirationIso,
+                createdAt = System.currentTimeMillis(),
+                proofSubmittedAt = proofSubmittedAt,
+            )
+        )
+        if (proofSubmittedAt == null) OcpProofSubmissionWorker.enqueue(App.instance, txHash)
     }
 
     private fun extractTxHash(result: SendTransactionResult): String? = when (result) {

@@ -1642,7 +1642,6 @@
     <string name="OpenCryptoPay_Error_NoActivePayment">Aucun paiement actif à ce terminal</string>
     <string name="OpenCryptoPay_Error_FetchFailed">Échec de la récupération des détails de paiement</string>
     <string name="OpenCryptoPay_Error_LoadFailed">Échec du chargement des détails de paiement</string>
-    <string name="OpenCryptoPay_Error_SubmitFailed">Impossible de soumettre le paiement au commerçant. Veuillez réessayer.</string>
     <string name="Swap_SwapTime">Temps d\'échange</string>
     <string name="Swap_PopularTokens">Tokens populaires</string>
     <string name="Swap_YourTokens">Vos tokens</string>

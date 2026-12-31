@@ -321,11 +321,15 @@ class SendNodeFailover(
         // The transfer looked for is the newest one
         private const val SENT_LIST_SIZE = 20
 
-        fun forToken(token: Token): SendNodeFailover {
+        /**
+         * [classifyOwn] is asked before the chain, for a screen whose transaction does not go
+         * out through the chain's own node, so that the chain cannot know its failures.
+         */
+        fun forToken(token: Token, classifyOwn: (Throwable) -> NodeError? = { null }): SendNodeFailover {
             val plugin = ChainRegistry[token.blockchainType]
             return SendNodeFailover(
                 token = token,
-                classify = { error -> plugin?.classifyNodeError(error) },
+                classify = { error -> classifyOwn(error) ?: plugin?.classifyNodeError(error) },
                 switchNode = { plugin?.failoverForSend(it) },
                 backgroundScope = backgroundScope,
                 sentTransferIds = { sentTransferIds(token, plugin) },

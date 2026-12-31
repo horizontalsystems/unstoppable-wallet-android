@@ -21,6 +21,7 @@ import io.horizontalsystems.walletkit.helpers.HudHelper
 import io.horizontalsystems.walletkit.modules.confirm.ConfirmTransactionScreen
 import io.horizontalsystems.walletkit.modules.confirm.ErrorSheet
 import io.horizontalsystems.walletkit.modules.evmfee.Cautions
+import io.horizontalsystems.walletkit.modules.multiswap.DepositMaybeSentException
 import io.horizontalsystems.walletkit.modules.multiswap.ui.DataFieldFee
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
@@ -33,6 +34,7 @@ import io.horizontalsystems.walletkit.ui.compose.components.subhead1_jacob
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_leah
 import io.horizontalsystems.walletkit.ui.compose.components.subhead1_lucian
 import io.horizontalsystems.walletkit.ui.compose.components.subhead2_grey
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 import io.horizontalsystems.walletkit.serializers.HSScreenKClassSerializer
@@ -110,6 +112,11 @@ private fun OpenCryptoPayConfirmationScreen(
                             HudHelper.showSuccessMessage(view, R.string.Hud_Text_Done)
                             delay(1200)
                             navigation.removeLastUntil(input.sendEntryPointDestId, true)
+                        } catch (t: CancellationException) {
+                            // Leaving the screen is no failure to show
+                            throw t
+                        } catch (expected: DepositMaybeSentException) {
+                            // The screen says so itself, in a caution that stays
                         } catch (t: Throwable) {
                             val message = when (t) {
                                 is WatchAccountException ->

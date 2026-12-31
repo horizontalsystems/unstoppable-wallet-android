@@ -1,4 +1,4 @@
-package io.horizontalsystems.walletkit.modules.crosspay
+package io.horizontalsystems.walletkit.modules.send
 
 import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.marketkit.models.BlockchainType
@@ -9,7 +9,6 @@ import io.horizontalsystems.walletkit.R
 import io.horizontalsystems.walletkit.core.chain.NodeError
 import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.modules.multiswap.DepositMaybeSentException
-import io.horizontalsystems.walletkit.modules.send.SendNodeFailover
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +20,7 @@ import org.junit.Assert.fail
 import org.junit.Test
 import java.io.IOException
 
-class CrossPayDeliveryGuardTest {
+class SendDeliveryGuardTest {
 
     private val zcash = Token(Coin("zcash", "Zcash", "ZEC"), Blockchain(BlockchainType.Zcash, "Zcash", null), TokenType.Native, 8)
 
@@ -67,9 +66,9 @@ class CrossPayDeliveryGuardTest {
         sentOnChain = { nodesHaveIt },
     )
 
-    private fun guard(failover: SendNodeFailover = failover()): CrossPayDeliveryGuard {
-        lateinit var guard: CrossPayDeliveryGuard
-        guard = CrossPayDeliveryGuard(
+    private fun guard(failover: SendNodeFailover = failover()): SendDeliveryGuard {
+        lateinit var guard: SendDeliveryGuard
+        guard = SendDeliveryGuard(
             failover = failover,
             string = { id, args -> text(id, *args) },
             onChange = { shown.add(guard.caution) },
@@ -82,7 +81,7 @@ class CrossPayDeliveryGuardTest {
     private fun maybeSent(text: String) =
         CautionViewItem(text(R.string.Send_MaybeSent_Title), text, CautionViewItem.Type.Error)
 
-    private suspend fun failureOf(guard: CrossPayDeliveryGuard, error: Throwable): Throwable {
+    private suspend fun failureOf(guard: SendDeliveryGuard, error: Throwable): Throwable {
         val hash = try {
             guard.deliveredHash(error)
         } catch (e: CancellationException) {
@@ -99,9 +98,9 @@ class CrossPayDeliveryGuardTest {
     fun sendThatSucceedsGivesItsHashAndShowsNothing() = runBlocking {
         val guard = guard()
 
-        assertEquals("the-deposit", guard.hashOfDeposit { "the-deposit" })
+        assertEquals("the-deposit", guard.hashOfPayment { "the-deposit" })
         // A chain that names no hash, such as TON
-        assertNull(guard.hashOfDeposit { null })
+        assertNull(guard.hashOfPayment { null })
 
         assertNull(guard.caution)
         assertEquals(emptyList<CautionViewItem?>(), shown)
@@ -113,7 +112,7 @@ class CrossPayDeliveryGuardTest {
         val guard = guard()
         sentAfter = listOf("the-deposit", "earlier")
 
-        assertEquals("the-deposit", guard.hashOfDeposit { throw MaybeBroadcastOf("the-deposit") })
+        assertEquals("the-deposit", guard.hashOfPayment { throw MaybeBroadcastOf("the-deposit") })
         assertNull(guard.caution)
     }
 
@@ -122,7 +121,7 @@ class CrossPayDeliveryGuardTest {
         val guard = guard()
 
         try {
-            guard.hashOfDeposit { throw MaybeBroadcastOf("the-deposit") }
+            guard.hashOfPayment { throw MaybeBroadcastOf("the-deposit") }
             fail("The deposit was reported as delivered")
         } catch (expected: DepositMaybeSentException) {
             assertEquals(maybeSent(expected.message!!), guard.caution)
@@ -135,7 +134,7 @@ class CrossPayDeliveryGuardTest {
         val error = BeforeBroadcast()
 
         try {
-            guard.hashOfDeposit { throw error }
+            guard.hashOfPayment { throw error }
             fail("The failure was swallowed")
         } catch (expected: BeforeBroadcast) {
             assertSame(error, expected)
@@ -152,7 +151,7 @@ class CrossPayDeliveryGuardTest {
         val guard = guard()
 
         try {
-            guard.hashOfDeposit { throw CancellationException("the screen was left") }
+            guard.hashOfPayment { throw CancellationException("the screen was left") }
             fail("The cancellation was swallowed")
         } catch (expected: CancellationException) {
             assertEquals("the screen was left", expected.message)

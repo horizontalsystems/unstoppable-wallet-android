@@ -26,6 +26,7 @@ import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTran
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.FeePriority
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceFactory
 import io.horizontalsystems.walletkit.modules.multiswap.ui.DataField
+import io.horizontalsystems.walletkit.modules.send.SendDeliveryGuard
 import io.horizontalsystems.walletkit.modules.send.SendModule
 import io.horizontalsystems.walletkit.modules.send.SendNodeFailover
 import io.horizontalsystems.walletkit.modules.xrate.XRateService
@@ -99,7 +100,7 @@ class CrossPayConfirmViewModel(
 
     // Holds the caution of a deposit that may be out. While it is set nothing sends, previews or
     // estimates again: a new press would create a second order and pay that one too.
-    private val deliveryGuard = CrossPayDeliveryGuard(SendNodeFailover.forToken(tokenIn)) { emitState() }
+    private val deliveryGuard = SendDeliveryGuard(SendNodeFailover.forToken(tokenIn)) { emitState() }
 
     // The preview a commit has consumed. It stays on screen until its replacement lands, and
     // Send stays closed for it meanwhile.
@@ -366,7 +367,7 @@ class CrossPayConfirmViewModel(
 
             // There is a hash too when the send failed and the deposit turned out to be delivered
             // all the same: the guard then gives the hash it was found by.
-            val depositHash = deliveryGuard.hashOfDeposit {
+            val depositHash = deliveryGuard.hashOfPayment {
                 try {
                     transactionHash(service.sendTransaction())
                 } finally {
