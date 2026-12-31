@@ -3,6 +3,7 @@ package io.horizontalsystems.walletkit.modules.multiswap.sendtransaction
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.ISendStellarAdapter
 import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
+import io.horizontalsystems.walletkit.core.managers.StellarKitWrapper
 import io.horizontalsystems.walletkit.entities.CoinValue
 import io.horizontalsystems.walletkit.modules.send.SendErrorMinimumSendAmount
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.stellar.IStellarSender
@@ -12,7 +13,6 @@ import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
-import io.horizontalsystems.stellarkit.StellarKit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import java.math.BigDecimal
@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
 
 class SendTransactionServiceStellar(
-    private val stellarKit: StellarKit,
+    private val stellarKitWrapper: StellarKitWrapper,
     private val token: Token
 ) : AbstractSendTransactionService(false, false) {
     override val sendTransactionSettingsFlow = MutableStateFlow(SendTransactionSettings.Stellar())
@@ -47,13 +47,13 @@ class SendTransactionServiceStellar(
                     data.address,
                     data.amount,
                     data.memo,
-                    stellarKit,
+                    stellarKitWrapper,
                     token
                 )
             }
 
             is SendTransactionData.Stellar.WithTransactionEnvelope -> {
-                StellarSenderTransactionEnvelope(data.transactionEnvelope, stellarKit)
+                StellarSenderTransactionEnvelope(data.transactionEnvelope, stellarKitWrapper)
             }
         }
 

@@ -19,6 +19,8 @@ import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.managers.StellarAccountManager
 import io.horizontalsystems.walletkit.core.managers.StellarKitManager
 import io.horizontalsystems.walletkit.core.managers.toStellarWallet
+import io.horizontalsystems.walletkit.core.signing.PublicKeyRequest
+import io.horizontalsystems.walletkit.core.signing.stellarSigningKey
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
@@ -82,7 +84,7 @@ class StellarChainPlugin : ChainPlugin {
 
     override val blockchainType: BlockchainType = BlockchainType.Stellar
 
-    val kitManager by lazy { StellarKitManager(App.backgroundManager) }
+    val kitManager by lazy { StellarKitManager(App.backgroundManager, App.accountSigningKeys) }
 
     private val accountManager by lazy {
         StellarAccountManager(App.accountManager, App.walletManager, kitManager, App.tokenAutoEnableManager)
@@ -123,6 +125,9 @@ class StellarChainPlugin : ChainPlugin {
         return StellarTransactionsAdapter(stellarKitWrapper, converter)
     }
 
+    override fun publicKeyRequests(account: Account): List<PublicKeyRequest> =
+        listOfNotNull(account.type.stellarSigningKey()).map { PublicKeyRequest(it, PublicKeyRequest.Kind.PublicKey) }
+
     override fun unlink(account: Account) {
         kitManager.unlink(account)
     }
@@ -134,13 +139,12 @@ class StellarChainPlugin : ChainPlugin {
     }
 
     override suspend fun swapDestinationAddress(account: Account): String =
-        kitManager.getAddress(account.type)
+        withContext(Dispatchers.IO) { kitManager.getAddress(account) }
 
     override fun sendTransactionService(token: Token): AbstractSendTransactionService {
         val activeAccount = App.accountManager.activeAccount
             ?: throw IllegalStateException("No active account for Stellar send")
-        val stellarKitWrapper = kitManager.getStellarKitWrapper(activeAccount)
-        return SendTransactionServiceStellar(stellarKitWrapper.stellarKit, token)
+        return SendTransactionServiceStellar(kitManager.getStellarKitWrapper(activeAccount), token)
     }
 
     override fun wcHandlers(): List<IWCHandler> = listOf(WCHandlerStellar(kitManager))

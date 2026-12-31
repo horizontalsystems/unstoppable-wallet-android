@@ -77,7 +77,7 @@ class StellarAssetAdapter(
     override suspend fun getMinimumSendAmount(address: String) = null
 
     override suspend fun send(amount: BigDecimal, address: String, memo: String?) {
-        stellarKit.sendAsset(stellarAsset.id, address, amount, memo)
+        stellarKit.sendAsset(stellarAsset.id, address, amount, memo, signer())
     }
 
     override fun validate(address: String) {
@@ -96,8 +96,10 @@ class StellarAssetAdapter(
 
     override suspend fun isActivated(): Boolean = isTrustlineEstablished()
 
-    override suspend fun activate() = withContext(Dispatchers.IO) {
-        stellarKit.enableAsset(stellarAsset.id, null)
+    override suspend fun activate() {
+        withContext(Dispatchers.IO) {
+            stellarKit.enableAsset(stellarAsset.id, null, signer())
+        }
     }
 
     override fun validateActivation() {

@@ -100,9 +100,9 @@ class StellarAdapter(
 
     override suspend fun send(amount: BigDecimal, address: String, memo: String?) {
         if (stellarKit.doesAccountExist(address)) {
-            stellarKit.sendNative(address, amount, memo)
+            stellarKit.sendNative(address, amount, memo, signer())
         } else {
-            stellarKit.createAccount(address, amount, memo)
+            stellarKit.createAccount(address, amount, memo, signer())
         }
     }
 

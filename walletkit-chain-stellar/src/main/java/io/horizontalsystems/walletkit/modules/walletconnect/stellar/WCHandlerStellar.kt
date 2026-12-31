@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.modules.walletconnect.stellar
 
 import io.horizontalsystems.walletkit.core.App
+import io.horizontalsystems.walletkit.core.UnsupportedAccountException
 import io.horizontalsystems.walletkit.core.managers.StellarKitManager
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.modules.walletconnect.handler.IWCHandler
@@ -8,7 +9,6 @@ import io.horizontalsystems.walletkit.modules.walletconnect.handler.MethodData
 import io.horizontalsystems.walletkit.modules.walletconnect.handler.UnsupportedMethodException
 import io.horizontalsystems.walletkit.modules.walletconnect.request.AbstractWCAction
 import io.horizontalsystems.dapp.core.HSDAppRequest
-import io.horizontalsystems.stellarkit.StellarKit
 
 class WCHandlerStellar(private val stellarKitManager: StellarKitManager) : IWCHandler {
     override val chainNamespace = "stellar"
@@ -19,20 +19,20 @@ class WCHandlerStellar(private val stellarKitManager: StellarKitManager) : IWCHa
 
     override fun getAction(request: HSDAppRequest, chainInternalId: String?): AbstractWCAction {
         val account = App.accountManager.activeAccount!!
-        val stellarKit = getStellarKit(account)
+        val stellarKitWrapper = stellarKitManager.getStellarKitWrapper(account)
         val walletAddress = activeStellarAddress(account)
 
         return when (request.method) {
             "stellar_signAndSubmitXDR" -> WCActionStellarSignAndSubmitXdr(
                 request.params,
-                stellarKit,
+                stellarKitWrapper.stellarKit,
                 walletAddress,
             )
 
             "stellar_signXDR" -> WCActionStellarSignXdr(
                 request.params,
                 request.peerMetaData?.name ?: "",
-                stellarKit,
+                stellarKitWrapper,
                 walletAddress,
             )
 
@@ -43,17 +43,19 @@ class WCHandlerStellar(private val stellarKitManager: StellarKitManager) : IWCHa
     // Address of the active account, so the sign screen can flag a transaction (or operation)
     // sourced from some other account. Best-effort: null skips the check rather than failing.
     private fun activeStellarAddress(account: Account): String? = try {
-        stellarKitManager.getAddress(account.type)
+        stellarKitManager.getAddress(account)
     } catch (e: Exception) {
         null
     }
 
-    private fun getStellarKit(account: Account): StellarKit {
-        return stellarKitManager.getStellarKitWrapper(account).stellarKit
-    }
-
     override fun getAccountAddresses(account: Account): List<String> {
-        val address = stellarKitManager.getAddress(account.type)
+        // Asked of every handler when a session is approved: an account without a Stellar address
+        // adds nothing, since throwing would fail the approval for the other chains too.
+        val address = try {
+            stellarKitManager.getAddress(account)
+        } catch (_: UnsupportedAccountException) {
+            return emptyList()
+        }
         return supportedChains.map { "$it:$address" }
     }
 

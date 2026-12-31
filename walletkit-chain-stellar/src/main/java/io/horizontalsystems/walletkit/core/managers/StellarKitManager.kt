@@ -5,9 +5,16 @@ import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.BackgroundManagerState
 import io.horizontalsystems.walletkit.core.UnsupportedAccountException
+import io.horizontalsystems.walletkit.core.signing.AccountSigningKeys
+import io.horizontalsystems.walletkit.core.signing.SigningContext
+import io.horizontalsystems.walletkit.core.signing.SigningKey
+import io.horizontalsystems.walletkit.core.signing.StellarSignerAdapter
+import io.horizontalsystems.walletkit.core.signing.stellarSigningKey
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountType
+import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.stellarkit.ISigner
 import io.horizontalsystems.stellarkit.Network
 import io.horizontalsystems.stellarkit.StellarKit
 import io.horizontalsystems.stellarkit.StellarWallet
@@ -24,6 +31,7 @@ import kotlinx.coroutines.launch
 
 class StellarKitManager(
     private val backgroundManager: BackgroundManager,
+    private val signingKeys: AccountSigningKeys,
 ) {
     private val scope = CoroutineScope(Dispatchers.Default)
     private var job: Job? = null
@@ -51,16 +59,7 @@ class StellarKitManager(
         }
 
         if (this.stellarKitWrapper == null) {
-            val accountType = account.type
-            this.stellarKitWrapper = when (accountType) {
-                is AccountType.Mnemonic,
-                is AccountType.StellarAddress,
-                is AccountType.StellarSecretKey -> {
-                    createKitInstance(accountType, account)
-                }
-
-                else -> throw UnsupportedAccountException()
-            }
+            this.stellarKitWrapper = createKitInstance(account)
             scope.launch {
                 start()
             }
@@ -72,10 +71,13 @@ class StellarKitManager(
         return this.stellarKitWrapper!!
     }
 
-    private fun createKitInstance(accountType: AccountType, account: Account): StellarKitWrapper {
-        val kit = StellarKit.getInstance(accountType.toStellarWallet(), Network.MainNet, App.instance, account.id)
+    // The kit gets only the account id: it holds no key, and each send is given a signer
+    private fun createKitInstance(account: Account): StellarKitWrapper {
+        val signingKey = signingKey(account)
+        val stellarWallet = StellarWallet.WatchOnly(accountId(account, signingKey))
+        val kit = StellarKit.getInstance(stellarWallet, Network.MainNet, App.instance, account.id)
 
-        return StellarKitWrapper(kit)
+        return StellarKitWrapper(kit, signingKey)
     }
 
     @Synchronized
@@ -110,12 +112,23 @@ class StellarKitManager(
         }
     }
 
-    fun getAddress(accountType: AccountType): String {
-        return StellarKit.getAccountId(accountType.toStellarWallet())
-    }
+    fun getAddress(account: Account): String = accountId(account, signingKey(account))
+
+    private fun signingKey(account: Account): SigningKey? =
+        account.type.stellarSigningKey()?.let { signingKeys.signingKey(account, it, BlockchainType.Stellar.uid) }
+
+    private fun accountId(account: Account, signingKey: SigningKey?): String =
+        signingKey?.let { StellarKit.accountId(it.publicKey) }
+            ?: (account.type as? AccountType.StellarAddress)?.address
+            ?: throw UnsupportedAccountException()
 }
 
-class StellarKitWrapper(val stellarKit: StellarKit)
+class StellarKitWrapper(val stellarKit: StellarKit, private val signingKey: SigningKey?) {
+    /** Asked for each signature; it holds no key material. Throws for an account that cannot sign. */
+    fun signer(): ISigner =
+        signingKey?.let { StellarSignerAdapter(it, SigningContext.Purpose.Transaction) }
+            ?: throw StellarKit.WalletError.WatchOnly
+}
 
 fun StellarKit.statusInfo(): Map<String, Any> =
     buildMap {
@@ -132,6 +145,7 @@ fun SyncState.toAdapterState(): AdapterState = when (this) {
     is SyncState.Syncing -> AdapterState.Syncing()
 }
 
+/** Holds the secret of the account: only for showing its secret key. Everything else signs through the account's signer. */
 fun AccountType.toStellarWallet() = when (this) {
     is AccountType.Mnemonic -> StellarWallet.Seed(seed)
     is AccountType.StellarAddress -> StellarWallet.WatchOnly(address)
