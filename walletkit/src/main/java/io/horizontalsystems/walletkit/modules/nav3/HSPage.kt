@@ -1,5 +1,8 @@
 package io.horizontalsystems.walletkit.modules.nav3
 
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -75,6 +78,11 @@ abstract class HSPage(
                         ) { it }
                     }
                 )
+                putAll(
+                    predictivePopTransition(
+                        slideOutVertically(tween(300, easing = LinearEasing)) { it }
+                    )
+                )
             }
 
             NavigationType.SlideFromRight -> {
@@ -92,10 +100,21 @@ abstract class HSPage(
                         ) { it }
                     }
                 )
+                putAll(
+                    predictivePopTransition(
+                        slideOutHorizontally(tween(300, easing = LinearEasing)) { it }
+                    )
+                )
             }
         }
 
     }
+
+    // The back gesture drives this transition with the finger, so the page leaves the way a
+    // completed back does, at a steady pace, over the previous page shown as it is. Without
+    // it NavDisplay falls back to its own default, which scales the page down instead.
+    private fun predictivePopTransition(exit: ExitTransition) =
+        NavDisplay.predictivePopTransitionSpec { EnterTransition.None togetherWith exit }
 
     @Composable
     abstract fun GetContent(navigation: HSNavigation)
