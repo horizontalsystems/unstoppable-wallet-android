@@ -133,7 +133,7 @@ class CrossPayConfirmViewModel(
             // downstream throw would kill viewModelScope and freeze the screen; Flow.catch
             // only sees upstream failures) so the collector survives for later changes.
             sendTransactionService.sendTransactionSettingsFlow.collect {
-                if (isSending || deliveryGuard.caution != null) return@collect
+                if (isSending || !deliveryGuard.sendAllowed) return@collect
                 val data = depositData ?: return@collect
                 try {
                     withContext(serviceDispatcher) {
@@ -189,7 +189,7 @@ class CrossPayConfirmViewModel(
             transactionFields = if (unpriced) emptyList() else sendTransactionState.fields,
             canSend = preview != null && error == null &&
                     (if (unpriced) unpricedCaution == null else sendTransactionState.sendable) &&
-                    deliveryGuard.caution == null && !spentPreview.isSpent(preview),
+                    deliveryGuard.sendAllowed && !spentPreview.isSpent(preview),
             hasSettings = sendTransactionService.hasSettings,
             hasNonceSettings = sendTransactionService.hasNonceSettings,
             error = error,
@@ -202,7 +202,7 @@ class CrossPayConfirmViewModel(
      * deposit data are dropped first, so a stale preview can never sit under a live Send button.
      */
     fun refresh() {
-        if (isSending || deliveryGuard.caution != null) return
+        if (isSending || !deliveryGuard.sendAllowed) return
 
         preview = null
         depositData = null
@@ -219,7 +219,7 @@ class CrossPayConfirmViewModel(
     }
 
     private fun requestPreview() {
-        if (isSending || deliveryGuard.caution != null) return
+        if (isSending || !deliveryGuard.sendAllowed) return
 
         previewJob?.cancel()
         previewJob = viewModelScope.launch(serviceDispatcher) {

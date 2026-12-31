@@ -111,7 +111,7 @@ class OpenCryptoPayEvmConfirmationViewModel(
         networkFee = sendTransactionState.networkFee,
         cautions = listOfNotNull(deliveryGuard.caution) +
                 (fetchError?.let { listOf(it) } ?: sendTransactionState.cautions),
-        payEnabled = fetchError == null && sendTransactionState.sendable && deliveryGuard.caution == null,
+        payEnabled = fetchError == null && sendTransactionState.sendable && deliveryGuard.sendAllowed,
         transactionFields = sendTransactionState.fields,
         sectionViewItems = sectionViewItems,
         initialLoading = initialLoading,

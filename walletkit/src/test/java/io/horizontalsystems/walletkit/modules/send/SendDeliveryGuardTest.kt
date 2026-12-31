@@ -12,10 +12,15 @@ import io.horizontalsystems.walletkit.modules.multiswap.DepositMaybeSentExceptio
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import java.io.IOException
@@ -103,8 +108,43 @@ class SendDeliveryGuardTest {
         assertNull(guard.hashOfPayment { null })
 
         assertNull(guard.caution)
-        assertEquals(emptyList<CautionViewItem?>(), shown)
+        assertEquals(listOf<CautionViewItem?>(null, null), shown)
         assertEquals(0, switches)
+    }
+
+    @Test
+    fun sendThatSucceedsClosesTheSend() = runBlocking {
+        val guard = guard()
+        assertTrue(guard.sendAllowed)
+
+        guard.hashOfPayment { "the-deposit" }
+
+        assertFalse(guard.sendAllowed)
+        try {
+            guard.requireNothingMaybeSent()
+            fail("A second send was let through")
+        } catch (expected: DepositMaybeSentException) {
+            assertEquals(text(R.string.Send_MaybeSent_Description), expected.message)
+        }
+    }
+
+    // A broadcast that cannot be cut short returns its hash although the screen was left
+    @Test
+    fun sendThatSucceedsAfterTheScreenWasLeftGivesItsHashAndTheCaution() = runBlocking {
+        val guard = guard()
+        var hash: String? = null
+
+        val screen = launch {
+            hash = guard.hashOfPayment {
+                currentCoroutineContext().cancel()
+                "the-deposit"
+            }
+        }
+        screen.join()
+
+        assertEquals("the-deposit", hash)
+        assertFalse(guard.sendAllowed)
+        assertEquals(maybeSent(text(R.string.Send_MaybeSent_Description)), guard.caution)
     }
 
     @Test
@@ -140,6 +180,7 @@ class SendDeliveryGuardTest {
             assertSame(error, expected)
         }
         assertNull(guard.caution)
+        assertTrue(guard.sendAllowed)
         assertEquals(0, switches)
     }
 

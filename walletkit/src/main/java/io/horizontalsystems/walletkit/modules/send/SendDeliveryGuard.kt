@@ -6,6 +6,8 @@ import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.core.providers.Translator
 import io.horizontalsystems.walletkit.modules.multiswap.DepositMaybeSentException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 
 /**
  * Keeps a confirmation screen from paying twice. Every press of Send makes a new transaction, on
@@ -24,16 +26,26 @@ class SendDeliveryGuard(
     private val onChange: () -> Unit,
 ) {
     /**
-     * Set from the moment a payment may be out. While it is set the screen shows it, and
-     * neither sends nor asks for a new preview. Cleared only when the payment is found.
+     * Set from the moment a payment may be out. While it is set the screen shows it.
+     * Cleared only when the payment is found.
      */
     @Volatile
     var caution: CautionViewItem? = null
         private set
 
+    // Set once a payment is out. The screen closes then, unless it was left in the meantime: its
+    // view model can outlive that, and must not send again
+    @Volatile
+    private var paid = false
+
+    /** False from the moment a payment is or may be out: nothing is sent or previewed then. */
+    val sendAllowed: Boolean
+        get() = caution == null && !paid
+
     /** For the start of a send. Checked there and not only by the button. */
     fun requireNothingMaybeSent() {
         caution?.let { throw DepositMaybeSentException(it.text) }
+        if (paid) throw DepositMaybeSentException(string(R.string.Send_MaybeSent_Description, emptyArray()))
     }
 
     /**
@@ -43,7 +55,19 @@ class SendDeliveryGuard(
      *
      * A send that is cancelled leaves the caution set, although it may have sent nothing.
      */
-    suspend fun hashOfPayment(send: suspend () -> String?): String? = try {
+    suspend fun hashOfPayment(send: suspend () -> String?): String? {
+        val hash = sent(send)
+        paid = true
+        if (currentCoroutineContext().isActive) {
+            onChange()
+        } else {
+            // The screen was left and will not say that the payment was sent
+            show(R.string.Send_MaybeSent_Description)
+        }
+        return hash
+    }
+
+    private suspend fun sent(send: suspend () -> String?): String? = try {
         send()
     } catch (e: CancellationException) {
         // The screen was left while the payment was being signed or broadcast, and its view

@@ -160,11 +160,17 @@ object APIClient {
         gsonBuilder.create()
     }
 
-    fun retrofit(apiURL: String, timeout: Long = 60, headers: Map<String, String> = emptyMap()): Retrofit {
+    fun retrofit(
+        apiURL: String,
+        timeout: Long = 60,
+        headers: Map<String, String> = emptyMap(),
+        retryOnConnectionFailure: Boolean = true,
+    ): Retrofit {
 
         val httpClient = okHttpClient.newBuilder()
             .connectTimeout(timeout, TimeUnit.SECONDS)
             .readTimeout(timeout, TimeUnit.SECONDS)
+            .retryOnConnectionFailure(retryOnConnectionFailure)
 
         if (headers.isNotEmpty()) {
             httpClient.addInterceptor { chain ->

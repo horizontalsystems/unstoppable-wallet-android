@@ -13,6 +13,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import okhttp3.Protocol
+import okhttp3.Request
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -24,8 +26,6 @@ import org.junit.Assert.fail
 import org.junit.Test
 import retrofit2.HttpException
 import retrofit2.Response
-import java.io.IOException
-import java.net.ConnectException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
@@ -112,13 +112,28 @@ class OcpSignedPaymentSubmissionTest {
         assertNull(ocpSubmissionError(error))
     }
 
-    // OkHttp sent the request, lost the connection, and could not connect again
+    // OkHttp repeated the request by itself after the first answer
     @Test
-    fun failedReconnectAfterASentRequestMeansThatTheMerchantMayHaveThePayment() = runBlocking {
-        val reconnect = ConnectException().apply { addSuppressed(IOException("unexpected end of stream")) }
+    fun refusalOfARequestRepeatedAfterAServerFailureDoesNotSettleIt() = runBlocking {
+        val refusal = HttpException(Response.error<Unit>("reason".toResponseBody(), answer(400, prior = answer(503))))
 
-        assertTrue(failureOf(reconnect, reconnect, reconnect) is OcpSubmissionUnknownException)
+        assertTrue(failureOf(refusal, refusal, refusal) is OcpSubmissionUnknownException)
     }
+
+    @Test
+    fun refusalAfterARedirectIsAFailure() = runBlocking {
+        val refusal = HttpException(Response.error<Unit>("reason".toResponseBody(), answer(400, prior = answer(302))))
+
+        assertFalse(failureOf(refusal, refusal, refusal) is OcpSubmissionUnknownException)
+    }
+
+    private fun answer(code: Int, prior: okhttp3.Response? = null) = okhttp3.Response.Builder()
+        .request(Request.Builder().url("https://merchant.example/").build())
+        .protocol(Protocol.HTTP_1_1)
+        .code(code)
+        .message("")
+        .priorResponse(prior)
+        .build()
 
     @Test
     fun cancelledSubmissionIsNotRepeated() = runBlocking {

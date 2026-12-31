@@ -42,7 +42,8 @@ suspend fun submitSignedOcpPayment(
 ) {
     val baseUrl = proofUrl.substringBefore("/tx/").trimEnd('/') + "/"
     submitWithRetry(transactionHash) {
-        OcpProofService.service(baseUrl).submitProofHex(url = proofUrl, quote = quoteId, method = method, hex = hex)
+        OcpProofService.submissionService(baseUrl)
+            .submitProofHex(url = proofUrl, quote = quoteId, method = method, hex = hex)
     }
 }
 
@@ -80,18 +81,23 @@ private fun readable(error: Exception): Exception =
         error
     }
 
-// A server that failed while it handled the request may have broadcast the transaction before
 private fun mayHaveBeenTaken(error: Throwable): Boolean = when (error) {
-    is HttpException -> error.code() !in CLIENT_ERRORS || error.code() == HttpURLConnection.HTTP_CLIENT_TIMEOUT
+    is HttpException -> error.code() !in CLIENT_ERRORS || answers(error).any(::leavesItOpen)
     is IOException -> !neverConnected(error)
     else -> false
 }
 
-// OkHttp repeats a request by itself when its connection breaks, and throws the last failure with
-// the earlier ones suppressed: one of those may be of a request that was sent
+// The last answer and those OkHttp got before it: it repeats a request by itself after some of
+// them, such as a 503 that allows a retry at once
+private fun answers(error: HttpException): Sequence<Int> =
+    generateSequence(error.response()?.raw()) { it.priorResponse }.map { it.code }
+
+// A server that failed while it handled the request may have broadcast the transaction before
+private fun leavesItOpen(code: Int): Boolean =
+    code >= HttpURLConnection.HTTP_INTERNAL_ERROR || code == HttpURLConnection.HTTP_CLIENT_TIMEOUT
+
 private fun neverConnected(error: IOException): Boolean =
-    (error is UnknownHostException ||
+    error is UnknownHostException ||
             error is ConnectException ||
             error is NoRouteToHostException ||
-            error is SSLHandshakeException) &&
-            error.suppressed.none { mayHaveBeenTaken(it) }
+            error is SSLHandshakeException
