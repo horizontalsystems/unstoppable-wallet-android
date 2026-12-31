@@ -14,6 +14,7 @@ import io.horizontalsystems.walletkit.core.adapters.StellarAssetAdapter
 import io.horizontalsystems.walletkit.core.adapters.StellarTransactionsAdapter
 import io.horizontalsystems.walletkit.core.chain.ChainKeyRow
 import io.horizontalsystems.walletkit.core.chain.ChainPlugin
+import io.horizontalsystems.walletkit.core.chain.NodeError
 import io.horizontalsystems.walletkit.core.factories.StellarTransactionConverter
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.managers.StellarAccountManager
@@ -31,6 +32,7 @@ import io.horizontalsystems.walletkit.modules.multiswap.action.ActionActivateSte
 import io.horizontalsystems.walletkit.modules.multiswap.action.ISwapProviderAction
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.AbstractSendTransactionService
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceStellar
+import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.stellar.StellarSendUnknownException
 import io.horizontalsystems.walletkit.modules.address.AddressHandlerStellar
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
@@ -57,6 +59,12 @@ import kotlinx.coroutines.withContext
 import kotlin.reflect.KClass
 
 class StellarChainPlugin : ChainPlugin {
+
+    // A submit whose answer was lost: the screen looks for that transaction in the wallet's
+    // list and does not offer another send. There is one Horizon server, so nothing to move to
+    override fun classifyNodeError(error: Throwable): NodeError? =
+        (error as? StellarSendUnknownException)
+            ?.let { NodeError(preBroadcast = false, transactionHash = it.transactionHash) }
 
     // Native XLM: the reserve-aware balance net of the flat network fee, which is what a
     // whole-balance payment can carry. Assets pay their fee in XLM and keep their own figure.

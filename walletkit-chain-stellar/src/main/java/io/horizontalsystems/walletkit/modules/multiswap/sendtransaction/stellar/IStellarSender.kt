@@ -2,6 +2,7 @@ package io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.stellar
 
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.stellarkit.ISigner
 import io.horizontalsystems.stellarkit.StellarKit
 import io.horizontalsystems.stellarkit.room.StellarAsset
 import io.horizontalsystems.walletkit.core.managers.StellarKitWrapper
@@ -13,7 +14,8 @@ interface IStellarSender {
     fun getFee(): BigDecimal?
 
     // Returns the hash Horizon reported for the submitted transaction — the server's
-    // StellarTracker verifies DEX swaps on Horizon by it.
+    // StellarTracker verifies DEX swaps on Horizon by it. Throws StellarSendUnknownException
+    // when the network may have taken the transaction all the same.
     suspend fun sendTransaction(): String
 }
 
@@ -30,8 +32,11 @@ class StellarSenderRegular(
 
     override suspend fun sendTransaction(): String = withContext(Dispatchers.IO) {
         val memo = memo.ifBlank { null }
-        val signer = stellarKitWrapper.signer()
 
+        signAndSubmitStellar(stellarKitWrapper.signer()) { signer -> send(memo, signer) }
+    }
+
+    private suspend fun send(memo: String?, signer: ISigner): String =
         when (val tokenType = token.tokenQuery.tokenType) {
             is TokenType.Native -> {
                 // A payment to an account that is not on the ledger yet is rejected; the
@@ -50,7 +55,6 @@ class StellarSenderRegular(
 
             else -> throw IllegalArgumentException("Unsupported token type $tokenType")
         }
-    }
 }
 
 class StellarSenderTransactionEnvelope(
@@ -60,6 +64,8 @@ class StellarSenderTransactionEnvelope(
     override fun getFee() = StellarKit.estimateFee(transactionEnvelope)
 
     override suspend fun sendTransaction(): String = withContext(Dispatchers.IO) {
-        stellarKitWrapper.stellarKit.sendTransaction(transactionEnvelope, stellarKitWrapper.signer())
+        signAndSubmitStellar(stellarKitWrapper.signer()) { signer ->
+            stellarKitWrapper.stellarKit.sendTransaction(transactionEnvelope, signer)
+        }
     }
 }
