@@ -39,4 +39,18 @@ class TonSendOutcomeTest {
         assertFalse(isTonSendOutcomeUnknown(ConnectException("refused")))
         assertFalse(isTonSendOutcomeUnknown(TonKit.WalletError.WatchOnly))
     }
+
+    @Test
+    fun aLostAnswerBeforeARetryThatNeverLeft_isUnknown() {
+        val retry = ConnectException("refused").apply { addSuppressed(IOException("unexpected end of stream")) }
+
+        assertTrue(isTonSendOutcomeUnknown(retry))
+    }
+
+    @Test
+    fun attemptsThatAllNeverLeft_areAFailure() {
+        val retry = ConnectException("refused").apply { addSuppressed(ConnectException("unreachable")) }
+
+        assertFalse(isTonSendOutcomeUnknown(retry))
+    }
 }
