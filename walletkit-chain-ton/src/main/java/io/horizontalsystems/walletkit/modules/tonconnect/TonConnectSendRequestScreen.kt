@@ -120,8 +120,10 @@ fun TonConnectSendRequestScreen(navigation: HSNavigation) {
                     variant = ButtonVariant.Secondary,
                     modifier = Modifier.fillMaxWidth(),
                     title = stringResource(R.string.Button_Reject),
-                    enabled = uiState.rejectEnabled,
+                    enabled = uiState.rejectEnabled && buttonEnabled,
                     onClick = {
+                        // A request being confirmed may already be sent
+                        if (!buttonEnabled) return@HSButton
                         viewModel.reject()
                         navigation.removeLastOrNull()
                     }
