@@ -244,10 +244,11 @@ class TonConnectSendRequestViewModel(
         confirmation = TonConnectSendConfirmation.Sending
         emitState()
 
-        viewModelScope.launch(Dispatchers.Default) {
-            // NonCancellable: closing the page after the broadcast would leave the dApp without
-            // an answer, and it could ask to send again
-            confirmation = withContext(NonCancellable) {
+        // NonCancellable: closing the page after the broadcast would leave the dApp without an
+        // answer, and it could ask to send again. The dispatcher is switched inside, not in
+        // launch: a launch that waits for a thread can be cancelled before it gets here.
+        viewModelScope.launch {
+            confirmation = withContext(Dispatchers.Default + NonCancellable) {
                 runCatching { signAndSend(sendRequestEntity, signer) }.fold(
                     onSuccess = { TonConnectSendConfirmation.Sent },
                     onFailure = { TonConnectSendConfirmation.Failed(it) },
@@ -259,8 +260,10 @@ class TonConnectSendRequestViewModel(
 
     private suspend fun signAndSend(sendRequestEntity: SendRequestEntity, signer: ISigner) {
         if (requestExpired(sendRequestEntity)) {
-            viewModelScope.launch(Dispatchers.Default) {
+            try {
                 responseBadRequest(sendRequestEntity)
+            } catch (e: Exception) {
+                Timber.e(e, "TonConnect expiry reply did not reach the dApp")
             }
             throw IllegalArgumentException("Field validUntil has expired")
         }
