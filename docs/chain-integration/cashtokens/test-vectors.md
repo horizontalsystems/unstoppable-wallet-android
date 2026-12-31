@@ -71,11 +71,43 @@ chain · 1 expected in the BCH wallet · 1 in the MUSD wallet
 
 ## Runs
 
-To follow, before the pull request is marked ready.
+| Run | Platform | Build | Result |
+|---|---|---|---|
+| 2027-01-01 | Android 12 emulator | This change with kit PR 725 at `ddb6e3de` and market kit PR 170 at `809ac90d` | passed: every row, amount and filter of the three addresses as listed above, in the BCH wallet, the MUSD wallet and "All" |
+| — | iOS | — | not run: CashTokens are not in the iOS app |
 
 ## Payments on the test network
 
-To follow, before the pull request is marked ready.
+Run on 2027-01-01 with the same builds on the emulator, on chipnet, the test
+network of Bitcoin Cash. The token is CAKET, a test token with 2 decimals,
+category `c74dead39845f7ea372106e07df5828055f6e46e436c25e2950b6c6960f11caa`.
+Wallet A starts with 1000.00 tokens, coins and an NFT, wallet B with coins, and
+wallet C with nothing.
+
+The first payment goes through the screens. The others are started by the test
+through `SendTransactionServiceCashToken` and `SendTransactionServiceBtc`, the
+services behind the confirmation screen.
+
+| Step | Transaction | What the app showed |
+|---|---|---|
+| A sends 12.34 to B, through the screens | `b9f3fb52e33ec05d1b999c37489b3541ccc1abbd4b52772927b4b00c74272978` | A plain `q…` address is refused before the amount can be entered. The balance goes from 1000 to 987.66 |
+| A sends 5.00 to C | `199e8f61f9fc8a47d4ca6bdcbc8839ac7a6f5760b9d9679c79e25c31118c3919` | The balance goes to 982.66. C shows the 5.00 before they are in a block |
+| C sends its tokens back without coins for the fee | none | Refused with "The current BCH (Bitcoin Cash) balance is below the amount required". 5.01 is refused as more than the balance, 0.001 for its three decimals |
+| A sends 0.00005 BCH to C | `ea7b7bf58d933ef38d0dc17ba25dc6962fac773c02414cdd4a534a0563cb62b2` | A row in the BCH wallet only |
+| B sends all 12.34 back, its BCH wallet is not enabled | `30edf2bdf3e2bed63ab732da11c795e7f19de8deab91b1a892b249eabe7f48a8` | The balance goes to 0, the fee is paid from the coins of B |
+| C sends all 5.00 back | `7a85db3eefbe96895397f3d5276e3c250a23db76be7e841529f410b87d46ac44` | The balance goes to 0 |
+
+At the end wallet A holds 1000.00 tokens and its NFT again. Its history
+has 29 rows, and each one equals what the chain says the transaction moved.
+
+The kit in this run differs from the one in PR 725 in what makes a network:
+port, magic number, seed nodes, checkpoint, no check of the difficulty, and the
+lock time. Chipnet has blocks of one minute since November 2026 and counts a
+lock height in units of ten minutes, so a payment with the plain height is
+refused there as `bad-txns-nonfinal`. Mainnet gets the same rules on
+2027-05-15. Until then the plain height is right. After that the kit needs both
+the new difficulty rule and the new lock time for all of Bitcoin Cash, with or
+without tokens. This change does not add them.
 
 ## Not verified
 
@@ -87,7 +119,12 @@ To follow, before the pull request is marked ready.
 - **A second token with the same ticker**: not in these addresses. Two tokens
   are two wallets, because the category is part of the token type. A unit test
   covers a transaction with two tokens.
-- **A tie of tokens in and out (to yourself)**: covered by a unit test only.
+- **A node that does not look behind the token**: the kit finds payments through
+  a filter that the node applies. On 2027-01-01 the mainnet nodes with BCHN 29.0
+  to 29.2.1 and bchd 0.22.4 reported all payments of these vectors, and outputs
+  that can only be found behind the token. One chipnet node with the software
+  Rapids left out payments that name an address only beside tokens, so the run
+  above did not use it. A wallet that syncs from such a node misses them.
 - **Tokens received before the update**: see row 24 of the delta matrix. Not
   run in the app.
 - **iOS**: CashTokens are not in the iOS app.
