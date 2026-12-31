@@ -10,7 +10,9 @@ import io.horizontalsystems.walletkit.core.chain.NodeError
 import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.modules.multiswap.DepositMaybeSentException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
@@ -101,14 +103,11 @@ class SendDeliveryGuardTest {
 
     @Test
     fun sendThatSucceedsGivesItsHashAndShowsNothing() = runBlocking {
-        val guard = guard()
-
-        assertEquals("the-deposit", guard.hashOfPayment { "the-deposit" })
+        assertEquals("the-deposit", guard().hashOfPayment { "the-deposit" })
         // A chain that names no hash, such as TON
-        assertNull(guard.hashOfPayment { null })
+        assertNull(guard().hashOfPayment { null })
 
-        assertNull(guard.caution)
-        assertEquals(listOf<CautionViewItem?>(null, null), shown)
+        assertEquals(emptyList<CautionViewItem>(), shown.filterNotNull())
         assertEquals(0, switches)
     }
 
@@ -126,6 +125,37 @@ class SendDeliveryGuardTest {
         } catch (expected: DepositMaybeSentException) {
             assertEquals(text(R.string.Send_MaybeSent_Description), expected.message)
         }
+    }
+
+    // The first send goes on after its screen was left, and the new screen offers Send
+    @Test
+    fun secondSendIsRefusedWhileTheFirstIsRunning() = runBlocking {
+        val guard = guard()
+        val answer = CompletableDeferred<Unit>()
+        val refusal = IOException("refused")
+        var failure: Throwable? = null
+        val first = launch(start = CoroutineStart.UNDISPATCHED) {
+            failure = runCatching { guard.hashOfPayment { answer.await(); throw refusal } }.exceptionOrNull()
+        }
+        assertFalse(guard.sendAllowed)
+        // The screen has been told to close Send
+        assertEquals(1, shown.size)
+
+        var secondRan = false
+        try {
+            guard.hashOfPayment { secondRan = true; null }
+            fail("A second send was let through")
+        } catch (expected: DepositMaybeSentException) {
+            assertEquals(text(R.string.Send_MaybeSent_Description), expected.message)
+        }
+        assertFalse(secondRan)
+        assertFalse(guard.sendAllowed)
+
+        answer.complete(Unit)
+        first.join()
+        assertSame(refusal, failure)
+        assertTrue(guard.sendAllowed)
+        assertEquals("the-deposit", guard.hashOfPayment { "the-deposit" })
     }
 
     // A broadcast that cannot be cut short returns its hash although the screen was left

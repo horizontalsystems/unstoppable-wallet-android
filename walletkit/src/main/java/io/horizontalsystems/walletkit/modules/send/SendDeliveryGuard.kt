@@ -8,6 +8,7 @@ import io.horizontalsystems.walletkit.modules.multiswap.DepositMaybeSentExceptio
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Keeps a confirmation screen from paying twice. Every press of Send makes a new transaction, on
@@ -38,14 +39,17 @@ class SendDeliveryGuard(
     @Volatile
     private var paid = false
 
-    /** False from the moment a payment is or may be out: nothing is sent or previewed then. */
+    // A send can go on after its screen was left, and a new screen knows nothing of it
+    private val sending = AtomicBoolean(false)
+
+    /** False while a payment is being sent, and once it is or may be out: nothing is sent or previewed then. */
     val sendAllowed: Boolean
-        get() = caution == null && !paid
+        get() = caution == null && !paid && !sending.get()
 
     /** For the start of a send. Checked there and not only by the button. */
     fun requireNothingMaybeSent() {
         caution?.let { throw DepositMaybeSentException(it.text) }
-        if (paid) throw DepositMaybeSentException(string(R.string.Send_MaybeSent_Description, emptyArray()))
+        if (paid) throw maybeSent()
     }
 
     /**
@@ -54,18 +58,29 @@ class SendDeliveryGuard(
      * found by, or throws what [deliveredHash] throws.
      *
      * A send that is cancelled leaves the caution set, although it may have sent nothing.
+     *
+     * @throws DepositMaybeSentException without running [send] when a payment is or may be out,
+     * or another one is being sent.
      */
     suspend fun hashOfPayment(send: suspend () -> String?): String? {
-        val hash = sent(send)
-        paid = true
-        if (currentCoroutineContext().isActive) {
+        if (!sending.compareAndSet(false, true)) throw maybeSent()
+        try {
+            requireNothingMaybeSent()
             onChange()
-        } else {
+            val hash = sent(send)
+            paid = true
             // The screen was left and will not say that the payment was sent
-            show(R.string.Send_MaybeSent_Description)
+            if (!currentCoroutineContext().isActive) show(R.string.Send_MaybeSent_Description)
+            return hash
+        } finally {
+            // Whatever keeps Send closed after this send is set by now
+            sending.set(false)
+            onChange()
         }
-        return hash
     }
+
+    private fun maybeSent() =
+        DepositMaybeSentException(string(R.string.Send_MaybeSent_Description, emptyArray()))
 
     private suspend fun sent(send: suspend () -> String?): String? = try {
         send()
