@@ -62,6 +62,20 @@ class StellarSendOutcomeTest {
     }
 
     @Test
+    fun aLostAnswerBeforeARetryThatNeverLeft_isUnknown() {
+        val retry = ConnectException("refused").apply { addSuppressed(IOException("unexpected end of stream")) }
+
+        assertTrue(isStellarSendOutcomeUnknown(ConnectionErrorException(retry)))
+    }
+
+    @Test
+    fun attemptsThatAllNeverLeft_areAFailure() {
+        val retry = ConnectException("refused").apply { addSuppressed(ConnectException("unreachable")) }
+
+        assertFalse(isStellarSendOutcomeUnknown(ConnectionErrorException(retry)))
+    }
+
+    @Test
     fun aLookupThatTimesOutBeforeTheSignature_isAFailure() {
         val timeout = RequestTimeoutException(SocketTimeoutException("timeout"))
 

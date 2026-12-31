@@ -44,9 +44,17 @@ internal fun isStellarSendOutcomeUnknown(error: Throwable): Boolean = when (erro
     is StellarKit.SignError, is AccountRequiresMemoException, is TooManyRequestsException -> false
     is BadRequestException -> error.code == HttpURLConnection.HTTP_CLIENT_TIMEOUT
     is ConnectionErrorException ->
-        generateSequence<Throwable>(error) { it.cause }.none { it is UnknownHostException || it is ConnectException }
+        generateSequence<Throwable>(error) { it.cause }
+            .firstOrNull { it !is ConnectionErrorException }
+            ?.let(::mayHaveLeft)
+            ?: true
     else -> true
 }
+
+// The HTTP client submits again by itself when a connection breaks, and throws the last failure
+// with the earlier ones suppressed in it. One attempt that may have arrived is enough.
+private fun mayHaveLeft(error: Throwable): Boolean =
+    (error !is UnknownHostException && error !is ConnectException) || error.suppressed.any(::mayHaveLeft)
 
 private class SigningObserver(private val signer: ISigner) : ISigner {
     @Volatile
