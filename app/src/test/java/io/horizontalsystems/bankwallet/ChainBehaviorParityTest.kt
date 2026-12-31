@@ -103,6 +103,7 @@ class ChainBehaviorParityTest {
         "Asset" to TokenType.Asset("CODE", "issuer"),
         "XrpAsset" to TokenType.XrpAsset("USD", "issuer"),
         "Nep141" to TokenType.Nep141("usdt.tether-token.near"),
+        "CashToken" to TokenType.CashToken("905c7a59452f4d2bad9a5d4938dd1c3e08aa77148b34d42ec5d5b7e419216e70"),
         "ThorchainAsset" to TokenType.ThorchainAsset("denom"),
         "ZanoAsset" to TokenType.ZanoAsset("ref"),
         "Derived(Bip84)" to TokenType.Derived(TokenType.Derivation.Bip84),

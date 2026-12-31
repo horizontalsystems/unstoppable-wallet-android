@@ -2068,4 +2068,5 @@
     <string name="Send_Zcash_PostQuantumSpend_Warning">Shielded bakiyeniz yeterli değil, bu nedenle bu gönderim PQ Transparent fonlarınızı kullanıyor. Tutar ve PQ Transparent adresiniz blok zincirinde herkese açık olacak.</string>
     <string name="Send_Zcash_PostQuantumSpend_PartWarning">Shielded bakiyeniz yeterli değil, bu nedenle bu gönderimin bir kısmı PQ Transparent fonlarınızı kullanıyor. Tutar ve PQ Transparent adresiniz blok zincirinde herkese açık olacak.</string>
     <string name="Send_Zcash_PostQuantumSpend_Title">Bu Gönderim PQ Transparent Fonlarını Kullanıyor</string>
+    <string name="CashToken_AddressWithoutTokens">Bu adres tokenları desteklemiyor. Alıcıdan bir token adresi isteyin. Bu adres z veya r ile başlar.</string>
 </resources>

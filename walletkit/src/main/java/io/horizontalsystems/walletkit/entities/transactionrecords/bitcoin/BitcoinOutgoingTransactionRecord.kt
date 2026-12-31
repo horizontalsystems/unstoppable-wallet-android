@@ -24,7 +24,8 @@ class BitcoinOutgoingTransactionRecord(
     val sentToSelf: Boolean,
     memo: String?,
     source: TransactionSource,
-    val replaceable: Boolean
+    val replaceable: Boolean,
+    feeToken: Token = token
 ) : BitcoinTransactionRecord(
     uid = uid,
     transactionHash = transactionHash,
@@ -32,7 +33,7 @@ class BitcoinOutgoingTransactionRecord(
     blockHeight = blockHeight,
     confirmationsThreshold = confirmationsThreshold,
     timestamp = timestamp,
-    fee = fee?.let { TransactionValue.CoinValue(token, it) },
+    fee = fee?.let { TransactionValue.CoinValue(feeToken, it) },
     failed = failed,
     lockInfo = lockInfo,
     conflictingHash = conflictingHash,

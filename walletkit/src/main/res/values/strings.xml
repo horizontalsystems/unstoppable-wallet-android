@@ -2422,4 +2422,5 @@
     <string name="Send_Zcash_PostQuantumSpend_Warning">Your shielded balance isn\'t enough, so this send uses your PQ transparent funds. The amount and your PQ transparent address will be public on the blockchain.</string>
     <string name="Send_Zcash_PostQuantumSpend_PartWarning">Your shielded balance isn\'t enough, so part of this send uses your PQ transparent funds. The amount and your PQ transparent address will be public on the blockchain.</string>
     <string name="Send_Zcash_PostQuantumSpend_Title">This Send Uses PQ Transparent Funds</string>
+    <string name="CashToken_AddressWithoutTokens">This address does not support tokens. Ask the recipient for a token address. It starts with z or r.</string>
 </resources>

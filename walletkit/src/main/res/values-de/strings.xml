@@ -2056,4 +2056,5 @@
     <string name="Send_Zcash_PostQuantumSpend_Warning">Ihr Shielded-Guthaben reicht nicht aus, daher verwendet diese Sendung Ihr PQ Transparent-Guthaben. Der Betrag und Ihre PQ Transparent-Adresse werden auf der Blockchain öffentlich sein.</string>
     <string name="Send_Zcash_PostQuantumSpend_PartWarning">Ihr Shielded-Guthaben reicht nicht aus, daher verwendet ein Teil dieser Sendung Ihr PQ Transparent-Guthaben. Der Betrag und Ihre PQ Transparent-Adresse werden auf der Blockchain öffentlich sein.</string>
     <string name="Send_Zcash_PostQuantumSpend_Title">Diese Sendung verwendet PQ Transparent-Guthaben</string>
+    <string name="CashToken_AddressWithoutTokens">Diese Adresse unterstützt keine Token. Bitten Sie den Empfänger um eine Token-Adresse. Sie beginnt mit z oder r.</string>
 </resources>

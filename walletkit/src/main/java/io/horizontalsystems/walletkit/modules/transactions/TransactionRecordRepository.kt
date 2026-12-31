@@ -75,12 +75,12 @@ class TransactionRecordRepository(
 
             when (wallet.source.blockchain.type) {
                 BlockchainType.Bitcoin,
-                BlockchainType.BitcoinCash,
                 BlockchainType.ECash,
                 BlockchainType.Litecoin,
                 BlockchainType.Dash,
                 BlockchainType.Zcash -> mergedWallets.add(wallet)
 
+                BlockchainType.BitcoinCash,
                 BlockchainType.Ethereum,
                 BlockchainType.BinanceSmartChain,
                 BlockchainType.Polygon,

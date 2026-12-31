@@ -2062,4 +2062,5 @@
     <string name="Send_Zcash_PostQuantumSpend_Warning">Вашего shielded-баланса недостаточно, поэтому эта отправка использует ваши средства PQ Transparent. Сумма и ваш адрес PQ Transparent будут видны всем в блокчейне.</string>
     <string name="Send_Zcash_PostQuantumSpend_PartWarning">Вашего shielded-баланса недостаточно, поэтому часть этой отправки использует ваши средства PQ Transparent. Сумма и ваш адрес PQ Transparent будут видны всем в блокчейне.</string>
     <string name="Send_Zcash_PostQuantumSpend_Title">Эта отправка использует средства PQ Transparent</string>
+    <string name="CashToken_AddressWithoutTokens">Этот адрес не поддерживает токены. Попросите у получателя адрес для токенов. Он начинается с z или r.</string>
 </resources>

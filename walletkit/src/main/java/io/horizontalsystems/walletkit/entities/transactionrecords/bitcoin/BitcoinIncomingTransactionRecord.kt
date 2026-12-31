@@ -23,7 +23,8 @@ class BitcoinIncomingTransactionRecord(
     val from: String?,
     memo: String?,
     source: TransactionSource,
-    val to: String? = null
+    val to: String? = null,
+    feeToken: Token = token
 ) : BitcoinTransactionRecord(
     uid = uid,
     transactionHash = transactionHash,
@@ -31,7 +32,7 @@ class BitcoinIncomingTransactionRecord(
     blockHeight = blockHeight,
     confirmationsThreshold = confirmationsThreshold,
     timestamp = timestamp,
-    fee = fee?.let { TransactionValue.CoinValue(token, it) },
+    fee = fee?.let { TransactionValue.CoinValue(feeToken, it) },
     failed = failed,
     lockInfo = lockInfo,
     conflictingHash = conflictingHash,

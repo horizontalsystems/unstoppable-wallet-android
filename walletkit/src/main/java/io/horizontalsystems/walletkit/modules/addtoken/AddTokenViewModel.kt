@@ -12,6 +12,7 @@ import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.marketkit.models.BlockchainType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -77,6 +78,7 @@ class AddTokenViewModel(private val addTokenService: AddTokenService) :
                     }
                 }
             } catch (e: Exception) {
+                ensureActive() // otherwise a newer search has set the state already
                 caution = Caution(getErrorText(e), Caution.Type.Error)
             }
 

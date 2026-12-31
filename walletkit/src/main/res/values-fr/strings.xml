@@ -2067,4 +2067,5 @@
     <string name="Send_Zcash_PostQuantumSpend_Warning">Votre solde shielded est insuffisant, cet envoi utilise donc vos fonds PQ Transparent. Le montant et votre adresse PQ Transparent seront publics sur la blockchain.</string>
     <string name="Send_Zcash_PostQuantumSpend_PartWarning">Votre solde shielded est insuffisant, une partie de cet envoi utilise donc vos fonds PQ Transparent. Le montant et votre adresse PQ Transparent seront publics sur la blockchain.</string>
     <string name="Send_Zcash_PostQuantumSpend_Title">Cet envoi utilise des fonds PQ Transparent</string>
+    <string name="CashToken_AddressWithoutTokens">Cette adresse ne prend pas en charge les tokens. Demandez au destinataire une adresse pour tokens. Elle commence par z ou r.</string>
 </resources>

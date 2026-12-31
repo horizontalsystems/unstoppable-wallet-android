@@ -2055,4 +2055,5 @@
     <string name="Send_Zcash_PostQuantumSpend_Warning">موجودی محافظت‌شده (Shielded) شما کافی نیست، بنابراین این ارسال از موجودی PQ Transparent شما استفاده می‌کند. مبلغ و آدرس PQ Transparent شما در بلاک‌چین عمومی خواهد بود.</string>
     <string name="Send_Zcash_PostQuantumSpend_PartWarning">موجودی محافظت‌شده (Shielded) شما کافی نیست، بنابراین بخشی از این ارسال از موجودی PQ Transparent شما استفاده می‌کند. مبلغ و آدرس PQ Transparent شما در بلاک‌چین عمومی خواهد بود.</string>
     <string name="Send_Zcash_PostQuantumSpend_Title">این ارسال از موجودی PQ Transparent استفاده می‌کند</string>
+    <string name="CashToken_AddressWithoutTokens">این آدرس از توکن‌ها پشتیبانی نمی‌کند. از گیرنده یک آدرس توکن بخواهید. این آدرس با z یا r شروع می‌شود.</string>
 </resources>

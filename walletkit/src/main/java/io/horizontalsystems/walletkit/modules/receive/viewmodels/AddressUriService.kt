@@ -37,7 +37,8 @@ class AddressUriService(val token: Token) : ServiceState<AddressUriService.State
     private fun refreshUri() {
         val tmpAmount = amount
 
-        uri = if (tmpAmount == null || tmpAmount <= BigDecimal.ZERO) {
+        // Other Bitcoin Cash wallets would take the amount of a token for an amount of BCH
+        uri = if (tmpAmount == null || tmpAmount <= BigDecimal.ZERO || token.type is TokenType.CashToken) {
             address
         } else {
             val addressUri = AddressUri(token.blockchainType.uriScheme ?: "")

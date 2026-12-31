@@ -31,7 +31,10 @@ data class SendTokenSelectPage(val input: Input? = null) : HSPage() {
                         address = input?.address,
                         // base-unit amounts (eip-681 `value`/`uint256`) can only be converted to
                         // a readable amount here, where the selected token's decimals are known
-                        amount = input?.amount?.humanReadable(item.wallet.token.decimals),
+                        amount = input?.amount
+                            // the amount in a Bitcoin Cash link is BCH, not the CashToken of this wallet
+                            ?.takeIf { item.wallet.token.type !is TokenType.CashToken }
+                            ?.humanReadable(item.wallet.token.decimals),
                         memo = input?.memo,
                         sendEntryPointDestId = SendTokenSelectPage::class,
                     )

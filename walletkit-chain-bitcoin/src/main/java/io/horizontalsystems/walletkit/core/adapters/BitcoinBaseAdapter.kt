@@ -409,6 +409,22 @@ abstract class BitcoinBaseAdapter(
     }
 
     fun transactionRecord(transaction: TransactionInfo): BitcoinTransactionRecord {
+        val to = when (transaction.type) {
+            TransactionType.Incoming -> null
+            TransactionType.Outgoing -> transaction.outputs.find { output -> output.value > 0 && output.address != null && !output.mine }?.address
+            TransactionType.SentToSelf -> transaction.outputs.firstOrNull { !it.changeOutput }?.address ?: transaction.outputs.firstOrNull()?.address
+        }
+
+        return transactionRecord(transaction, wallet.token, transaction.type, satoshiToBTC(transaction.amount), to)
+    }
+
+    fun transactionRecord(
+        transaction: TransactionInfo,
+        token: Token,
+        type: TransactionType,
+        amount: BigDecimal,
+        to: String?,
+    ): BitcoinTransactionRecord {
         val from = transaction.inputs.find { input ->
             input.address?.isNotBlank() == true
         }?.address
@@ -429,11 +445,11 @@ abstract class BitcoinBaseAdapter(
         }
         val memo = transaction.outputs.firstOrNull { it.memo != null }?.memo
 
-        return when (transaction.type) {
+        return when (type) {
             TransactionType.Incoming -> {
                 BitcoinIncomingTransactionRecord(
                         source = wallet.transactionSource,
-                        token = wallet.token,
+                        token = token,
                         uid = transaction.uid,
                         transactionHash = transaction.transactionHash,
                         transactionIndex = transaction.transactionIndex,
@@ -445,16 +461,16 @@ abstract class BitcoinBaseAdapter(
                         lockInfo = transactionLockInfo,
                         conflictingHash = transaction.conflictingTxHash,
                         showRawTransaction = transaction.status == TransactionStatus.NEW || transaction.status == TransactionStatus.INVALID,
-                        amount = satoshiToBTC(transaction.amount),
+                        amount = amount,
                         from = from,
-                        memo = memo
+                        memo = memo,
+                        feeToken = wallet.token
                 )
             }
             TransactionType.Outgoing -> {
-                val to = transaction.outputs.find { output -> output.value > 0 && output.address != null && !output.mine }?.address
                 BitcoinOutgoingTransactionRecord(
                     source = wallet.transactionSource,
-                    token = wallet.token,
+                    token = token,
                     uid = transaction.uid,
                     transactionHash = transaction.transactionHash,
                     transactionIndex = transaction.transactionIndex,
@@ -466,18 +482,18 @@ abstract class BitcoinBaseAdapter(
                     lockInfo = transactionLockInfo,
                     conflictingHash = transaction.conflictingTxHash,
                     showRawTransaction = transaction.status == TransactionStatus.NEW || transaction.status == TransactionStatus.INVALID,
-                    amount = satoshiToBTC(transaction.amount).negate(),
+                    amount = amount.negate(),
                     to = to,
                     sentToSelf = false,
                     memo = memo,
-                    replaceable = transaction.rbfEnabled && transaction.blockHeight == null && transaction.conflictingTxHash == null
+                    replaceable = transaction.rbfEnabled && transaction.blockHeight == null && transaction.conflictingTxHash == null,
+                    feeToken = wallet.token
                 )
             }
             TransactionType.SentToSelf -> {
-                val to = transaction.outputs.firstOrNull { !it.changeOutput }?.address ?: transaction.outputs.firstOrNull()?.address
                 BitcoinOutgoingTransactionRecord(
                     source = wallet.transactionSource,
-                    token = wallet.token,
+                    token = token,
                     uid = transaction.uid,
                     transactionHash = transaction.transactionHash,
                     transactionIndex = transaction.transactionIndex,
@@ -489,11 +505,12 @@ abstract class BitcoinBaseAdapter(
                     lockInfo = transactionLockInfo,
                     conflictingHash = transaction.conflictingTxHash,
                     showRawTransaction = transaction.status == TransactionStatus.NEW || transaction.status == TransactionStatus.INVALID,
-                    amount = satoshiToBTC(transaction.amount).negate(),
+                    amount = amount.negate(),
                     to = to,
                     sentToSelf = true,
                     memo = memo,
-                    replaceable = transaction.rbfEnabled && transaction.blockHeight == null && transaction.conflictingTxHash == null
+                    replaceable = transaction.rbfEnabled && transaction.blockHeight == null && transaction.conflictingTxHash == null,
+                    feeToken = wallet.token
                 )
             }
         }

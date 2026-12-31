@@ -30,6 +30,12 @@ sealed class SendTransactionData {
         val pluginData: Map<Byte, IPluginData>? = null,
     ) : SendTransactionData()
 
+    /** A CashToken on Bitcoin Cash. The fee is paid in BCH. */
+    data class CashToken(
+        val address: String,
+        val amount: BigDecimal,
+    ) : SendTransactionData()
+
     sealed class Tron : SendTransactionData() {
         /** TRC20 approve/revoke: rebuilt into a TriggerSmartContract by the Tron send service. Null amount = unlimited, zero = revoke. */
         data class Trc20Approve(val spenderAddress: String, val amount: BigDecimal?) : Tron()

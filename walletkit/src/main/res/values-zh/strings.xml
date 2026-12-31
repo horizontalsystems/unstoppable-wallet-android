@@ -2066,4 +2066,5 @@
     <string name="Send_Zcash_PostQuantumSpend_Warning">您的屏蔽余额不足，因此此次发送将使用您的 PQ Transparent 资金。金额和您的 PQ Transparent 地址将在区块链上公开。</string>
     <string name="Send_Zcash_PostQuantumSpend_PartWarning">您的屏蔽余额不足，因此此次发送的一部分将使用您的 PQ Transparent 资金。金额和您的 PQ Transparent 地址将在区块链上公开。</string>
     <string name="Send_Zcash_PostQuantumSpend_Title">此次发送将使用 PQ Transparent 资金</string>
+    <string name="CashToken_AddressWithoutTokens">此地址不支持代币。请向收款人索取代币地址，该地址以 z 或 r 开头。</string>
 </resources>

@@ -7,13 +7,16 @@ import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTran
 import io.horizontalsystems.bitcoincore.storage.UtxoFilters
 import io.horizontalsystems.walletkit.core.IAdapter
 import io.horizontalsystems.walletkit.core.ISendBitcoinAdapter
+import io.horizontalsystems.walletkit.core.ITransactionsAdapter
 import io.horizontalsystems.walletkit.core.adapters.BitcoinAdapter
 import io.horizontalsystems.walletkit.core.adapters.BitcoinCashAdapter
+import io.horizontalsystems.walletkit.core.adapters.CashTokenAdapter
 import io.horizontalsystems.walletkit.core.adapters.DashAdapter
 import io.horizontalsystems.walletkit.core.adapters.ECashAdapter
 import io.horizontalsystems.walletkit.core.adapters.LitecoinAdapter
 import io.horizontalsystems.walletkit.core.chain.ChainKeyRow
 import io.horizontalsystems.walletkit.core.chain.ChainPlugin
+import io.horizontalsystems.walletkit.core.defaultTokenQuery
 import io.horizontalsystems.walletkit.core.factories.FeeRateProviderFactory
 import io.horizontalsystems.walletkit.core.managers.RestoreSettings
 import io.horizontalsystems.walletkit.core.managers.syncMode
@@ -28,17 +31,22 @@ import io.horizontalsystems.walletkit.modules.address.AddressHandlerBase58
 import io.horizontalsystems.walletkit.modules.address.AddressHandlerBech32
 import io.horizontalsystems.walletkit.modules.address.AddressHandlerBitcoinCash
 import io.horizontalsystems.walletkit.modules.address.IAddressHandler
+import io.horizontalsystems.walletkit.modules.addtoken.AddCashTokenBlockchainService
+import io.horizontalsystems.walletkit.modules.addtoken.AddTokenModule
 import io.horizontalsystems.walletkit.modules.blockchainsettings.BlockchainSettingsModule
 import io.horizontalsystems.walletkit.modules.btcblockchainsettings.BtcBlockchainSettingsPage
 import io.horizontalsystems.walletkit.modules.manageaccount.showextendedkey.ShowExtendedKeyModule
 import io.horizontalsystems.walletkit.modules.manageaccount.showextendedkey.ShowExtendedKeyPage
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.AbstractSendTransactionService
 import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceBtc
+import io.horizontalsystems.walletkit.modules.multiswap.sendtransaction.SendTransactionServiceCashToken
 import io.horizontalsystems.walletkit.modules.nav3.HSPage
 import io.horizontalsystems.walletkit.modules.send.address.BitcoinAddressValidator
+import io.horizontalsystems.walletkit.modules.send.address.CashTokenAddressValidator
 import io.horizontalsystems.walletkit.modules.send.address.EnterAddressValidator
 import io.horizontalsystems.walletkit.modules.transactionInfo.options.SpeedUpCancelType
 import io.horizontalsystems.walletkit.modules.transactionInfo.resendbitcoin.ResendBitcoinPage
+import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 import io.horizontalsystems.bitcoincash.MainNetBitcoinCash
 import io.horizontalsystems.bitcoinkit.MainNet
 import io.horizontalsystems.dashkit.MainNetDash
@@ -47,6 +55,7 @@ import io.horizontalsystems.hdwalletkit.HDExtendedKey
 import io.horizontalsystems.hdwalletkit.HDWallet
 import io.horizontalsystems.hdwalletkit.Mnemonic
 import io.horizontalsystems.litecoinkit.MainNetLitecoin
+import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.walletkit.core.chain.SendMemoSupport
@@ -57,13 +66,14 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.merge
 import java.math.BigDecimal
+import java.util.concurrent.ConcurrentHashMap
 import io.horizontalsystems.walletkit.modules.send.bitcoin.rbfSupported
 import io.horizontalsystems.walletkit.modules.send.bitcoin.v2.SendBtcSettingsPage
 import io.horizontalsystems.walletkit.modules.send.bitcoin.v2.BtcSendSettings
 
 abstract class BitcoinFamilyPlugin : ChainPlugin {
 
-    override fun sendSettingsPage(wallet: Wallet, address: String?): HSPage =
+    override fun sendSettingsPage(wallet: Wallet, address: String?): HSPage? =
         SendBtcSettingsPage(wallet, address)
 
     override fun privateSendBtcParams(token: Token, settings: SendChainSettings?) = PrivateSendBtcParams(
@@ -99,7 +109,7 @@ abstract class BitcoinFamilyPlugin : ChainPlugin {
         memo: String?,
         extraInput: String?,
         settings: SendChainSettings?,
-    ) = SendTransactionData.Btc(
+    ): SendTransactionData = SendTransactionData.Btc(
         address = address,
         memo = memo,
         amount = amount,
@@ -118,7 +128,7 @@ abstract class BitcoinFamilyPlugin : ChainPlugin {
     // The memo becomes an OP_RETURN output. 80 bytes of data is what every relay policy still
     // accepts: Bitcoin Core before 30.0, Knots, Litecoin and Dash cap it there. Bitcoin Cash
     // and eCash accept 220 and override this.
-    override suspend fun sendMemoSupport(token: Token, address: String?) =
+    override suspend fun sendMemoSupport(token: Token, address: String?): SendMemoSupport? =
         SendMemoSupport(maxBytes = 80, visibility = MemoVisibility.Public)
 
     protected val btcBlockchainManager get() = App.btcBlockchainManager
@@ -294,8 +304,61 @@ class BitcoinChainPlugin : BitcoinFamilyPlugin() {
 class BitcoinCashChainPlugin : BitcoinFamilyPlugin() {
     override val blockchainType: BlockchainType = BlockchainType.BitcoinCash
 
-    override suspend fun sendMemoSupport(token: Token, address: String?) =
-        SendMemoSupport(maxBytes = 220, visibility = MemoVisibility.Public)
+    // One for the coin and all tokens of an account, because they spend the same outputs
+    private val adapters = ConcurrentHashMap<TransactionSource, BitcoinCashAdapter>()
+
+    override fun createAdapter(wallet: Wallet, restoreSettings: RestoreSettings): IAdapter? {
+        val category = (wallet.token.type as? TokenType.CashToken)?.category
+        val coinWallet = when (category) {
+            null -> wallet
+            else -> App.coinManager.getToken(blockchainType.defaultTokenQuery)?.let { Wallet(it, wallet.account) }
+        }
+        val adapter = adapters[wallet.transactionSource]?.takeIf { !it.stopped }
+            ?: coinWallet?.let { super.createAdapter(it, restoreSettings) as? BitcoinCashAdapter }
+                ?.also { adapters[wallet.transactionSource] = it }
+
+        return if (adapter == null || category == null) adapter else CashTokenAdapter(adapter, wallet.token, category)
+    }
+
+    // Also for an account that has tokens enabled and the coin itself not
+    override fun createTransactionsAdapter(source: TransactionSource): ITransactionsAdapter? = adapters[source]
+
+    override fun unlink(account: Account) {
+        // By key and value, so that an adapter which took the place of a stopped one stays
+        adapters.forEach { (source, adapter) -> if (adapter.stopped) adapters.remove(source, adapter) }
+    }
+
+    override val supportsCustomTokens: Boolean get() = true
+
+    override fun addTokenBlockchainService(blockchain: Blockchain): AddTokenModule.IAddTokenBlockchainService =
+        AddCashTokenBlockchainService(blockchain)
+
+    override fun addressValidator(token: Token): EnterAddressValidator =
+        if (token.type is TokenType.CashToken) CashTokenAddressValidator() else super.addressValidator(token)
+
+    // The kit chooses the outputs of a token payment itself, and gives it neither a timelock nor a memo
+    override fun sendSettingsPage(wallet: Wallet, address: String?): HSPage? =
+        if (wallet.token.type is TokenType.CashToken) null else super.sendSettingsPage(wallet, address)
+
+    override suspend fun sendMemoSupport(token: Token, address: String?): SendMemoSupport? =
+        if (token.type is TokenType.CashToken) null else SendMemoSupport(maxBytes = 220, visibility = MemoVisibility.Public)
+
+    override fun sendTransactionData(
+        token: Token,
+        amount: BigDecimal,
+        address: String,
+        memo: String?,
+        extraInput: String?,
+        settings: SendChainSettings?,
+    ): SendTransactionData =
+        if (token.type is TokenType.CashToken) {
+            SendTransactionData.CashToken(address, amount)
+        } else {
+            super.sendTransactionData(token, amount, address, memo, extraInput, settings)
+        }
+
+    override fun sendTransactionService(token: Token): AbstractSendTransactionService =
+        if (token.type is TokenType.CashToken) SendTransactionServiceCashToken(token) else super.sendTransactionService(token)
 
     override fun addressHandlers(): List<IAddressHandler> {
         val network = MainNetBitcoinCash()
