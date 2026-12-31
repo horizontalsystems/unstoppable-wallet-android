@@ -25,9 +25,11 @@ import io.horizontalsystems.walletkit.chain.ton.TonChainPlugin
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.AppLogger
 import io.horizontalsystems.walletkit.core.adapters.TonTransactionRecord
+import io.horizontalsystems.walletkit.core.ethereum.CautionViewItem
 import io.horizontalsystems.walletkit.core.stats.StatPage
 import io.horizontalsystems.walletkit.helpers.HudHelper
 import io.horizontalsystems.walletkit.modules.confirm.ConfirmTransactionScreen
+import io.horizontalsystems.walletkit.modules.evmfee.Cautions
 import io.horizontalsystems.walletkit.modules.nav3.HSNavigation
 import io.horizontalsystems.walletkit.modules.xtransaction.cells.HeaderCell
 import io.horizontalsystems.walletkit.modules.xtransaction.helpers.TransactionInfoHelper
@@ -69,7 +71,7 @@ fun TonConnectSendRequestScreen(navigation: HSNavigation) {
         onClickBack = navigation::removeLastOrNull,
         onClickFeeSettings = null,
         buttonsSlot = {
-            if (uiState.error != null) {
+            if (uiState.error != null || uiState.confirmation == TonConnectSendConfirmation.Unknown) {
                 HSButton(
                     variant = ButtonVariant.Secondary,
                     modifier = Modifier.fillMaxWidth(),
@@ -117,6 +119,19 @@ fun TonConnectSendRequestScreen(navigation: HSNavigation) {
             )
         }
 
+        if (uiState.confirmation == TonConnectSendConfirmation.Unknown) {
+            Cautions(
+                listOf(
+                    CautionViewItem(
+                        title = stringResource(R.string.Send_MaybeSent_Title),
+                        text = stringResource(R.string.Send_MaybeSent_Description),
+                        type = CautionViewItem.Type.Warning,
+                    )
+                )
+            )
+            VSpacer(16.dp)
+        }
+
         Crossfade(uiState.tonTransactionRecord) { record ->
             if (record != null) {
                 val transactionInfoHelper = remember {
@@ -158,7 +173,8 @@ private fun ConfirmationEffect(
 
     LaunchedEffect(confirmation) {
         when (confirmation) {
-            null -> Unit
+            // Unknown: the page stays open and says it, so that the user reads it
+            null, TonConnectSendConfirmation.Unknown -> Unit
 
             TonConnectSendConfirmation.Sending -> {
                 val snackbar = HudHelper.showInProcessMessage(

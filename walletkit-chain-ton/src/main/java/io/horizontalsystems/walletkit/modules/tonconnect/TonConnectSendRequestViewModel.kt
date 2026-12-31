@@ -250,7 +250,7 @@ class TonConnectSendRequestViewModel(
         viewModelScope.launch {
             confirmation = withContext(Dispatchers.Default + NonCancellable) {
                 runCatching { signAndSend(sendRequestEntity, signer) }.fold(
-                    onSuccess = { TonConnectSendConfirmation.Sent },
+                    onSuccess = { it },
                     onFailure = { TonConnectSendConfirmation.Failed(it) },
                 )
             }
@@ -258,7 +258,11 @@ class TonConnectSendRequestViewModel(
         }
     }
 
-    private suspend fun signAndSend(sendRequestEntity: SendRequestEntity, signer: ISigner) {
+    /** Throws when nothing was sent. */
+    private suspend fun signAndSend(
+        sendRequestEntity: SendRequestEntity,
+        signer: ISigner,
+    ): TonConnectSendConfirmation {
         if (requestExpired(sendRequestEntity)) {
             try {
                 responseBadRequest(sendRequestEntity)
@@ -270,13 +274,25 @@ class TonConnectSendRequestViewModel(
 
         val boc = transactionSigner.sign(sendRequestEntity, signer)
 
-        tonKitWrapper?.tonKit?.send(boc)
+        val outcome = try {
+            tonKitWrapper?.tonKit?.send(boc)
+            TonConnectSendConfirmation.Sent
+        } catch (e: Exception) {
+            if (!isTonSendOutcomeUnknown(e)) throw e
+            Timber.e(e, "TonConnect broadcast was not confirmed")
+            TonConnectSendConfirmation.Unknown
+        }
+
+        // Also when the outcome is unknown: the dApp can look for the transaction it is given,
+        // while one left without an answer could ask to send again
         try {
             tonConnectKit.approve(sendRequestEntity, boc)
         } catch (e: Exception) {
             // The transaction is sent: reported as a failure, it would be sent again
             Timber.e(e, "TonConnect approval did not reach the dApp")
         }
+
+        return outcome
     }
 
     fun reject() {
@@ -299,6 +315,9 @@ sealed class TonConnectSendRequestError : Error() {
 sealed interface TonConnectSendConfirmation {
     data object Sending : TonConnectSendConfirmation
     data object Sent : TonConnectSendConfirmation
+
+    /** The node did not confirm the transaction, but may have accepted it. */
+    data object Unknown : TonConnectSendConfirmation
     data class Failed(val error: Throwable) : TonConnectSendConfirmation
 }
 
