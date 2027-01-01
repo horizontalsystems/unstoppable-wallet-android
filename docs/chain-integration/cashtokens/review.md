@@ -50,6 +50,17 @@ Paths: `CB` = `walletkit-chain-bitcoin/src/main/java/io/horizontalsystems/wallet
 | R-12 | A cancelled token search could put its error over the result of the next one. Older than this change, but more likely with two indexers | Low | fixed | A cancelled search changes nothing | `WK/modules/addtoken/AddTokenViewModel.kt` |
 | R-13 | No unit tests for the rows, the paging and the shared adapter | n/a | fixed | `BitcoinCashAdapterTest`. The plugin and `SendTransactionServiceCashToken` have no unit test of their own, the payments on the test network go through them | `walletkit-chain-bitcoin/src/test/` |
 
+The automatic review of the pull request by CodeRabbit on 2027-01-01 found five
+more. All of them were right and are fixed, each with a unit test.
+
+| ID | Finding | Severity | Decision | What was done | Where |
+|---|---|---|---|---|---|
+| R-14 | In "All" the filter looked only at the row of the first token. Coins for tokens were missing under "Outgoing", and so was the token that was given in a trade of two tokens | Low | fixed | The filter chooses among everything the transaction moved | `CB/core/adapters/CashTokenRecord.kt` |
+| R-15 | A token of the coin list counted as added, also without a wallet. Its satoshis were then in no row of the coin wallet | Low | fixed | Looked up in the wallets | `CB/core/adapters/BitcoinCashAdapter.kt` |
+| R-16 | When others paid the same token in the same transaction, tokens that only came back as change were a payment to oneself | Low | fixed | Only own outputs count | `CB/core/adapters/CashTokenTransfer.kt` |
+| R-17 | Token outputs of others raised the limit below which coins are not shown, so a small payment in coins could be hidden | Low | fixed | Only the outputs that the kit counts in the amount | `CB/core/adapters/CashTokenTransfer.kt` |
+| R-18 | "Set Amount" was offered for a token, and the amount was not in the link | Low | fixed | Not offered for a CashToken | `WK/modules/receive/` |
+
 ## 3. Paired platform
 
 CashTokens are not in the iOS app, so no finding could be checked there. R-1 is

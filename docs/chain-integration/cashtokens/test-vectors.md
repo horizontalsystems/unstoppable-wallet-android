@@ -48,7 +48,8 @@ chain · 4 expected in the BCH wallet · 3 in the MUSD wallet
 | 2026-12-31 04:53 | `57708da2…3f99` | −1.45170723 BCH, −300.000001 MUSD | −1.45170723 | −300.000001 | Both go out |
 | 2026-12-31 04:53 | `9050ddf8…bcb7` | −0.20476311 BCH, +290 MUSD | −0.20476311 | +290 | Buys tokens |
 
-"All" has four rows: one in BCH and three in MUSD.
+"All" has four rows: one in BCH and three in MUSD. Under "Outgoing" it has three:
+−300.000001 MUSD, and the two purchases with their BCH side.
 
 ## Address 2 — a swap, then a payment in tokens only
 
@@ -74,6 +75,7 @@ chain · 1 expected in the BCH wallet · 1 in the MUSD wallet
 | Run | Platform | Build | Result |
 |---|---|---|---|
 | 2027-01-01 | Android 12 emulator | This change with kit PR 725 at `ddb6e3de` and market kit PR 170 at `809ac90d` | passed: every row, amount and filter of the three addresses as listed above, in the BCH wallet, the MUSD wallet and "All" |
+| 2027-01-01 | Android 12 emulator | The same kits, after the fixes R-14 to R-18 of [review.md](review.md) | passed: the same rows, and every transaction once in "All" under "Incoming" and under "Outgoing". Wallet A of the next section showed the same 29 rows. No new payment, the code that sends did not change |
 | — | iOS | — | not run: CashTokens are not in the iOS app |
 
 ## Payments on the test network

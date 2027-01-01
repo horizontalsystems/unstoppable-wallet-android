@@ -21,7 +21,6 @@ import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRec
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Token
-import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
@@ -90,7 +89,7 @@ class BitcoinCashAdapter(
         do {
             // The kit filters by the coins, and tokens can move the other way, so the type is checked on the records
             val transactions = kit.transactions(fromUid, null, pageSize)
-            transactions.mapNotNullTo(records) { record(it, token)?.takeIf { record -> record.matches(transactionType) } }
+            transactions.mapNotNullTo(records) { record(it, token, transactionType) }
             fromUid = transactions.lastOrNull()?.uid
         } while (records.size < limit && transactions.size == pageSize)
 
@@ -103,7 +102,7 @@ class BitcoinCashAdapter(
         address: String?,
     ): Flow<List<TransactionRecord>> = when (address) {
         null -> transactionsFlow
-            .map { transactions -> transactions.mapNotNull { record(it, token) }.filter { it.matches(transactionType) } }
+            .map { transactions -> transactions.mapNotNull { record(it, token, transactionType) } }
             .filter { it.isNotEmpty() }
         else -> emptyFlow()
     }
@@ -148,11 +147,12 @@ class BitcoinCashAdapter(
         private const val MIN_PAGE_SIZE = 20
         private val addressConverter by lazy { CashAddressConverter(MainNetBitcoinCash().addressSegwitHrp) }
 
+        // From the wallets and not from the coin list, which has tokens that the user did not add.
         // The wallets of the tokens follow the default derivation only
-        private fun addedToken(addressType: TokenType.AddressType): (String) -> Token? = { category ->
+        internal fun addedToken(addressType: TokenType.AddressType): (String) -> Token? = { category ->
             when (addressType) {
                 TokenType.AddressType.Type0 -> null
-                TokenType.AddressType.Type145 -> App.coinManager.getToken(TokenQuery(BlockchainType.BitcoinCash, TokenType.CashToken(category)))
+                TokenType.AddressType.Type145 -> App.walletManager.activeWallets.find { it.token.type == TokenType.CashToken(category) }?.token
             }
         }
 

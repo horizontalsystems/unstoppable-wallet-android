@@ -2,6 +2,7 @@ package io.horizontalsystems.walletkit.core.adapters
 
 import io.horizontalsystems.bitcoincore.models.CashToken
 import io.horizontalsystems.bitcoincore.models.TransactionInfo
+import io.horizontalsystems.bitcoincore.models.TransactionOutputInfo
 import io.horizontalsystems.bitcoincore.models.TransactionType
 
 /** What a transaction moved of one CashToken, seen from the wallet. [amount] is in the smallest unit. */
@@ -31,7 +32,7 @@ internal fun TransactionInfo.cashTokenTransfer(category: String): CashTokenTrans
         received > spent -> CashTokenTransfer(TransactionType.Incoming, received - spent, null)
         received < spent -> CashTokenTransfer(TransactionType.Outgoing, spent - received, tokenOutputs.find { !it.mine }?.address)
         else -> {
-            val recipients = tokenOutputs.filter { !it.changeOutput }
+            val recipients = tokenOutputs.filter { it.mine && !it.changeOutput }
             recipients.firstOrNull()?.let { first ->
                 CashTokenTransfer(TransactionType.SentToSelf, recipients.sumOf { it.cashToken.amount(category) }, first.address)
             }
@@ -44,6 +45,14 @@ internal fun TransactionInfo.cashTokenTransfer(category: String): CashTokenTrans
  * and these alone are not a payment.
  */
 internal val TransactionInfo.movesCoins: Boolean
-    get() = amount > outputs.count { it.cashToken != null } * MAX_SATOSHIS_BESIDE_TOKEN
+    get() = amount > countedOutputs.count { it.cashToken != null } * MAX_SATOSHIS_BESIDE_TOKEN
+
+/** The outputs whose satoshis the kit counts in the amount. */
+private val TransactionInfo.countedOutputs: List<TransactionOutputInfo>
+    get() = when (type) {
+        TransactionType.Incoming -> outputs.filter { it.mine }
+        TransactionType.Outgoing -> outputs.filter { !it.mine }
+        TransactionType.SentToSelf -> outputs.filter { it.mine && !it.changeOutput }
+    }
 
 private const val MAX_SATOSHIS_BESIDE_TOKEN = 1000L

@@ -45,8 +45,12 @@ object ReceiveModule {
         abstract val addressType: String?
         abstract val addressFormat: String?
         abstract val watchAccount: Boolean
+        open val amountSupported: Boolean = true
         abstract val amount: BigDecimal?
         abstract val amountString: String?
+
+        val setAmountOffered: Boolean
+            get() = !watchAccount && amountSupported
     }
 
     data class UiState(
@@ -60,6 +64,7 @@ object ReceiveModule {
         override val addressType: String?,
         override val addressFormat: String?,
         override val watchAccount: Boolean,
+        override val amountSupported: Boolean,
         override val amount: BigDecimal?,
         override val amountString: String?,
         override val alertText: AlertText?,

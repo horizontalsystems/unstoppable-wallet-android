@@ -9,19 +9,28 @@ import io.horizontalsystems.marketkit.models.Blockchain
 import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.marketkit.models.Coin
 import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenQuery
 import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
+import io.horizontalsystems.walletkit.core.ICoinManager
+import io.horizontalsystems.walletkit.core.managers.WalletManager
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.AccountType
 import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.entities.Wallet
+import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin.BitcoinOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -48,6 +57,13 @@ class BitcoinCashAdapterTest {
         type = TokenType.CashToken(CATEGORY),
         decimals = 2,
     )
+    private val pusd = Token(
+        coin = Coin("pusd", "Paryon USD", "PUSD"),
+        blockchain = blockchain,
+        type = TokenType.CashToken(OTHER_CATEGORY),
+        decimals = 2,
+    )
+    private val account = Account("id", "Wallet", AccountType.Mnemonic(listOf(), ""), AccountOrigin.Created, 0)
 
     private val kit = mock(BitcoinCashKit::class.java)
     private val adapter = adapter(addedTokens = listOf(musd))
@@ -120,6 +136,64 @@ class BitcoinCashAdapterTest {
         assertEquals(0, rows(musd, FilterTransactionType.Outgoing).size)
         assertEquals(0, rows(bch, FilterTransactionType.Incoming).size)
         assertEquals(1, rows(bch, FilterTransactionType.Outgoing).size)
+
+        assertEquals(listOf(musd to "1.20"), rows(null))
+        assertEquals(listOf(musd to "1.20"), rows(null, FilterTransactionType.Incoming))
+        assertEquals(listOf(bch to "-0.00005000"), rows(null, FilterTransactionType.Outgoing))
+    }
+
+    @Test
+    fun tradeOfTwoTokens_isOnceUnderEveryFilterOfAllWallets() = runBlocking {
+        val trade = transaction(
+            inputs = listOf(input(tokens = 120), input(mine = false, tokens = 9, category = OTHER_CATEGORY)),
+            outputs = listOf(
+                output(ADDRESS, tokens = 120),
+                output("own", mine = true, tokens = 9, category = OTHER_CATEGORY),
+            ),
+        )
+        history(trade)
+        val adapter = adapter(addedTokens = listOf(musd, pusd))
+
+        assertEquals(listOf(pusd to "0.09"), rows(null, adapter = adapter))
+        assertEquals(listOf(pusd to "0.09"), rows(null, FilterTransactionType.Incoming, adapter = adapter))
+        assertEquals(listOf(musd to "-1.20"), rows(null, FilterTransactionType.Outgoing, adapter = adapter))
+
+        val updated = async(start = CoroutineStart.UNDISPATCHED) {
+            adapter.getTransactionRecordsFlow(null, FilterTransactionType.Outgoing, null).first()
+        }
+        adapter.onTransactionsUpdate(listOf(trade), listOf())
+        assertEquals(listOf(musd to "-1.20"), updated.await().map(::row))
+    }
+
+    @Test
+    fun changeOfTheSender_doesNotHideReceivedCoins() {
+        history(
+            transaction(
+                outputs = listOf(
+                    output("own", mine = true, tokens = 120),
+                    output("own", mine = true),
+                    output("sender", tokens = 380),
+                ),
+                amount = 1546,
+            )
+        )
+
+        assertEquals(listOf(bch to "0.00001546"), rows(bch))
+    }
+
+    @Test
+    fun tokenOfTheCoinList_isNotAddedWithoutAWallet() {
+        App.walletManager = mock(WalletManager::class.java)
+        App.coinManager = mock(ICoinManager::class.java)
+        `when`(App.coinManager.getToken(TokenQuery(BlockchainType.BitcoinCash, musd.type))).thenReturn(musd)
+        val addedToken = BitcoinCashAdapter.addedToken(TokenType.AddressType.Type145)
+
+        `when`(App.walletManager.activeWallets).thenReturn(listOf(Wallet(bch, account), Wallet(pusd, account)))
+        assertNull(addedToken(CATEGORY))
+
+        `when`(App.walletManager.activeWallets).thenReturn(listOf(Wallet(bch, account), Wallet(pusd, account), Wallet(musd, account)))
+        assertEquals(musd, addedToken(CATEGORY))
+        assertNull(BitcoinCashAdapter.addedToken(TokenType.AddressType.Type0)(CATEGORY))
     }
 
     @Test
@@ -136,7 +210,7 @@ class BitcoinCashAdapterTest {
         history(
             transaction(
                 inputs = listOf(input(tokens = 120)),
-                outputs = listOf(output("bitcoincash:qr6m7j9njldwwzlg9v7v53unlr4jkmx6eylep8ekg2", tokens = 120)),
+                outputs = listOf(output(ADDRESS, tokens = 120)),
                 amount = 1300,
                 type = TransactionType.Outgoing,
                 fee = 300,
@@ -172,7 +246,6 @@ class BitcoinCashAdapterTest {
     private fun adapter(addedTokens: List<Token>): BitcoinCashAdapter {
         val backgroundManager = mock(BackgroundManager::class.java)
         `when`(backgroundManager.stateFlow).thenReturn(MutableSharedFlow())
-        val account = Account("id", "Wallet", AccountType.Mnemonic(listOf(), ""), AccountOrigin.Created, 0)
 
         return BitcoinCashAdapter(kit, BitcoinCore.SyncMode.Full(), backgroundManager, Wallet(bch, account)) { category ->
             addedTokens.find { it.type == TokenType.CashToken(category) }
@@ -197,9 +270,16 @@ class BitcoinCashAdapterTest {
         limit: Int = 20,
         adapter: BitcoinCashAdapter = this.adapter,
     ) = runBlocking {
-        adapter.getTransactions(null, token, limit, filter, null).map {
-            val value = it.mainValue as TransactionValue.CoinValue
-            value.token to value.value.toPlainString()
-        }
+        adapter.getTransactions(null, token, limit, filter, null).map(::row)
+    }
+
+    private fun row(record: TransactionRecord): Pair<Token, String> {
+        val value = record.mainValue as TransactionValue.CoinValue
+        return value.token to value.value.toPlainString()
+    }
+
+    private companion object {
+        val OTHER_CATEGORY = "bb".repeat(32)
+        const val ADDRESS = "bitcoincash:qr6m7j9njldwwzlg9v7v53unlr4jkmx6eylep8ekg2"
     }
 }
