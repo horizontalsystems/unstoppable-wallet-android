@@ -17,15 +17,16 @@ object Migration_31_32 : Migration(31, 32) {
     }
 
     private fun handleZcashAccount(database: SupportSQLiteDatabase) {
-        val zcashAccountsCursor = database.query("SELECT * FROM AccountRecord WHERE type = 'zcash'")
-        val idColumnIndex = zcashAccountsCursor.getColumnIndex("id")
-        val birthdayHeightColumnIndex = zcashAccountsCursor.getColumnIndex("birthdayHeight")
-        if (idColumnIndex >= 0 && birthdayHeightColumnIndex >= 0) {
-            while (zcashAccountsCursor.moveToNext()) {
-                val id = zcashAccountsCursor.getString(idColumnIndex)
-                val birthdayHeight = zcashAccountsCursor.getString(birthdayHeightColumnIndex)
+        database.query("SELECT * FROM AccountRecord WHERE type = 'zcash'").use { zcashAccountsCursor ->
+            val idColumnIndex = zcashAccountsCursor.getColumnIndex("id")
+            val birthdayHeightColumnIndex = zcashAccountsCursor.getColumnIndex("birthdayHeight")
+            if (idColumnIndex >= 0 && birthdayHeightColumnIndex >= 0) {
+                while (zcashAccountsCursor.moveToNext()) {
+                    val id = zcashAccountsCursor.getString(idColumnIndex)
+                    val birthdayHeight = zcashAccountsCursor.getString(birthdayHeightColumnIndex)
 
-                database.execSQL("INSERT INTO `RestoreSettingRecord`(`accountId`, `coinId`, `key`, `value`) VALUES('$id', 'zcash', 'birthdayHeight', '$birthdayHeight')")
+                    database.execSQL("INSERT INTO `RestoreSettingRecord`(`accountId`, `coinId`, `key`, `value`) VALUES('$id', 'zcash', 'birthdayHeight', '$birthdayHeight')")
+                }
             }
         }
         database.execSQL("UPDATE `AccountRecord` SET `type` = 'mnemonic' WHERE `type` = 'zcash'")
@@ -53,24 +54,25 @@ object Migration_31_32 : Migration(31, 32) {
         database.execSQL("DROP TABLE TempEnabledWallet")
         database.execSQL("CREATE INDEX `index_EnabledWallet_accountId` ON `EnabledWallet` (`accountId`)")
 
-        val settingsToMigrateCursor = database.query("SELECT * FROM BlockchainSetting WHERE key IN('derivation', 'network_coin_type')")
-        val coinTypeIndex = settingsToMigrateCursor.getColumnIndex("coinType")
-        val keyIndex = settingsToMigrateCursor.getColumnIndex("key")
-        val valueIndex = settingsToMigrateCursor.getColumnIndex("value")
+        database.query("SELECT * FROM BlockchainSetting WHERE key IN('derivation', 'network_coin_type')").use { settingsToMigrateCursor ->
+            val coinTypeIndex = settingsToMigrateCursor.getColumnIndex("coinType")
+            val keyIndex = settingsToMigrateCursor.getColumnIndex("key")
+            val valueIndex = settingsToMigrateCursor.getColumnIndex("value")
 
-        if (coinTypeIndex >= 0 && keyIndex >= 0 && valueIndex >= 0) {
-            while (settingsToMigrateCursor.moveToNext()) {
-                val coinType = settingsToMigrateCursor.getString(coinTypeIndex)
-                val key = settingsToMigrateCursor.getString(keyIndex)
-                val value = settingsToMigrateCursor.getString(valueIndex)
+            if (coinTypeIndex >= 0 && keyIndex >= 0 && valueIndex >= 0) {
+                while (settingsToMigrateCursor.moveToNext()) {
+                    val coinType = settingsToMigrateCursor.getString(coinTypeIndex)
+                    val key = settingsToMigrateCursor.getString(keyIndex)
+                    val value = settingsToMigrateCursor.getString(valueIndex)
 
-                val coinSettingsId = when (key) {
-                    "derivation" -> "derivation:$value"
-                    "network_coin_type" -> "bitcoinCashCoinType:$value"
-                    else -> continue
+                    val coinSettingsId = when (key) {
+                        "derivation" -> "derivation:$value"
+                        "network_coin_type" -> "bitcoinCashCoinType:$value"
+                        else -> continue
+                    }
+
+                    database.execSQL("UPDATE `EnabledWallet` SET `coinSettingsId` = '$coinSettingsId' WHERE `coinId` = '$coinType'")
                 }
-
-                database.execSQL("UPDATE `EnabledWallet` SET `coinSettingsId` = '$coinSettingsId' WHERE `coinId` = '$coinType'")
             }
         }
 
@@ -78,12 +80,13 @@ object Migration_31_32 : Migration(31, 32) {
     }
 
     private fun setActiveAccount(database: SupportSQLiteDatabase) {
-        val firstAccountCursor = database.query("SELECT id FROM AccountRecord ORDER BY rowid LIMIT 1")
-        val idColumnIndex = firstAccountCursor.getColumnIndex("id")
-        if (idColumnIndex >= 0 && firstAccountCursor.moveToNext()) {
-            val id = firstAccountCursor.getString(idColumnIndex)
+        database.query("SELECT id FROM AccountRecord ORDER BY rowid LIMIT 1").use { firstAccountCursor ->
+            val idColumnIndex = firstAccountCursor.getColumnIndex("id")
+            if (idColumnIndex >= 0 && firstAccountCursor.moveToNext()) {
+                val id = firstAccountCursor.getString(idColumnIndex)
 
-            database.execSQL("INSERT INTO `ActiveAccount`(`accountId`, `primaryKey`) VALUES('$id', 'active_account')")
+                database.execSQL("INSERT INTO `ActiveAccount`(`accountId`, `primaryKey`) VALUES('$id', 'active_account')")
+            }
         }
     }
 

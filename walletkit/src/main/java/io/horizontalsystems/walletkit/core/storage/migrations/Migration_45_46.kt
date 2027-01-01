@@ -19,14 +19,15 @@ object Migration_45_46 : Migration(45, 46) {
     }
 
     private fun renameColumnEnabledWallet(database: SupportSQLiteDatabase) {
-        val walletsCursor = database.query("SELECT * FROM EnabledWallet")
         val map = mutableMapOf<String, String>()
-        while (walletsCursor.moveToNext()) {
-            val coinIdColumnIndex = walletsCursor.getColumnIndex("coinId")
-            if (coinIdColumnIndex >= 0) {
-                val coinId = walletsCursor.getString(coinIdColumnIndex)
-                if (map.containsKey(coinId)) continue
-                map[coinId] = getTokenQueryForCoinId(coinId).id
+        database.query("SELECT * FROM EnabledWallet").use { walletsCursor ->
+            while (walletsCursor.moveToNext()) {
+                val coinIdColumnIndex = walletsCursor.getColumnIndex("coinId")
+                if (coinIdColumnIndex >= 0) {
+                    val coinId = walletsCursor.getString(coinIdColumnIndex)
+                    if (map.containsKey(coinId)) continue
+                    map[coinId] = getTokenQueryForCoinId(coinId).id
+                }
             }
         }
         map.forEach { (coinId, tokenQueryId) ->
