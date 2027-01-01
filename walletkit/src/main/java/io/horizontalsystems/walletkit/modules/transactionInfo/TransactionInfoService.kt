@@ -9,9 +9,11 @@ import io.horizontalsystems.walletkit.core.managers.CurrencyManager
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
 import io.horizontalsystems.walletkit.core.storage.OcpPaymentDao
 import io.horizontalsystems.walletkit.entities.CurrencyValue
+import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin.BitcoinIncomingTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin.BitcoinOutgoingTransactionRecord
+import io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin.BitcoinTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.evm.ApproveTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.evm.ContractCallTransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.evm.EvmIncomingTransactionRecord
@@ -220,7 +222,9 @@ class TransactionInfoService(
         _transactionInfoItemFlow.update { transactionInfoItem }
 
         launch {
-            adapter.getTransactionRecordsFlow(null, FilterTransactionType.All, null)
+            // A Bitcoin transaction with a CashToken has one record for the coin and one for the token
+            val token = (transactionRecord as? BitcoinTransactionRecord)?.let { (it.mainValue as? TransactionValue.CoinValue)?.token }
+            adapter.getTransactionRecordsFlow(token, FilterTransactionType.All, null)
                 .collect { transactionRecords ->
                     val record = transactionRecords.find { it == transactionRecord }
 

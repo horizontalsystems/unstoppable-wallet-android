@@ -152,6 +152,7 @@ class ManageWalletsService(
         is TokenType.Spl,
         is TokenType.Jetton,
         is TokenType.Asset,
+        is TokenType.CashToken,
         is TokenType.ZanoAsset -> true
         else -> false
     }

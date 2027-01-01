@@ -1,6 +1,7 @@
 package io.horizontalsystems.walletkit.core.providers
 
 import io.horizontalsystems.walletkit.core.managers.MarketKitWrapper
+import io.horizontalsystems.walletkit.core.defaultTokenQuery
 import io.horizontalsystems.walletkit.core.protocolType
 import io.horizontalsystems.marketkit.models.Token
 import io.horizontalsystems.marketkit.models.TokenQuery
@@ -23,6 +24,7 @@ class FeeTokenProvider(
             -> {
                 TokenQuery(token.blockchainType, TokenType.Native)
             }
+            is TokenType.CashToken -> token.blockchainType.defaultTokenQuery
             TokenType.Native,
             is TokenType.Derived,
             is TokenType.AddressTyped,

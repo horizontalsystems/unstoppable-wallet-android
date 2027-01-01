@@ -2062,4 +2062,5 @@
     <string name="Send_Zcash_PostQuantumSpend_Warning">보호된(Shielded) 잔액이 부족하여 이 전송에 PQ Transparent 자금이 사용됩니다. 금액과 PQ Transparent 주소가 블록체인에 공개됩니다.</string>
     <string name="Send_Zcash_PostQuantumSpend_PartWarning">보호된(Shielded) 잔액이 부족하여 이 전송의 일부에 PQ Transparent 자금이 사용됩니다. 금액과 PQ Transparent 주소가 블록체인에 공개됩니다.</string>
     <string name="Send_Zcash_PostQuantumSpend_Title">이 전송은 PQ Transparent 자금을 사용합니다</string>
+    <string name="CashToken_AddressWithoutTokens">이 주소는 토큰을 지원하지 않습니다. 수신자에게 토큰 주소를 요청하세요. 토큰 주소는 z 또는 r로 시작합니다.</string>
 </resources>

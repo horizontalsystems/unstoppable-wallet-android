@@ -1,14 +1,24 @@
 package io.horizontalsystems.walletkit.modules.transactions
 
+import io.horizontalsystems.marketkit.models.Blockchain
+import io.horizontalsystems.marketkit.models.BlockchainType
+import io.horizontalsystems.marketkit.models.Coin
+import io.horizontalsystems.marketkit.models.Token
+import io.horizontalsystems.marketkit.models.TokenType
+import io.horizontalsystems.walletkit.entities.Currency
+import io.horizontalsystems.walletkit.entities.CurrencyValue
 import io.horizontalsystems.walletkit.entities.LastBlockInfo
+import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.testutil.FakeTransactionRecord
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.math.BigDecimal
 
 class HistoryUpdateTest {
 
@@ -17,6 +27,9 @@ class HistoryUpdateTest {
 
     private fun record(uid: String, timestamp: Long, blockHeight: Int? = 90, spam: Boolean = false) =
         FakeTransactionRecord(uid, timestamp, blockHeight, spam)
+
+    private fun fakeToken(uid: String) =
+        Token(Coin(uid, uid, uid), Blockchain(BlockchainType.BitcoinCash, "Bitcoin Cash", null), TokenType.Native, 8)
 
     private fun item(record: TransactionRecord) = TransactionItem(record, null, lastBlockInfo)
 
@@ -217,5 +230,24 @@ class HistoryUpdateTest {
             shown, setOf("sent"), listOf(confirmed), true, lastBlockInfo = { LastBlockInfo(101) }, newItem = ::item,
         )
         assertEquals(TransactionStatus.Completed, result.status("sent"))
+    }
+
+    // A payment in a token is in coins as long as the token has no wallet. When it gets one,
+    // the same transaction comes as the token
+    @Test
+    fun `a row does not keep the value of the coin that its record was in`() {
+        fun received(uid: String, amount: String) = FakeTransactionRecord(
+            "received", 1, mainValue = TransactionValue.CoinValue(fakeToken(uid), BigDecimal(amount)),
+        )
+        val coinValue = CurrencyValue(Currency("USD", "$", 2, 0), BigDecimal("0.01"))
+        val shown = listOf(TransactionItem(received("coin", "0.00001"), coinValue, lastBlockInfo))
+
+        val sameCoin = historyUpdate(shown, setOf("received"), listOf(received("coin", "0.00001")), true, newItem = ::item)
+        assertEquals(coinValue, sameCoin.items.single().currencyValue)
+
+        val token = received("token", "25")
+        val otherCoin = historyUpdate(shown, setOf("received"), listOf(token), true, newItem = ::item)
+        assertSame(token, otherCoin.items.single().record)
+        assertNull(otherCoin.items.single().currencyValue)
     }
 }

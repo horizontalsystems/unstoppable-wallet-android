@@ -93,7 +93,7 @@ val TokenQuery.isSupported: Boolean
             tokenType is TokenType.Derived
         }
         BlockchainType.BitcoinCash -> {
-            tokenType is TokenType.AddressTyped
+            tokenType is TokenType.AddressTyped || tokenType is TokenType.CashToken
         }
         BlockchainType.ECash,
         BlockchainType.Dash,
@@ -150,7 +150,7 @@ val TokenQuery.isSupported: Boolean
 val Blockchain.description: String
     get() = when (type) {
         BlockchainType.Bitcoin -> "BTC (BIP44, BIP49, BIP84, BIP86)"
-        BlockchainType.BitcoinCash -> "BCH (Legacy, CashAddress)"
+        BlockchainType.BitcoinCash -> "BCH (Legacy, CashAddress), CashTokens"
         BlockchainType.ECash -> "XEC"
         BlockchainType.Zcash -> "ZEC"
         BlockchainType.Litecoin -> "LTC (BIP44, BIP49, BIP84, BIP86)"
@@ -203,6 +203,8 @@ val TokenType.XrpAsset.displayCode: String
     }
 
 fun Blockchain.nep141TokenUrl(contractId: String) = "https://nearblocks.io/token/$contractId"
+
+fun Blockchain.cashTokenUrl(category: String) = "https://tokenexplorer.cash/?tokenId=$category"
 
 fun Blockchain.assetUrl(code: String, issuer: String) = "https://stellar.expert/explorer/public/asset/$code-$issuer"
 
@@ -746,6 +748,8 @@ val TokenType.meta: String?
     get() = when (this) {
         is TokenType.Derived -> this.derivation.name
         is TokenType.AddressTyped -> this.type.name
+        // The tokens are in the same transactions as the coin
+        is TokenType.CashToken -> TokenType.AddressType.Type145.name
         is TokenType.ZanoAsset -> this.reference
         is TokenType.ThorchainAsset -> this.denom
         else -> null

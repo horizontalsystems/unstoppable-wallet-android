@@ -282,7 +282,7 @@ chain bitcoin
 
 chain bitcoin-cash
   title=Bitcoin Cash
-  description=BCH (Legacy, CashAddress)
+  description=BCH (Legacy, CashAddress), CashTokens
   order=19
   isEvm=false
   blockTime=600
@@ -295,7 +295,7 @@ chain bitcoin-cash
   restoreSettingTypes=
   nativeTokenQueries=bitcoin-cash|address_type:type0,bitcoin-cash|address_type:type145
   defaultTokenQuery=bitcoin-cash|address_type:type145
-  supportedTokenTypes=AddressTyped(Type145)
+  supportedTokenTypes=CashToken,AddressTyped(Type145)
   protocolType[Native]=Bitcoin Cash
   protocolType[Eip20]=Bitcoin Cash
   supports=Mnemonic

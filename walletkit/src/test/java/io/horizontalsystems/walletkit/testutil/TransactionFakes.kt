@@ -5,6 +5,7 @@ import io.horizontalsystems.marketkit.models.BlockchainType
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountOrigin
 import io.horizontalsystems.walletkit.entities.AccountType
+import io.horizontalsystems.walletkit.entities.TransactionValue
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.TransactionSource
 
@@ -20,6 +21,7 @@ internal class FakeTransactionRecord(
     timestamp: Long,
     blockHeight: Int? = 90,
     spam: Boolean = false,
+    override val mainValue: TransactionValue? = null,
 ) : TransactionRecord(
     uid = uid,
     transactionHash = uid,

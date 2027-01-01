@@ -75,12 +75,12 @@ class TransactionRecordRepository(
 
             when (wallet.source.blockchain.type) {
                 BlockchainType.Bitcoin,
-                BlockchainType.BitcoinCash,
                 BlockchainType.ECash,
                 BlockchainType.Litecoin,
                 BlockchainType.Dash,
                 BlockchainType.Zcash -> mergedWallets.add(wallet)
 
+                BlockchainType.BitcoinCash,
                 BlockchainType.Ethereum,
                 BlockchainType.BinanceSmartChain,
                 BlockchainType.Polygon,
@@ -122,6 +122,8 @@ class TransactionRecordRepository(
         blockchain: Blockchain?,
         contact: Contact?,
     ) {
+        var reload = false
+
         if (this.transactionWallets != transactionWallets || adaptersMap.isEmpty()) {
             this.transactionWallets = transactionWallets
             walletsGroupedBySource = groupWalletsBySource(transactionWallets)
@@ -148,9 +150,10 @@ class TransactionRecordRepository(
             }
             currentAdapters.values.forEach(TransactionAdapterWrapper::clear)
             currentAdapters.clear()
-        }
 
-        var reload = false
+            val reloaded = adaptersMap.reloadBitcoinCash()
+            reload = activeAdapters.any { it in reloaded }
+        }
 
         if (selectedWallet != wallet || wallet == null) {
             selectedWallet = wallet
@@ -296,3 +299,7 @@ class TransactionRecordRepository(
     }
 
 }
+
+/** Reads the lists of Bitcoin Cash again: which of its payments are in coins depends on the tokens that have a wallet. */
+private fun Map<TransactionWallet, TransactionAdapterWrapper>.reloadBitcoinCash() =
+    filterKeys { it.source.blockchain.type == BlockchainType.BitcoinCash }.values.onEach(TransactionAdapterWrapper::reload)

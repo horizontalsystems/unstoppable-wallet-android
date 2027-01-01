@@ -80,6 +80,7 @@ class ReceiveAddressViewModel(
         addressFormat = addressFormat,
         addressType = addressType,
         watchAccount = watchAccount,
+        amountSupported = addressUriService.amountSupported,
         amount = amount,
         amountString = amount?.let { App.numberFormatter.formatCoinFull(it, wallet.token.coin.code, wallet.token.decimals) },
         alertText = alertText,

@@ -57,7 +57,7 @@ class BitcoinAddressValidator(
 
                 BlockchainType.ECash -> {
                     val network = MainNetECash()
-                    prependConverter(CashAddressConverter(network.addressSegwitHrp))
+                    prependConverter(CashAddressConverter(network.addressSegwitHrp, cashTokens = false))
                     prependConverter(Base58AddressConverter(network.addressVersion, network.addressScriptVersion))
                 }
 

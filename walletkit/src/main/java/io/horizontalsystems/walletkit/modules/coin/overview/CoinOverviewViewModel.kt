@@ -15,6 +15,7 @@ import io.horizontalsystems.walletkit.core.displayCode
 import io.horizontalsystems.walletkit.core.nep141TokenUrl
 import io.horizontalsystems.walletkit.core.xrpAssetUrl
 import io.horizontalsystems.walletkit.core.bitcoinCashCoinType
+import io.horizontalsystems.walletkit.core.cashTokenUrl
 import io.horizontalsystems.walletkit.core.eip20TokenUrl
 import io.horizontalsystems.walletkit.core.imageUrl
 import io.horizontalsystems.walletkit.core.isSupported
@@ -203,6 +204,23 @@ class CoinOverviewViewModel(
                                 copyValue = tokenType.contractId,
                                 imgUrl = token.blockchainType.imageUrl,
                                 explorerUrl = token.blockchain.nep141TokenUrl(tokenType.contractId),
+                                name = token.blockchain.name,
+                                token = token,
+                                canAddToWallet = canAddToWallet,
+                                inWallet = inWallet
+                            )
+                        )
+                    }
+                    is TokenType.CashToken -> {
+                        val inWallet =
+                            canAddToWallet && activeWallets.any { it.token == token }
+
+                        items.add(
+                            TokenVariant(
+                                value = tokenType.category.shorten(),
+                                copyValue = tokenType.category,
+                                imgUrl = token.blockchainType.imageUrl,
+                                explorerUrl = token.blockchain.cashTokenUrl(tokenType.category),
                                 name = token.blockchain.name,
                                 token = token,
                                 canAddToWallet = canAddToWallet,

@@ -37,5 +37,6 @@ dependencies {
     api(libs.kit.bitcoin)
 
     testImplementation(libs.junit)
+    testImplementation(libs.mockito)
 }
 

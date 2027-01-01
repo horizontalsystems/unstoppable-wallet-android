@@ -54,7 +54,8 @@ internal fun historyUpdate(
             newRecords.add(record)
         }
 
-        val shownItem = shownItems.find { it.record == record }
+        // A record that is in another coin now gets a new row: the value in the currency was of the old one
+        val shownItem = shownItems.find { it.record == record && it.record.mainValue?.coin == record.mainValue?.coin }
 
         if (record.spam && hideSpam) return@forEach
 

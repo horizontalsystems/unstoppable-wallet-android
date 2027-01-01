@@ -53,7 +53,7 @@ class AddressHandlerBech32(network: Network, override val blockchainType: Blockc
 }
 
 class AddressHandlerBitcoinCash(network: Network, override val blockchainType: BlockchainType) : IAddressHandler {
-    private val converter = CashAddressConverter(network.addressSegwitHrp)
+    private val converter = CashAddressConverter(network.addressSegwitHrp, cashTokens = blockchainType == BlockchainType.BitcoinCash)
 
     override fun isSupported(value: String) = try {
         converter.convert(value)
