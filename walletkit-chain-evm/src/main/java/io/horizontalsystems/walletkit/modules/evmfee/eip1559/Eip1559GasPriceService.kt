@@ -37,7 +37,7 @@ class Eip1559GasPriceService(
     private val minBaseFee: Long? = minGasPrice?.let { it.maxFeePerGas - it.maxPriorityFeePerGas }
     private val minPriorityFee: Long? = minGasPrice?.maxPriorityFeePerGas
 
-    private val overpricingBound = Bound.Multiplied(BigDecimal(1.5))
+    private val overpricingBound = Bound.Multiplied(BigDecimal("1.5"))
     private val riskOfStuckBound = Bound.Multiplied(BigDecimal(1))
 
     private var recommendedGasPrice: GasPrice.Eip1559? = null
