@@ -14,6 +14,7 @@ import io.horizontalsystems.marketkit.models.TokenType
 import io.horizontalsystems.walletkit.core.App
 import io.horizontalsystems.walletkit.core.BackgroundManager
 import io.horizontalsystems.walletkit.core.ICoinManager
+import io.horizontalsystems.walletkit.core.managers.TransactionAdapterManager
 import io.horizontalsystems.walletkit.core.managers.WalletManager
 import io.horizontalsystems.walletkit.entities.Account
 import io.horizontalsystems.walletkit.entities.AccountOrigin
@@ -23,11 +24,14 @@ import io.horizontalsystems.walletkit.entities.Wallet
 import io.horizontalsystems.walletkit.entities.transactionrecords.TransactionRecord
 import io.horizontalsystems.walletkit.entities.transactionrecords.bitcoin.BitcoinOutgoingTransactionRecord
 import io.horizontalsystems.walletkit.modules.transactions.FilterTransactionType
+import io.horizontalsystems.walletkit.modules.transactions.TransactionRecordRepository
+import io.horizontalsystems.walletkit.modules.transactions.TransactionWallet
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -194,6 +198,35 @@ class BitcoinCashAdapterTest {
         `when`(App.walletManager.activeWallets).thenReturn(listOf(Wallet(bch, account), Wallet(pusd, account), Wallet(musd, account)))
         assertEquals(musd, addedToken(CATEGORY))
         assertNull(BitcoinCashAdapter.addedToken(TokenType.AddressType.Type0)(CATEGORY))
+    }
+
+    @Test
+    fun shownHistory_followsTheWalletsOfTheTokens() = runBlocking {
+        val addedTokens = mutableListOf<Token>()
+        val adapter = adapter(addedTokens)
+        val source = Wallet(bch, account).transactionSource
+        val adapterManager = mock(TransactionAdapterManager::class.java)
+        `when`(adapterManager.getAdapter(source)).thenReturn(adapter)
+        val repository = TransactionRecordRepository(adapterManager)
+        history(received(tokens = 120, satoshis = 1000))
+
+        suspend fun shown(selected: Token?) = withTimeout(10_000) {
+            val items = async(start = CoroutineStart.UNDISPATCHED) { repository.itemsFlow.first().map(::row) }
+            val wallets = (listOf(bch) + addedTokens).map { TransactionWallet(it, source, null) }
+            repository.set(wallets, wallets.find { it.token == selected }, FilterTransactionType.All, null, null)
+            items.await()
+        }
+
+        for (selected in listOf(null, bch)) {
+            addedTokens.clear()
+            assertEquals(listOf(bch to "0.00001000"), shown(selected))
+
+            addedTokens.add(musd)
+            assertEquals(listOfNotNull((musd to "1.20").takeIf { selected == null }), shown(selected))
+        }
+        addedTokens.clear()
+        assertEquals(listOf(bch to "0.00001000"), shown(bch))
+        repository.clear()
     }
 
     @Test

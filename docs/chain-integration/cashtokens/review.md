@@ -50,8 +50,8 @@ Paths: `CB` = `walletkit-chain-bitcoin/src/main/java/io/horizontalsystems/wallet
 | R-12 | A cancelled token search could put its error over the result of the next one. Older than this change, but more likely with two indexers | Low | fixed | A cancelled search changes nothing | `WK/modules/addtoken/AddTokenViewModel.kt` |
 | R-13 | No unit tests for the rows, the paging and the shared adapter | n/a | fixed | `BitcoinCashAdapterTest`. The plugin and `SendTransactionServiceCashToken` have no unit test of their own, the payments on the test network go through them | `walletkit-chain-bitcoin/src/test/` |
 
-The automatic review of the pull request by CodeRabbit on 2027-01-01 found five
-more. All of them were right and are fixed, each with a unit test.
+The automatic review of the pull request by CodeRabbit on 2027-01-01 found six
+more in two passes. All of them were right and are fixed, each with a unit test.
 
 | ID | Finding | Severity | Decision | What was done | Where |
 |---|---|---|---|---|---|
@@ -60,6 +60,7 @@ more. All of them were right and are fixed, each with a unit test.
 | R-16 | When others paid the same token in the same transaction, tokens that only came back as change were a payment to oneself | Low | fixed | Only own outputs count | `CB/core/adapters/CashTokenTransfer.kt` |
 | R-17 | Token outputs of others raised the limit below which coins are not shown, so a small payment in coins could be hidden | Low | fixed | Only the outputs that the kit counts in the amount | `CB/core/adapters/CashTokenTransfer.kt` |
 | R-18 | "Set Amount" was offered for a token, and the amount was not in the link | Low | fixed | Not offered for a CashToken | `WK/modules/receive/` |
+| R-19 | After R-15 the rows depend on the wallets, but the open lists kept the rows they had read. A token that got a wallet stayed in BCH in "All" until the next transaction | Low | fixed | The lists of Bitcoin Cash are read again when the wallets change. A row whose coin changed is a new row, so it does not keep the value in dollars of the 1000 satoshis | `WK/modules/transactions/TransactionRecordRepository.kt`, `WK/modules/transactions/HistoryUpdate.kt` |
 
 ## 3. Paired platform
 

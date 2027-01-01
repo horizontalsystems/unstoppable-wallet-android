@@ -76,6 +76,7 @@ chain · 1 expected in the BCH wallet · 1 in the MUSD wallet
 |---|---|---|---|
 | 2027-01-01 | Android 12 emulator | This change with kit PR 725 at `ddb6e3de` and market kit PR 170 at `809ac90d` | passed: every row, amount and filter of the three addresses as listed above, in the BCH wallet, the MUSD wallet and "All" |
 | 2027-01-01 | Android 12 emulator | The same kits, after the fixes R-14 to R-18 of [review.md](review.md) | passed: the same rows, and every transaction once in "All" under "Incoming" and under "Outgoing". Wallet A of the next section showed the same 29 rows. No new payment, the code that sends did not change |
+| 2027-01-01 | Android 12 emulator | The same kits, after the fix R-19 | passed: the same rows again. With the list of all transactions open, the wallet of the token was removed and added again. The last payment of 5.00 changed to a BCH row and back, and had no dollar value of the coins afterwards. Before the fix it did not change |
 | — | iOS | — | not run: CashTokens are not in the iOS app |
 
 ## Payments on the test network
